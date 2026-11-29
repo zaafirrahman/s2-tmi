@@ -55,7 +55,7 @@ a.key{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .badge{font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
 .bar{height:4px;background:#171b21;border-radius:9px;margin-bottom:14px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:var(--teal)}
-#box{position:relative;height:148px;overflow:hidden;background:#171b21;border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:26px;line-height:46px;color:#5d6674;margin-bottom:12px;cursor:text}
+#box{overflow-anchor:none;position:relative;height:148px;overflow:hidden;background:#171b21;border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:26px;line-height:46px;color:#5d6674;margin-bottom:12px;cursor:text}
 .w{display:inline-block;margin-right:.55em}
 .w.done{color:#4b9d8f} .w.miss{color:var(--red);opacity:.7;text-decoration:line-through}
 .w.cur{color:#6e7888} .w.cur .ok{color:var(--tx)} .w.cur .bad{color:var(--red);background:#ee5b4325;border-radius:3px}
@@ -278,12 +278,14 @@ function newGame() {
   secKeys = Array(DUR).fill(0); secOk = Array(DUR).fill(0); errs = []; lastLen = 0;
   sig = { phys: 0, virt: 0, vvOn: 0, n: 0 }; kd = false;
   clearInterval(iv);
+  $('res').classList.add('hide'); $('game').classList.remove('hide');
   $('box').innerHTML = words.map((w, i) => `<span class="w" id="w${i}">${w}</span>`).join(' ');
   $('box').scrollTop = 0;
   $('w0').classList.add('cur'); mark('');
+  $('box').scrollTop = 0;
   $('time').textContent = DUR; $('live').textContent = '0'; $('bar').style.width = '100%';
   inp.value = ''; inp.disabled = false;
-  $('res').classList.add('hide'); $('game').classList.remove('hide'); updBadge();
+  updBadge();
 }
 function start() {
   running = true; t0 = performance.now();
