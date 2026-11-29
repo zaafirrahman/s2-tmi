@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FasType</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#161616;--card:#232323;--in:#141414;--tx:#f1ede4;--mut:#8d8a84;--or:#ff5a1f;--ok:#7bd88f;--bad:#ff6b6b;--ye:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(#2c2c2c 1px,transparent 1px);background-size:22px 22px;color:var(--tx);font-family:'Space Grotesk',system-ui,sans-serif;display:flex;justify-content:center;padding:36px 16px}
+.wrap{width:100%;max-width:520px}
+h1{margin:0;text-align:center;font-size:56px;letter-spacing:-2px;line-height:1}
+h1 b{color:var(--or)}
+.sub{text-align:center;color:var(--mut);margin:10px 0 28px;font-size:18px}
+.card{background:var(--card);border:2px solid #000;border-radius:20px;padding:20px;box-shadow:0 5px 0 #000}
+.lbl{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.txt{width:100%;background:var(--in);color:var(--tx);border:2px solid #000;border-radius:14px;padding:16px;font:inherit;font-size:17px;outline:none}
+.txt:focus{border-color:var(--or)}
+.btn{background:var(--or);color:#fff;border:2px solid #000;border-radius:14px;padding:12px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 5px 0 #000;margin:14px 0 6px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
+.btn.ghost{background:#333}
+.or{display:flex;align-items:center;gap:14px;color:var(--mut);margin:22px 0}
+.or:before,.or:after{content:"";flex:1;height:2px;background:#333}
+.err{color:var(--bad);font-size:14px;min-height:18px;margin:6px 0 0}
+.hide{display:none!important}
+.users{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.users button{text-align:left;background:#2d2d2d;color:var(--tx);border:2px solid #000;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;cursor:pointer}
+.users button:hover{border-color:var(--or)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.top span{color:var(--mut)} .top b{color:var(--tx)}
+.link{background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;background:#2d2d2d;color:var(--mut);border:2px solid #000;border-radius:12px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--ye);color:#000}
+.stats{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700}
+.stats .big{font-size:34px;color:var(--ye)}
+.badge{font-size:13px;padding:5px 10px;border-radius:99px;background:#333;color:var(--tx)}
+#box{position:relative;height:118px;overflow:hidden;background:var(--in);border:2px solid #000;border-radius:14px;padding:12px 14px;font-size:22px;line-height:38px;margin-bottom:12px;color:var(--mut)}
+.w{padding:2px 3px;border-radius:6px}
+.w.done{color:var(--ok)} .w.miss{color:var(--bad);text-decoration:line-through}
+.w.cur{background:#3a3a3a;color:var(--tx)} .w.cur.bad{background:#5a2323;color:var(--bad)}
+.res{text-align:center}
+.res .wpm{font-size:72px;font-weight:700;color:var(--ye);line-height:1}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px 6px;text-align:left;border-bottom:2px solid #2f2f2f}
+th{color:var(--mut);font-size:13px}
+td:last-child,th:last-child{text-align:right}
+tr.me td{color:var(--or);font-weight:700}
+.empty{color:var(--mut);text-align:center;padding:20px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>fastype<b>.</b></h1>
+  <p class="sub">tes secepat apa jarimu ngetik.</p>
+
+  <!-- LOGIN -->
+  <div id="sLogin" class="card">
+    <p class="lbl"># pemain baru</p>
+    <input id="newName" class="txt" placeholder="nama pemain" maxlength="20" autocomplete="off">
+    <button id="btnReg" class="btn">Daftar</button>
+    <p id="regErr" class="err"></p>
+    <div class="or">atau</div>
+    <p class="lbl"># sudah punya akun</p>
+    <input id="findName" class="txt" placeholder="cari nama..." autocomplete="off">
+    <div id="found" class="users"></div>
+  </div>
+
+  <!-- APP -->
+  <div id="sApp" class="hide">
+    <div class="top"><span>Main sebagai <b id="me"></b></span><button id="btnOut" class="link">ganti pemain</button></div>
+    <div class="tabs"><button id="tPlay" class="on">Main</button><button id="tBoard">Leaderboard</button></div>
+
+    <div id="pPlay" class="card">
+      <div class="stats"><span class="big" id="time">30</span><span id="live">0 WPM</span><span id="kb" class="badge">⌨ fisik</span></div>
+      <div id="box"></div>
+      <input id="inp" class="txt" placeholder="mulai ngetik di sini..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div id="res" class="res hide">
+        <p class="lbl">hasil</p>
+        <div class="wpm" id="rWpm">0</div>
+        <p>WPM · akurasi <b id="rAcc"></b>% · <span id="rKind" class="badge"></span></p>
+        <p id="rSave" class="err" style="color:var(--mut)"></p>
+        <button id="btnAgain" class="btn">Main lagi</button>
+        <button id="btnToBoard" class="btn ghost">Leaderboard</button>
+      </div>
+    </div>
+
+    <div id="pBoard" class="card hide">
+      <div class="tabs"><button id="bPhys" class="on">⌨ Fisik</button><button id="bVirt">📱 Virtual</button></div>
+      <div id="list"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ====== ISI INI ====== */
+const SUPABASE_URL = 'https://whghcdlsfldjiwjnxerq.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndoZ2hjZGxzZmxkaml3am54ZXJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5ODk0ODAsImV4cCI6MjEwOTU2NTQ4MH0.cmuwn1ZnBeQZZV5wG_Ck-ttptxrAmMAK7zpfwoABzos';
+/* ===================== */
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DUR = 30;
+const WORDS = ("yang dan di ke dari ini itu dengan untuk tidak akan pada juga saya kamu dia kita mereka bisa ada sudah belum lagi hanya sangat semua banyak sedikit orang waktu hari malam pagi siang rumah jalan kota desa air api angin tanah langit bumi laut gunung hutan sungai makan minum tidur main kerja belajar baca tulis lihat dengar bicara jalan lari duduk berdiri buka tutup naik turun besar kecil tinggi rendah cepat lambat baru lama dekat jauh senang sedih marah takut berani pintar bodoh kuat lemah panas dingin manis pahit asin segar mudah susah benar salah satu dua tiga empat lima enam tujuh delapan sembilan sepuluh buku meja kursi pintu jendela lampu layar tombol suara gambar cerita teman keluarga sekolah kantor pasar toko mobil motor sepeda kereta pesawat kapal").split(' ');
+
+let user = null;
+try { user = JSON.parse(localStorage.getItem('ft_user')); } catch (e) {}
+
+/* ---------- LOGIN ---------- */
+function showApp() {
+  $('sLogin').classList.toggle('hide', !!user);
+  $('sApp').classList.toggle('hide', !user);
+  if (user) { $('me').textContent = user.name; newGame(); }
+}
+function setUser(u) {
+  user = u;
+  try { localStorage.setItem('ft_user', JSON.stringify(u)); } catch (e) {}
+  showApp();
+}
+$('btnReg').onclick = async () => {
+  const name = $('newName').value.trim();
+  $('regErr').textContent = '';
+  if (name.length < 2) return $('regErr').textContent = 'Nama minimal 2 karakter.';
+  const { data, error } = await db.from('ft_users').insert({ name }).select().single();
+  if (error) return $('regErr').textContent = error.code === '23505' ? 'Nama sudah dipakai. Cari di kolom bawah buat masuk.' : 'Gagal daftar: ' + error.message;
+  setUser(data);
+};
+let tm;
+$('findName').oninput = e => {
+  clearTimeout(tm);
+  const q = e.target.value.trim();
+  if (!q) { $('found').innerHTML = ''; return; }
+  tm = setTimeout(async () => {
+    const { data, error } = await db.from('ft_users').select('id,name').ilike('name', '%' + q.replace(/[%_]/g, '') + '%').limit(8);
+    if (error) return $('found').innerHTML = '<p class="err">Gagal cari: ' + esc(error.message) + '</p>';
+    $('found').innerHTML = data.length ? data.map(u => `<button data-id="${u.id}" data-name="${esc(u.name)}">${esc(u.name)}</button>`).join('') : '<p class="empty">Nama belum terdaftar.</p>';
+  }, 250);
+};
+$('found').onclick = e => {
+  const b = e.target.closest('button'); if (b) setUser({ id: b.dataset.id, name: b.dataset.name });
+};
+$('btnOut').onclick = () => { user = null; try { localStorage.removeItem('ft_user'); } catch (e) {} showApp(); };
+
+/* ---------- TABS ---------- */
+function tab(t) {
+  $('pPlay').classList.toggle('hide', t !== 'play');
+  $('pBoard').classList.toggle('hide', t !== 'board');
+  $('tPlay').classList.toggle('on', t === 'play');
+  $('tBoard').classList.toggle('on', t === 'board');
+  if (t === 'board') loadBoard(boardKind); else if (!running) inp.focus();
+}
+$('tPlay').onclick = () => tab('play');
+$('tBoard').onclick = () => tab('board');
+$('btnToBoard').onclick = () => { boardKind = lastKind; setBoardTabs(); tab('board'); };
+$('btnAgain').onclick = () => { newGame(); inp.focus(); };
+
+/* ---------- DETEKSI INPUT FISIK vs VIRTUAL ---------- */
+const inp = $('inp'), vv = window.visualViewport;
+let base = window.innerHeight, sig, kd = false;
+addEventListener('resize', () => { if (document.activeElement !== inp) base = Math.max(base, innerHeight); });
+const kbOpen = () => vv && vv.height < base * 0.8;
+function kindNow() {
+  if (!sig.n) return 'physical';
+  return (sig.virt / sig.n > 0.2 || sig.vvOn / sig.n > 0.5) ? 'virtual' : 'physical';
+}
+function updBadge() { $('kb').textContent = kindNow() === 'virtual' ? '📱 virtual' : '⌨ fisik'; }
+inp.addEventListener('keydown', e => {
+  kd = true;
+  const real = e.code && e.key !== 'Unidentified' && e.keyCode !== 229 && !e.isComposing;
+  real ? sig.phys++ : sig.virt++;
+  if (kbOpen()) sig.vvOn++;
+  sig.n++; updBadge();
+});
+
+/* ---------- GAME ---------- */
+let words, idx, matched, typed, correct, running, finished, t0, iv, lastKind = 'physical';
+function newGame() {
+  words = Array.from({ length: 160 }, () => WORDS[Math.random() * WORDS.length | 0]);
+  idx = matched = typed = correct = 0; running = finished = false;
+  sig = { phys: 0, virt: 0, vvOn: 0, n: 0 }; kd = false;
+  clearInterval(iv);
+  $('box').innerHTML = words.map((w, i) => `<span class="w" id="w${i}">${w}</span>`).join(' ');
+  $('box').scrollTop = 0;
+  $('w0').classList.add('cur');
+  $('time').textContent = DUR; $('live').textContent = '0 WPM';
+  inp.value = ''; inp.disabled = false; $('inp').classList.remove('hide');
+  $('res').classList.add('hide'); updBadge();
+}
+function start() {
+  running = true; t0 = performance.now();
+  iv = setInterval(() => {
+    const el = (performance.now() - t0) / 1000, left = Math.max(0, DUR - el);
+    $('time').textContent = Math.ceil(left);
+    $('live').textContent = Math.round(correct / 5 / Math.max(el, 1) * 60) + ' WPM';
+    if (left <= 0) finish();
+  }, 100);
+}
+function mark(v) {
+  const el = $('w' + idx); if (!el) return;
+  el.classList.toggle('bad', !words[idx].startsWith(v));
+}
+inp.addEventListener('input', () => {
+  if (finished) return;
+  if (!kd) { sig.virt++; sig.n++; if (kbOpen()) sig.vvOn++; updBadge(); }  // input tanpa keydown = ciri virtual
+  kd = false;
+  if (!running) start();
+  const v = inp.value;
+  if (/\s$/.test(v)) {
+    const t = v.trim(); inp.value = '';
+    if (!t) return;
+    const w = words[idx], el = $('w' + idx);
+    let m = 0; for (let i = 0; i < Math.min(t.length, w.length); i++) if (t[i] === w[i]) m++;
+    const ok = t === w;
+    typed += t.length + 1; matched += m + (ok ? 1 : 0);
+    if (ok) correct += w.length + 1;
+    el.classList.remove('cur', 'bad'); el.classList.add(ok ? 'done' : 'miss');
+    idx++;
+    const nx = $('w' + idx); nx.classList.add('cur');
+    $('box').scrollTop = Math.max(0, nx.offsetTop - 50);
+  } else mark(v);
+});
+async function finish() {
+  clearInterval(iv); running = false; finished = true; inp.disabled = true;
+  const wpm = Math.round(correct / 5 / (DUR / 60));
+  const acc = typed ? Math.round(matched / typed * 100) : 0;
+  lastKind = kindNow();
+  $('time').textContent = 0; $('live').textContent = wpm + ' WPM';
+  $('rWpm').textContent = wpm; $('rAcc').textContent = acc;
+  $('rKind').textContent = lastKind === 'virtual' ? '📱 virtual' : '⌨ fisik';
+  $('rSave').textContent = wpm > 0 ? 'Menyimpan skor...' : 'Skor 0 tidak disimpan.';
+  $('res').classList.remove('hide');
+  if (wpm <= 0) return;
+  const { error } = await db.from('ft_scores').insert({ user_id: user.id, player_name: user.name, input_type: lastKind, wpm, accuracy: acc, duration: DUR });
+  $('rSave').textContent = error ? 'Gagal simpan skor: ' + error.message : 'Skor tersimpan ✓';
+}
+
+/* ---------- LEADERBOARD ---------- */
+let boardKind = 'physical';
+function setBoardTabs() { $('bPhys').classList.toggle('on', boardKind === 'physical'); $('bVirt').classList.toggle('on', boardKind === 'virtual'); }
+$('bPhys').onclick = () => { boardKind = 'physical'; setBoardTabs(); loadBoard(boardKind); };
+$('bVirt').onclick = () => { boardKind = 'virtual'; setBoardTabs(); loadBoard(boardKind); };
+async function loadBoard(kind) {
+  $('list').innerHTML = '<p class="empty">Memuat...</p>';
+  const { data, error } = await db.from('ft_scores').select('user_id,player_name,wpm,accuracy').eq('input_type', kind).order('wpm', { ascending: false }).limit(200);
+  if (error) return $('list').innerHTML = '<p class="err">Gagal memuat: ' + esc(error.message) + '</p>';
+  const seen = new Set(), rows = [];
+  for (const r of data) if (!seen.has(r.user_id)) { seen.add(r.user_id); rows.push(r); }
+  if (!rows.length) return $('list').innerHTML = '<p class="empty">Belum ada skor. Jadi yang pertama.</p>';
+  $('list').innerHTML = '<table><tr><th>#</th><th>Pemain</th><th>Akurasi</th><th>WPM</th></tr>' +
+    rows.slice(0, 20).map((r, i) => `<tr class="${r.user_id === user.id ? 'me' : ''}"><td>${i + 1}</td><td>${esc(r.player_name)}</td><td>${r.accuracy}%</td><td>${r.wpm}</td></tr>`).join('') + '</table>';
+}
+
+showApp();
+</script>
+</body>
+</html>
