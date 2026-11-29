@@ -4,90 +4,124 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FasType</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#161616;--card:#232323;--in:#141414;--tx:#f1ede4;--mut:#8d8a84;--or:#ff5a1f;--ok:#7bd88f;--bad:#ff6b6b;--ye:#ffd23f}
+:root{--bg:#1b2027;--panel:#232932;--line:#333c49;--cap1:#ece9e0;--cap2:#d2cec3;--capsh:#8d887a;--legend:#2a2e35;--teal:#43d9c4;--red:#ee5b43;--tx:#e7e4dc;--mut:#8c95a3}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(#2c2c2c 1px,transparent 1px);background-size:22px 22px;color:var(--tx);font-family:'Space Grotesk',system-ui,sans-serif;display:flex;justify-content:center;padding:36px 16px}
-.wrap{width:100%;max-width:520px}
-h1{margin:0;text-align:center;font-size:56px;letter-spacing:-2px;line-height:1}
-h1 b{color:var(--or)}
-.sub{text-align:center;color:var(--mut);margin:10px 0 28px;font-size:18px}
-.card{background:var(--card);border:2px solid #000;border-radius:20px;padding:20px;box-shadow:0 5px 0 #000}
-.lbl{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
-.txt{width:100%;background:var(--in);color:var(--tx);border:2px solid #000;border-radius:14px;padding:16px;font:inherit;font-size:17px;outline:none}
-.txt:focus{border-color:var(--or)}
-.btn{background:var(--or);color:#fff;border:2px solid #000;border-radius:14px;padding:12px 22px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 5px 0 #000;margin:14px 0 6px}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
-.btn.ghost{background:#333}
-.or{display:flex;align-items:center;gap:14px;color:var(--mut);margin:22px 0}
-.or:before,.or:after{content:"";flex:1;height:2px;background:#333}
-.err{color:var(--bad);font-size:14px;min-height:18px;margin:6px 0 0}
+body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(900px 420px at 50% -120px,#2c3a46,transparent) no-repeat;color:var(--tx);font-family:'JetBrains Mono',ui-monospace,monospace;padding:34px 16px 60px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:760px}
+
+/* keycap */
+.cap,.key{background:linear-gradient(var(--cap1),var(--cap2));color:var(--legend);border:0;border-radius:10px;font-family:inherit;font-weight:800;box-shadow:0 6px 0 var(--capsh),0 10px 16px rgba(0,0,0,.45),inset 0 2px 0 #fff8;transition:transform .06s,box-shadow .06s}
+.logo{display:flex;justify-content:center;gap:8px;margin:6px 0 10px}
+.logo .cap{width:54px;height:58px;display:grid;place-items:center;font-size:30px}
+.logo .cap.t{background:linear-gradient(#7af0de,var(--teal));box-shadow:0 6px 0 #1f8f80,0 10px 16px rgba(0,0,0,.45),inset 0 2px 0 #fff8}
+.logo .cap.d{background:linear-gradient(#ff8068,var(--red));color:#fff;box-shadow:0 6px 0 #a63522,0 10px 16px rgba(0,0,0,.45),inset 0 2px 0 #fff6}
+.sub{text-align:center;color:var(--mut);margin:22px 0 30px;font-size:14px}
+.key{padding:12px 20px;font-size:15px;cursor:pointer;margin:10px 0 8px}
+.key:active,.key.on{transform:translateY(5px);box-shadow:0 1px 0 var(--capsh),inset 0 2px 0 #fff8}
+.key.go{background:linear-gradient(#7af0de,var(--teal));box-shadow:0 6px 0 #1f8f80,0 10px 16px rgba(0,0,0,.45),inset 0 2px 0 #fff8}
+.key.go:active{box-shadow:0 1px 0 #1f8f80}
+.key.on{background:linear-gradient(#7af0de,var(--teal));box-shadow:0 1px 0 #1f8f80}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.lbl{color:var(--mut);font-size:13px;margin:0 0 10px}
+.prompt{display:flex;align-items:center;gap:10px;background:#171b21;border:1px solid var(--line);border-radius:10px;padding:0 14px}
+.prompt:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px #43d9c433}
+.prompt b{color:var(--teal);font-size:18px}
+.txt{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx);font:inherit;font-size:17px;padding:15px 0}
+.div{display:flex;align-items:center;gap:14px;color:var(--mut);margin:22px 0;font-size:13px}
+.div:before,.div:after{content:"";flex:1;height:1px;background:var(--line)}
+.err{color:var(--red);font-size:13px;min-height:18px;margin:6px 0 0}
 .hide{display:none!important}
-.users{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.users button{text-align:left;background:#2d2d2d;color:var(--tx);border:2px solid #000;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;cursor:pointer}
-.users button:hover{border-color:var(--or)}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.top span{color:var(--mut)} .top b{color:var(--tx)}
-.link{background:none;border:0;color:var(--mut);font:inherit;text-decoration:underline;cursor:pointer}
-.tabs{display:flex;gap:8px;margin-bottom:16px}
-.tabs button{flex:1;background:#2d2d2d;color:var(--mut);border:2px solid #000;border-radius:12px;padding:10px;font:inherit;font-weight:700;cursor:pointer}
-.tabs button.on{background:var(--ye);color:#000}
-.stats{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700}
-.stats .big{font-size:34px;color:var(--ye)}
-.badge{font-size:13px;padding:5px 10px;border-radius:99px;background:#333;color:var(--tx)}
-#box{position:relative;height:118px;overflow:hidden;background:var(--in);border:2px solid #000;border-radius:14px;padding:12px 14px;font-size:22px;line-height:38px;margin-bottom:12px;color:var(--mut)}
-.w{padding:2px 3px;border-radius:6px}
-.w.done{color:var(--ok)} .w.miss{color:var(--bad);text-decoration:line-through}
-.w.cur{background:#3a3a3a;color:var(--tx)} .w.cur.bad{background:#5a2323;color:var(--bad)}
-.res{text-align:center}
-.res .wpm{font-size:72px;font-weight:700;color:var(--ye);line-height:1}
-table{width:100%;border-collapse:collapse}
-td,th{padding:10px 6px;text-align:left;border-bottom:2px solid #2f2f2f}
-th{color:var(--mut);font-size:13px}
-td:last-child,th:last-child{text-align:right}
-tr.me td{color:var(--or);font-weight:700}
-.empty{color:var(--mut);text-align:center;padding:20px 0}
+.users{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.users button{text-align:left;background:#171b21;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:11px 14px;font:inherit;font-size:15px;cursor:pointer}
+.users button:before{content:"› ";color:var(--teal)}
+.users button:hover{border-color:var(--teal)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;color:var(--mut);font-size:14px}
+.top b{color:var(--teal)}
+.link{background:none;border:0;color:var(--mut);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.tabs{display:flex;gap:12px;margin-bottom:10px}
+.tabs .key{margin:6px 0 10px;flex:1}
+
+/* game */
+.stats{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.stat small{display:block;color:var(--mut);font-size:12px}
+.stat span{font-size:44px;font-weight:800;line-height:1}
+#time{color:var(--teal)} #live{color:var(--tx)}
+.badge{font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.bar{height:4px;background:#171b21;border-radius:9px;margin-bottom:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--teal)}
+#box{position:relative;height:148px;overflow:hidden;background:#171b21;border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:26px;line-height:46px;color:#5d6674;margin-bottom:12px;cursor:text}
+.w{display:inline-block;margin-right:.55em}
+.w.done{color:#4b9d8f} .w.miss{color:var(--red);opacity:.7;text-decoration:line-through}
+.w.cur{color:#6e7888} .w.cur .ok{color:var(--tx)} .w.cur .bad{color:var(--red);background:#ee5b4325;border-radius:3px}
+.caret{display:inline-block;width:3px;height:1.05em;background:var(--teal);vertical-align:-.15em;margin-right:-3px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}}
+
+/* keyboard visual */
+#kbd{margin:20px auto 4px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.row{display:flex;gap:6px}
+.kc{width:42px;height:42px;display:grid;place-items:center;font-size:14px;text-transform:uppercase;background:linear-gradient(var(--cap1),var(--cap2));color:var(--legend);font-weight:700;border-radius:7px;box-shadow:0 4px 0 var(--capsh),inset 0 1px 0 #fff8}
+.kc.sp{width:260px}
+.kc.hit{background:linear-gradient(#7af0de,var(--teal));transform:translateY(3px);box-shadow:0 1px 0 #1f8f80}
+.kc.miss{background:linear-gradient(#ff8068,var(--red));color:#fff;transform:translateY(3px);box-shadow:0 1px 0 #a63522}
+@media (max-width:700px){#kbd{display:none}.logo .cap{width:42px;height:48px;font-size:24px}#box{font-size:21px;line-height:40px;height:130px}.stat span{font-size:34px}}
+
+.res{text-align:center;margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.res .wpm{font-size:84px;font-weight:800;color:var(--teal);line-height:1}
+.res .btns{display:flex;gap:14px;justify-content:center}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:11px 6px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-size:12px;font-weight:400}
+td:nth-child(n+3),th:nth-child(n+3){text-align:right}
+tr.me td{color:var(--teal);font-weight:700}
+tr.first td:first-child{color:var(--red);font-weight:800}
+.empty{color:var(--mut);text-align:center;padding:24px 0}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>fastype<b>.</b></h1>
-  <p class="sub">tes secepat apa jarimu ngetik.</p>
+  <div class="logo"><span class="cap t">F</span><span class="cap">a</span><span class="cap">s</span><span class="cap t">T</span><span class="cap">y</span><span class="cap">p</span><span class="cap">e</span><span class="cap d">.</span></div>
+  <p class="sub">ketik cepat, ketik tepat. 30 detik.</p>
 
-  <!-- LOGIN -->
-  <div id="sLogin" class="card">
-    <p class="lbl"># pemain baru</p>
-    <input id="newName" class="txt" placeholder="nama pemain" maxlength="20" autocomplete="off">
-    <button id="btnReg" class="btn">Daftar</button>
+  <div id="sLogin" class="panel">
+    <p class="lbl">pemain baru</p>
+    <div class="prompt"><b>›</b><input id="newName" class="txt" placeholder="nama pemain" maxlength="20" autocomplete="off"></div>
+    <button id="btnReg" class="key go">Daftar ⏎</button>
     <p id="regErr" class="err"></p>
-    <div class="or">atau</div>
-    <p class="lbl"># sudah punya akun</p>
-    <input id="findName" class="txt" placeholder="cari nama..." autocomplete="off">
+    <div class="div">atau</div>
+    <p class="lbl">sudah punya akun</p>
+    <div class="prompt"><b>?</b><input id="findName" class="txt" placeholder="cari nama..." autocomplete="off"></div>
     <div id="found" class="users"></div>
   </div>
 
-  <!-- APP -->
   <div id="sApp" class="hide">
-    <div class="top"><span>Main sebagai <b id="me"></b></span><button id="btnOut" class="link">ganti pemain</button></div>
-    <div class="tabs"><button id="tPlay" class="on">Main</button><button id="tBoard">Leaderboard</button></div>
+    <div class="top"><span>pemain: <b id="me"></b></span><button id="btnOut" class="link">ganti pemain</button></div>
+    <div class="tabs"><button id="tPlay" class="key on">Main</button><button id="tBoard" class="key">Leaderboard</button></div>
 
-    <div id="pPlay" class="card">
-      <div class="stats"><span class="big" id="time">30</span><span id="live">0 WPM</span><span id="kb" class="badge">⌨ fisik</span></div>
+    <div id="pPlay" class="panel">
+      <div class="stats">
+        <div class="stat"><small>waktu</small><span id="time">30</span></div>
+        <div class="stat"><small>wpm</small><span id="live">0</span></div>
+        <span id="kb" class="badge">⌨ fisik</span>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
       <div id="box"></div>
-      <input id="inp" class="txt" placeholder="mulai ngetik di sini..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <div class="prompt"><b>›</b><input id="inp" class="txt" placeholder="ketik kata yang disorot..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>
+      <div id="kbd"></div>
       <div id="res" class="res hide">
         <p class="lbl">hasil</p>
         <div class="wpm" id="rWpm">0</div>
         <p>WPM · akurasi <b id="rAcc"></b>% · <span id="rKind" class="badge"></span></p>
-        <p id="rSave" class="err" style="color:var(--mut)"></p>
-        <button id="btnAgain" class="btn">Main lagi</button>
-        <button id="btnToBoard" class="btn ghost">Leaderboard</button>
+        <p id="rSave" class="lbl"></p>
+        <div class="btns"><button id="btnAgain" class="key go">Main lagi</button><button id="btnToBoard" class="key">Leaderboard</button></div>
       </div>
     </div>
 
-    <div id="pBoard" class="card hide">
-      <div class="tabs"><button id="bPhys" class="on">⌨ Fisik</button><button id="bVirt">📱 Virtual</button></div>
+    <div id="pBoard" class="panel hide">
+      <div class="tabs"><button id="bPhys" class="key on">⌨ Fisik</button><button id="bVirt" class="key">📱 Virtual</button></div>
       <div id="list"></div>
     </div>
   </div>
@@ -104,6 +138,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DUR = 30;
 const WORDS = ("yang dan di ke dari ini itu dengan untuk tidak akan pada juga saya kamu dia kita mereka bisa ada sudah belum lagi hanya sangat semua banyak sedikit orang waktu hari malam pagi siang rumah jalan kota desa air api angin tanah langit bumi laut gunung hutan sungai makan minum tidur main kerja belajar baca tulis lihat dengar bicara jalan lari duduk berdiri buka tutup naik turun besar kecil tinggi rendah cepat lambat baru lama dekat jauh senang sedih marah takut berani pintar bodoh kuat lemah panas dingin manis pahit asin segar mudah susah benar salah satu dua tiga empat lima enam tujuh delapan sembilan sepuluh buku meja kursi pintu jendela lampu layar tombol suara gambar cerita teman keluarga sekolah kantor pasar toko mobil motor sepeda kereta pesawat kapal").split(' ');
+
+/* keyboard visual */
+$('kbd').innerHTML = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => '<div class="row">' + [...r].map(c => `<div class="kc" id="k-${c}">${c}</div>`).join('') + '</div>').join('') + '<div class="row"><div class="kc sp" id="k-space"></div></div>';
 
 let user = null;
 try { user = JSON.parse(localStorage.getItem('ft_user')); } catch (e) {}
@@ -127,6 +164,7 @@ $('btnReg').onclick = async () => {
   if (error) return $('regErr').textContent = error.code === '23505' ? 'Nama sudah dipakai. Cari di kolom bawah buat masuk.' : 'Gagal daftar: ' + error.message;
   setUser(data);
 };
+$('newName').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnReg').click(); });
 let tm;
 $('findName').oninput = e => {
   clearTimeout(tm);
@@ -155,6 +193,7 @@ $('tPlay').onclick = () => tab('play');
 $('tBoard').onclick = () => tab('board');
 $('btnToBoard').onclick = () => { boardKind = lastKind; setBoardTabs(); tab('board'); };
 $('btnAgain').onclick = () => { newGame(); inp.focus(); };
+$('box').onclick = () => inp.focus();
 
 /* ---------- DETEKSI INPUT FISIK vs VIRTUAL ---------- */
 const inp = $('inp'), vv = window.visualViewport;
@@ -172,6 +211,16 @@ inp.addEventListener('keydown', e => {
   real ? sig.phys++ : sig.virt++;
   if (kbOpen()) sig.vvOn++;
   sig.n++; updBadge();
+  // nyalakan keycap
+  if (e.key.length === 1) {
+    const el = $('k-' + (e.key === ' ' ? 'space' : e.key.toLowerCase()));
+    if (el && words) {
+      const w = words[idx], p = inp.value.length;
+      const exp = w ? (p < w.length ? w[p] : ' ') : '';
+      const cls = e.key === exp ? 'hit' : 'miss';
+      el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 130);
+    }
+  }
 });
 
 /* ---------- GAME ---------- */
@@ -183,9 +232,9 @@ function newGame() {
   clearInterval(iv);
   $('box').innerHTML = words.map((w, i) => `<span class="w" id="w${i}">${w}</span>`).join(' ');
   $('box').scrollTop = 0;
-  $('w0').classList.add('cur');
-  $('time').textContent = DUR; $('live').textContent = '0 WPM';
-  inp.value = ''; inp.disabled = false; $('inp').classList.remove('hide');
+  $('w0').classList.add('cur'); mark('');
+  $('time').textContent = DUR; $('live').textContent = '0'; $('bar').style.width = '100%';
+  inp.value = ''; inp.disabled = false;
   $('res').classList.add('hide'); updBadge();
 }
 function start() {
@@ -193,13 +242,21 @@ function start() {
   iv = setInterval(() => {
     const el = (performance.now() - t0) / 1000, left = Math.max(0, DUR - el);
     $('time').textContent = Math.ceil(left);
-    $('live').textContent = Math.round(correct / 5 / Math.max(el, 1) * 60) + ' WPM';
+    $('bar').style.width = (left / DUR * 100) + '%';
+    $('live').textContent = Math.round(correct / 5 / Math.max(el, 1) * 60);
     if (left <= 0) finish();
   }, 100);
 }
 function mark(v) {
   const el = $('w' + idx); if (!el) return;
-  el.classList.toggle('bad', !words[idx].startsWith(v));
+  const w = words[idx], n = Math.max(w.length, v.length);
+  let h = '';
+  for (let i = 0; i < n; i++) {
+    const c = i < v.length ? (i < w.length && v[i] === w[i] ? 'ok' : 'bad') : '';
+    h += (i === v.length ? '<i class="caret"></i>' : '') + `<span class="${c}">${esc(i < w.length ? w[i] : v[i])}</span>`;
+  }
+  if (v.length === n) h += '<i class="caret"></i>';
+  el.innerHTML = h;
 }
 inp.addEventListener('input', () => {
   if (finished) return;
@@ -209,16 +266,16 @@ inp.addEventListener('input', () => {
   const v = inp.value;
   if (/\s$/.test(v)) {
     const t = v.trim(); inp.value = '';
-    if (!t) return;
+    if (!t) { mark(''); return; }
     const w = words[idx], el = $('w' + idx);
     let m = 0; for (let i = 0; i < Math.min(t.length, w.length); i++) if (t[i] === w[i]) m++;
     const ok = t === w;
     typed += t.length + 1; matched += m + (ok ? 1 : 0);
     if (ok) correct += w.length + 1;
-    el.classList.remove('cur', 'bad'); el.classList.add(ok ? 'done' : 'miss');
+    el.classList.remove('cur'); el.classList.add(ok ? 'done' : 'miss'); el.textContent = w;
     idx++;
-    const nx = $('w' + idx); nx.classList.add('cur');
-    $('box').scrollTop = Math.max(0, nx.offsetTop - 50);
+    const nx = $('w' + idx); nx.classList.add('cur'); mark('');
+    $('box').scrollTop = Math.max(0, nx.offsetTop - 52);
   } else mark(v);
 });
 async function finish() {
@@ -226,14 +283,14 @@ async function finish() {
   const wpm = Math.round(correct / 5 / (DUR / 60));
   const acc = typed ? Math.round(matched / typed * 100) : 0;
   lastKind = kindNow();
-  $('time').textContent = 0; $('live').textContent = wpm + ' WPM';
+  $('time').textContent = 0; $('bar').style.width = '0%'; $('live').textContent = wpm;
   $('rWpm').textContent = wpm; $('rAcc').textContent = acc;
   $('rKind').textContent = lastKind === 'virtual' ? '📱 virtual' : '⌨ fisik';
-  $('rSave').textContent = wpm > 0 ? 'Menyimpan skor...' : 'Skor 0 tidak disimpan.';
+  $('rSave').textContent = wpm > 0 ? 'menyimpan skor...' : 'skor 0 tidak disimpan.';
   $('res').classList.remove('hide');
   if (wpm <= 0) return;
   const { error } = await db.from('ft_scores').insert({ user_id: user.id, player_name: user.name, input_type: lastKind, wpm, accuracy: acc, duration: DUR });
-  $('rSave').textContent = error ? 'Gagal simpan skor: ' + error.message : 'Skor tersimpan ✓';
+  $('rSave').textContent = error ? 'gagal simpan skor: ' + error.message : 'skor tersimpan ✓';
 }
 
 /* ---------- LEADERBOARD ---------- */
@@ -242,14 +299,14 @@ function setBoardTabs() { $('bPhys').classList.toggle('on', boardKind === 'physi
 $('bPhys').onclick = () => { boardKind = 'physical'; setBoardTabs(); loadBoard(boardKind); };
 $('bVirt').onclick = () => { boardKind = 'virtual'; setBoardTabs(); loadBoard(boardKind); };
 async function loadBoard(kind) {
-  $('list').innerHTML = '<p class="empty">Memuat...</p>';
+  $('list').innerHTML = '<p class="empty">memuat...</p>';
   const { data, error } = await db.from('ft_scores').select('user_id,player_name,wpm,accuracy').eq('input_type', kind).order('wpm', { ascending: false }).limit(200);
   if (error) return $('list').innerHTML = '<p class="err">Gagal memuat: ' + esc(error.message) + '</p>';
   const seen = new Set(), rows = [];
   for (const r of data) if (!seen.has(r.user_id)) { seen.add(r.user_id); rows.push(r); }
   if (!rows.length) return $('list').innerHTML = '<p class="empty">Belum ada skor. Jadi yang pertama.</p>';
-  $('list').innerHTML = '<table><tr><th>#</th><th>Pemain</th><th>Akurasi</th><th>WPM</th></tr>' +
-    rows.slice(0, 20).map((r, i) => `<tr class="${r.user_id === user.id ? 'me' : ''}"><td>${i + 1}</td><td>${esc(r.player_name)}</td><td>${r.accuracy}%</td><td>${r.wpm}</td></tr>`).join('') + '</table>';
+  $('list').innerHTML = '<table><tr><th>#</th><th>pemain</th><th>akurasi</th><th>wpm</th></tr>' +
+    rows.slice(0, 20).map((r, i) => `<tr class="${r.user_id === user.id ? 'me' : ''} ${i === 0 ? 'first' : ''}"><td>${i + 1}</td><td>${esc(r.player_name)}</td><td>${r.accuracy}%</td><td>${r.wpm}</td></tr>`).join('') + '</table>';
 }
 
 showApp();
