@@ -72,9 +72,6 @@ a.key{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .kc.miss{background:linear-gradient(#ff8068,var(--red));color:#fff;transform:translateY(3px);box-shadow:0 1px 0 #a63522}
 @media (max-width:700px){#kbd{display:none}.brand h1{font-size:32px}.mark{width:44px;height:44px}#box{font-size:21px;line-height:40px;height:130px}.stat span{font-size:34px}}
 
-.res{text-align:center;margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
-.res .wpm{font-size:84px;font-weight:800;color:var(--teal);line-height:1}
-.res .btns{display:flex;gap:14px;justify-content:center}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{padding:11px 6px;text-align:left;border-bottom:1px solid var(--line)}
 th{color:var(--mut);font-size:12px;font-weight:400}
@@ -82,6 +79,26 @@ td:nth-child(n+3),th:nth-child(n+3){text-align:right}
 tr.me td{color:var(--teal);font-weight:700}
 tr.first td:first-child{color:var(--red);font-weight:800}
 .empty{color:var(--mut);text-align:center;padding:24px 0}
+.rtop{display:flex;flex-wrap:wrap;gap:20px 44px;align-items:flex-start;margin-bottom:22px}
+.big small,.grid6 small{display:block;color:var(--mut);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.big .n{font-size:76px;font-weight:800;line-height:1;color:var(--teal)}
+.big .n.acc{color:var(--cap1)} .big .n i{font-style:normal;font-size:22px;color:var(--mut);margin-left:6px}
+.grid6{display:grid;grid-template-columns:repeat(3,auto);gap:16px 28px;margin-left:auto}
+.grid6>div{border-left:1px solid var(--line);padding-left:12px}
+.grid6 b{font-size:20px}
+#chart{width:100%}
+.cg{stroke:#333c49;stroke-dasharray:3 4;fill:none}
+.ct{fill:#8c95a3;font-size:11px;font-family:inherit}
+.cw{fill:none;stroke:#43d9c4;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cr{fill:none;stroke:#8c95a3;stroke-width:1.4;opacity:.6}
+.ca{stroke:#e7e4dc;stroke-dasharray:5 4;opacity:.4}
+.ce{fill:#ee5b43}.ceh{fill:#ee5b43;opacity:.28}
+.pill{fill:#171b21;stroke:#43d9c4}.pt{fill:#43d9c4;font-size:11px;font-weight:700;font-family:inherit}
+.legend{display:flex;gap:18px;justify-content:center;color:var(--mut);font-size:12px;margin:6px 0 14px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.d1{background:var(--teal)}.d2{background:var(--mut)}.d3{background:var(--red)}
+.btns{display:flex;gap:14px;justify-content:center;margin-top:6px}
+@media (max-width:700px){.grid6{margin-left:0;width:100%}.big .n{font-size:56px}}
 </style>
 </head>
 <body>
@@ -114,20 +131,33 @@ tr.first td:first-child{color:var(--red);font-weight:800}
     <div class="tabs"><button id="tPlay" class="key on">Main</button><button id="tBoard" class="key">Leaderboard</button></div>
 
     <div id="pPlay" class="panel">
-      <div class="stats">
-        <div class="stat"><small>waktu</small><span id="time">30</span></div>
-        <div class="stat"><small>wpm</small><span id="live">0</span></div>
-        <span id="kb" class="badge">⌨ physical</span>
+      <div id="game">
+        <div class="stats">
+          <div class="stat"><small>waktu</small><span id="time">30</span></div>
+          <div class="stat"><small>wpm</small><span id="live">0</span></div>
+          <span id="kb" class="badge">⌨ physical</span>
+        </div>
+        <div class="bar"><i id="bar"></i></div>
+        <div id="box"></div>
+        <div class="prompt"><b>›</b><input id="inp" class="txt" placeholder="ketik kata yang disorot..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>
+        <div id="kbd"></div>
       </div>
-      <div class="bar"><i id="bar"></i></div>
-      <div id="box"></div>
-      <div class="prompt"><b>›</b><input id="inp" class="txt" placeholder="ketik kata yang disorot..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>
-      <div id="kbd"></div>
-      <div id="res" class="res hide">
-        <p class="lbl">hasil</p>
-        <div class="wpm" id="rWpm">0</div>
-        <p>WPM · akurasi <b id="rAcc"></b>% · <span id="rKind" class="badge"></span></p>
-        <p id="rSave" class="lbl"></p>
+      <div id="res" class="hide">
+        <div class="rtop">
+          <div class="big"><small>wpm</small><div class="n" id="rWpm">0</div></div>
+          <div class="big"><small>akurasi</small><div class="n acc"><span id="rAcc">0</span><i>%</i></div></div>
+          <div class="grid6">
+            <div><small>mentah</small><b id="rRaw">0</b></div>
+            <div><small>✓ benar</small><b id="rOk">0</b></div>
+            <div><small>✕ salah</small><b id="rBad">0</b></div>
+            <div><small>input</small><b id="rKind"></b></div>
+            <div><small>waktu</small><b id="rTime">0:30</b></div>
+            <div><small>konsistensi</small><b id="rCons">0%</b></div>
+          </div>
+        </div>
+        <div id="chart"></div>
+        <div class="legend"><span><i class="d1"></i>WPM</span><span><i class="d2"></i>mentah</span><span><i class="d3"></i>salah</span></div>
+        <p id="rSave" class="lbl" style="text-align:center"></p>
         <div class="btns"><button id="btnAgain" class="key go">Main lagi</button><button id="btnToBoard" class="key">Leaderboard</button></div>
       </div>
     </div>
@@ -241,9 +271,11 @@ inp.addEventListener('keydown', e => {
 
 /* ---------- GAME ---------- */
 let words, idx, matched, typed, correct, running, finished, t0, iv, lastKind = 'physical';
+let secKeys, secOk, errs, lastLen;
 function newGame() {
   words = Array.from({ length: 160 }, () => WORDS[Math.random() * WORDS.length | 0]);
   idx = matched = typed = correct = 0; running = finished = false;
+  secKeys = Array(DUR).fill(0); secOk = Array(DUR).fill(0); errs = []; lastLen = 0;
   sig = { phys: 0, virt: 0, vvOn: 0, n: 0 }; kd = false;
   clearInterval(iv);
   $('box').innerHTML = words.map((w, i) => `<span class="w" id="w${i}">${w}</span>`).join(' ');
@@ -251,7 +283,7 @@ function newGame() {
   $('w0').classList.add('cur'); mark('');
   $('time').textContent = DUR; $('live').textContent = '0'; $('bar').style.width = '100%';
   inp.value = ''; inp.disabled = false;
-  $('res').classList.add('hide'); updBadge();
+  $('res').classList.add('hide'); $('game').classList.remove('hide'); updBadge();
 }
 function start() {
   running = true; t0 = performance.now();
@@ -280,30 +312,65 @@ inp.addEventListener('input', () => {
   kd = false;
   if (!running) start();
   const v = inp.value;
+  const sNow = Math.min(DUR - 1, Math.floor((performance.now() - t0) / 1000));
+  if (v.length > lastLen) secKeys[sNow] += v.length - lastLen;
+  lastLen = v.length;
   if (/\s$/.test(v)) {
-    const t = v.trim(); inp.value = '';
+    const t = v.trim(); inp.value = ''; lastLen = 0;
     if (!t) { mark(''); return; }
     const w = words[idx], el = $('w' + idx);
     let m = 0; for (let i = 0; i < Math.min(t.length, w.length); i++) if (t[i] === w[i]) m++;
     const ok = t === w;
     typed += t.length + 1; matched += m + (ok ? 1 : 0);
-    if (ok) correct += w.length + 1;
+    if (ok) { correct += w.length + 1; secOk[sNow] += w.length + 1; } else errs.push((performance.now() - t0) / 1000);
     el.classList.remove('cur'); el.classList.add(ok ? 'done' : 'miss'); el.textContent = w;
     idx++;
     const nx = $('w' + idx); nx.classList.add('cur'); mark('');
     $('box').scrollTop = Math.max(0, nx.offsetTop - 52);
   } else mark(v);
 });
+function drawChart(w, r, errs, avg) {
+  const el = $('chart'), W = Math.max(300, el.clientWidth), H = 230, L = 36, R = W < 480 ? 50 : 70, T = 28, B = 28, pw = W - L - R, ph = H - T - B;
+  const hi = Math.max(...w, ...r, avg, 1), step = hi <= 100 ? 20 : hi <= 200 ? 40 : 60, mx = Math.ceil(hi / step) * step;
+  const X = t => L + t / DUR * pw, Y = v => T + ph - v / mx * ph;
+  const P = a => a.map((v, i) => [X(i + 1), Y(v)]);
+  const sm = p => { let d = `M${p[0][0]},${p[0][1]}`; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c; d += `C${b[0] + (c[0] - a[0]) / 6},${b[1] + (c[1] - a[1]) / 6} ${c[0] - (e[0] - b[0]) / 6},${c[1] - (e[1] - b[1]) / 6} ${c[0]},${c[1]}`; } return d; };
+  const wp = P(w), rp = P(r), last = wp[wp.length - 1];
+  let g = '';
+  for (let v = 0; v <= mx; v += step) g += `<line class="cg" x1="${L}" x2="${L + pw}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ct" x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (let t = 0; t <= DUR; t += 5) g += `<text class="ct" x="${X(t)}" y="${H - 8}" text-anchor="middle">${t}</text>`;
+  const pk = w.indexOf(Math.max(...w)), [px, py] = wp[pk], py2 = Math.max(4, py - 36);
+  const eb = errs.map(t => { const q = wp[Math.min(w.length - 1, Math.max(0, Math.round(t) - 1))]; return `<circle class="ceh" cx="${q[0]}" cy="${q[1]}" r="8"/><circle class="ce" cx="${q[0]}" cy="${q[1]}" r="3.5"/>`; }).join('');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Grafik WPM per detik">
+<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43d9c4" stop-opacity=".35"/><stop offset="1" stop-color="#43d9c4" stop-opacity="0"/></linearGradient>
+<clipPath id="cp"><rect x="${L}" y="${T - 10}" width="${pw + 4}" height="${ph + 10}"/></clipPath></defs>
+${g}
+<g clip-path="url(#cp)"><path d="${sm(wp)}L${last[0]},${Y(0)}L${wp[0][0]},${Y(0)}Z" fill="url(#ga)"/><path class="cr" d="${sm(rp)}"/><path class="cw" d="${sm(wp)}"/></g>
+<line class="ca" x1="${L}" x2="${L + pw}" y1="${Y(avg)}" y2="${Y(avg)}"/><text class="ct" x="${L + pw - 4}" y="${Y(avg) - 6}" text-anchor="end">rata-rata ${avg}</text>
+${eb}
+<line x1="${px}" x2="${px}" y1="${py2 + 20}" y2="${py - 4}" stroke="#43d9c4" opacity=".6"/><circle cx="${px}" cy="${py}" r="4" fill="#232932" stroke="#43d9c4" stroke-width="2"/>
+<rect class="pill" x="${px - 26}" y="${py2}" width="52" height="20" rx="10"/><text class="pt" x="${px}" y="${py2 + 14}" text-anchor="middle">↑ ${Math.round(w[pk])}</text>
+<circle cx="${last[0]}" cy="${last[1]}" r="4.5" fill="#43d9c4"/><text class="pt" x="${last[0] + 9}" y="${last[1] + 4}">${Math.round(w[w.length - 1])}</text>
+</svg>`;
+}
 async function finish() {
   clearInterval(iv); running = false; finished = true; inp.disabled = true;
   const wpm = Math.round(correct / 5 / (DUR / 60));
   const acc = typed ? Math.round(matched / typed * 100) : 0;
   lastKind = kindNow();
-  $('time').textContent = 0; $('bar').style.width = '0%'; $('live').textContent = wpm;
+  const raw = secKeys.map(k => k * 12);
+  const ws = secOk.map((_, i) => { const a = Math.max(0, i - 2); let t = 0; for (let j = a; j <= i; j++) t += secOk[j]; return t / (i - a + 1) * 12; });
+  const m = raw.reduce((a, b) => a + b, 0) / DUR;
+  const sd = Math.sqrt(raw.reduce((a, b) => a + (b - m) ** 2, 0) / DUR), cv = m ? sd / m : 0;
+  const cons = m ? Math.max(0, Math.round(100 * (1 - Math.tanh(cv + cv ** 3 / 3 + cv ** 5 / 5)))) : 0;
   $('rWpm').textContent = wpm; $('rAcc').textContent = acc;
+  $('rRaw').textContent = Math.round(secKeys.reduce((a, b) => a + b, 0) / 5 / (DUR / 60));
+  $('rOk').textContent = matched; $('rBad').textContent = typed - matched;
   $('rKind').textContent = lastKind === 'virtual' ? '📱 virtual' : '⌨ physical';
+  $('rTime').textContent = '0:' + String(DUR).padStart(2, '0'); $('rCons').textContent = cons + '%';
   $('rSave').textContent = wpm > 0 ? 'menyimpan skor...' : 'skor 0 tidak disimpan.';
-  $('res').classList.remove('hide');
+  $('game').classList.add('hide'); $('res').classList.remove('hide');
+  drawChart(ws, raw, errs, wpm);
   if (wpm <= 0) return;
   const { error } = await db.from('ft_scores').insert({ user_id: user.id, player_name: user.name, input_type: lastKind, wpm, accuracy: acc, duration: DUR });
   $('rSave').textContent = error ? 'gagal simpan skor: ' + error.message : 'skor tersimpan ✓';
