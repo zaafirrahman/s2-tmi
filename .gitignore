@@ -16,6 +16,7 @@
 *.synctex(busy)
 *.xdv
 *.bbl-SAVE-ERROR
+main.pdf
 
 # ===== File sistem =====
 .DS_Store

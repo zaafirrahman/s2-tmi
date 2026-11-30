@@ -1,20 +1,189 @@
 \chapter{Pendahuluan}
+Bab ini menguraikan topik penelitian, latar belakang, dan celah penelitian yang diidentifikasi melalui kajian literatur sistematis, kemudian merumuskan masalah, tujuan, lingkup, asumsi, dan hipotesis. Bagian berikutnya memaparkan pendekatan dan metode penelitian beserta diagram alirnya, pelaksanaan penelitian secara garis besar, dan sistematika penulisan tesis.
+
+%% ======================================================================
 \section{Latar Belakang}
-Tulis latar belakang di sini. Contoh sitasi: \textcite{Sheng_2026} atau \parencite{Sheng_2026}.
+Terminal petikemas adalah simpul rantai pasok yang kinerjanya sangat ditentukan oleh cara dermaga (\textit{berth}) dan alat bongkar muat utama, yaitu \textit{quay crane} (QC), dialokasikan kepada kapal yang datang. Alokasi \textit{berth} (\textit{berth allocation problem}, BAP) menetapkan kapan dan di mana setiap kapal bersandar, sedangkan alokasi QC (\textit{quay crane assignment problem}, QCAP) menetapkan jumlah dan waktu penugasan \textit{crane} yang menentukan lama kapal dilayani. Kedua keputusan saling bergantung sehingga banyak penelitian memformulasikannya sebagai masalah terintegrasi (BAP-QCAP) \parencite{Wang_2024,Xiang_2021a}. Keputusan ini bersifat operasional dan terstruktur: jadwal harus memenuhi batasan ruang dan waktu, kapasitas \textit{crane}, serta keterkaitan antarkapal, dan kualitasnya diukur melalui biaya, terutama biaya keterlambatan keberangkatan kapal.
 
+Parameter waktu yang menopang keputusan tersebut, yaitu waktu kedatangan kapal dan waktu layanan atau penanganan, tidak diketahui secara pasti ketika jadwal disusun. Literatur pada domain pelabuhan menanganinya terutama melalui empat keluarga pendekatan: pemrograman stokastik dua tahap berbasis skenario \parencite{Schepler_2019,Liu_2022a,Zhen_2022}, optimasi robust dengan himpunan ketidakpastian (\citeauthor{Xiang_2021a}, \citeyear{Xiang_2021a} dan \citeyear{Xiang_2021b}; \citeauthor{Rodrigues_2021}, \citeyear{Rodrigues_2021}), optimasi robust berbasis distribusi (\textit{distributionally robust optimization}, DRO) \parencite{Agra_2022,Wang_2025a}, serta simulasi-optimasi \parencite{Jia_2020,Leon_2021}. Secara umum, model yang memperhitungkan ketidakpastian secara eksplisit melaporkan biaya atau keterlambatan yang lebih rendah daripada aturan \textit{first-come-first-served} (FCFS) dan solusi deterministik \parencite{Xiang_2021a,Zhen_2022}. \textcite{Zhen_2022} juga melaporkan bahwa ketidakpastian waktu penanganan menaikkan biaya lebih besar daripada ketidakpastian waktu kedatangan, sehingga kedua sumber ketidakpastian itu perlu diperlakukan bersama.
+
+Perkembangan terbaru memanfaatkan pembelajaran mesin untuk mengganti estimasi waktu kedatangan (\textit{estimated time of arrival}, ETA) yang dilaporkan manusia dengan prediksi waktu kedatangan kapal (\textit{vessel arrival time}, VAT). Prediksi berbasis fitur AIS dan data panggilan pelabuhan diumpankan ke model BAP dan dilaporkan memperbaiki keputusan: skenario berbasis VAT mengungguli ETA pada seluruh 40 instans dengan penurunan nilai objektif keseluruhan 35,96\% \parencite{Fei_2026}, integrasi \textit{random forest} menurunkan \textit{service delay} dan biaya bahan bakar masing-masing 5,95\% dan 4,88\% \parencite{Yu_2023}, dan penjadwalan berbasis VAT menurunkan biaya keterlambatan keberangkatan pada BAP diskret maupun kontinu \parencite{Chu_2026}. \textcite{Zhang_2025} menunjukkan bahwa galat ETA berdampak lebih besar ketika \textit{berth} langka, sedangkan prediksi waktu layanan kapal juga telah dikembangkan \parencite{Yan_2024}. Pada seluruh studi tersebut, strukturnya adalah \textit{predict-then-optimize} (PtO) dua tahap: prediktor dilatih lebih dulu untuk meminimalkan galat prediksi, lalu keluarannya dipakai sebagai parameter model optimasi.
+
+Struktur dua tahap itu memiliki dua keterbatasan yang tampak dalam literatur. Pertama, ketidakpastian prediksi sering diabaikan: \textcite{Fei_2026} memasukkan VAT sebagai input deterministik, dan \textcite{Chu_2026} mengasumsikan waktu operasi tetap. \textcite{Kolley_2023} bergerak ke arah robust dengan membangkitkan skenario dari empat model prediksi dan melaporkan \textit{true service level} 78,88\% dibanding 65,49\% serta waktu tunggu 566 dibanding 902 menit. Kedua, prediktor tidak mengetahui keputusan hilir yang akan diambil dari keluarannya. \textcite{Bouchard_2026} melaporkan nilai informasi yang tidak seragam pada prediksi waktu \textit{turnaround} kapal: peningkatan kualitas ETA saja memberi manfaat kecil atau bahkan negatif.
+
+Keluaran probabilistik mulai dipakai pada domain ini. \textcite{Sheng_2026} membangun prakiraan probabilistik ketersediaan \textit{berth} dengan kalibrasi \textit{conformal} dan memasukkannya ke optimasi berbasis skenario melalui \textit{sample average approximation} (SAA); keunggulan pendekatan tersebut membesar dari 1,07\% menjadi 4,50\% ketika biaya gangguan naik. \textcite{Makhado_2026} memakai interval \textit{conformal} untuk waktu kedatangan dan waktu penanganan pada BAP-QCAP, dan melaporkan bahwa 98,1\% perbaikan objektif berasal dari interval \textit{conformal} dan hanya 1,9\% dari prediksi pembelajaran mesin. Temuan ini mengisyaratkan bahwa representasi ketidakpastian lebih menentukan daripada akurasi titik, tetapi kedua studi tetap berpola PtO dua tahap: prediktor dan kalibrasinya dilatih tanpa memperhitungkan keputusan hilir.
+
+Di luar domain pelabuhan, \textit{decision-focused learning} (DFL) atau \textit{smart predict-then-optimize} (SPO) melatih prediktor langsung terhadap kualitas keputusan hilir. \textcite{Elmachtoub_2021} memperkenalkan SPO+, yaitu batas atas konveks dari fungsi kerugian SPO yang konsisten secara Fisher di bawah asumsi distribusi kontinu dan simetris, dengan parameter tak pasti berada pada fungsi objektif. DFL kemudian dipakai pada program linear campuran bulat (\textit{mixed-integer linear programming}, MILP), penjadwalan, dan alokasi sumber daya. \textcite{Guo_2026} melaporkan penurunan \textit{decision regret} hampir 50\% pada masalah \textit{rebalancing} kendaraan, \textcite{Li_2026} melaporkan penurunan biaya operasional 17,1\% dan penalti keterlambatan 16,9\% pada penjadwalan \textit{retrofit} tempat penumpukan petikemas (\textit{container yard}), dan \textit{benchmark} lintas masalah menunjukkan bahwa pelatihan berorientasi keputusan mengungguli PtO pada 7 dari 8 kasus \parencite{Geng_2024}.
+
+Hasil-hasil tersebut bertumpu pada pengamatan bahwa akurasi prediksi yang lebih tinggi tidak otomatis memperbaiki keputusan. \textcite{Wang_2025b}, misalnya, melaporkan \textit{mean absolute error} (MAE) turun dari 13,99 ke 11,64 sementara \textit{regret} justru naik dari 12,40 ke 14,26. DFL juga mulai memanfaatkan atau berdampingan dengan keluaran probabilistik. \textcite{Jia_2024} memakai prediktor kuantil untuk membangkitkan skenario pada \textit{inventory routing} dan melaporkan bahwa pendekatannya menutup 61,60\% selisih terhadap solusi \textit{oracle}, dibanding 30,20\% untuk \textit{prediction-focused learning}. \textcite{Tian_2024} dan \textcite{Qi_2023} mengestimasi distribusi kondisional secara terintegrasi dengan optimasi, \textcite{Kong_2025} mengembangkan DFL tanpa asumsi distribusi, \textcite{Stratigakos_2025} menggabungkan prakiraan probabilistik secara berorientasi keputusan, serta \textcite{Patel_2024} dan \textcite{Im_2025} memakai \textit{conformal prediction} untuk membentuk himpunan ketidakpastian pada optimasi robust.
+
+Dengan demikian, kedua klaster literatur tersebut belum bertemu. Kajian literatur sistematis terhadap 71 artikel yang mendasari penelitian ini (pencarian pada Scopus, ScienceDirect, dan IEEE tanggal 23 November 2026) tidak menemukan artikel yang melatih prediktor waktu terhadap \textit{regret} keputusan alokasi \textit{berth} dan \textit{quay crane}. DFL pada konteks pelabuhan hanya muncul pada penjadwalan \textit{power-logistics} pelabuhan gabungan \parencite{Pu_2026}, dan beberapa studi domain secara eksplisit mengusulkan integrasi \textit{end-to-end} sebagai riset lanjutan \parencite{Chu_2026,Yan_2024}. Penggunaan keluaran probabilistik terkalibrasi pada BAP-QCAP sendiri masih terbatas pada jalur skenario atau interval dua tahap \parencite{Sheng_2026,Makhado_2026}. Akibatnya, belum ada bukti, baik yang mendukung maupun yang menolak, bahwa pelatihan berorientasi keputusan yang memakai keluaran kuantil terkalibrasi memberi keuntungan dibanding PtO dua tahap pada alokasi \textit{berth} dan \textit{quay crane} di bawah ketidakpastian waktu.
+
+Celah ini penting dari sisi ilmiah maupun praktis. Dari sisi ilmiah, penelitian ini menguji apakah pola yang dilaporkan di luar domain pelabuhan, yakni keunggulan DFL atas PtO dan nilai keluaran probabilistik atas prediksi titik, berlaku pada keputusan alokasi \textit{berth} dan \textit{quay crane} yang memiliki struktur kendala waktu dan kapasitas yang ketat. Dari sisi praktis, keputusan alokasi dibuat berulang pada horizon bergulir, dan model robust atau stokastik dengan penyelesai eksak hanya layak untuk instans kecil \parencite{Liu_2022b}, sehingga kerangka yang diusulkan harus disertai pengendalian beban komputasi. Pendekatan \textit{receding horizon} pada BAP-QCAP telah dilaporkan menurunkan biaya total dibanding aturan FCFS dan metaheuristik, termasuk pada data aktual \parencite{Cahyono_2019}.
+
+%% ======================================================================
 \section{Masalah Penelitian}
-Studi ini mengusulkan kerangka Decision-Focused Learning (DFL) end-to-end untuk sistem HVAC fixed-frequency. 
-Masalah kontrol dirumuskan sebagai Mixed-Integer Program dengan tiga arsitektur prediktif: 
-jaringan RC berbasis fisika, Input-Convex Neural Networks (ICNN), dan ANN non-linear. 
-Untuk mengatasi non-diferensiabilitas variabel keputusan diskret, digunakan continuous relaxation 
-dengan Implicit Differentiation untuk formulasi konveks dan Stochastic Smoothing untuk lanskap non-konveks, 
-ditambah strategi fine-tuning untuk mengurangi parameter terlatih. Validasi dalam lingkungan BOPTEST 
-menunjukkan varian DFL meningkatkan kinerja closed-loop, dengan tambahan penghematan energi hingga 8,6\% 
-dan perbaikan kenyamanan termal hingga 23,5\% dibanding MPC konvensional. 
+Misalkan jadwal \textit{berth} dan QC disusun berulang pada horizon bergulir dengan informasi kontekstual (fitur AIS, data panggilan pelabuhan, dan kondisi \textit{berth}), sementara waktu kedatangan dan waktu penanganan realisasinya belum diketahui. Pada praktik PtO dua tahap, prediktor dilatih untuk meminimalkan galat, padahal yang dikehendaki adalah biaya keputusan yang rendah setelah realisasi waktu diketahui. Selisih antara biaya keputusan yang diambil dari keluaran prediktor dan biaya keputusan optimal dengan informasi sempurna dinyatakan sebagai \textit{regret}:
+\begin{equation}
+R(\theta) = E\left[ c\left( x^{\ast}\left( \hat{c}_{\theta}(z) \right), \xi \right) - c\left( x^{\ast}(\xi), \xi \right) \right]
+\label{eq:regret}
+\end{equation}
 
-Kerangka DFL end-to-end menggabungkan lapisan prediksi dan optimasi MPC. Tiga model prediktif 
-(3R2C RC, ANN MLP dua hidden layer, ICNN) dilatih dengan loss prediksi (baseline) atau loss tugas kontrol 
-(DFL). Implicit Differentiation via CVXPYlayers dipakai untuk RC-MPC yang direlaksasi kontinu; Stochastic 
-Smoothing dengan score-function estimator dan Monte Carlo dipakai untuk ANN/ICNN, dengan fine-tuning layer 
-output. Evaluasi closed-loop dalam simulator BOPTEST bestest\_hydronic\_heat\_pump, dua skenario cuaca, 
-metrik MAE/RMSE/MAPE/CVRMSE dan KPI biaya, discomfort, switching, waktu komputasi.
+\noindent dengan:
+
+\noindent $R(\theta)$ = \textit{regret} yang diharapkan dari prediktor berparameter $\theta$
+
+\noindent $z$ = fitur kontekstual (jejak AIS, data panggilan pelabuhan, kondisi \textit{berth})
+
+\noindent $\xi$ = realisasi waktu kedatangan dan waktu penanganan kapal
+
+\noindent $\hat{c}_{\theta}(z)$ = keluaran prediktor, yaitu kuantil terkalibrasi yang dijadikan skenario
+
+\noindent $x^{\ast}(\cdot)$ = keputusan alokasi \textit{berth} dan QC hasil model optimasi
+
+\noindent $c(x, \xi)$ = biaya keputusan $x$ pada realisasi $\xi$, terutama biaya keterlambatan keberangkatan kapal.
+
+Masalah penelitian yang dikaji adalah apakah meminimalkan $R(\theta)$, alih-alih galat prediksi, menghasilkan keputusan alokasi \textit{berth} dan QC yang lebih baik ketika prediktor menghasilkan keluaran probabilistik terkalibrasi. Masalah tersebut dirinci dalam rumusan masalah, tujuan, lingkup dan asumsi, hipotesis, serta kontribusi berikut.
+
+%% ----------------------------------------------------------------------
+\subsection{Rumusan Masalah}
+Berdasarkan uraian di atas, penelitian ini menjawab tiga pertanyaan berikut.
+\begin{enumerate}
+\item Bagaimana kerangka \textit{decision-focused learning} yang memakai keluaran kuantil terkalibrasi atas waktu kedatangan dan waktu penanganan dirumuskan untuk BAP-QCAP terintegrasi, sehingga prediktor, pembangkitan skenario, dan optimasi dapat dilatih terhadap \textit{regret} keputusan alokasi?
+\item Pada kondisi apa (tingkat ketidakpastian waktu, tingkat kekangan kapasitas \textit{berth} dan QC, serta besar biaya gangguan) kerangka tersebut menghasilkan \textit{regret out-of-sample} yang lebih rendah daripada PtO berbasis prediksi titik, PtO berbasis skenario kuantil tanpa pelatihan berorientasi keputusan, serta optimasi robust dan DRO?
+\item Berapa beban komputasi pelatihan, inferensi, dan penyelesaian model optimasi pada kerangka tersebut, dan bagaimana beban itu dikendalikan melalui horizon bergulir atau reduksi skenario?
+\end{enumerate}
+
+%% ----------------------------------------------------------------------
+\subsection{Tujuan Penelitian}
+Tujuan penelitian ini adalah sebagai berikut.
+\begin{enumerate}
+\item Merumuskan dan mengimplementasikan kerangka DFL berbasis kuantil terkalibrasi untuk BAP-QCAP terintegrasi di bawah ketidakpastian waktu kedatangan dan waktu penanganan.
+\item Membandingkan kerangka tersebut dengan PtO titik, PtO berbasis skenario kuantil, dan optimasi robust atau DRO pada data yang sama, serta mengidentifikasi kondisi operasional yang membuat pelatihan berorientasi keputusan layak dipakai.
+\item Mengukur dan melaporkan beban komputasi dengan protokol yang seragam antarmetode.
+\end{enumerate}
+
+%% ----------------------------------------------------------------------
+\subsection{Lingkup dan Asumsi}
+Lingkup dan asumsi dibatasi sebagai berikut agar penelitian terfokus pada celah yang dipilih.
+\begin{enumerate}
+\item Keputusan yang dikaji adalah posisi dan waktu sandar kapal serta jumlah QC yang ditugaskan pada satu terminal petikemas dengan tata letak \textit{berth} tetap. Sumber ketidakpastian yang dimodelkan adalah waktu kedatangan dan waktu penanganan; ketidakpastian ketersediaan \textit{berth} dan produktivitas \textit{crane} sebagai sumber tersendiri berada di luar lingkup.
+\item Ketidakpastian ditempatkan pada tahap kedua (rekursi) model berbasis skenario sehingga parameter tak pasti memengaruhi biaya keterlambatan dan bukan kelayakan jadwal. Penempatan ini sesuai dengan kerangka SPO yang dibuktikan untuk parameter pada fungsi objektif \parencite{Elmachtoub_2021}. Penanganan parameter tak pasti di dalam kendala, yang di literatur baru dijangkau oleh optimasi robust dengan himpunan \textit{conformal} \parencite{Im_2025}, berada di luar lingkup.
+\item Data yang dipakai adalah data historis sekunder (data panggilan pelabuhan dan AIS). Bila data operasional terminal tidak tersedia dalam jumlah memadai, instans sintetis yang dikalibrasi terhadap data tersebut dipakai untuk menguji kondisi ketidakpastian dan kekangan kapasitas yang berbeda.
+\item Jaminan cakupan kalibrasi \textit{conformal} mengasumsikan data kalibrasi dan data uji dapat dipertukarkan (\textit{exchangeable}); pergeseran distribusi diuji sebagai analisis sensitivitas, bukan sebagai asumsi yang dijamin.
+\item Validasi dilakukan melalui \textit{replay} data historis dan simulasi; uji lapangan berada di luar lingkup.
+\end{enumerate}
+
+%% ----------------------------------------------------------------------
+\subsection{Hipotesis}
+Hipotesis berikut diuji pada tahap evaluasi dan dapat ditolak oleh hasil eksperimen.
+\begin{enumerate}[label=H\arabic*.]
+\item Prediktor yang dilatih dengan fungsi kerugian berorientasi keputusan menghasilkan \textit{regret out-of-sample} yang lebih rendah daripada prediktor berarsitektur sama yang dilatih secara PtO dua tahap, meskipun galat prediksinya sama atau lebih besar.
+\item Keuntungan DFL terhadap PtO lebih besar ketika kapasitas \textit{berth} dan QC ketat dan biaya gangguan tinggi, mengingat dampak galat ETA yang lebih besar pada \textit{berth} yang langka \parencite{Zhang_2025} dan keunggulan skenario probabilistik yang membesar bersama biaya gangguan \parencite{Sheng_2026}.
+\item Skenario dari kuantil terkalibrasi menghasilkan keputusan yang lebih baik daripada prediksi titik, dan pelatihan berorientasi keputusan memberi perbaikan tambahan di atas skenario kuantil tanpa pelatihan tersebut, sehingga kontribusi kuantifikasi ketidakpastian dan kontribusi pelatihan berorientasi keputusan dapat dipisahkan \parencite{Makhado_2026}.
+\item Dengan horizon bergulir dan reduksi skenario, tambahan beban komputasi pelatihan berorientasi keputusan dapat dikendalikan sehingga jadwal tetap dapat diperbarui dalam batas waktu operasional.
+\end{enumerate}
+
+%% ----------------------------------------------------------------------
+\subsection{Kebaruan dan Kontribusi Penelitian}
+Penelitian ini diharapkan memberi tiga kontribusi. Pertama, kontribusi metodologis berupa kerangka DFL berbasis kuantil terkalibrasi untuk BAP-QCAP yang, berdasarkan kajian literatur sistematis yang mendasarinya, belum ditemukan pada literatur. Kedua, kontribusi empiris berupa perbandingan terkontrol antara DFL, PtO, dan optimasi robust beserta kondisi di mana keuntungan DFL muncul atau tidak muncul, yang memberi bukti langsung pada domain pelabuhan untuk pertanyaan yang selama ini dijawab dengan bukti dari domain lain. Ketiga, kontribusi praktis berupa protokol pelaporan beban komputasi dan pedoman bagi perencana terminal untuk menimbang biaya pelatihan terhadap penghematan keterlambatan.
+
+%% ======================================================================
+\section{Pendekatan dan Metode Penelitian}
+Penelitian ini merupakan penelitian kuantitatif berbasis pemodelan dan eksperimen komputasi dengan data sekunder, sejalan dengan pola evaluasi yang dominan pada literatur BAP-QCAP dan DFL. Bagian ini menguraikan kerangka pendekatan, model optimasi, prediktor probabilistik, pelatihan berorientasi keputusan, serta pembanding dan metrik evaluasi.
+
+%% ----------------------------------------------------------------------
+\subsection{Kerangka Pendekatan}
+Pendekatan penelitian adalah perbandingan terkontrol antara beberapa jalur prediksi-optimasi pada model BAP-QCAP dan data yang sama. Posisi pendekatan ini terhadap literatur dirangkum pada Tabel~\ref{tab:posisi}, sedangkan tahapan penelitian ditunjukkan oleh diagram alir pada Gambar~\ref{fig:alir}.
+
+\begin{table}[htbp]
+\centering
+\caption{Posisi penelitian terhadap kelompok literatur terkait.}
+\label{tab:posisi}
+\fontsize{10}{12}\selectfont
+\setlength{\tabcolsep}{0.19cm}
+\setlength{\extrarowheight}{2pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}m{3.147cm}|>{\raggedright\arraybackslash}m{2.882cm}|>{\raggedright\arraybackslash}m{2.970cm}|>{\raggedright\arraybackslash}m{3.470cm}|}
+\hline
+\rowcolor[HTML]{E7E6E6}
+\textbf{Kelompok studi} & \textbf{Representasi ketidakpastian} & \textbf{Pelatihan prediktor} & \textbf{Contoh rujukan} \\
+\hline
+Optimasi stokastik, robust, DRO, dan simulasi-optimasi pada alokasi \textit{berth} dan QC
+& Skenario, himpunan ketidakpastian, atau himpunan ambiguitas
+& Tidak ada komponen prediktor
+& \textcite{Liu_2022a}; \textcite{Xiang_2021a}; \textcite{Agra_2022}; \textcite{Leon_2021} \\
+\hline
+PtO dua tahap dengan prediksi titik waktu kapal
+& Nilai titik (VAT atau ETA terprediksi)
+& Meminimalkan galat prediksi
+& \textcite{Fei_2026}; \textcite{Chu_2026}; \textcite{Yu_2023} \\
+\hline
+PtO dua tahap dengan keluaran probabilistik
+& Kuantil, interval \textit{conformal}, atau skenario dari beberapa model
+& Tidak dilatih terhadap keputusan hilir
+& \textcite{Sheng_2026}; \textcite{Makhado_2026}; \textcite{Kolley_2023} \\
+\hline
+DFL atau SPO di luar alokasi \textit{berth} dan QC
+& Titik atau distribusi
+& Meminimalkan \textit{regret} atau kerugian keputusan hilir
+& \textcite{Elmachtoub_2021}; \textcite{Guo_2026}; \textcite{Kong_2025}; \textcite{Pu_2026} \\
+\hline
+\textbf{Penelitian ini}
+& \textbf{Kuantil terkalibrasi yang dijadikan skenario tahap kedua}
+& \textbf{Meminimalkan \textit{regret} keputusan BAP-QCAP}
+& \textbf{---} \\
+\hline
+\end{tabular}
+
+\par\vspace{4pt}
+\begin{minipage}{\linewidth}\raggedright\fontsize{12}{14.4}\selectfont
+Sumber: sintesis kajian literatur sistematis penelitian ini (71 artikel).
+\end{minipage}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=7.8cm]{gambar/gambar1.png}
+\caption{Diagram alir penelitian.}
+\label{fig:alir}
+\end{figure}
+
+%% ----------------------------------------------------------------------
+\subsection{Model Optimasi}
+Model dasar adalah MILP dua tahap berbasis skenario untuk BAP-QCAP. Keputusan tahap pertama berupa urutan, posisi, dan waktu sandar rencana serta jumlah QC yang ditugaskan. Tahap kedua (rekursi) menyesuaikan waktu mulai dan selesai layanan terhadap realisasi skenario waktu kedatangan dan waktu penanganan, kemudian menghitung penalti keterlambatan, mengikuti struktur dua tahap pada \textcite{Liu_2022a} dan \textcite{Zhen_2022}. Model dijalankan pada horizon bergulir (\textit{rolling horizon}) karena model robust dan stokastik dengan penyelesai eksak hanya layak untuk instans kecil \parencite{Liu_2022b}.
+
+%% ----------------------------------------------------------------------
+\subsection{Prediktor Probabilistik dan Kalibrasi}
+Prediktor menghasilkan kuantil waktu kedatangan dan waktu penanganan dari fitur kontekstual, seperti jejak AIS, jadwal pelayaran, ETA yang dilaporkan, dan karakteristik kapal. Fitur AIS dilaporkan paling kritis pada prediksi waktu kedatangan \parencite{Chu_2026} dan model berbasis pohon umumnya kuat pada data tabular waktu kapal \parencite{Fei_2026,Yan_2024}, sehingga \textit{gradient boosting} dan jaringan saraf kuantil menjadi kandidat arsitektur prediktor. Kalibrasi memakai \textit{conformalized quantile regression} sebagaimana pada \textcite{Sheng_2026} dan \textcite{Makhado_2026}, dengan kualitas kalibrasi dievaluasi melalui cakupan interval (\textit{prediction interval coverage probability}, PICP) dan \textit{weighted interval score} (WIS).
+
+%% ----------------------------------------------------------------------
+\subsection{Pelatihan Berorientasi Keputusan}
+Parameter prediktor dilatih dengan menurunkan \textit{regret} keputusan. Karena solusi MILP tidak terdiferensiasi terhadap parameter, penelitian ini mengevaluasi tiga rute yang ada di literatur: fungsi pengganti konveks bergaya SPO+ \parencite{Elmachtoub_2021}, diferensiasi implisit melalui kondisi Karush-Kuhn-Tucker (KKT) pada relaksasi terdiferensiasi \parencite{Pu_2026}, dan \textit{stochastic smoothing} atau pendekatan tanpa asumsi distribusi \parencite{Kong_2025}. Skenario yang dibangkitkan dari kuantil terkalibrasi dimasukkan ke lapisan optimasi, mengikuti gagasan pembangkitan skenario pada \textcite{Jia_2024} dan estimasi distribusi kondisional terintegrasi pada \textcite{Qi_2023}. Agar keluaran kuantil tetap terkalibrasi setelah pelatihan berorientasi keputusan, kalibrasi \textit{conformal} diterapkan kembali pada data kalibrasi yang terpisah, mengikuti penggunaan \textit{conformal prediction} dalam alur keputusan oleh \textcite{Patel_2024} dan \textcite{Im_2025}.
+
+%% ----------------------------------------------------------------------
+\subsection{Pembanding dan Evaluasi}
+Pembanding terdiri atas empat jalur: (a) PtO dua tahap dengan prediksi titik VAT atau ETA \parencite{Fei_2026,Chu_2026}; (b) PtO berbasis skenario kuantil dengan SAA tanpa pelatihan berorientasi keputusan \parencite{Sheng_2026,Kolley_2023}; (c) optimasi robust dua tahap \parencite{Xiang_2021b}; dan (d) DRO \parencite{Agra_2022,Wang_2025a} sejauh waktu penelitian memungkinkan. Evaluasi dilakukan secara \textit{out-of-sample} melalui \textit{replay} data historis dengan pembagian kronologis menjadi data latih, validasi, dan uji. Kualitas keputusan diukur dengan \textit{regret}, biaya total, dan biaya keterlambatan; kualitas prediksi dengan MAE, PICP, dan WIS; serta kelayakan jadwal. Perbedaan antarmetode diuji secara statistik dengan uji \textit{Wilcoxon signed-rank} sebagaimana pada \textcite{Makhado_2026}, dan analisis atribusi dipakai untuk memisahkan kontribusi kuantifikasi ketidakpastian dari kontribusi pelatihan berorientasi keputusan. Waktu pelatihan, inferensi, dan penyelesaian penyelesai dilaporkan terpisah dengan protokol seragam, karena \textcite{Geng_2024} mencatat bahwa waktu persiapan model tidak selalu dihitung sehingga perbandingan beban komputasi antarmetode menjadi tidak setara.
+
+%% ======================================================================
+\section{Pelaksanaan Penelitian}
+Pelaksanaan penelitian secara garis besar mengikuti tujuh tahap pada Gambar~\ref{fig:alir} sebagai berikut.
+\begin{enumerate}
+\item Studi literatur dan penajaman celah: memverifikasi hasil kajian literatur sistematis terhadap teks lengkap, terutama klaim keunggulan DFL dan cakupan \textcite{Pu_2026} terhadap alokasi \textit{berth} dan QC.
+\item Perumusan model BAP-QCAP terintegrasi dua tahap berbasis skenario beserta skema horizon bergulir.
+\item Penyiapan data historis, pembagian kronologis data latih, validasi, dan uji, serta pembangkitan instans sintetis yang dikalibrasi.
+\item Pelatihan prediktor kuantil, kalibrasi \textit{conformal}, dan pembangkitan skenario.
+\item Pelatihan berorientasi keputusan beserta pelatihan seluruh pembanding.
+\item Evaluasi \textit{out-of-sample} melalui \textit{replay} historis, uji statistik, dan pelaporan waktu komputasi.
+\item Analisis hasil, pengujian hipotesis, penarikan kesimpulan, dan penulisan tesis.
+\end{enumerate}
+
+%% ======================================================================
+\section{Sistematika Tesis}
+Tesis ini disusun dalam lima bab sebagai berikut.
+\begin{enumerate}
+\item Bab I Pendahuluan memuat latar belakang, masalah penelitian, pendekatan dan metode, pelaksanaan penelitian, dan sistematika tesis.
+\item Bab II Tinjauan Pustaka menguraikan keadaan terkini penelitian tentang DFL dan SPO untuk keputusan terstruktur, integrasi keluaran probabilistik dengan optimasi, serta pemodelan ketidakpastian waktu pada alokasi \textit{berth} dan \textit{quay crane}, kemudian menegaskan posisi penelitian.
+\item Bab III memaparkan formulasi model optimasi, prediktor probabilistik dan kalibrasi, kerangka pelatihan berorientasi keputusan, serta rancangan eksperimen.
+\item Bab IV menyajikan hasil eksperimen, analisis perbandingan antarmetode, pengujian hipotesis, dan pembahasan beban komputasi.
+\item Bab V Kesimpulan memuat kesimpulan, implikasi praktis, dan saran untuk penelitian lanjutan.
+\end{enumerate}

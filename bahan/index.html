@@ -144,7 +144,7 @@ $('#cp').onclick=async()=>{const b=$('#cp');try{await navigator.clipboard.writeT
 let files=[];
 /* Ikon file. Kunci = ekstensi (huruf kecil), nilai = nama file svg di ../assets/ (tanpa .svg). Yang tidak terdaftar memakai file.svg. */
 const FILEI={pdf:'pdf',doc:'ms-word',docx:'ms-word',xls:'ms-excel',xlsx:'ms-excel',ppt:'ms-powerpoint',pptx:'ms-powerpoint',csv:'csv',tsv:'csv',ipynb:'jupyter',py:'python',html:'html',htm:'html',json:'json',md:'markdown',txt:'text',log:'text',svg:'svg',
- tex:'latex',ltx:'latex',cls:'latex',sty:'latex',dtx:'latex',lib:'lib',bib:'lib',bibtex:'lib',bst:'lib',ris:'lib',enw:'lib',nbib:'lib',csl:'lib'};
+ tex:'latex',ltx:'latex',cls:'latex',sty:'latex',dtx:'latex',lib:'lib',bib:'lib',bibtex:'lib',bst:'lib',ris:'lib',enw:'lib',nbib:'lib',csl:'lib',lbx:'lib'};
 'png jpg jpeg gif webp bmp ico tif tiff avif heic heif jfif apng'.split(' ').forEach(e=>FILEI[e]='image');
 const fileIco=e=>'../assets/'+(Object.hasOwn(FILEI,e)?FILEI[e]:'file')+'.svg';
 const link=(f,full)=>{const a=document.createElement('a');a.className='f';a.dataset.p=f.p;a.href='#/'+enc(f.p);a.title=f.p;
