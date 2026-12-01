@@ -15,6 +15,8 @@
 \DeclareNameAlias{default}{family-given}
 \DeclareNameAlias{sortname}{family-given}
 \DeclareFieldFormat[article,misc]{title}{#1}
+\urlstyle{same}
+\DeclareFieldFormat{doi}{DOI\addcolon\space\url{#1}} % DOI huruf biasa seperti di Word, bukan huruf mesin tik
 \DeclareBibliographyDriver{article}{%
   \usebibmacro{bibindex}\usebibmacro{begentry}%
   \printnames{author}\setunit{\addspace}%

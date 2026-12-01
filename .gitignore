@@ -17,6 +17,7 @@
 *.xdv
 *.bbl-SAVE-ERROR
 main.pdf
+lock_tesis.py
 
 # ===== File sistem =====
 .DS_Store

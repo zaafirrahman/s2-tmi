@@ -3,9 +3,9 @@ Bab ini menguraikan topik penelitian, latar belakang, dan celah penelitian yang 
 
 %% ======================================================================
 \section{Latar Belakang}
-Terminal petikemas adalah simpul rantai pasok yang kinerjanya sangat ditentukan oleh cara dermaga (\textit{berth}) dan alat bongkar muat utama, yaitu \textit{quay crane} (QC), dialokasikan kepada kapal yang datang. Alokasi \textit{berth} (\textit{berth allocation problem}, BAP) menetapkan kapan dan di mana setiap kapal bersandar, sedangkan alokasi QC (\textit{quay crane assignment problem}, QCAP) menetapkan jumlah dan waktu penugasan \textit{crane} yang menentukan lama kapal dilayani. Kedua keputusan saling bergantung sehingga banyak penelitian memformulasikannya sebagai masalah terintegrasi (BAP-QCAP) \parencite{Wang_2024,Xiang_2021a}. Keputusan ini bersifat operasional dan terstruktur: jadwal harus memenuhi batasan ruang dan waktu, kapasitas \textit{crane}, serta keterkaitan antarkapal, dan kualitasnya diukur melalui biaya, terutama biaya keterlambatan keberangkatan kapal.
+Terminal petikemas adalah simpul rantai pasok yang kinerjanya sangat ditentukan oleh cara dermaga (\textit{berth}) dan alat bongkar muat utama, yaitu \textit{quay crane} (QC), dialokasikan kepada kapal yang datang. Alokasi \textit{berth} (\textit{berth allocation problem}, BAP) menetapkan kapan dan di mana setiap kapal bersandar, sedangkan alokasi QC (\textit{quay crane assignment problem}, QCAP) menetapkan jumlah dan waktu penugasan \textit{crane} yang menentukan lama kapal dilayani. Kedua keputusan saling bergantung sehingga banyak penelitian memformulasikannya sebagai masalah terintegrasi (BAP-QCAP) \parencite{Wang_2024,Xiang_2021a}. Keputusan ini bersifat operasional dan terstruktur. Jadwal harus memenuhi batasan ruang dan waktu, kapasitas \textit{crane}, serta keterkaitan antarkapal, dan kualitasnya diukur melalui biaya, terutama biaya keterlambatan keberangkatan kapal.
 
-Parameter waktu yang menopang keputusan tersebut, yaitu waktu kedatangan kapal dan waktu layanan atau penanganan, tidak diketahui secara pasti ketika jadwal disusun. Literatur pada domain pelabuhan menanganinya terutama melalui empat keluarga pendekatan: pemrograman stokastik dua tahap berbasis skenario \parencite{Schepler_2019,Liu_2022a,Zhen_2022}, optimasi robust dengan himpunan ketidakpastian (\citeauthor{Xiang_2021a}, \citeyear{Xiang_2021a} dan \citeyear{Xiang_2021b}; \citeauthor{Rodrigues_2021}, \citeyear{Rodrigues_2021}), optimasi robust berbasis distribusi (\textit{distributionally robust optimization}, DRO) \parencite{Agra_2022,Wang_2025a}, serta simulasi-optimasi \parencite{Jia_2020,Leon_2021}. Secara umum, model yang memperhitungkan ketidakpastian secara eksplisit melaporkan biaya atau keterlambatan yang lebih rendah daripada aturan \textit{first-come-first-served} (FCFS) dan solusi deterministik \parencite{Xiang_2021a,Zhen_2022}. \textcite{Zhen_2022} juga melaporkan bahwa ketidakpastian waktu penanganan menaikkan biaya lebih besar daripada ketidakpastian waktu kedatangan, sehingga kedua sumber ketidakpastian itu perlu diperlakukan bersama.
+Parameter waktu yang menopang keputusan tersebut, yaitu waktu kedatangan kapal dan waktu layanan atau penanganan, tidak diketahui secara pasti ketika jadwal disusun. Literatur pada domain pelabuhan menanganinya terutama melalui empat keluarga pendekatan: pemrograman stokastik dua tahap berbasis skenario \parencite{Schepler_2019,Liu_2022a,Zhen_2022}, optimasi robust dengan himpunan ketidakpastian (\citeauthor{Xiang_2021a}, 2021a dan 2021b; \citeauthor{Rodrigues_2021}, \citeyear{Rodrigues_2021}), optimasi robust berbasis distribusi (\textit{distributionally robust optimization}, DRO) \parencite{Agra_2022,Wang_2025a}, serta simulasi-optimasi \parencite{Jia_2020,Leon_2021}. Secara umum, model yang memperhitungkan ketidakpastian secara eksplisit melaporkan biaya atau keterlambatan yang lebih rendah daripada aturan \textit{first-come-first-served} (FCFS) dan solusi deterministik \parencite{Xiang_2021a,Zhen_2022}. \textcite{Zhen_2022} juga melaporkan bahwa ketidakpastian waktu penanganan menaikkan biaya lebih besar daripada ketidakpastian waktu kedatangan, sehingga kedua sumber ketidakpastian itu perlu diperlakukan bersama.
 
 Perkembangan terbaru memanfaatkan pembelajaran mesin untuk mengganti estimasi waktu kedatangan (\textit{estimated time of arrival}, ETA) yang dilaporkan manusia dengan prediksi waktu kedatangan kapal (\textit{vessel arrival time}, VAT). Prediksi berbasis fitur AIS dan data panggilan pelabuhan diumpankan ke model BAP dan dilaporkan memperbaiki keputusan: skenario berbasis VAT mengungguli ETA pada seluruh 40 instans dengan penurunan nilai objektif keseluruhan 35,96\% \parencite{Fei_2026}, integrasi \textit{random forest} menurunkan \textit{service delay} dan biaya bahan bakar masing-masing 5,95\% dan 4,88\% \parencite{Yu_2023}, dan penjadwalan berbasis VAT menurunkan biaya keterlambatan keberangkatan pada BAP diskret maupun kontinu \parencite{Chu_2026}. \textcite{Zhang_2025} menunjukkan bahwa galat ETA berdampak lebih besar ketika \textit{berth} langka, sedangkan prediksi waktu layanan kapal juga telah dikembangkan \parencite{Yan_2024}. Pada seluruh studi tersebut, strukturnya adalah \textit{predict-then-optimize} (PtO) dua tahap: prediktor dilatih lebih dulu untuk meminimalkan galat prediksi, lalu keluarannya dipakai sebagai parameter model optimasi.
 
@@ -21,6 +21,7 @@ Dengan demikian, kedua klaster literatur tersebut belum bertemu. Kajian literatu
 
 Celah ini penting dari sisi ilmiah maupun praktis. Dari sisi ilmiah, penelitian ini menguji apakah pola yang dilaporkan di luar domain pelabuhan, yakni keunggulan DFL atas PtO dan nilai keluaran probabilistik atas prediksi titik, berlaku pada keputusan alokasi \textit{berth} dan \textit{quay crane} yang memiliki struktur kendala waktu dan kapasitas yang ketat. Dari sisi praktis, keputusan alokasi dibuat berulang pada horizon bergulir, dan model robust atau stokastik dengan penyelesai eksak hanya layak untuk instans kecil \parencite{Liu_2022b}, sehingga kerangka yang diusulkan harus disertai pengendalian beban komputasi. Pendekatan \textit{receding horizon} pada BAP-QCAP telah dilaporkan menurunkan biaya total dibanding aturan FCFS dan metaheuristik, termasuk pada data aktual \parencite{Cahyono_2019}.
 
+
 %% ======================================================================
 \section{Masalah Penelitian}
 Misalkan jadwal \textit{berth} dan QC disusun berulang pada horizon bergulir dengan informasi kontekstual (fitur AIS, data panggilan pelabuhan, dan kondisi \textit{berth}), sementara waktu kedatangan dan waktu penanganan realisasinya belum diketahui. Pada praktik PtO dua tahap, prediktor dilatih untuk meminimalkan galat, padahal yang dikehendaki adalah biaya keputusan yang rendah setelah realisasi waktu diketahui. Selisih antara biaya keputusan yang diambil dari keluaran prediktor dan biaya keputusan optimal dengan informasi sempurna dinyatakan sebagai \textit{regret}:
@@ -28,20 +29,19 @@ Misalkan jadwal \textit{berth} dan QC disusun berulang pada horizon bergulir den
 R(\theta) = E\left[ c\left( x^{\ast}\left( \hat{c}_{\theta}(z) \right), \xi \right) - c\left( x^{\ast}(\xi), \xi \right) \right]
 \label{eq:regret}
 \end{equation}
+\begin{keterangan}
+$R(\theta)$ = \textit{regret} yang diharapkan dari prediktor berparameter $\theta$
 
-\noindent dengan:
+$z$ = fitur kontekstual (jejak AIS, data panggilan pelabuhan, kondisi \textit{berth})
 
-\noindent $R(\theta)$ = \textit{regret} yang diharapkan dari prediktor berparameter $\theta$
+$\xi$ = realisasi waktu kedatangan dan waktu penanganan kapal
 
-\noindent $z$ = fitur kontekstual (jejak AIS, data panggilan pelabuhan, kondisi \textit{berth})
+$\hat{c}_{\theta}(z)$ = keluaran prediktor, yaitu kuantil terkalibrasi yang dijadikan skenario
 
-\noindent $\xi$ = realisasi waktu kedatangan dan waktu penanganan kapal
+$x^{\ast}(\cdot)$ = keputusan alokasi \textit{berth} dan QC hasil model optimasi
 
-\noindent $\hat{c}_{\theta}(z)$ = keluaran prediktor, yaitu kuantil terkalibrasi yang dijadikan skenario
-
-\noindent $x^{\ast}(\cdot)$ = keputusan alokasi \textit{berth} dan QC hasil model optimasi
-
-\noindent $c(x, \xi)$ = biaya keputusan $x$ pada realisasi $\xi$, terutama biaya keterlambatan keberangkatan kapal.
+$c(x, \xi)$ = biaya keputusan $x$ pada realisasi $\xi$, terutama biaya keterlambatan keberangkatan kapal.
+\end{keterangan}
 
 Masalah penelitian yang dikaji adalah apakah meminimalkan $R(\theta)$, alih-alih galat prediksi, menghasilkan keputusan alokasi \textit{berth} dan QC yang lebih baik ketika prediktor menghasilkan keluaran probabilistik terkalibrasi. Masalah tersebut dirinci dalam rumusan masalah, tujuan, lingkup dan asumsi, hipotesis, serta kontribusi berikut.
 
@@ -77,7 +77,7 @@ Lingkup dan asumsi dibatasi sebagai berikut agar penelitian terfokus pada celah 
 %% ----------------------------------------------------------------------
 \subsection{Hipotesis}
 Hipotesis berikut diuji pada tahap evaluasi dan dapat ditolak oleh hasil eksperimen.
-\begin{enumerate}[label=H\arabic*.]
+\begin{enumerate}[label=H\arabic*.,labelindent=0cm,labelwidth=1.27cm]
 \item Prediktor yang dilatih dengan fungsi kerugian berorientasi keputusan menghasilkan \textit{regret out-of-sample} yang lebih rendah daripada prediktor berarsitektur sama yang dilatih secara PtO dua tahap, meskipun galat prediksinya sama atau lebih besar.
 \item Keuntungan DFL terhadap PtO lebih besar ketika kapasitas \textit{berth} dan QC ketat dan biaya gangguan tinggi, mengingat dampak galat ETA yang lebih besar pada \textit{berth} yang langka \parencite{Zhang_2025} dan keunggulan skenario probabilistik yang membesar bersama biaya gangguan \parencite{Sheng_2026}.
 \item Skenario dari kuantil terkalibrasi menghasilkan keputusan yang lebih baik daripada prediksi titik, dan pelatihan berorientasi keputusan memberi perbaikan tambahan di atas skenario kuantil tanpa pelatihan tersebut, sehingga kontribusi kuantifikasi ketidakpastian dan kontribusi pelatihan berorientasi keputusan dapat dipisahkan \parencite{Makhado_2026}.

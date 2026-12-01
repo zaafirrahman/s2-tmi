@@ -15,6 +15,14 @@
 \RequirePackage{setspace,graphicx,titlesec,tocloft,caption,array,xcolor}
 \onehalfspacing
 \setlength{\parindent}{0pt}\setlength{\parskip}{12pt}
+% --- aturan template: tanpa baris yatim/janda, spasi satu setelah titik, daftar rapat ---
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\AtBeginDocument{\frenchspacing}
+\RequirePackage{enumitem}
+\setlist{topsep=0pt,partopsep=0pt,parsep=0pt,itemsep=0pt}
+\setlist[enumerate,1]{leftmargin=1.27cm,labelindent=0.63cm,labelwidth=0.64cm,labelsep=0cm,align=left}
+% keterangan simbol di bawah persamaan: "dengan:" lalu satu simbol per baris, tanpa jarak antarparagraf
+\newenvironment{keterangan}{\noindent dengan:\par\begingroup\setlength{\parskip}{0pt}}{\par\endgroup}
 \renewcommand{\thechapter}{\Roman{chapter}}
 \renewcommand{\thesection}{\thechapter.\arabic{section}}
 \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
