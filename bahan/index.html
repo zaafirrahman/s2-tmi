@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
 :root{color-scheme:dark;--bg:#0C0C0A;--card:#121210;--fg:#F2F2EE;--mut:#A9A9A0;--line:rgba(255,255,255,.6);--bd:rgba(255,255,255,.2);--code:#171715;--acc:#FFC400;--ink:#0C0C0A;--grid:rgba(255,255,255,.05);--gridM:rgba(255,255,255,.12);
 --k:#FF7B72;--s:#A5D6FF;--n:#79C0FF;--c:#8B949E;--f:#FFC400;
@@ -60,6 +61,7 @@ pre{margin:0;background:var(--code);border:1px solid var(--bd);border-radius:3px
 canvas{display:block;max-width:100%;height:auto;margin:0 auto 12px;outline:1px solid var(--bd)}
 .hljs-keyword,.hljs-literal,.hljs-built_in{color:var(--k)}.hljs-string,.hljs-regexp{color:var(--s)}
 .hljs-number,.hljs-attr{color:var(--n)}.hljs-comment{color:var(--c);font-style:italic}.hljs-title{color:var(--f)}
+.tex.d{display:block;overflow-x:auto;overflow-y:hidden;padding:2px 0}.tex .katex-display{margin:.8em 0}.out .tex{display:block;overflow-x:auto}
 @media(max-width:800px){body{grid-template-columns:1fr}header{grid-column:1}#menu{display:inline-block}.mb{display:inline-block}.dk{display:none}.lg{height:24px}
 aside{position:fixed;inset:54px 0 0 0;z-index:9;transform:translateX(-100%);transition:.2s;border:0}body.open aside{transform:none}
 #v{margin:0;border-width:0;padding:16px}}
@@ -72,13 +74,30 @@ aside{position:fixed;inset:54px 0 0 0;z-index:9;transform:translateX(-100%);tran
 <main><div id="v"><div class="msg"><p>Pilih file dari daftar<span class="dk"> di samping.</span>.</p><button id="ob" class="mb">☰ Buka dropdown</button></div></div></main>
 <script>
 const $=s=>document.querySelector(s),V=$('#v'),C='https://cdnjs.cloudflare.com/ajax/libs/';
-const LIBS={md:[C+'marked/12.0.2/marked.min.js',C+'dompurify/3.1.6/purify.min.js'],hl:[C+'highlight.js/11.9.0/highlight.min.js'],
+const LIBS={md:[C+'marked/12.0.2/marked.min.js',C+'dompurify/3.1.6/purify.min.js',C+'KaTeX/0.16.9/katex.min.js'],hl:[C+'highlight.js/11.9.0/highlight.min.js'],
 csv:[C+'PapaParse/5.4.1/papaparse.min.js'],xls:[C+'xlsx/0.18.5/xlsx.full.min.js'],doc:[C+'mammoth/1.6.0/mammoth.browser.min.js',C+'dompurify/3.1.6/purify.min.js'],pdf:[C+'pdf.js/3.11.174/pdf.min.js']};
 const L={},lib=u=>L[u]??=new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
 const need=(...k)=>Promise.all(k.flatMap(x=>LIBS[x]).map(lib));
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const ansi=s=>s.replace(/\u001b\[[0-9;]*[A-Za-z]/g,''),join=x=>Array.isArray(x)?x.join(''):x||'';
 const clean=h=>DOMPurify.sanitize(h,{FORBID_TAGS:['style','script','iframe'],FORBID_ATTR:['style']});
+/* LaTeX: rumus diambil duluan sebagai token, supaya _ * \ di dalamnya tidak diolah markdown. Kode (`...` dan ```) tidak tersentuh. */
+const texTag=(t,d)=>'<span class="tex'+(d?' d':'')+'">'+esc(t.trim())+'</span>';
+const texExt=(name,level,start,rules)=>({name,level,start:s=>s.match(start)?.index,
+ tokenizer(s){for(const[re,d]of rules){const m=re.exec(s);if(m)return{type:name,raw:m[0],text:m[1],d}}},renderer:t=>texTag(t.text,t.d)});
+const TEX=[
+ texExt('texBlock','block',/\$\$|\\\[|\\begin\{/,[
+  [/^ {0,3}\$\$((?:(?!\$\$|\n[ \t]*\n)[\s\S])+?)\$\$[ \t]*(?:\n+|$)/,1],
+  [/^ {0,3}\\\[((?:(?!\\\]|\n[ \t]*\n)[\s\S])+?)\\\][ \t]*(?:\n+|$)/,1],
+  [/^ {0,3}(\\begin\{((?:equation|align|alignat|gather)\*?)\}[\s\S]+?\\end\{\2\})[ \t]*(?:\n+|$)/,1]]),
+ texExt('texInline','inline',/\$|\\\(/,[
+  [/^\$\$((?:\\[\s\S]|(?!\$\$)[^\\])+?)\$\$/,1],
+  [/^\\\(([\s\S]+?)\\\)/,0],
+  [/^\$(?![\s$])((?:\\[\s\S]|[^\\$`\n]|\n(?![ \t]*\n))*?(?:\\[\s\S]|[^\s\\$`]))\$(?!\d)/,0]])];
+let texOn=0;
+/* KaTeX dijalankan setelah sanitasi, karena clean() membuang atribut style yang dibutuhkan KaTeX. */
+const typeset=el=>(el.querySelectorAll('.tex').forEach(x=>katex.render(x.textContent,x,{displayMode:x.classList.contains('d'),throwOnError:false,strict:'ignore'})),el);
+const mdInto=(el,src)=>{if(!texOn)marked.use({extensions:TEX}),texOn=1;el.innerHTML=clean(marked.parse(src));return typeset(el)};
 const enc=p=>p.split('/').map(encodeURIComponent).join('/');
 const hl=(s,l)=>{try{return hljs.highlight(s,{language:l,ignoreIllegals:true}).value}catch(e){return esc(s)}};
 const get=async(p,t)=>{const r=await fetch(enc(p));if(!r.ok)throw Error(r.status);return t?r.text():r.arrayBuffer()};
@@ -92,16 +111,18 @@ function nbOut(o){const d=document.createElement('div');d.className='out';const 
  else if(m['image/png'])d.innerHTML='<img src="data:image/png;base64,'+join(m['image/png']).replace(/\s/g,'')+'">';
  else if(m['image/jpeg'])d.innerHTML='<img src="data:image/jpeg;base64,'+join(m['image/jpeg']).replace(/\s/g,'')+'">';
  else if(m['text/html'])d.innerHTML=clean(join(m['text/html']));
+ else if(m['text/markdown'])d.classList.add('md'),mdInto(d,join(m['text/markdown']));
+ else if(m['text/latex']){const t=join(m['text/latex']).trim().replace(/^(\$\$?|\\\[|\\\()([\s\S]*?)(\$\$?|\\\]|\\\))$/,'$2');d.innerHTML=texTag(t,1);typeset(d)}
  else if(m['text/plain'])d.innerHTML='<pre>'+esc(ansi(join(m['text/plain'])))+'</pre>';
  else return null;return d}
 
 const R={
  async ipynb(p){await need('md','hl');const nb=JSON.parse(await get(p,1)),lang=nb.metadata?.language_info?.name||'python',f=document.createDocumentFragment();
   for(const c of nb.cells){const e=document.createElement('div');
-   if(c.cell_type==='markdown')e.className='md',e.innerHTML=clean(marked.parse(join(c.source)));
+   if(c.cell_type==='markdown')e.className='md',mdInto(e,join(c.source));
    else{e.innerHTML='<pre><code></code></pre>';e.querySelector('code').innerHTML=hl(join(c.source),lang);(c.outputs||[]).map(nbOut).filter(Boolean).forEach(o=>e.appendChild(o))}
    f.appendChild(e)}V.innerHTML='';V.appendChild(f)},
- async md(p){await need('md');V.innerHTML='<div class="md">'+clean(marked.parse(await get(p,1)))+'</div>'},
+ async md(p){await need('md');const s=await get(p,1),e=document.createElement('div');e.className='md';V.innerHTML='';V.appendChild(mdInto(e,s))},
  async code(p,ext){await need('hl');V.innerHTML='<pre><code></code></pre>';V.querySelector('code').innerHTML=hl(await get(p,1),LANG[ext]||'plaintext')},
  async csv(p){await need('csv');V.innerHTML='';V.appendChild(tbl(Papa.parse(await get(p,1),{skipEmptyLines:true}).data))},
  async xls(p){await need('xls');const wb=XLSX.read(await get(p));V.innerHTML='';const box=document.createElement('div');
