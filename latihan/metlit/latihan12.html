@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Materi 12 | Metlit Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAFF;--ink:#111;--mut:#4B4B4B;--acc:#5A3BE0;--p:#6C4DF6;--s:#FFB300;--red:#FF4B3E;--teal:#00C2A8;--yel:#FFE14D;--oktint:#C8F3EC;--badtint:#FFDAD6;--okink:#0B6F62;--badink:#B3261B;--line:#D8D8D0;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--hw:800}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);padding:32px clamp(16px,5vw,64px) 56px;overflow-x:hidden;background-image:linear-gradient(rgba(108,77,246,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(108,77,246,.14) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:900px;margin:0 auto}
+.hidden{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--hw);margin:0}
+
+/* top */
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.back{font-family:var(--disp);font-weight:var(--hw);font-size:20px;line-height:1.2;color:var(--acc);text-decoration:none;border-bottom:2px solid transparent}
+.back:hover{border-bottom-color:var(--acc)}
+.tag{font-family:var(--disp);font-weight:var(--hw);font-size:20px}
+
+/* header start */
+header.hd{position:relative;margin-bottom:34px}
+header.hd h1{font-size:clamp(44px,8.5vw,92px);line-height:.95;letter-spacing:-.01em}
+header.hd .sub{margin:12px 0 0;font-size:18px;color:var(--mut)}
+.cs{position:absolute;top:2px;right:0;display:block;width:92px;text-decoration:none;transform:rotate(6deg);transition:transform .15s,filter .15s;filter:drop-shadow(4px 4px 0 var(--p))}
+.cs:hover{transform:rotate(2deg) translate(-2px,-2px) scale(1.06);filter:drop-shadow(6px 6px 0 var(--teal))}
+.cs svg{display:block;width:100%;height:auto}
+.cs:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+@media(max-width:900px){header.hd{padding-right:106px}}
+@media(max-width:640px){.cs{width:58px;top:0;filter:drop-shadow(3px 3px 0 var(--p))}header.hd{padding-right:66px}}
+@media(prefers-reduced-motion:reduce){.cs{transition:none}}
+
+/* surfaces */
+.card{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.flat{box-shadow:6px 6px 0 var(--ink)}
+.sec{font-family:var(--disp);font-weight:var(--hw);font-size:24px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec:first-child{margin-top:0}
+.sec small{font:500 14px var(--body);color:var(--mut)}
+
+/* score rule tiles */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:520px){.rules{grid-template-columns:1fr}}
+.rule{border:3px solid var(--ink);padding:10px 14px;display:flex;align-items:baseline;gap:12px;background:#fff}
+.rule b{font-family:var(--disp);font-weight:var(--hw);font-size:34px;line-height:1}
+.rule span{font-size:15px;color:var(--ink)}
+.rule.p{background:var(--oktint)} .rule.m{background:var(--badtint)} .rule.z{background:#EDEDE6}
+.rulenote{margin:10px 0 0;font-size:14px;color:var(--mut)}
+
+/* chapters */
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.chap{display:flex;gap:12px;align-items:flex-start;text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 14px;transition:transform .12s,box-shadow .12s}
+.chap:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--s)}
+.chap[aria-pressed="true"]{background:var(--oktint)}
+.chap .box{width:22px;height:22px;border:3px solid var(--ink);background:#fff;flex:none;margin-top:1px;display:grid;place-items:center}
+.chap[aria-pressed="true"] .box{background:var(--ink)}
+.chap[aria-pressed="true"] .box::after{content:"";width:10px;height:5px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.chap b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.chap span span{font-size:13px;color:var(--mut)}
+
+/* toggles */
+.opts-row{display:flex;flex-wrap:wrap;gap:12px}
+.toggle{display:flex;align-items:center;gap:12px;border:3px solid var(--ink);background:#fff;padding:8px 14px 8px 10px;font-size:15px}
+.toggle .sw{width:42px;height:24px;border:3px solid var(--ink);background:#fff;position:relative;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:1px;left:1px;width:14px;height:14px;background:var(--ink);transition:transform .12s}
+.toggle[aria-pressed="true"]{background:var(--oktint)}
+.toggle[aria-pressed="true"] .sw{background:var(--teal)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(18px)}
+
+.startbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:3px dashed var(--ink)}
+.summary{font-size:16px;max-width:46ch}
+
+/* buttons */
+.btn{display:inline-block;border:3px solid var(--ink);background:var(--p);color:#fff;font-family:var(--disp);font-weight:var(--hw);font-size:19px;line-height:1.1;padding:12px 22px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn:disabled{background:#E6E6DE;color:#77776F;box-shadow:none;cursor:not-allowed;border-color:#77776F}
+
+/* hud */
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.stat{display:flex;flex-direction:column;line-height:1.2}
+.stat small{color:var(--mut);font-size:13px}
+.stat .v{font-weight:700;font-size:22px}
+.stat.right{text-align:right;align-items:flex-end}
+.timer{font-size:30px;font-weight:700;border:3px solid var(--ink);background:#fff;padding:6px 16px;min-width:140px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.timer.warn{background:var(--yel)}
+.timer.crit{background:var(--red);animation:pulse 1s steps(2,end) infinite}
+@keyframes pulse{50%{opacity:.65}}
+.strip{display:flex;gap:2px;height:20px;align-items:flex-end;margin:6px 0 18px}
+.strip i{flex:1;min-width:2px;height:35%;background:var(--line)}
+.strip i.ok{background:var(--teal);height:100%}
+.strip i.bad{background:var(--red);height:70%}
+.strip i.cur{background:var(--ink);height:100%}
+
+/* question */
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-size:13px;font-weight:600;border:2px solid var(--ink);padding:2px 10px;background:var(--oktint)}
+.chip.t{background:var(--yel)}
+.qtext{font-family:var(--disp);font-weight:var(--hw);font-size:clamp(21px,3.6vw,28px);line-height:1.2;margin:0 0 20px}
+.options{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;border:3px solid var(--ink);background:#fff;padding:12px 14px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.opt .k{flex:none;width:32px;height:32px;border:3px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:15px;background:#fff}
+.opt .t{padding-top:3px;flex:1}
+.opt .mk{font-size:13px;font-weight:600;padding-top:5px;white-space:nowrap}
+.options:not(.locked) .opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.opt.ok{background:var(--oktint)} .opt.ok .k{background:var(--teal)} .opt.ok .mk{color:var(--okink)}
+.opt.bad{background:var(--badtint)} .opt.bad .k{background:var(--red)} .opt.bad .mk{color:var(--badink)}
+.options.locked .opt{cursor:default;box-shadow:none}
+.options.locked .opt:not(.ok):not(.bad){opacity:.5}
+.feedback{margin-top:18px;border:3px solid var(--ink);padding:14px 16px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--oktint)} .feedback.bad{background:var(--badtint)}
+.feedback h3{font-size:22px;margin-bottom:4px}
+.feedback p{margin:4px 0 0;font-size:15px}
+.feedback .ans{font-weight:600}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--mut)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(17,17,17,.6);display:grid;place-items:center;padding:20px;z-index:20}
+.modal .box{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--p);padding:22px;max-width:420px;width:100%}
+.modal h3{font-size:26px;margin-bottom:8px}
+.modal p{margin:0 0 18px;color:var(--mut)}
+.modal .row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+
+/* result */
+.res-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media(max-width:620px){.res-head{grid-template-columns:1fr;justify-items:start}}
+.scorebox{border:3px solid var(--ink);background:var(--yel);box-shadow:6px 6px 0 var(--ink);padding:14px 26px 12px;text-align:center;min-width:190px}
+.scorebox .big{font-family:var(--disp);font-weight:var(--hw);font-size:92px;line-height:1;display:block}
+.scorebox small{font-size:14px;font-weight:600}
+.res-head h2{font-size:clamp(30px,5.5vw,46px);line-height:1}
+.res-head p{margin:10px 0 0;color:var(--mut)}
+.stack{display:flex;height:22px;border:3px solid var(--ink);margin-top:22px;background:#fff}
+.stack i{display:block;height:100%}
+.stack .g{background:var(--teal)} .stack .r{background:var(--red)} .stack .b{background:var(--line)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px;background:var(--c)}
+.formula{margin:18px 0 0;border:3px dashed var(--ink);padding:10px 14px;font-size:14.5px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px}
+.kpi{border:3px solid var(--ink);padding:10px 12px;background:#fff}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi b{font-size:22px}
+.kpi.ok{background:var(--oktint)} .kpi.bad{background:var(--badtint)}
+.recap{display:grid;gap:14px}
+.rrow{display:grid;grid-template-columns:minmax(120px,230px) 1fr 64px;gap:14px;align-items:center}
+@media(max-width:560px){.rrow{grid-template-columns:1fr 60px}.rrow .bar{grid-column:1/-1;order:3}}
+.rrow .nm b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.rrow .nm small{color:var(--mut);font-size:13px}
+.bar{height:18px;display:flex;border:3px solid var(--ink);background:#fff}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--teal)} .bar .r{background:var(--red)}
+.rrow .sc{text-align:right;font-weight:700;font-size:15px}
+.insight{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.insight{grid-template-columns:1fr}}
+.ins{border:3px solid var(--ink);padding:12px 14px;font-size:15px}
+.ins b{display:block;margin-bottom:2px}
+.ins.good{background:var(--oktint)} .ins.weak{background:var(--badtint)}
+.review{display:grid;gap:12px;margin-top:14px}
+.rv{border:3px solid var(--ink);border-left-width:10px;border-left-color:var(--red);padding:11px 14px;background:#fff;font-size:15px}
+.rv .q{font-weight:600;margin-bottom:6px}
+.rv .y{color:var(--badink)} .rv .c{color:var(--okink);font-weight:600}
+.rv .e{color:var(--mut);margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+details summary{cursor:pointer;font-family:var(--disp);font-weight:var(--hw);font-size:22px;padding:2px 0}
+.mt{margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:26px;font:800 18px/1.2 var(--disp)}.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}.crumbs [aria-current]{opacity:.65}.crumbs span[aria-hidden]{color:#111}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="start">
+    <nav class="crumbs" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="metlit.html">Metlit</a><span aria-hidden="true">/</span><span aria-current="page">Materi 12</span></nav>
+    <header class="hd">
+      <h1>Materi 12</h1>
+      <p class="sub">TI5004 / Metodologi Penelitian dan Literasi Digital · Digital Data Collection</p>
+      <a class="cs" href="cheatsheet12.html" aria-label="Buka cheat sheet Materi 12" title="Cheat sheet Materi 12"><svg viewBox="0 0 90 112" aria-hidden="true"><path d="M5 4H66L85 23V108H5Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M66 4V23H85" fill="#FFE14D" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M16 36H52M16 46H72" stroke="#111" stroke-width="3" stroke-linecap="round" opacity=".35"/><rect x="11" y="56" width="68" height="36" fill="#FFB300" stroke="#111" stroke-width="3" transform="rotate(-4 45 74)"/><text x="45" y="71" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">cheat</text><text x="45" y="87" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">sheet</text></svg></a>
+    </header>
+
+    <div class="card">
+      <div class="sec">Aturan skor</div>
+      <div class="rules">
+        <div class="rule p"><b>+3</b><span>jawaban benar</span></div>
+        <div class="rule m"><b>−1</b><span>jawaban salah</span></div>
+        <div class="rule z"><b>0</b><span>tidak dijawab</span></div>
+      </div>
+      <p class="rulenote">Tanpa batas waktu. Poin dinormalkan ke skala 0 sampai 100. Skor 25 setara tidak menjawab sama sekali atau menebak acak.</p>
+
+      <div id="chapSec"><div class="sec" style="margin-top:30px">Pilih bagian <small id="selCount"></small></div>
+      <div class="chapters" id="chapters"></div></div>
+
+      <div class="sec" style="margin-top:30px">Pengaturan</div>
+      <div class="opts-row">
+        <button class="toggle" id="tgQ" aria-pressed="true"><span class="sw"></span>Acak urutan soal</button>
+        <button class="toggle" id="tgO" aria-pressed="true"><span class="sw"></span>Acak urutan pilihan</button>
+      </div>
+
+      <div class="startbar">
+        <div class="summary" id="summary"></div>
+        <button class="btn" id="startBtn">Mulai kuis</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="topbar"><span class="tag">Latihan Metlit · Materi 12</span></div>
+    <div class="hud">
+      <div class="stat"><small>Soal</small><span class="v num" id="hudQ">1/1</span></div>
+      <div class="stat right"><small>Poin (<span id="hudOk">0</span> benar, <span id="hudBad">0</span> salah)</small><span class="v num" id="hudPts">0</span></div>
+    </div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="card flat">
+      <div class="qmeta"><span class="chip" id="qBab"></span><span class="chip t" id="qType"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="finishBtn">Selesaikan sekarang</button>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span class="hint" id="hint">Tekan W A S D untuk menjawab</span>
+          <button class="btn" id="nextBtn" disabled>Berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="topbar"><span class="tag">Hasil Materi 12</span></div>
+    <div class="card">
+      <div class="res-head">
+        <div class="scorebox"><span class="big num" id="scoreBig">0</span><small>skor dari 100</small></div>
+        <div>
+          <h2 id="grade"></h2>
+          <p id="gradeSub"></p>
+        </div>
+      </div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="legend"><span style="--c:var(--teal)">Benar</span><span style="--c:var(--red)">Salah</span><span style="--c:var(--line)">Tidak dijawab</span></div>
+      <p class="formula" id="formula"></p>
+      <div class="kpis" id="kpis"></div>
+    </div>
+
+    <div class="card mt" id="recapBabCard">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per bagian</h2>
+      <div class="recap" id="recap"></div>
+      <div class="insight" id="insight"></div>
+    </div>
+
+    <div class="card mt">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per jenis soal</h2>
+      <div class="recap" id="recapType"></div>
+    </div>
+
+    <div class="card mt">
+      <details id="revBox">
+        <summary id="revSum">Tinjau soal yang salah</summary>
+        <div class="review" id="review"></div>
+      </details>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="againWrong">Ulangi soal yang salah</button>
+      <button class="btn ghost" id="againAll">Ulangi dengan pengaturan sama</button>
+      <button class="btn ghost" id="toMenu">Ubah pengaturan</button>
+      <a class="btn ghost" href="cheatsheet12.html">Buka cheat sheet</a>
+      <a class="btn ghost" href="metlit.html">Daftar materi</a>
+    </div>
+  </section>
+</div>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h3 id="mTitle">Selesaikan sekarang?</h3>
+    <p id="mText"></p>
+    <div class="row"><button class="btn ghost" id="mNo">Lanjut mengerjakan</button><button class="btn" id="mYes">Selesaikan</button></div>
+  </div>
+</div>
+
+<script>
+/* ===== Data: tiap soal {id, bab, type, q, o:[4 pilihan], a:indeks benar, e:bahasan} ===== */
+const BAB = [{"id": 1, "short": "Bagian 1", "name": "Memahami Data Digital"}, {"id": 2, "short": "Bagian 2", "name": "Rancangan & Sumber Data"}, {"id": 3, "short": "Bagian 3", "name": "API, Crawling & Scraping"}, {"id": 4, "short": "Bagian 4", "name": "Ekstraksi dengan AI"}, {"id": 5, "short": "Bagian 5", "name": "Kualitas, Bias & Etika"}];
+const ITEMS = [{"id": "latihan12-01", "bab": 1, "type": "Konsep", "q": "Mengapa satu juta rekaman digital belum tentu lebih baik daripada survei 500 responden?", "o": ["data digital selalu lebih bias daripada data survei mana pun juga", "jumlah rekaman tidak berpengaruh apa pun terhadap hasil analisis", "survei kecil selalu mewakili populasi lebih baik daripada big data", "ketersediaan data tidak menjamin kesesuaiannya dengan pertanyaan"], "a": 3, "e": "Data availability does not guarantee data suitability. Kesesuaian dengan pertanyaan riset, cakupan, dan bias tetap harus dinilai."}, {"id": "latihan12-02", "bab": 1, "type": "Konsep", "q": "Contoh digital trace data adalah…", "o": ["jawaban wawancara terstruktur yang direkam peneliti", "hasil eksperimen terkontrol di laboratorium riset", "laporan statistik tahunan yang diterbitkan pemerintah", "riwayat klik dan transaksi pada suatu platform"], "a": 3, "e": "Digital trace data direkam oleh sistem digital: klik, transaksi, ulasan, GPS, sensor."}, {"id": "latihan12-03", "bab": 1, "type": "Kasus", "q": "Seorang peneliti memakai laporan pemerintah yang semula dikumpulkan untuk keperluan lain. Data tersebut termasuk…", "o": ["data sekunder", "data primer", "observasi langsung", "data eksperimen"], "a": 0, "e": "Secondary data dikumpulkan untuk tujuan lain; pemakaian ulang memerlukan pengecekan kesesuaian."}, {"id": "latihan12-04", "bab": 1, "type": "Konsep", "q": "Keterbatasan khas data jejak digital menurut slide adalah…", "o": ["tidak pernah dapat dipakai sebagai data sekunder", "selalu terlalu sedikit untuk dianalisis secara statistik", "hanya dapat dikumpulkan lewat wawancara tatap muka", "sering tidak memiliki sampling frame yang jelas"], "a": 3, "e": "Digital trace data sering tidak punya sampling frame, dan dapat berstatus primer maupun sekunder tergantung studi."}, {"id": "latihan12-05", "bab": 1, "type": "Kasus", "q": "Respons sebuah API berupa data berformat JSON dengan struktur bersarang. Data ini termasuk…", "o": ["semi-terstruktur", "tidak terstruktur", "terstruktur murni", "metadata saja"], "a": 0, "e": "Semi-structured: JSON, XML, event log hierarkis."}, {"id": "latihan12-06", "bab": 1, "type": "Konsep", "q": "Satu ulasan online dapat memuat…", "o": ["metadata terstruktur sekaligus teks bebas", "hanya berkas gambar yang sulit untuk dianalisis", "hanya teks bebas tanpa metadata apa pun juga", "hanya angka rating dalam baris dan kolom tabel"], "a": 0, "e": "Ulasan punya metadata (rating, tanggal) dan teks bebas yang tidak terstruktur."}, {"id": "latihan12-07", "bab": 1, "type": "Konsep", "q": "Tantangan utama data digital menurut slide adalah…", "o": ["biaya marginal yang makin mahal untuk setiap rekaman data baru", "bias seleksi, konteks, dan ketergantungan platform", "detail perilaku yang terlalu sedikit pada tiap pengguna", "frekuensi pengamatan yang terlalu rendah untuk dianalisis"], "a": 1, "e": "Peluang: skala, frekuensi, detail perilaku. Tantangan: selection bias, konteks, platform dependence."}, {"id": "latihan12-08", "bab": 1, "type": "Konsep", "q": "Kesimpulan slide tentang big data adalah bahwa big data…", "o": ["menggantikan kebutuhan akan teori dan desain riset", "otomatis mewakili seluruh populasi yang diteliti peneliti", "tidak menghapus batasan rancangan penelitian", "menjamin hasil analisis yang bebas dari semua bias"], "a": 2, "e": "Theory and research design remain essential."}, {"id": "latihan12-09", "bab": 2, "type": "Konsep", "q": "Setelah data requirements ditetapkan, langkah berikutnya dalam alur menuju bukti digital adalah menentukan…", "o": ["validasi data", "sumber data", "pengumpulan data", "pertanyaan riset"], "a": 1, "e": "Alur: research question → data requirements → data source → collection → validation."}, {"id": "latihan12-10", "bab": 2, "type": "Konsep", "q": "Sebelum menentukan sampling, peneliti sudah harus menetapkan…", "o": ["konstruk dan unit analisis", "format file penyimpanan data", "kesimpulan penelitian yang diharapkan", "metode analisis statistik akhir"], "a": 0, "e": "Urutan: question → constructs → unit of analysis → sampling → collection."}, {"id": "latihan12-11", "bab": 2, "type": "Kasus", "q": "Seorang peneliti memakai ulasan online untuk meneliti kepuasan pengiriman. Kehati-hatian utamanya adalah…", "o": ["ulasan tidak dapat dibandingkan dengan catatan operasional", "ulasan mungkin tidak mengukur semua konstruk penelitian", "ulasan selalu mewakili seluruh pelanggan layanan itu", "ulasan tidak pernah memuat teks yang bisa dianalisis"], "a": 1, "e": "Online reviews may not measure all constructs; kombinasikan dengan survei atau catatan operasional bila perlu."}, {"id": "latihan12-12", "bab": 2, "type": "Kasus", "q": "Peneliti membutuhkan data demografi dan ekonomi nasional Indonesia. Sumber yang sesuai adalah…", "o": ["BPS dan data.go.id", "Zenodo dan Dataverse", "GPS dan RFID sensor", "ERP dan CRM perusahaan"], "a": 0, "e": "Government: BPS, data.go.id untuk data demografi dan ekonomi."}, {"id": "latihan12-13", "bab": 2, "type": "Konsep", "q": "Repositori riset seperti Zenodo dan Dataverse terutama dipakai untuk…", "o": ["replikasi dan analisis sekunder", "operasi rantai pasok perusahaan", "pemantauan lokasi secara temporal", "indikator lintas negara terkini"], "a": 0, "e": "Research repositories: replication / secondary analysis."}, {"id": "latihan12-14", "bab": 2, "type": "Konsep", "q": "Data yang tampil terbuka di web…", "o": ["selalu tersedia dalam format yang siap dianalisis", "hanya boleh dipakai oleh peneliti dari kampus negeri", "otomatis boleh dipakai ulang tanpa syarat apa pun", "belum tentu boleh dipakai ulang atau disebarkan"], "a": 3, "e": "Publicly visible ≠ freely reusable or redistributable; periksa lisensi."}, {"id": "latihan12-15", "bab": 2, "type": "Konsep", "q": "Saat mencari open data, slide menyarankan untuk…", "o": ["mengutamakan portal resmi dan file machine-readable", "mengutamakan data yang paling banyak dibagikan netizen", "mengutamakan hasil teratas dari mesin pencari umum", "mengutamakan tangkapan layar yang dibagikan di forum"], "a": 0, "e": "Prefer official portals and machine-readable files; cek metadata, dokumentasi, format, dan cakupan."}, {"id": "latihan12-16", "bab": 2, "type": "Kasus", "q": "Seorang peneliti ingin memastikan siapa yang mengumpulkan sebuah dataset dan bagaimana caranya. Dimensi evaluasi yang dicek adalah…", "o": ["provenance", "coverage", "relevance", "completeness"], "a": 0, "e": "Provenance: siapa yang mengumpulkan data dan bagaimana."}, {"id": "latihan12-17", "bab": 2, "type": "Kasus", "q": "Definisi sebuah indikator berubah di tengah deret tahunan sehingga angka antar tahun sulit dibandingkan. Dimensi yang terganggu adalah…", "o": ["provenance", "relevance", "documentation", "consistency"], "a": 3, "e": "Consistency: apakah definisi stabil antar sumber dan tahun."}, {"id": "latihan12-18", "bab": 2, "type": "Konsep", "q": "Huruf “I” pada prinsip FAIR berarti…", "o": ["interactive", "integrated", "independent", "interoperable"], "a": 3, "e": "FAIR: Findable, Accessible, Interoperable (vokabuler dan format standar), Reusable."}, {"id": "latihan12-19", "bab": 2, "type": "Konsep", "q": "Hubungan antara FAIR dan open data adalah…", "o": ["data FAIR wajib dibuka untuk umum tanpa pembatasan akses", "data sensitif tidak mungkin memenuhi prinsip FAIR sama sekali", "sama persis, sehingga keduanya dapat saling dipertukarkan", "tidak sama; data sensitif bisa FAIR dengan akses terbatas"], "a": 3, "e": "FAIR is not synonymous with open."}, {"id": "latihan12-20", "bab": 3, "type": "Konsep", "q": "Akses melalui API bergantung pada…", "o": ["jenis peramban web yang dipakai oleh si peneliti saat itu", "izin, autentikasi, kuota, dan kebijakan penyedia", "kecepatan koneksi internet yang dimiliki oleh peneliti", "jumlah halaman web yang sudah dikunjungi sebelumnya"], "a": 1, "e": "API access depends on permissions, authentication, quotas, and provider policies."}, {"id": "latihan12-21", "bab": 3, "type": "Konsep", "q": "Endpoint, parameter, autentikasi, dan paginasi merupakan bagian dari…", "o": ["metadata respons", "kunci enkripsi data", "API response", "API request"], "a": 3, "e": "Request: endpoint, parameters, authentication, pagination. Response: status code, JSON, metadata, records."}, {"id": "latihan12-22", "bab": 3, "type": "Konsep", "q": "API yang membutuhkan API key dan dibatasi kuota untuk mengambil komentar video adalah…", "o": ["World Bank API", "Crossref REST API", "OpenAlex API", "YouTube Data API"], "a": 3, "e": "YouTube Data API: key + quota. World Bank dan Crossref: gratis tanpa key."}, {"id": "latihan12-23", "bab": 3, "type": "Kasus", "q": "Peneliti membutuhkan data PDB dan populasi per negara tanpa kunci akses. API yang cocok adalah…", "o": ["World Bank API", "Instagram Graph API", "Google Places API", "YouTube Data API"], "a": 0, "e": "World Bank API menyediakan GDP, populasi, inflasi, gratis tanpa key."}, {"id": "latihan12-24", "bab": 3, "type": "Kasus", "q": "Peneliti membutuhkan metadata DOI dan publikasi ilmiah. Sumber resmi yang sesuai adalah…", "o": ["World Bank API", "Crossref REST API", "Google Places API", "YouTube Data API"], "a": 1, "e": "Crossref REST API: metadata DOI dan publikasi; OpenAlex: works, authors, institutions."}, {"id": "latihan12-25", "bab": 3, "type": "Konsep", "q": "Data yang terlihat publik di sebuah platform sosial…", "o": ["tidak pernah dilindungi oleh kebijakan platform", "pasti dapat diunduh lewat API tanpa batasan", "belum tentu dapat diakses bebas lewat API", "selalu boleh dikumpulkan secara massal oleh peneliti"], "a": 2, "e": "Publicly visible data ≠ unrestricted API access."}, {"id": "latihan12-26", "bab": 3, "type": "Konsep", "q": "Web crawling adalah proses…", "o": ["menemukan halaman dan tautan untuk dikunjungi", "mengekstrak informasi terpilih dari halaman menjadi record", "memvalidasi label hasil ekstraksi dengan pengode manusia", "menghapus data duplikat dari kumpulan data yang besar"], "a": 0, "e": "Crawling discovers resources; scraping extracts information."}, {"id": "latihan12-27", "bab": 3, "type": "Kasus", "q": "Sebuah skrip mengambil judul, harga, dan rating dari setiap halaman buku lalu menyimpannya sebagai tabel. Ini adalah…", "o": ["web scraping", "validasi data", "web crawling", "pemanggilan API"], "a": 0, "e": "Scraping mengekstrak informasi terpilih dari halaman menjadi record terstruktur."}, {"id": "latihan12-28", "bab": 3, "type": "Konsep", "q": "Situs yang memang dibuat untuk latihan scraping adalah…", "o": ["Shopee dan Google Maps untuk ulasan", "Crossref dan OpenAlex untuk metadata", "Books to Scrape dan Quotes to Scrape", "YouTube dan Instagram untuk komentar"], "a": 2, "e": "Sandbox scraping: books.toscrape.com dan quotes.toscrape.com."}, {"id": "latihan12-29", "bab": 3, "type": "Konsep", "q": "Playwright pada daftar alat slide berfungsi untuk…", "o": ["penyimpanan data berprinsip FAIR", "pemodelan regresi statistik", "otomatisasi browser", "pengukuran inter-rater agreement"], "a": 2, "e": "Playwright: browser automation. BeautifulSoup: parsing HTML. Scrapy: crawler lengkap. pandas.read_html: tabel HTML."}, {"id": "latihan12-30", "bab": 3, "type": "Kasus", "q": "Peneliti membutuhkan data populasi dari World Bank. Metode yang disarankan slide adalah…", "o": ["scraping halaman HTML situs", "tangkapan layar lalu salin manual", "API atau unduh file resmi", "crawling seluruh isi situs"], "a": 2, "e": "If official CSV/JSON or API exists, prefer it to HTML scraping."}, {"id": "latihan12-31", "bab": 3, "type": "Konsep", "q": "Untuk ulasan Shopee dalam jumlah besar, rekomendasi slide adalah…", "o": ["memakai Google Places API untuk semua ulasan", "mengunduh seluruh halaman produk secara otomatis", "menghindari bulk scraping tanpa persetujuan", "memakai bulk scraping karena data terlihat publik"], "a": 2, "e": "Shopee: API partner resmi dengan akses terbatas; hindari bulk scraping yang tidak disetujui."}, {"id": "latihan12-32", "bab": 3, "type": "Kasus", "q": "Mengapa Google Places API kurang cocok untuk dataset ulasan berskala besar?", "o": ["tidak menyediakan data nama dan lokasi tempat usaha", "selalu menolak setiap permintaan yang memakai kunci", "hanya dapat diakses oleh pemilik bisnis yang terkait", "hanya mengembalikan maksimal 5 ulasan per tempat"], "a": 3, "e": "Google Places: up to 5 review entries/place; not suitable for bulk review datasets."}, {"id": "latihan12-33", "bab": 3, "type": "Konsep", "q": "Google Business Profile API cocok digunakan ketika peneliti…", "o": ["membutuhkan data populasi lintas negara secara bebas", "berkolaborasi dengan perusahaan pemilik ulasan", "mempraktikkan scraping pada situs latihan khusus", "mengumpulkan ulasan semua bisnis tanpa izin pemilik"], "a": 1, "e": "Authorized business reviews API: baik untuk kolaborasi dengan perusahaan."}, {"id": "latihan12-34", "bab": 3, "type": "Konsep", "q": "Pada demo komentar YouTube, endpoint yang dipanggil adalah…", "o": ["playlistItems.list", "commentThreads.list", "commentThreads.insert", "subscriptions.list"], "a": 1, "e": "Alur demo: pilih video → catat video ID → commentThreads.list → paginasi sesuai kuota → de-identifikasi dan simpan."}, {"id": "latihan12-35", "bab": 4, "type": "Konsep", "q": "Pernyataan yang tepat tentang ekstraksi informasi dengan AI adalah…", "o": ["menggantikan perolehan sumber secara sah dan legal sepenuhnya", "menghasilkan fakta yang sudah terverifikasi tanpa dicek manusia", "mengubah isi sumber jadi pengukuran, bukan fakta terverifikasi", "menjamin label selalu sama di setiap pengulangan eksperimen"], "a": 2, "e": "AI extraction turns source content into measurements; it does not create verified facts."}, {"id": "latihan12-36", "bab": 4, "type": "Konsep", "q": "Setelah dataset berlabel terbentuk dari ekstraksi AI, tahap berikutnya adalah…", "o": ["penerbitan langsung ke publik tanpa pemeriksaan tambahan", "pengulangan prompt terus sampai hasilnya tampak bagus", "validasi manusia berupa audit akurasi dan ketidakpastian", "penghapusan seluruh teks sumber dari arsip milik peneliti"], "a": 2, "e": "Alur: source acquisition → AI extraction → structured dataset → human validation."}, {"id": "latihan12-37", "bab": 4, "type": "Konsep", "q": "Kalimat “Using ONLY the 5 reviews” dan “Do not invent facts” pada prompt bertujuan untuk…", "o": ["membatasi model pada data yang ada dan mencegah karangan", "memperbanyak jumlah label yang dihasilkan oleh model", "menghilangkan kebutuhan akan validasi hasil ekstraksi", "mempercepat proses pembuatan jawaban oleh model bahasa"], "a": 0, "e": "Batasan sumber dan larangan mengarang mengurangi halusinasi, tetapi validasi tetap diperlukan."}, {"id": "latihan12-38", "bab": 4, "type": "Konsep", "q": "Meminta exact evidence_quote pada keluaran AI bertujuan agar…", "o": ["kategori yang dihasilkan menjadi lebih banyak", "label dapat ditelusuri ke teks sumbernya", "sentimen selalu bernilai positif atau negatif", "model menulis jawaban yang lebih panjang"], "a": 1, "e": "Traceability: simpan teks sumber dan evidence span."}, {"id": "latihan12-39", "bab": 4, "type": "Kasus", "q": "Untuk ulasan “Salah alamat; CS sulit dihubungi”, label yang paling tepat adalah…", "o": ["packaging_damage dan tracking_problem", "no_complaint", "delivery_delay dan courier_behavior", "wrong_address dan customer_service"], "a": 3, "e": "Multiple labels allowed; ulasan itu mencakup masalah alamat dan layanan pelanggan."}, {"id": "latihan12-40", "bab": 4, "type": "Kasus", "q": "Peneliti menjalankan prompt yang sama berulang kali dan mengecek apakah labelnya tetap sama. Dimensi yang diperiksa adalah…", "o": ["traceability", "accuracy", "completeness", "consistency"], "a": 3, "e": "Consistency: apakah label stabil pada pengulangan."}, {"id": "latihan12-41", "bab": 4, "type": "Kasus", "q": "Peneliti mencatat model, prompt, tanggal, dan versi yang dipakai untuk ekstraksi. Ini mendukung…", "o": ["completeness", "traceability", "reproducibility", "inter-rater agreement"], "a": 2, "e": "Reproducibility: record model, prompt, date, and version."}, {"id": "latihan12-42", "bab": 4, "type": "Konsep", "q": "Metrik validasi yang disebut slide untuk tugas ekstraksi atau anotasi adalah…", "o": ["R-kuadrat, kemiringan, dan intersep dari model regresi", "mean, median, dan modus dari data mentah hasil survei", "precision, recall, F1, atau inter-rater agreement", "kuota harian, latensi, dan jumlah halaman yang diminta"], "a": 2, "e": "Metrik bergantung pada tugas: precision, recall, F1, atau inter-rater agreement."}, {"id": "latihan12-43", "bab": 5, "type": "Kasus", "q": "Sebuah kolom usia berisi nilai −5. Dimensi kualitas data yang dilanggar adalah…", "o": ["timeliness", "validity", "uniqueness", "completeness"], "a": 1, "e": "Validity: nilai memenuhi aturan yang disepakati."}, {"id": "latihan12-44", "bab": 5, "type": "Kasus", "q": "Dataset 50.000 ulasan ternyata berisi banyak entri kembar. Dimensi kualitas yang bermasalah adalah…", "o": ["accuracy", "uniqueness", "consistency", "validity"], "a": 1, "e": "Uniqueness: duplikat dikendalikan. Jumlah besar tetap perlu cek tanggal, duplikat, format, dan relevansi."}, {"id": "latihan12-45", "bab": 5, "type": "Kasus", "q": "Sebagian pengguna layanan yang menjadi target studi tidak memakai platform tempat data diambil. Ini adalah…", "o": ["self-selection bias", "temporal bias", "coverage bias", "ranking bias"], "a": 2, "e": "Coverage bias: tidak semua target pengguna ada di platform."}, {"id": "latihan12-46", "bab": 5, "type": "Kasus", "q": "Hanya sebagian pengguna yang mau menulis komentar, sehingga komentar tidak mewakili semua pengguna. Ini adalah…", "o": ["platform dependence bias", "temporal window bias", "algorithmic ranking bias", "self-selection bias"], "a": 3, "e": "Self-selection bias: hanya sebagian pengguna yang memilih berkomentar."}, {"id": "latihan12-47", "bab": 5, "type": "Kasus", "q": "Algoritma platform mengubah komentar mana yang paling terlihat, sehingga hasil pengambilan data ikut berubah. Ini adalah…", "o": ["coverage bias", "temporal bias", "self-selection bias", "ranking bias"], "a": 3, "e": "Ranking bias: algoritma platform mengubah visibilitas."}, {"id": "latihan12-48", "bab": 5, "type": "Konsep", "q": "Dalam inferensi dari data digital, sampel yang besar…", "o": ["belum tentu representatif; tentukan dulu target populasinya", "otomatis representatif bila jumlah rekamannya sangat besar", "hanya bermasalah bila datanya berasal dari survei kecil", "menghilangkan kebutuhan menentukan populasi sasaran riset"], "a": 0, "e": "Large sample ≠ representative sample."}, {"id": "latihan12-49", "bab": 5, "type": "Konsep", "q": "Data utama Google Flu Trends adalah…", "o": ["log pencarian internal Google berisi frekuensi query", "survei rumah tangga nasional yang dilakukan sendiri", "hasil web scraping dari ribuan situs kesehatan daring", "rekam medis rumah sakit yang digabungkan menjadi satu"], "a": 0, "e": "GFT memakai agregat mingguan query populer AS 2003–2008 dari log internal Google, dengan data surveilans ILI CDC sebagai pembanding."}, {"id": "latihan12-50", "bab": 5, "type": "Konsep", "q": "Pelajaran dari Google Flu Trends yang melebih-lebihkan puncak flu pada 2012–2013 adalah bahwa…", "o": ["data pencarian tidak pernah relevan untuk kesehatan", "perilaku mencari tidak sama dengan kejadian penyakit", "data CDC tidak layak dijadikan data pembanding", "model statistik tidak boleh dipakai pada data digital"], "a": 1, "e": "Search behavior ≠ disease incidence."}, {"id": "latihan12-51", "bab": 5, "type": "Konsep", "q": "Konten yang secara teknis dapat diambil belum tentu layak dikumpulkan karena peneliti juga harus memastikan…", "o": ["kecepatan unduh dan kapasitas penyimpanan yang memadai", "jumlah rekaman melebihi ambang minimal yang ditetapkan", "izin hukum, kebijakan platform, dan kelayakan etis", "format data kompatibel dengan semua perangkat lunak analisis"], "a": 2, "e": "Tiga pertanyaan: technically accessible, legally permitted, ethically appropriate."}, {"id": "latihan12-52", "bab": 5, "type": "Kasus", "q": "Peneliti mengumpulkan komentar publik YouTube untuk dianalisis. Langkah yang tepat sebelum menyimpan dan melaporkan adalah…", "o": ["menyebarkan data mentah lewat repositori terbuka", "de-identifikasi data pengguna", "mencantumkan nama akun setiap komentator", "menautkan komentar ke profil media sosial lain"], "a": 1, "e": "Public comments do not automatically justify publishing users' personal identities."}, {"id": "latihan12-53", "bab": 5, "type": "Konsep", "q": "Sumber, metode, jendela sampling, dan variabel merupakan komponen dari…", "o": ["research design", "data strategy", "quality & ethics", "AI assistance"], "a": 1, "e": "Research design: question, unit of analysis, target population. Data strategy: source, method, sampling window, variables."}, {"id": "latihan12-54", "bab": 5, "type": "Konsep", "q": "Pesan penutup slide tentang pengumpulan data adalah bahwa riset yang baik dimulai dari…", "o": ["kumpulan data terbesar yang tersedia di internet", "teknologi pengumpulan data paling mutakhir saat ini", "data yang tepat, bukan sekadar lebih banyak", "model AI paling canggih yang tersedia di pasar"], "a": 2, "e": "Good research starts with the right data, not merely more data (Borgman, 2015)."}];
+
+/* ===== util ===== */
+const $ = s => document.querySelector(s);
+const PTS_OK = 3, PTS_BAD = -1;
+const LETTERS = ["W","A","S","D"];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const fmt = v => (v>0?"+":v<0?"−":"")+Math.abs(v);
+const babOf = id => BAB.find(b=>b.id===id);
+const cfg = { babs:new Set(BAB.map(b=>b.id)), shufQ:true, shufO:true };
+let S = null;
+
+/* ===== layar awal ===== */
+function renderChapters(){
+  const box=$("#chapters"); box.innerHTML="";
+  BAB.forEach(b=>{
+    const n=ITEMS.filter(x=>x.bab===b.id).length;
+    const el=document.createElement("button");
+    el.className="chap"; el.setAttribute("aria-pressed",cfg.babs.has(b.id));
+    el.innerHTML=`<span class="box"></span><span><b>${b.short}: ${b.name}</b><span>${n} soal</span></span>`;
+    el.onclick=()=>{ cfg.babs.has(b.id)?cfg.babs.delete(b.id):cfg.babs.add(b.id); $("#chapSec").classList.toggle("hidden",BAB.length<2);
+renderChapters(); updateSummary(); };
+    box.appendChild(el);
+  });
+}
+function updateSummary(){
+  const n=ITEMS.filter(x=>cfg.babs.has(x.bab)).length;
+  $("#selCount").textContent=`${cfg.babs.size} dari ${BAB.length} bab dipilih`;
+  $("#summary").innerHTML = n ? `<b>${n} soal</b>, tanpa batas waktu. Poin maksimum <b>+${n*PTS_OK}</b>.` : "Pilih minimal satu bab.";
+  $("#startBtn").disabled = !n;
+}
+$("#tgQ").onclick=e=>{cfg.shufQ=!cfg.shufQ;e.currentTarget.setAttribute("aria-pressed",cfg.shufQ);};
+$("#tgO").onclick=e=>{cfg.shufO=!cfg.shufO;e.currentTarget.setAttribute("aria-pressed",cfg.shufO);};
+
+function buildItems(){
+  let items=ITEMS.filter(x=>cfg.babs.has(x.bab)).map(x=>({...x,o:x.o.slice()}));
+  return cfg.shufQ?shuffle(items):items;
+}
+function permuteOptions(items){
+  return items.map(it=>{ const idx=shuffle([0,1,2,3]); return {...it,o:idx.map(i=>it.o[i]),a:idx.indexOf(it.a)}; });
+}
+function show(id){ ["start","quiz","result"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id)); window.scrollTo(0,0); }
+
+/* ===== sesi ===== */
+function startSession(items){
+  if(cfg.shufO) items=permuteOptions(items);
+  S={items,ans:items.map(()=>null),i:0,done:false};
+  $("#strip").innerHTML=items.map(()=>"<i></i>").join("");
+  show("quiz"); renderQ();
+}
+function counts(){
+  let ok=0,bad=0;
+  S.items.forEach((it,i)=>{ if(S.ans[i]!==null){ S.ans[i]===it.a?ok++:bad++; } });
+  return {ok,bad,pts:ok*PTS_OK+bad*PTS_BAD};
+}
+function paintStrip(){
+  const els=$("#strip").children;
+  S.items.forEach((it,i)=>{
+    const a=S.ans[i]; let c="";
+    if(a!==null) c = a===it.a ? "ok":"bad"; else if(i===S.i) c="cur";
+    els[i].className=c;
+  });
+}
+function renderQ(){
+  const it=S.items[S.i], a=S.ans[S.i], b=babOf(it.bab);
+  $("#hudQ").textContent=`${S.i+1}/${S.items.length}`;
+  $("#qBab").textContent=`${b.short}: ${b.name}`;
+  $("#qType").textContent=it.type;
+  $("#qText").innerHTML=it.q;
+  const box=$("#options"); box.innerHTML=""; box.classList.toggle("locked",a!==null);
+  it.o.forEach((t,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    let mk="";
+    if(a!==null){ if(i===it.a){ el.classList.add("ok"); mk=`<span class="mk">${a===it.a?"Jawabanmu, benar":"Jawaban benar"}</span>`; } else if(i===a){ el.classList.add("bad"); mk=`<span class="mk">Jawabanmu, salah</span>`; } el.disabled=true; }
+    el.innerHTML=`<span class="k">${LETTERS[i]}</span><span class="t">${t}</span>${mk}`;
+    el.onclick=()=>answer(i);
+    box.appendChild(el);
+  });
+  const fb=$("#feedback"); fb.className="feedback";
+  if(a!==null) showFeedback();
+  const last=S.i===S.items.length-1;
+  $("#nextBtn").textContent= last?"Lihat hasil":"Berikutnya";
+  $("#nextBtn").disabled = a===null;
+  $("#hint").textContent = a===null ? "Tekan W A S D untuk menjawab" : "Tekan Enter untuk lanjut";
+  const c=counts(); $("#hudOk").textContent=c.ok; $("#hudBad").textContent=c.bad; $("#hudPts").textContent=fmt(c.pts);
+  paintStrip();
+}
+function showFeedback(){
+  const it=S.items[S.i], a=S.ans[S.i], fb=$("#feedback"), good=a===it.a;
+  fb.className="feedback show "+(good?"ok":"bad");
+  fb.innerHTML = good
+    ? `<h3>Benar, +3 poin</h3><p>${it.e}</p>`
+    : `<h3>Salah, −1 poin</h3><p class="ans">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</p><p>${it.e}</p>`;
+}
+function answer(i){
+  if(!S||S.done||S.ans[S.i]!==null) return;
+  S.ans[S.i]=i; renderQ();
+}
+function next(){
+  if(S.ans[S.i]===null) return;
+  if(S.i===S.items.length-1) finish(); else { S.i++; renderQ(); window.scrollTo({top:0}); }
+}
+$("#nextBtn").onclick=next;
+document.addEventListener("keydown",e=>{
+  const modalOpen=!$("#modal").classList.contains("hidden");
+  if(modalOpen){ if(e.key==="Escape") $("#modal").classList.add("hidden"); return; }
+  if(!S||S.done||$("#quiz").classList.contains("hidden")) return;
+  const k=e.key.toLowerCase(), m={w:0,a:1,s:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if(k in m) answer(m[k]); else if((k==="enter"||k==="arrowright")&&S.ans[S.i]!==null){ e.preventDefault(); next(); }
+});
+
+/* modal selesai */
+$("#finishBtn").onclick=()=>{
+  const un=S.ans.filter(a=>a===null).length;
+  $("#mText").textContent = un? `Masih ada ${un} soal belum dijawab. Soal kosong bernilai 0 poin.` : "Semua soal sudah dijawab.";
+  $("#modal").classList.remove("hidden"); $("#mYes").focus();
+};
+$("#mNo").onclick=()=>$("#modal").classList.add("hidden");
+$("#mYes").onclick=()=>{ $("#modal").classList.add("hidden"); finish(); };
+
+/* ===== hasil ===== */
+function recapRows(keyOf, labelOf, subOf){
+  const keys=[...new Set(S.items.map(keyOf))];
+  return keys.map(k=>{
+    const idx=S.items.map((it,i)=>keyOf(it)===k?i:-1).filter(i=>i>=0);
+    const o=idx.filter(i=>S.ans[i]!==null&&S.ans[i]===S.items[i].a).length;
+    const w=idx.filter(i=>S.ans[i]!==null&&S.ans[i]!==S.items[i].a).length;
+    return {k,label:labelOf(k),sub:subOf(k),t:idx.length,o,w,e:idx.length-o-w,p:Math.round(o/idx.length*100)};
+  });
+}
+const rowHtml = r => `
+  <div class="rrow">
+    <div class="nm"><b>${r.label}</b><small>${r.sub}benar ${r.o}, salah ${r.w}${r.e?`, kosong ${r.e}`:""}</small></div>
+    <div class="bar" title="${r.o} benar, ${r.w} salah, ${r.e} kosong"><i class="g" style="width:${r.o/r.t*100}%"></i><i class="r" style="width:${r.w/r.t*100}%"></i></div>
+    <div class="sc num">${r.o}/${r.t}</div>
+  </div>`;
+
+function finish(){
+  if(S.done) return; S.done=true;
+  const n=S.items.length, {ok,bad,pts}=counts(), blank=n-ok-bad;
+  const min=n*PTS_BAD, max=n*PTS_OK;
+  const score=Math.round((pts-min)/(max-min)*100);
+  const grade = score>=85?"Sangat baik": score>=70?"Baik": score>=55?"Cukup":"Perlu latihan lagi";
+  $("#scoreBig").textContent=score;
+  $("#grade").textContent=grade;
+  $("#gradeSub").textContent=`Kamu menjawab benar ${ok} dari ${n} soal.`;
+  $("#stack").innerHTML=`<i class="g" style="width:${ok/n*100}%"></i><i class="r" style="width:${bad/n*100}%"></i><i class="b" style="width:${blank/n*100}%"></i>`;
+  $("#formula").innerHTML=`Poin mentah: ${ok} × 3 + ${bad} × (−1) + ${blank} × 0 = <b class="num">${fmt(pts)}</b>, dari rentang ${fmt(min)} sampai ${fmt(max)}. Skor = (${fmt(pts)} − (${fmt(min)})) ÷ ${max-min} × 100 = <b class="num">${score}</b>.`;
+  const answered=ok+bad, acc=answered?Math.round(ok/answered*100):0;
+  $("#kpis").innerHTML=`
+    <div class="kpi ok"><small>Benar</small><b class="num">${ok}</b></div>
+    <div class="kpi bad"><small>Salah</small><b class="num">${bad}</b></div>
+    <div class="kpi"><small>Tidak dijawab</small><b class="num">${blank}</b></div>
+    <div class="kpi"><small>Poin mentah</small><b class="num">${fmt(pts)}</b></div>
+    <div class="kpi"><small>Akurasi (yang dijawab)</small><b class="num">${acc}%</b></div>`;
+  $("#recapBabCard").classList.toggle("hidden",BAB.length<2);
+  const rows=recapRows(it=>it.bab, k=>babOf(k).name, k=>babOf(k).short+": ").sort((a,b)=>a.k-b.k);
+  $("#recap").innerHTML=rows.map(rowHtml).join("");
+  const ins=$("#insight");
+  if(rows.length>1){
+    const best=rows.reduce((a,b)=>b.p>a.p?b:a), worst=rows.reduce((a,b)=>b.p<a.p?b:a);
+    ins.innerHTML=`<div class="ins good"><b>Paling kuat</b>${babOf(best.k).short}: ${best.label} (${best.p}% benar)</div>
+                   <div class="ins weak"><b>Perlu diulang</b>${babOf(worst.k).short}: ${worst.label} (${worst.p}% benar)</div>`;
+  } else ins.innerHTML="";
+  $("#recapType").innerHTML=recapRows(it=>it.type, k=>k, k=>"").sort((a,b)=>b.t-a.t).map(rowHtml).join("");
+  const wrong=S.items.map((it,i)=>({it,i})).filter(x=>S.ans[x.i]!==null&&S.ans[x.i]!==x.it.a);
+  $("#revSum").textContent=`Tinjau soal yang salah (${wrong.length})`;
+  $("#review").innerHTML = wrong.length ? wrong.map(({it,i})=>`
+    <div class="rv"><div class="q">${babOf(it.bab).short}: ${it.q}</div>
+    <div class="y">Jawabanmu: ${LETTERS[S.ans[i]]}. ${it.o[S.ans[i]]}</div>
+    <div class="c">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</div>
+    <div class="e">${it.e}</div></div>`).join("") : `<p style="margin:0;color:var(--mut)">Tidak ada jawaban salah.</p>`;
+  $("#revBox").open = false;
+  const redo = S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).length;
+  $("#againWrong").disabled = redo===0;
+  $("#againWrong").textContent = `Ulangi soal yang salah dan kosong (${redo})`;
+  show("result");
+}
+$("#againWrong").onclick=()=>{
+  // ambil ulang dari data asli supaya urutan pilihan tidak teracak dua kali
+  const ids=S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).map(it=>it.id);
+  const items=ids.map(id=>{ const x=ITEMS.find(z=>z.id===id); return {...x,o:x.o.slice()}; });
+  startSession(cfg.shufQ?shuffle(items):items);
+};
+$("#againAll").onclick=()=>startSession(buildItems());
+$("#toMenu").onclick=()=>{ S=null; show("start"); };
+$("#startBtn").onclick=()=>startSession(buildItems());
+
+renderChapters(); updateSummary();
+</script>
+</body>
+</html>

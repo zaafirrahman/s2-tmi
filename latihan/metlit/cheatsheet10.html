@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Sheet Materi 10 | Metlit Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAFF;--ink:#111;--mut:#4B4B4B;--acc:#5A3BE0;--p:#6C4DF6;--s:#FFB300;--y:#FFE14D;--teal:#00C2A8;--tint:#E6E0FF;--amb:#FFF0C2;--tt:#C8F3EC;--disp:'Bricolage Grotesque','Arial Black',sans-serif;--body:'IBM Plex Sans','Liberation Sans',Arial,Helvetica,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--body);padding:34px clamp(16px,4vw,48px) 48px;background-image:linear-gradient(rgba(108,77,246,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(108,77,246,.14) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1240px;margin:0 auto}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:18px;font:800 17px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:16px;color:var(--mut)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--p);font:800 15px/1.1 var(--disp);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.tb:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.tb.pri{background:var(--s)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sheet{column-width:292px;column-gap:22px}
+.box{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--p);margin:0 5px 24px 0}
+.box>h2{margin:0;padding:6px 12px;font:800 18px/1.15 var(--disp);border-bottom:3px solid var(--ink);background:var(--g);color:var(--gi)}
+.box.g1{--g:var(--p);--gi:#fff}.box.g2{--g:var(--s);--gi:var(--ink)}.box.g3{--g:var(--y);--gi:var(--ink)}.box.g4{--g:var(--acc);--gi:#fff}
+.in{padding:8px 12px 10px;font-size:13.2px;line-height:1.42}
+.in p{margin:4px 0}
+.in ul,.in ol{margin:4px 0;padding-left:18px}.in li{margin:2px 0}
+.in b{font-weight:600}
+.hl{background:var(--y);padding:0 3px}
+.f{font:500 12.8px/1.4 var(--mono);background:var(--y);border:2px solid var(--ink);padding:4px 8px;margin:6px 0}
+.f small{font:400 11.5px var(--body);display:block;margin-top:2px}
+.sm{font-size:12px;color:var(--mut)}
+table.t{border-collapse:collapse;width:100%;table-layout:auto;font-size:12px;margin:5px 0}
+.t th,.t td{border:1.5px solid var(--ink);padding:3px 5px;vertical-align:top;text-align:left}
+.t th{background:var(--tint);font-weight:600}
+.t td.c,.t th.c{text-align:center}
+.t td.k{background:var(--tint);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.chip{border:2px solid var(--ink);padding:1px 7px;font-size:12px;background:var(--tt)}
+.chip.p{background:var(--tint)}.chip.y{background:var(--y)}
+.fig{width:100%;height:auto;display:block;margin:6px 0}
+.fig text{font-family:var(--body);fill:#111}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two>div{border:2px solid var(--ink);padding:4px 7px;font-size:12.4px;background:#fff}
+.two h3{margin:0 0 3px;font:800 14px var(--disp)}
+.note{border-left:5px solid var(--s);padding:2px 8px;margin:6px 0;font-size:12.6px;background:var(--amb)}
+.foot{margin-top:6px;font-size:12px;color:var(--mut);text-align:right}
+@page{size:A4;margin:7mm}
+@media print{
+ body{background:#fff;padding:0;font-size:8pt}
+ .noprint{display:none!important}
+ .head{margin-bottom:6px;align-items:flex-end}
+ h1{font-size:19pt}.sub{font-size:8.5pt;margin:2px 0 0}
+ .sheet{column-count:3;column-width:auto;column-gap:7px;zoom:var(--z,1)}
+ .box{box-shadow:none;border-width:1.3px;margin:0 0 7px 0}
+ .box>h2{font-size:9.5pt;padding:2px 6px;border-bottom-width:1.3px}
+ .in{font-size:7.4pt;line-height:1.28;padding:3px 6px 4px}
+ .in ul,.in ol{padding-left:12px;margin:2px 0}.in li{margin:1px 0}
+ .f{font-size:7pt;border-width:1px;padding:2px 4px;margin:3px 0}.f small{font-size:6.5pt}
+ table.t{font-size:6.8pt;margin:3px 0}.t th,.t td{padding:1px 3px;border-width:1px}
+ .chip{font-size:6.8pt;border-width:1px;padding:0 4px}
+ .two>div{font-size:7pt;padding:2px 4px;border-width:1px}.two h3{font-size:8pt}
+ .note{font-size:7pt;padding:1px 5px;margin:3px 0;border-left-width:3px}
+ .sm{font-size:6.8pt}.foot{font-size:6.5pt}
+ .fig{margin:3px 0}
+}
+@media (prefers-reduced-motion:reduce){.tb{transition:none}}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body style="--z:0.92">
+<svg class="defs" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs></svg>
+<div class="wrap">
+<nav class="crumbs noprint" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="metlit.html">Metlit</a><span aria-hidden="true">/</span><span aria-current="page">Cheat sheet 10</span></nav>
+<header class="head">
+  <div><h1>Cheat Sheet Materi 10</h1><p class="sub">TI5004 / Metodologi Penelitian dan Literasi Digital · Literasi Digital dalam Riset dan GenAI</p></div>
+  <div class="tools noprint">
+    <a class="tb" href="latihan10.html">Latihan soal</a>
+    <a class="tb pri" href="cheatsheet10.pdf" download>Unduh PDF</a>
+    <button class="tb" onclick="window.print()" type="button">Cetak</button>
+  </div>
+</header>
+<main class="sheet">
+<section class="box g1"><h2>1 &middot; Literasi digital</h2><div class="in">
+<ul><li><b>Bukan sekadar</b> bisa memakai teknologi. Akademik: <b>menemukan, menilai, menggunakan, menghasilkan, mengomunikasikan</b> informasi digital secara <b>kritis, efektif, etis</b></li>
+<li>Prinsip ilmiah tetap, <b>lingkungan riset berubah</b></li></ul>
+<div class="chips"><span class="chip y">Access</span><span class="chip y">Understand</span><span class="chip y">Evaluate</span><span class="chip y">Create</span><span class="chip y">Communicate</span><span class="chip y">Act responsibly</span></div>
+<div class="two"><div><h3>Konvensional</h3>perpustakaan fisik, jurnal cetak, data manual, dataset kecil, software mandiri, kerja individual</div><div><h3>Kontemporer</h3>database ilmiah digital, open data, API &amp; web, data besar tak terstruktur, cloud, riset berbantuan AI</div></div>
+<p class="sm">Reyna, Hanham &amp; Meier (2018): ACRL (2016).</p></div></section>
+<section class="box g2"><h2>2 &middot; Skill &ne; literacy</h2><div class="in">
+<table class="t"><tr><th>Digital skill</th><th>Digital literacy</th></tr>
+<tr><td>tahu <b>HOW</b>: operasikan tool, cari info, pakai AI, buat grafik, unduh dataset</td><td>tahu <b>HOW, WHY, WHEN</b> &amp; <b>apa yang bisa salah</b>: nilai kredibilitas, verifikasi output AI, tafsir visualisasi, cek provenance &amp; bias, pilih tool yang sesuai</td></tr></table>
+<p class="note"><b>Competent tool user &ne; competent researcher</b></p>
+<p><b>6 komponen digital research literacy:</b></p>
+<div class="chips"><span class="chip">Informasi: cari &amp; nilai</span><span class="chip">Data: pahami &amp; nilai</span><span class="chip">Tool: pilih &amp; pakai</span><span class="chip">AI: pakai &amp; kritisi</span><span class="chip">Etika: privasi, hak cipta, integritas</span><span class="chip">Kritis: bias, batas, efek platform</span></div></div></section>
+<section class="box g3"><h2>3 &middot; Lifecycle &amp; ekosistem tool</h2><div class="in">
+<p class="sm">Topic &rarr; Literature review &rarr; <b>Gap</b> &rarr; Design &rarr; Data collection &rarr; Analysis &rarr; Interpretation &rarr; Publication</p>
+<table class="t"><tr><td class="k">Perumusan masalah</td><td>search, trend analysis, GenAI</td></tr>
+<tr><td class="k">Discovery</td><td>Google Scholar, Scopus, Web of Science</td></tr>
+<tr><td class="k">Referensi</td><td>Zotero, Mendeley</td></tr>
+<tr><td class="k">Mapping</td><td>VOSviewer, ResearchRabbit</td></tr>
+<tr><td class="k">Data</td><td>survey tools, API, web scraping</td></tr>
+<tr><td class="k">Analisis</td><td>R, Python, SPSS, NVivo</td></tr>
+<tr><td class="k">Komunikasi</td><td>visualisasi, collaborative writing</td></tr>
+<tr><td class="k">Publikasi</td><td>repositori, platform jurnal, ORCID</td></tr></table>
+<p class="note">Dukungan teknologi <b>&ne; validitas metodologis</b>. Tools berubah, prinsip riset tidak.</p></div></section>
+<section class="box g4"><h2>4 &middot; Tool mengikuti pertanyaan riset</h2><div class="in">
+<div class="two"><div><h3>Technology-driven</h3>&ldquo;Saya ingin pakai ML, penelitian apa ya?&rdquo; Risiko: <b>novelty semu</b>, <b>method mismatch</b>, RQ dipaksa ikut tool</div><div><h3>Research-driven</h3>&ldquo;RQ saya X. Data apa, metode apa, tool apa?&rdquo;</div></div>
+<svg class="fig" viewBox="0 0 300 40" role="img" aria-label="Urutan research-driven technology"><g stroke="#111" stroke-width="2"><rect x="2" y="8" width="50" height="24" fill="#E6E0FF"/><rect x="62" y="8" width="52" height="24" fill="#E6E0FF"/><rect x="124" y="8" width="46" height="24" fill="#E6E0FF"/><rect x="180" y="8" width="40" height="24" fill="#FFE14D"/><rect x="230" y="8" width="68" height="24" fill="#FFB300"/></g><g font-size="7.4" text-anchor="middle" font-weight="600"><text x="27" y="23">Research Q</text><text x="88" y="23">Methodology</text><text x="147" y="23">Method</text><text x="200" y="23">Data</text><text x="264" y="23">Tool (terakhir)</text></g><g stroke="#111" stroke-width="2"><path d="M52 20H60" marker-end="url(#ah)"/><path d="M114 20H122" marker-end="url(#ah)"/><path d="M170 20H178" marker-end="url(#ah)"/><path d="M220 20H228" marker-end="url(#ah)"/></g></svg></div></section>
+<section class="box g1"><h2>5 &middot; Dari tool digital ke GenAI</h2><div class="in">
+<div class="chips"><span class="chip">Search engine: Find</span><span class="chip">Database: Retrieve</span><span class="chip">Software analitik: Analyze</span><span class="chip y">GenAI: interact, generate, transform, synthesize</span></div>
+<ul><li>LLM bisa generate, ringkas, klasifikasi, ekstrak, ubah, jelaskan, bandingkan, tapi <span class="hl">fluency is not evidence</span></li>
+<li><b>Cara kerja (UNESCO, 2023):</b> prompt dipecah jadi <b>token</b> &rarr; GPT pakai <b>pola statistik</b> &amp; probabilitas untuk memprediksi kata/frasa berikutnya &rarr; diubah ke teks &rarr; disaring <b>guardrails</b> &rarr; diulang sampai batas token / kriteria berhenti &rarr; dipoles formatnya</li></ul></div></section>
+<section class="box g2"><h2>6 &middot; GenAI membantu di mana</h2><div class="in">
+<table class="t"><tr><td class="k">Masalah</td><td>brainstorming, eksplorasi konsep</td></tr>
+<tr><td class="k">Literatur</td><td>keyword, query, ringkasan</td></tr>
+<tr><td class="k">Desain</td><td>diskusi &amp; kritik metode</td></tr>
+<tr><td class="k">Data</td><td>ekstraksi, klasifikasi</td></tr>
+<tr><td class="k">Analisis</td><td>bantuan kode, penjelasan</td></tr>
+<tr><td class="k">Penulisan</td><td>outline, editing bahasa</td></tr>
+<tr><td class="k">Perencanaan</td><td>langkah, Gantt chart / timeline</td></tr></table>
+<p class="note"><b>AI assistance &ne; AI authority</b></p>
+<p><b>4 peran AI (Messeri &amp; Crockett, 2024):</b></p>
+<table class="t"><tr><td class="k">Oracle</td><td>menjawab pertanyaan</td></tr><tr><td class="k">Surrogate</td><td>menggantikan manusia / observasi</td></tr><tr><td class="k">Analyst</td><td>menemukan pola data</td></tr><tr><td class="k">Arbiter</td><td>meranking, evaluasi, memilih</td></tr></table>
+<p class="sm">Kemampuan naik bisa menaikkan produktivitas dan juga <b>illusion of understanding</b>.</p></div></section>
+<section class="box g3"><h2>7 &middot; Research gap</h2><div class="in">
+<p><b>Gap</b> = area yang pengetahuan yang ada <b>belum lengkap, tidak konsisten, kurang, atau perlu diteliti lebih lanjut</b></p>
+<table class="t"><tr><td class="k">Evidence</td><td>temuan tak konsisten / kurang</td></tr>
+<tr><td class="k">Knowledge</td><td>satu aspek masih kurang dipahami</td></tr>
+<tr><td class="k">Empirical</td><td>klaim / teori belum cukup diuji</td></tr>
+<tr><td class="k">Theoretical</td><td>teori tak bisa jelaskan fenomena</td></tr>
+<tr><td class="k">Methodological</td><td>metode dominan punya batasan</td></tr>
+<tr><td class="k">Context / population</td><td>konteks / kelompok kurang diteliti</td></tr>
+<tr><td class="k">Implementation</td><td>pengetahuan ada, penerapan belum jelas</td></tr></table>
+<p><b>Sumber gap:</b> temuan bertentangan &middot; keterbatasan penelitian terdahulu &middot; saran riset lanjutan (tetap dinilai kritis) &middot; teori gagal menjelaskan &middot; riset menumpuk di negara / sektor / populasi tertentu &middot; dominasi satu metode, desain, dataset, rentang waktu &middot; fenomena baru</p>
+<p class="note">Gap ditemukan lewat <b>sintesis</b>, bukan dari satu paper.</p></div></section>
+<section class="box g4"><h2>8 &middot; Gap yang defensible</h2><div class="in">
+<p><b>Lemah:</b> &ldquo;Masih sedikit studi adopsi AI di UKM Indonesia.&rdquo; Jadi, <i>so what?</i></p>
+<div class="f">tahu + belum tahu + mengapa penting = gap yang bisa dipertahankan<small>Gap butuh bukti &amp; justifikasi, bukan sekadar kelangkaan.</small></div>
+<p><b>Contoh (AI &amp; kinerja firma):</b> studi A, B, D memakai survei pada firma besar (USA, Jerman, UK), C pada manufaktur (China, SEM, hasil campuran). Kandidat AI: &ldquo;sedikit studi pada UKM di ekonomi berkembang&rdquo;. <b>Belum</b> disebut gap: cek cakupan, relevansi, alasan teoretis, dan layak diteliti atau tidak.</p></div></section>
+<section class="box g1"><h2>9 &middot; Identifikasi gap berbantuan AI</h2><div class="in">
+<svg class="fig" viewBox="0 0 300 78" role="img" aria-label="Alur identifikasi gap berbantuan AI"><g stroke="#111" stroke-width="2"><rect x="2" y="6" width="54" height="30" fill="#fff"/><rect x="66" y="6" width="54" height="30" fill="#E6E0FF"/><rect x="130" y="6" width="54" height="30" fill="#E6E0FF"/><rect x="194" y="6" width="50" height="30" fill="#FFE14D"/><rect x="252" y="6" width="46" height="30" fill="#C8F3EC"/></g><g font-size="7" text-anchor="middle" font-weight="600"><text x="29" y="18">Korpus</text><text x="29" y="27">paper</text><text x="93" y="18">Ekstrak</text><text x="93" y="27">tema, metode</text><text x="157" y="18">Bandingkan</text><text x="157" y="27">pola, konflik</text><text x="219" y="18">Kandidat</text><text x="219" y="27">gap</text><text x="275" y="18">Verifikasi</text><text x="275" y="27">manusia</text></g><g stroke="#111" stroke-width="2"><path d="M56 21H64" marker-end="url(#ah)"/><path d="M120 21H128" marker-end="url(#ah)"/><path d="M184 21H192" marker-end="url(#ah)"/><path d="M244 21H250" marker-end="url(#ah)"/></g><text x="150" y="52" font-size="7.4" text-anchor="middle">Ekstrak: teori, metode, sampel, konteks, temuan, keterbatasan</text><text x="150" y="66" font-size="7.4" text-anchor="middle">Verifikasi: cari di database, cek sumber, beri justifikasi</text></svg>
+<p class="note">AI bisa mempercepat perbandingan, tapi <b>tidak bisa membuktikan novelty</b> sendiri.</p>
+<table class="t"><tr><th>Pakai yang baik</th><th>Pakai yang buruk</th></tr>
+<tr><td>buat keyword, bandingkan artikel yang disediakan, ekstrak keterbatasan, cari kontradiksi, buat matriks literatur, buat kandidat gap</td><td>minta &ldquo;gap baru&rdquo; tanpa bukti, percaya memori model, terima referensi karangan, anggap &ldquo;belum diteliti&rdquo; pasti benar, lewati database, biarkan AI memutuskan novelty</td></tr></table>
+<p class="sm">Gunakan AI untuk <b>menginterogasi</b> literatur, bukan menggantikannya.</p></div></section>
+<section class="box g2"><h2>10 &middot; Prompt untuk analisis gap</h2><div class="in">
+<table class="t"><tr><td class="k">C &middot; Context</td><td>bidang / topik</td></tr><tr><td class="k">T &middot; Task</td><td>apa yang dianalisis</td></tr><tr><td class="k">E &middot; Evidence</td><td>paper / data yang boleh dipakai</td></tr><tr><td class="k">C &middot; Constraints</td><td>yang TIDAK boleh dilakukan model</td></tr><tr><td class="k">O &middot; Output</td><td>struktur hasil</td></tr></table>
+<p><b>Contoh:</b> hanya dari abstrak yang diberikan, bandingkan teori, metode, populasi, konteks, temuan; cari keterbatasan berulang &amp; temuan bertentangan; usulkan <i>kandidat</i> gap tanpa klaim kebaruan kecuali didukung studi yang disediakan.</p>
+<p class="note"><b>Ground the AI</b> pada bukti yang kamu berikan.</p>
+<p class="sm">Brainstorming: minta modifikasi masalah (lebih sempit / luas / orisinal), akar penyebab masalah, atau skenario dari sisi ekonomi / kesehatan / hukum.</p></div></section>
+<section class="box g3"><h2>11 &middot; Halusinasi &amp; illusion of understanding</h2><div class="in">
+<ul><li>Sitasi seperti <i>Smith &amp; Lee (2021), Journal of Strategic Logistics, 14(2), 45&ndash;62</i> bisa tampak akademik padahal <b>artikelnya tidak ada</b> (Walters &amp; Wilder, 2023)</li>
+<li><span class="hl">Plausibility &ne; truth</span></li>
+<li><b>Illusion of understanding:</b> penjelasan fasih membuat kita merasa paham. Dulu ketidaktahuan terlihat (&ldquo;saya belum cukup baca&rdquo;); dengan output AI yang fasih muncul overconfidence</li>
+<li>Lebih banyak output &ne; lebih banyak pengetahuan</li></ul></div></section>
+<section class="box g4"><h2>12 &middot; Verifikasi: peneliti tetap bertanggung jawab</h2><div class="in">
+<table class="t"><tr><td class="k">1 Source</td><td>sumbernya ada?</td></tr>
+<tr><td class="k">2 Content</td><td>isinya benar begitu?</td></tr>
+<tr><td class="k">3 Quality</td><td>sumber kredibel?</td></tr>
+<tr><td class="k">4 Coverage</td><td>studi penting terlewat?</td></tr>
+<tr><td class="k">5 Interpretation</td><td>temuan ditafsirkan benar?</td></tr>
+<tr><td class="k">6 Novelty</td><td>gap sudah pernah dijawab?</td></tr></table>
+<div class="f">AI proposes &rarr; Researcher verifies &rarr; Evidence decides</div>
+<p class="sm">Farquhar et al. (2024): deteksi halusinasi pada LLM.</p></div></section>
+<section class="box g1"><h2>13 &middot; Latihan kelas &amp; takeaways</h2><div class="in">
+<p><b>Topik:</b> adopsi GenAI di mahasiswa universitas</p>
+<ol><li>Minta AI 5 gap + referensi</li><li>Pilih 2 kandidat gap</li><li>Verifikasi referensi &amp; klaim</li><li>Klasifikasikan tipe gap</li><li>Tulis ulang: tahu &rarr; belum tahu &rarr; mengapa penting</li></ol>
+<ol><li>Digital literacy &gt; kemahiran alat</li><li>Metodologi menentukan tool</li><li>GenAI mempercepat eksplorasi</li><li>AI tidak bisa menetapkan novelty sendiri</li><li>AI mengusulkan, peneliti memverifikasi, bukti memutuskan</li></ol></div></section>
+</main>
+<p class="foot">Dirangkum dari slide kuliah TI5004 (Materi 10). Cocokkan lagi dengan slide untuk detail lengkap.</p>
+</div>
+</body>
+</html>

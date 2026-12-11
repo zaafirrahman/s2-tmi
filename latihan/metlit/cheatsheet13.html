@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Sheet Materi 13 | Literasi Digital Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAFF;--ink:#111;--mut:#4B4B4B;--acc:#5A3BE0;--p:#6C4DF6;--s:#FFB300;--y:#FFE14D;--teal:#00C2A8;--tint:#E6E0FF;--amb:#FFF0C2;--tt:#C8F3EC;--disp:'Bricolage Grotesque','Arial Black',sans-serif;--body:'IBM Plex Sans','Liberation Sans',Arial,Helvetica,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--body);padding:34px clamp(16px,4vw,48px) 48px;background-image:linear-gradient(rgba(108,77,246,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(108,77,246,.14) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1240px;margin:0 auto}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:18px;font:800 17px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:16px;color:var(--mut)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--p);font:800 15px/1.1 var(--disp);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.tb:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.tb.pri{background:var(--s)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sheet{column-width:292px;column-gap:22px}
+.box{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--p);margin:0 5px 24px 0}
+.box>h2{margin:0;padding:6px 12px;font:800 18px/1.15 var(--disp);border-bottom:3px solid var(--ink);background:var(--g);color:var(--gi)}
+.box.g1{--g:var(--p);--gi:#fff}.box.g2{--g:var(--s);--gi:var(--ink)}.box.g3{--g:var(--y);--gi:var(--ink)}.box.g4{--g:var(--acc);--gi:#fff}
+.in{padding:8px 12px 10px;font-size:13.2px;line-height:1.42}
+.in p{margin:4px 0}
+.in ul,.in ol{margin:4px 0;padding-left:18px}.in li{margin:2px 0}
+.in b{font-weight:600}
+.hl{background:var(--y);padding:0 3px}
+.f{font:500 12.8px/1.4 var(--mono);background:var(--y);border:2px solid var(--ink);padding:4px 8px;margin:6px 0}
+.f small{font:400 11.5px var(--body);display:block;margin-top:2px}
+.sm{font-size:12px;color:var(--mut)}
+table.t{border-collapse:collapse;width:100%;table-layout:auto;font-size:12px;margin:5px 0}
+.t th,.t td{border:1.5px solid var(--ink);padding:3px 5px;vertical-align:top;text-align:left}
+.t th{background:var(--tint);font-weight:600}
+.t td.c,.t th.c{text-align:center}
+.t td.k{background:var(--tint);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.chip{border:2px solid var(--ink);padding:1px 7px;font-size:12px;background:var(--tt)}
+.chip.p{background:var(--tint)}.chip.y{background:var(--y)}
+.fig{width:100%;height:auto;display:block;margin:6px 0}
+.fig text{font-family:var(--body);fill:#111}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two>div{border:2px solid var(--ink);padding:4px 7px;font-size:12.4px;background:#fff}
+.two h3{margin:0 0 3px;font:800 14px var(--disp)}
+.note{border-left:5px solid var(--s);padding:2px 8px;margin:6px 0;font-size:12.6px;background:var(--amb)}
+.foot{margin-top:6px;font-size:12px;color:var(--mut);text-align:right}
+@page{size:A4;margin:7mm}
+@media print{
+ body{background:#fff;padding:0;font-size:8pt}
+ .noprint{display:none!important}
+ .head{margin-bottom:6px;align-items:flex-end}
+ h1{font-size:19pt}.sub{font-size:8.5pt;margin:2px 0 0}
+ .sheet{column-count:3;column-width:auto;column-gap:7px;zoom:var(--z,1)}
+ .box{box-shadow:none;border-width:1.3px;margin:0 0 7px 0}
+ .box>h2{font-size:9.5pt;padding:2px 6px;border-bottom-width:1.3px}
+ .in{font-size:7.4pt;line-height:1.28;padding:3px 6px 4px}
+ .in ul,.in ol{padding-left:12px;margin:2px 0}.in li{margin:1px 0}
+ .f{font-size:7pt;border-width:1px;padding:2px 4px;margin:3px 0}.f small{font-size:6.5pt}
+ table.t{font-size:6.8pt;margin:3px 0}.t th,.t td{padding:1px 3px;border-width:1px}
+ .chip{font-size:6.8pt;border-width:1px;padding:0 4px}
+ .two>div{font-size:7pt;padding:2px 4px;border-width:1px}.two h3{font-size:8pt}
+ .note{font-size:7pt;padding:1px 5px;margin:3px 0;border-left-width:3px}
+ .sm{font-size:6.8pt}.foot{font-size:6.5pt}
+ .fig{margin:3px 0}
+}
+@media (prefers-reduced-motion:reduce){.tb{transition:none}}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body style="--z:0.86">
+<svg class="defs" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs></svg>
+<div class="wrap">
+<nav class="crumbs noprint" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="metlit.html">Metlit</a><span aria-hidden="true">/</span><span aria-current="page">Cheat sheet 13</span></nav>
+<header class="head">
+  <div><h1>Cheat Sheet Materi 13</h1><p class="sub">TI5004, WI5004 / Metodologi Penelitian dan Literasi Digital · Data Processing and Visualization</p></div>
+  <div class="tools noprint">
+    <a class="tb" href="latihan13.html">Latihan soal</a>
+    <a class="tb pri" href="cheatsheet13.pdf" download>Unduh PDF</a>
+    <button class="tb" onclick="window.print()" type="button">Cetak</button>
+  </div>
+</header>
+<main class="sheet">
+<section class="box g1"><h2>1 &middot; Peran data di tahap riset</h2><div class="in">
+<p class="sm"><i>&ldquo;Without data, you are just another person with an opinion&rdquo;</i> (W. E. Deming)</p>
+<table class="t"><tr><th>Tahap</th><th>Peran pemrosesan &amp; visualisasi data</th></tr>
+<tr><td class="k">Problem Identification</td><td>tunjukkan <b>gap &amp; urgensi</b> isu secara empiris</td></tr>
+<tr><td class="k">Literature Review</td><td>petakan riset terdahulu, identifikasi <b>research gap</b></td></tr>
+<tr><td class="k">Analysis</td><td>uji hipotesis utama, sajikan temuan, rangkum implikasi akhir</td></tr></table>
+<p class="sm">Urutan riset: Problem &rarr; Literature &rarr; Method Design &rarr; Data Collection &rarr; Analysis &rarr; Conclusion</p></div></section>
+<section class="box g2"><h2>2 &middot; Latar belakang tidak meyakinkan</h2><div class="in">
+<ol><li><b>Absence of empirical evidence:</b> klaim hanya asumsi normatif tanpa data</li>
+<li><b>Unquantified problem magnitude:</b> keparahan &amp; gap terhadap benchmark samar tanpa indikator olahan</li>
+<li><b>Arbitrary scope &amp; locus:</b> lokasi &amp; fokus studi tanpa pembenaran konsentrasi empiris</li></ol></div></section>
+<section class="box g3"><h2>3 &middot; Processing vs analysis</h2><div class="in">
+<div class="two"><div><h3>Data processing</h3>konversi sistematis data mentah &rarr; informasi berguna. Tujuan: <b>kualitas, keandalan, akurasi</b>. Aktivitas: <b>editing, coding, classification, tabulation</b></div>
+<div><h3>Data analysis</h3>penerapan teknik logis &amp; statistik untuk evaluasi data, temukan pola, hubungan, tren</div></div>
+<p><b>Jenis analisis:</b></p><div class="chips"><span class="chip p">descriptive</span><span class="chip p">predictive</span><span class="chip p">diagnostic</span><span class="chip p">prescriptive</span></div></div></section>
+<section class="box g4"><h2>4 &middot; Data processing cycle</h2><div class="in">
+<ol><li><b>Collection:</b> kumpulkan dari sumber (data lake, warehouse, survei); sumber harus <b>reliable, thorough, accurate</b>; jenis data mentah memengaruhi produk akhir</li>
+<li><b>Preparation:</b> buang data tidak akurat / tidak perlu / parsial, ubah ke format yang sesuai</li>
+<li><b>Input:</b> data mentah mulai jadi informasi, masuk ke lokasi pemrosesan</li>
+<li><b>Processing:</b> alat komputasi &amp; algoritma &rarr; hasil yang diinginkan</li>
+<li><b>Output:</b> tabel, grafik, audio, video, dokumen, vector files</li>
+<li><b>Storage:</b> simpan sisa informasi; bisa jadi <b>input siklus berikutnya</b></li></ol></div></section>
+<section class="box g1"><h2>5 &middot; Operasi data processing</h2><div class="in">
+<table class="t"><tr><td class="k">Editing</td><td>periksa data mentah: kesalahan, kelalaian, ketidaklengkapan, salah klasifikasi; perbaiki bila mungkin</td></tr>
+<tr><td class="k">Coding</td><td>beri huruf / angka / simbol pada jawaban &rarr; dikelompokkan ke sedikit kelas</td></tr>
+<tr><td class="k">Classification</td><td>kelompokkan data berdasar ciri bersama. <b>Numerik</b> (berat, tinggi, penghasilan) atau <b>deskriptif</b> (pendidikan, jenis kelamin, alamat)</td></tr>
+<tr><td class="k">Tabulation</td><td>ringkas data mentah ke format ringkas (tabel statistik); hemat ruang, kurangi penjelasan, mudahkan perbandingan</td></tr></table></div></section>
+<section class="box g2"><h2>6 &middot; Tabulation</h2><div class="in">
+<p>Penyajian data numerik secara sistematis dalam <b>baris &amp; kolom</b>. Tujuan:</p>
+<ul><li>menyederhanakan data kompleks</li><li>menghemat ruang</li><li>memudahkan perbandingan observasi</li><li>memudahkan analisis statistik</li><li>referensi studi berikutnya</li></ul>
+<p><b>Bagian tabel:</b></p><div class="chips"><span class="chip ">table number</span><span class="chip ">title</span><span class="chip ">head note (satuan)</span><span class="chip ">column heading (caption)</span><span class="chip ">row heading (stub)</span><span class="chip ">stub entries</span><span class="chip ">row / column total</span><span class="chip ">source note</span><span class="chip ">footnote</span></div></div></section>
+<section class="box g3"><h2>7 &middot; Tipe variabel</h2><div class="in">
+<table class="t"><tr><th>Kelompok</th><th>Tipe</th><th>Ciri</th></tr>
+<tr><td class="k" rowspan="3">Kualitatif (kategorikal)</td><td><b>Dikotomus</b></td><td>2 kategori</td></tr>
+<tr><td><b>Ordinal</b></td><td>&ge;3 kategori, ada urutan</td></tr>
+<tr><td><b>Nominal</b></td><td>&ge;3 kategori, tanpa urutan</td></tr>
+<tr><td class="k" rowspan="2">Kuantitatif (numerik)</td><td><b>Diskrit</b></td><td>hanya bilangan bulat</td></tr>
+<tr><td><b>Kontinu</b></td><td>bukan hanya bilangan bulat</td></tr></table></div></section>
+<section class="box g4"><h2>8 &middot; Analisis kualitatif</h2><div class="in">
+<table class="t"><tr><td class="k">Content analysis</td><td>kuantifikasi &amp; analisis kemunculan kata / konsep</td></tr>
+<tr><td class="k">Thematic analysis</td><td>identifikasi pola atau tema</td></tr>
+<tr><td class="k">Grounded theory</td><td>bangun teori yang berakar pada data aktual</td></tr>
+<tr><td class="k">Narrative analysis</td><td>telaah kisah / pengalaman pribadi dalam data</td></tr></table></div></section>
+<section class="box g1"><h2>9 &middot; Analisis kuantitatif</h2><div class="in">
+<table class="t"><tr><td class="k">Regression</td><td>data lampau &rarr; efek perubahan variabel independen pada dependen</td></tr>
+<tr><td class="k">Cluster</td><td>kelompokkan item agar lebih mirip dalam grup daripada antar grup</td></tr>
+<tr><td class="k">Factor</td><td>temukan pola tersembunyi di banyak variabel; <b>kurangi kompleksitas</b></td></tr>
+<tr><td class="k">Data mining</td><td>temukan pola dari dataset besar (statistik, machine learning, komputasi)</td></tr></table></div></section>
+<section class="box g2"><h2>10 &middot; Visualisasi: comparison</h2><div class="in">
+<p class="sm">Pilih berdasar tujuan: <b>comparison, relationship, distribution, composition</b></p>
+<table class="t"><tr><th>Grafik</th><th>Kapan</th></tr>
+<tr><td class="k">Variable width column</td><td>2 nilai berbeda per item</td></tr>
+<tr><td class="k">Table + embedded charts</td><td>banyak kategori, banyak titik data sekaligus</td></tr>
+<tr><td class="k">Bar horizontal</td><td>banyak kategori / <b>nama panjang</b></td></tr>
+<tr><td class="k">Bar vertikal</td><td>beda tinggi antar grup; sedikit kategori</td></tr>
+<tr><td class="k">Circular area</td><td>data <b>siklikal / musiman</b></td></tr>
+<tr><td class="k">Line chart</td><td>perubahan &amp; tren sepanjang waktu (non-siklikal)</td></tr></table></div></section>
+<section class="box g3"><h2>11 &middot; Relationship &amp; distribution</h2><div class="in">
+<table class="t"><tr><td class="k">Scatter plot</td><td>hubungan <b>2 variabel</b> (x, y)</td></tr>
+<tr><td class="k">Bubble chart</td><td><b>&ge;3 variabel</b>, ukuran gelembung = dimensi tambahan</td></tr>
+<tr><td class="k">Bar histogram</td><td>frekuensi 1 variabel, <b>sedikit</b> titik data</td></tr>
+<tr><td class="k">Line histogram (density)</td><td>1 variabel, <b>banyak</b> titik data; distribusi lebih halus</td></tr>
+<tr><td class="k">Scatter plot</td><td>distribusi 2 variabel, koleksi data besar</td></tr></table></div></section>
+<section class="box g4"><h2>12 &middot; Composition</h2><div class="in">
+<table class="t"><tr><th>Grafik</th><th>Kapan</th></tr>
+<tr><td class="k">Stacked 100% bar</td><td>persentase kategori per periode (sedikit periode, relatif saja)</td></tr>
+<tr><td class="k">Stacked bar</td><td>sedikit periode, relatif &amp; absolut penting</td></tr>
+<tr><td class="k">Stacked 100% area</td><td>banyak periode, relatif saja</td></tr>
+<tr><td class="k">Stacked area</td><td>banyak periode, total &amp; komponen berubah</td></tr>
+<tr><td class="k">Pie</td><td>porsi sederhana dari total, satu waktu</td></tr>
+<tr><td class="k">Waterfall</td><td>akumulasi / pengurangan menuju total</td></tr>
+<tr><td class="k">Stacked 100% bar + subkomponen</td><td>komponen dari komponen</td></tr>
+<tr><td class="k">Tree map</td><td>kategori bersarang / hierarkis; ukuran &amp; kepentingan</td></tr></table></div></section>
+<section class="box g1"><h2>13 &middot; Graphic lies: input &amp; visualization</h2><div class="in">
+<p><b>Input:</b></p><div class="chips"><span class="chip y">not data</span><span class="chip y">selective data</span><span class="chip y">dubious data</span><span class="chip y">non sequitur</span><span class="chip y">too few data points</span><span class="chip y">discretized continuous</span><span class="chip y">missing normalization</span><span class="chip y">inappropriate item order</span><span class="chip y">inappropriate metric</span><span class="chip y">questionable prediction</span><span class="chip y">trend line on random data</span><span class="chip y">inappropriate accumulation</span><span class="chip y">inappropriate aggregation</span><span class="chip y">two-way normalization</span></div>
+<p><b>Visualization:</b></p><div class="chips"><span class="chip ">truncated axis</span><span class="chip ">dual axis</span><span class="chip ">inappropriate axis range</span><span class="chip ">inverted axis</span><span class="chip ">log scale</span><span class="chip ">extended axis</span><span class="chip ">different magnitudes</span><span class="chip ">linear on exponential</span><span class="chip ">misuse line chart</span><span class="chip ">misuse pie chart</span><span class="chip ">confusing chart type</span><span class="chip ">misusing circular layout</span><span class="chip ">misuse stacked</span><span class="chip ">misuse bar chart</span><span class="chip ">misuse scatterplot</span><span class="chip ">overusing colors</span><span class="chip ">indistinguishable colors</span><span class="chip ">color blind unfriendly</span></div></div></section>
+<section class="box g2"><h2>14 &middot; Graphic lies: plotting</h2><div class="in"><div class="chips"><span class="chip p">missing title</span><span class="chip p">missing axis title</span><span class="chip p">missing legend</span><span class="chip p">missing value labels</span><span class="chip p">missing axis</span><span class="chip p">missing ticks</span><span class="chip p">missing units</span><span class="chip p">misrepresentation</span><span class="chip p">inconsistent tick intervals</span><span class="chip p">inconsistent binning</span><span class="chip p">changing scale</span><span class="chip p">violating color convention</span><span class="chip p">inconsistent grouping</span><span class="chip p">inconsistent tick labels</span><span class="chip p">inconsistent value labels</span><span class="chip p">cluttering</span><span class="chip p">confusing legend</span><span class="chip p">plotting error</span><span class="chip p">missing abbreviation</span><span class="chip p">misalignment</span><span class="chip p">plotting out of chart</span><span class="chip p">illegible text</span></div></div></section>
+<section class="box g3"><h2>15 &middot; Graphic lies: perception &amp; interpretation</h2><div class="in"><div class="chips"><span class="chip y">3D</span><span class="chip y">area encoding</span><span class="chip y">ineffective color scheme</span><span class="chip y">pictorial area encoding</span><span class="chip y">inappropriate smoothing</span><span class="chip y">distractive value labels</span><span class="chip y">map projection distortion</span><span class="chip y">inappropriate aspect ratio</span><span class="chip y">sine illusion</span><span class="chip y">invalid comparison</span><span class="chip y">correlation not causation</span><span class="chip y">pattern seeking</span><span class="chip y">misleading claim</span><span class="chip y">misleading annotation</span><span class="chip y">misleading title</span><span class="chip y">misleading value labels</span><span class="chip y">hidden distribution</span><span class="chip y">overplotting</span><span class="chip y">hidden uncertainty</span><span class="chip y">hidden population size</span></div>
+<p class="sm">Empat tahap: input, visualization, plotting, perception &amp; interpretation (Cairo, 2014).</p></div></section>
+</main>
+<p class="foot">Dirangkum dari slide Module 4 TI5004 / WI5004 (Data Processing and Visualization). Cocokkan lagi dengan slide untuk detail lengkap.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Materi 8 | Metlit Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAFF;--ink:#111;--mut:#4B4B4B;--acc:#5A3BE0;--p:#6C4DF6;--s:#FFB300;--red:#FF4B3E;--teal:#00C2A8;--yel:#FFE14D;--oktint:#C8F3EC;--badtint:#FFDAD6;--okink:#0B6F62;--badink:#B3261B;--line:#D8D8D0;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--hw:800}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);padding:32px clamp(16px,5vw,64px) 56px;overflow-x:hidden;background-image:linear-gradient(rgba(108,77,246,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(108,77,246,.14) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:900px;margin:0 auto}
+.hidden{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--hw);margin:0}
+
+/* top */
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.back{font-family:var(--disp);font-weight:var(--hw);font-size:20px;line-height:1.2;color:var(--acc);text-decoration:none;border-bottom:2px solid transparent}
+.back:hover{border-bottom-color:var(--acc)}
+.tag{font-family:var(--disp);font-weight:var(--hw);font-size:20px}
+
+/* header start */
+header.hd{position:relative;margin-bottom:34px}
+header.hd h1{font-size:clamp(44px,8.5vw,92px);line-height:.95;letter-spacing:-.01em}
+header.hd .sub{margin:12px 0 0;font-size:18px;color:var(--mut)}
+.cs{position:absolute;top:2px;right:0;display:block;width:92px;text-decoration:none;transform:rotate(6deg);transition:transform .15s,filter .15s;filter:drop-shadow(4px 4px 0 var(--p))}
+.cs:hover{transform:rotate(2deg) translate(-2px,-2px) scale(1.06);filter:drop-shadow(6px 6px 0 var(--teal))}
+.cs svg{display:block;width:100%;height:auto}
+.cs:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+@media(max-width:900px){header.hd{padding-right:106px}}
+@media(max-width:640px){.cs{width:58px;top:0;filter:drop-shadow(3px 3px 0 var(--p))}header.hd{padding-right:66px}}
+@media(prefers-reduced-motion:reduce){.cs{transition:none}}
+
+/* surfaces */
+.card{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.flat{box-shadow:6px 6px 0 var(--ink)}
+.sec{font-family:var(--disp);font-weight:var(--hw);font-size:24px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec:first-child{margin-top:0}
+.sec small{font:500 14px var(--body);color:var(--mut)}
+
+/* score rule tiles */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:520px){.rules{grid-template-columns:1fr}}
+.rule{border:3px solid var(--ink);padding:10px 14px;display:flex;align-items:baseline;gap:12px;background:#fff}
+.rule b{font-family:var(--disp);font-weight:var(--hw);font-size:34px;line-height:1}
+.rule span{font-size:15px;color:var(--ink)}
+.rule.p{background:var(--oktint)} .rule.m{background:var(--badtint)} .rule.z{background:#EDEDE6}
+.rulenote{margin:10px 0 0;font-size:14px;color:var(--mut)}
+
+/* chapters */
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.chap{display:flex;gap:12px;align-items:flex-start;text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 14px;transition:transform .12s,box-shadow .12s}
+.chap:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--s)}
+.chap[aria-pressed="true"]{background:var(--oktint)}
+.chap .box{width:22px;height:22px;border:3px solid var(--ink);background:#fff;flex:none;margin-top:1px;display:grid;place-items:center}
+.chap[aria-pressed="true"] .box{background:var(--ink)}
+.chap[aria-pressed="true"] .box::after{content:"";width:10px;height:5px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.chap b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.chap span span{font-size:13px;color:var(--mut)}
+
+/* toggles */
+.opts-row{display:flex;flex-wrap:wrap;gap:12px}
+.toggle{display:flex;align-items:center;gap:12px;border:3px solid var(--ink);background:#fff;padding:8px 14px 8px 10px;font-size:15px}
+.toggle .sw{width:42px;height:24px;border:3px solid var(--ink);background:#fff;position:relative;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:1px;left:1px;width:14px;height:14px;background:var(--ink);transition:transform .12s}
+.toggle[aria-pressed="true"]{background:var(--oktint)}
+.toggle[aria-pressed="true"] .sw{background:var(--teal)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(18px)}
+
+.startbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:3px dashed var(--ink)}
+.summary{font-size:16px;max-width:46ch}
+
+/* buttons */
+.btn{display:inline-block;border:3px solid var(--ink);background:var(--p);color:#fff;font-family:var(--disp);font-weight:var(--hw);font-size:19px;line-height:1.1;padding:12px 22px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn:disabled{background:#E6E6DE;color:#77776F;box-shadow:none;cursor:not-allowed;border-color:#77776F}
+
+/* hud */
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.stat{display:flex;flex-direction:column;line-height:1.2}
+.stat small{color:var(--mut);font-size:13px}
+.stat .v{font-weight:700;font-size:22px}
+.stat.right{text-align:right;align-items:flex-end}
+.timer{font-size:30px;font-weight:700;border:3px solid var(--ink);background:#fff;padding:6px 16px;min-width:140px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.timer.warn{background:var(--yel)}
+.timer.crit{background:var(--red);animation:pulse 1s steps(2,end) infinite}
+@keyframes pulse{50%{opacity:.65}}
+.strip{display:flex;gap:2px;height:20px;align-items:flex-end;margin:6px 0 18px}
+.strip i{flex:1;min-width:2px;height:35%;background:var(--line)}
+.strip i.ok{background:var(--teal);height:100%}
+.strip i.bad{background:var(--red);height:70%}
+.strip i.cur{background:var(--ink);height:100%}
+
+/* question */
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-size:13px;font-weight:600;border:2px solid var(--ink);padding:2px 10px;background:var(--oktint)}
+.chip.t{background:var(--yel)}
+.qtext{font-family:var(--disp);font-weight:var(--hw);font-size:clamp(21px,3.6vw,28px);line-height:1.2;margin:0 0 20px}
+.options{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;border:3px solid var(--ink);background:#fff;padding:12px 14px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.opt .k{flex:none;width:32px;height:32px;border:3px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:15px;background:#fff}
+.opt .t{padding-top:3px;flex:1}
+.opt .mk{font-size:13px;font-weight:600;padding-top:5px;white-space:nowrap}
+.options:not(.locked) .opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.opt.ok{background:var(--oktint)} .opt.ok .k{background:var(--teal)} .opt.ok .mk{color:var(--okink)}
+.opt.bad{background:var(--badtint)} .opt.bad .k{background:var(--red)} .opt.bad .mk{color:var(--badink)}
+.options.locked .opt{cursor:default;box-shadow:none}
+.options.locked .opt:not(.ok):not(.bad){opacity:.5}
+.feedback{margin-top:18px;border:3px solid var(--ink);padding:14px 16px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--oktint)} .feedback.bad{background:var(--badtint)}
+.feedback h3{font-size:22px;margin-bottom:4px}
+.feedback p{margin:4px 0 0;font-size:15px}
+.feedback .ans{font-weight:600}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--mut)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(17,17,17,.6);display:grid;place-items:center;padding:20px;z-index:20}
+.modal .box{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--p);padding:22px;max-width:420px;width:100%}
+.modal h3{font-size:26px;margin-bottom:8px}
+.modal p{margin:0 0 18px;color:var(--mut)}
+.modal .row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+
+/* result */
+.res-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media(max-width:620px){.res-head{grid-template-columns:1fr;justify-items:start}}
+.scorebox{border:3px solid var(--ink);background:var(--yel);box-shadow:6px 6px 0 var(--ink);padding:14px 26px 12px;text-align:center;min-width:190px}
+.scorebox .big{font-family:var(--disp);font-weight:var(--hw);font-size:92px;line-height:1;display:block}
+.scorebox small{font-size:14px;font-weight:600}
+.res-head h2{font-size:clamp(30px,5.5vw,46px);line-height:1}
+.res-head p{margin:10px 0 0;color:var(--mut)}
+.stack{display:flex;height:22px;border:3px solid var(--ink);margin-top:22px;background:#fff}
+.stack i{display:block;height:100%}
+.stack .g{background:var(--teal)} .stack .r{background:var(--red)} .stack .b{background:var(--line)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px;background:var(--c)}
+.formula{margin:18px 0 0;border:3px dashed var(--ink);padding:10px 14px;font-size:14.5px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px}
+.kpi{border:3px solid var(--ink);padding:10px 12px;background:#fff}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi b{font-size:22px}
+.kpi.ok{background:var(--oktint)} .kpi.bad{background:var(--badtint)}
+.recap{display:grid;gap:14px}
+.rrow{display:grid;grid-template-columns:minmax(120px,230px) 1fr 64px;gap:14px;align-items:center}
+@media(max-width:560px){.rrow{grid-template-columns:1fr 60px}.rrow .bar{grid-column:1/-1;order:3}}
+.rrow .nm b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.rrow .nm small{color:var(--mut);font-size:13px}
+.bar{height:18px;display:flex;border:3px solid var(--ink);background:#fff}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--teal)} .bar .r{background:var(--red)}
+.rrow .sc{text-align:right;font-weight:700;font-size:15px}
+.insight{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.insight{grid-template-columns:1fr}}
+.ins{border:3px solid var(--ink);padding:12px 14px;font-size:15px}
+.ins b{display:block;margin-bottom:2px}
+.ins.good{background:var(--oktint)} .ins.weak{background:var(--badtint)}
+.review{display:grid;gap:12px;margin-top:14px}
+.rv{border:3px solid var(--ink);border-left-width:10px;border-left-color:var(--red);padding:11px 14px;background:#fff;font-size:15px}
+.rv .q{font-weight:600;margin-bottom:6px}
+.rv .y{color:var(--badink)} .rv .c{color:var(--okink);font-weight:600}
+.rv .e{color:var(--mut);margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+details summary{cursor:pointer;font-family:var(--disp);font-weight:var(--hw);font-size:22px;padding:2px 0}
+.mt{margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:26px;font:800 18px/1.2 var(--disp)}.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}.crumbs [aria-current]{opacity:.65}.crumbs span[aria-hidden]{color:#111}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="start">
+    <nav class="crumbs" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="metlit.html">Metlit</a><span aria-hidden="true">/</span><span aria-current="page">Materi 8</span></nav>
+    <header class="hd">
+      <h1>Materi 8</h1>
+      <p class="sub">TI5004 / Metodologi Penelitian dan Literasi Digital · Pelanggaran Etika Riset</p>
+      <a class="cs" href="cheatsheet8.html" aria-label="Buka cheat sheet Materi 8" title="Cheat sheet Materi 8"><svg viewBox="0 0 90 112" aria-hidden="true"><path d="M5 4H66L85 23V108H5Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M66 4V23H85" fill="#FFE14D" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M16 36H52M16 46H72" stroke="#111" stroke-width="3" stroke-linecap="round" opacity=".35"/><rect x="11" y="56" width="68" height="36" fill="#FFB300" stroke="#111" stroke-width="3" transform="rotate(-4 45 74)"/><text x="45" y="71" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">cheat</text><text x="45" y="87" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">sheet</text></svg></a>
+    </header>
+
+    <div class="card">
+      <div class="sec">Aturan skor</div>
+      <div class="rules">
+        <div class="rule p"><b>+3</b><span>jawaban benar</span></div>
+        <div class="rule m"><b>−1</b><span>jawaban salah</span></div>
+        <div class="rule z"><b>0</b><span>tidak dijawab</span></div>
+      </div>
+      <p class="rulenote">Tanpa batas waktu. Poin dinormalkan ke skala 0 sampai 100. Skor 25 setara tidak menjawab sama sekali atau menebak acak.</p>
+
+      <div id="chapSec"><div class="sec" style="margin-top:30px">Pilih bagian <small id="selCount"></small></div>
+      <div class="chapters" id="chapters"></div></div>
+
+      <div class="sec" style="margin-top:30px">Pengaturan</div>
+      <div class="opts-row">
+        <button class="toggle" id="tgQ" aria-pressed="true"><span class="sw"></span>Acak urutan soal</button>
+        <button class="toggle" id="tgO" aria-pressed="true"><span class="sw"></span>Acak urutan pilihan</button>
+      </div>
+
+      <div class="startbar">
+        <div class="summary" id="summary"></div>
+        <button class="btn" id="startBtn">Mulai kuis</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="topbar"><span class="tag">Latihan Metlit · Materi 8</span></div>
+    <div class="hud">
+      <div class="stat"><small>Soal</small><span class="v num" id="hudQ">1/1</span></div>
+      <div class="stat right"><small>Poin (<span id="hudOk">0</span> benar, <span id="hudBad">0</span> salah)</small><span class="v num" id="hudPts">0</span></div>
+    </div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="card flat">
+      <div class="qmeta"><span class="chip" id="qBab"></span><span class="chip t" id="qType"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="finishBtn">Selesaikan sekarang</button>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span class="hint" id="hint">Tekan W A S D untuk menjawab</span>
+          <button class="btn" id="nextBtn" disabled>Berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="topbar"><span class="tag">Hasil Materi 8</span></div>
+    <div class="card">
+      <div class="res-head">
+        <div class="scorebox"><span class="big num" id="scoreBig">0</span><small>skor dari 100</small></div>
+        <div>
+          <h2 id="grade"></h2>
+          <p id="gradeSub"></p>
+        </div>
+      </div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="legend"><span style="--c:var(--teal)">Benar</span><span style="--c:var(--red)">Salah</span><span style="--c:var(--line)">Tidak dijawab</span></div>
+      <p class="formula" id="formula"></p>
+      <div class="kpis" id="kpis"></div>
+    </div>
+
+    <div class="card mt" id="recapBabCard">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per bagian</h2>
+      <div class="recap" id="recap"></div>
+      <div class="insight" id="insight"></div>
+    </div>
+
+    <div class="card mt">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per jenis soal</h2>
+      <div class="recap" id="recapType"></div>
+    </div>
+
+    <div class="card mt">
+      <details id="revBox">
+        <summary id="revSum">Tinjau soal yang salah</summary>
+        <div class="review" id="review"></div>
+      </details>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="againWrong">Ulangi soal yang salah</button>
+      <button class="btn ghost" id="againAll">Ulangi dengan pengaturan sama</button>
+      <button class="btn ghost" id="toMenu">Ubah pengaturan</button>
+      <a class="btn ghost" href="cheatsheet8.html">Buka cheat sheet</a>
+      <a class="btn ghost" href="metlit.html">Daftar materi</a>
+    </div>
+  </section>
+</div>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h3 id="mTitle">Selesaikan sekarang?</h3>
+    <p id="mText"></p>
+    <div class="row"><button class="btn ghost" id="mNo">Lanjut mengerjakan</button><button class="btn" id="mYes">Selesaikan</button></div>
+  </div>
+</div>
+
+<script>
+/* ===== Data: tiap soal {id, bab, type, q, o:[4 pilihan], a:indeks benar, e:bahasan} ===== */
+const BAB = [{"id": 1, "short": "Bagian 1", "name": "Schön Scandal"}, {"id": 2, "short": "Bagian 2", "name": "Hwang Scandal"}, {"id": 3, "short": "Bagian 3", "name": "Rusi Taleyarkhan"}, {"id": 4, "short": "Bagian 4", "name": "Tessier-Lavigne & Dannenberg"}, {"id": 5, "short": "Bagian 5", "name": "Dias & Zhang"}, {"id": 6, "short": "Bagian 6", "name": "Jenis Pelanggaran & Pelajaran"}];
+const ITEMS = [{"id": "latihan8-01", "bab": 1, "type": "Konsep", "q": "Bidang riset Jan Hendrik Schön adalah…", "o": ["bioteknologi dan penelitian stem cell", "nanoteknologi dan fisika zat padat", "teknik nuklir dan riset sonofusi", "oftalmologi dan genomik medis"], "a": 1, "e": "Schön adalah peneliti nanoteknologi dan fisika zat padat, Ph.D. University of Konstanz 1997."}, {"id": "latihan8-02", "bab": 1, "type": "Konsep", "q": "Pada 2001 Schön tercatat menerbitkan paper dengan rata-rata…", "o": ["satu paper tiap 8 minggu", "satu paper tiap 8 bulan", "satu paper tiap 8 hari", "delapan paper sepanjang tahun"], "a": 2, "e": "Produktivitas ini (puluhan publikasi, semua sebagai first author di Science dan Nature) justru terlalu mencurigakan."}, {"id": "latihan8-03", "bab": 1, "type": "Kasus", "q": "Paper Schön 2002 tentang transistor skala molekular dicoba diduplikasi oleh Delft dan Watson Research Center. Hasilnya…", "o": ["berhasil sebagian di satu lab", "berhasil penuh dengan alat lain", "berhasil hanya di Watson saja", "tidak pernah berhasil sekalipun"], "a": 3, "e": "Kegagalan replikasi inilah yang memicu dibentuknya tim investigasi pada Mei 2002."}, {"id": "latihan8-04", "bab": 1, "type": "Konsep", "q": "Tim investigasi yang dibentuk Mei 2002 menemukan berapa pelanggaran pada karya Schön?", "o": ["12 pelanggaran", "16 pelanggaran", "20 pelanggaran", "6 pelanggaran"], "a": 1, "e": "Ditemukan 16 pelanggaran: substitusi data, presisi tidak realistis, dan hasil yang bertentangan dengan fisika."}, {"id": "latihan8-05", "bab": 1, "type": "Kasus", "q": "Grafik yang sama muncul di beberapa paper berbeda pada eksperimen yang berbeda. Temuan ini pada kasus Schön disebut…", "o": ["unrealistic precision", "substitution of data", "contradictory of physics", "self impose constraint"], "a": 1, "e": "Substitution of data: data dipakai ulang dan direproduksi pada beberapa paper."}, {"id": "latihan8-06", "bab": 1, "type": "Konsep", "q": "Sanksi terhadap Schön dari University of Konstanz (Juni 2004) berupa…", "o": ["pembatalan gelar doktor", "pencabutan gelar profesorship", "masuk Excluded Parties List", "larangan memimpin uji klinis"], "a": 0, "e": "Gelar doktornya dibatalkan karena “perilaku tidak terhormat”. Ia dipecat 25 September 2002 dan dicoret dari pendanaan DFG Oktober 2004."}, {"id": "latihan8-07", "bab": 2, "type": "Konsep", "q": "Hwang Woo-suk dikenal luas lewat klaim di jurnal Science (2004 dan 2005) tentang…", "o": ["stem cell embrio manusia dari kloning", "superkonduktor pada suhu kamar di tekanan tinggi", "fusi nuklir lewat getaran ultrasonik", "transistor skala molekular pertama"], "a": 0, "e": "Ia dijuluki “pride of Korea” karena klaim stem cell embrio manusia hasil kloning."}, {"id": "latihan8-08", "bab": 2, "type": "Kasus", "q": "Nature melaporkan masalah etik pada risetnya, yaitu sel telur yang dipakai berasal dari…", "o": ["pasien klinik tanpa izin", "dua mahasiswa di timnya", "donor hewan ternak", "bank sel luar negeri"], "a": 1, "e": "Sel telur dari dua mahasiswa memicu kontroversi, walau Hwang menyangkalnya."}, {"id": "latihan8-09", "bab": 2, "type": "Kasus", "q": "Dr. Gerald Schatten (Universitas Pittsburgh) mengakhiri kolaborasi dengan Hwang karena…", "o": ["perbedaan pendapat soal urutan penulis makalah", "praktik pengambilan sel telur tidak etis", "dana kolaborasi bersama yang sudah habis", "hasil uji klinis yang menyebabkan cedera"], "a": 1, "e": "Schatten mundur karena praktik tidak etis dalam pengambilan sel telur manusia."}, {"id": "latihan8-10", "bab": 2, "type": "Konsep", "q": "NISI menyatakan data palsu pada berapa penelitian stem sel di makalah Science 2005?", "o": ["5 penelitian", "11 penelitian", "16 penelitian", "2 penelitian"], "a": 1, "e": "Semua 11 penelitian di makalah 2005 dinyatakan data palsu; Hwang sendiri mengakui data makalah 2004 palsu."}, {"id": "latihan8-11", "bab": 2, "type": "Konsep", "q": "Mana sanksi yang sesuai dengan kasus Hwang?", "o": ["mundur dari presiden kampus tanpa bukti keterlibatan langsung", "dimasukkan ke Excluded Parties List dan gelar dicabut", "dilarang memimpin riset manusia dan mundur dari kampus", "dicopot dari profesor, dana dihentikan, diselidiki kriminal"], "a": 3, "e": "Hwang dicopot sebagai profesor, dukungan dan pendanaan riset dihentikan, serta menghadapi penyelidikan kriminal dan gugatan hukum."}, {"id": "latihan8-12", "bab": 3, "type": "Konsep", "q": "Taleyarkhan mengklaim fusi nuklir lewat sonofusi, yaitu…", "o": ["cairan dipaparkan getaran ultrasonik kuat", "logam didinginkan hingga suhu kamar sekali", "sel embrio dikloning di dalam cairan", "gambar mikroskop diolah ulang dengan perangkat lunak"], "a": 0, "e": "Sonofusi (bubble fusion) memakai getaran ultrasonik kuat pada cairan untuk menciptakan kondisi fusi."}, {"id": "latihan8-13", "bab": 3, "type": "Konsep", "q": "Pada 2003 Taleyarkhan bergabung dengan Purdue University di departemen…", "o": ["Teknik Fisika", "Oftalmologi", "Bioteknologi", "Teknik Nuklir"], "a": 3, "e": "Ia menjadi profesor di Departemen Teknik Nuklir dan melanjutkan riset sonofusi."}, {"id": "latihan8-14", "bab": 3, "type": "Kasus", "q": "Sejumlah peneliti lain melaporkan tidak dapat menduplikasi hasil sonofusi. Hal ini terkait dengan prinsip…", "o": ["koherensi dengan teori yang lama saja tanpa uji", "parafrase, kalimat harus ditulis ulang sendiri", "moderasi pada hubungan antarvariabel penelitian", "replicability, hasil harus bisa diulang"], "a": 3, "e": "Hasil riset yang valid harus bisa direplikasi; kegagalan replikasi menjadi alarm di banyak kasus."}, {"id": "latihan8-15", "bab": 3, "type": "Konsep", "q": "Pada 2008 komite investigasi Purdue menyimpulkan Taleyarkhan melakukan…", "o": ["plagiarisme pada tesis doktornya", "pelanggaran prosedur uji klinis", "manipulasi data gambar pada makalah", "pemalsuan catatan penelitian"], "a": 3, "e": "Komite menemukan pemalsuan catatan penelitian terkait klaim sonofusi."}, {"id": "latihan8-16", "bab": 3, "type": "Konsep", "q": "Masuk ke ‘Excluded Parties List’ berakibat Taleyarkhan…", "o": ["dipecat seketika dari universitas tempatnya", "kehilangan gelar doktor dari kampusnya", "wajib menarik semua makalahnya sendiri", "tidak bisa menerima hibah pemerintah"], "a": 3, "e": "Selain itu perannya dibatasi dan gelar Arden Bement Jr. Professorship dicabut."}, {"id": "latihan8-17", "bab": 4, "type": "Konsep", "q": "Marc Tessier-Lavigne menjabat Presiden Universitas Stanford pada…", "o": ["September 2009 sampai Agustus 2016", "Januari 2001 sampai Desember 2015", "Agustus 2023 sampai Desember 2026", "September 2016 sampai Agustus 2023"], "a": 3, "e": "Ia mundur pada 2023 setelah dugaan masalah pada makalah-makalahnya."}, {"id": "latihan8-18", "bab": 4, "type": "Kasus", "q": "Kecurigaan pada makalah Tessier-Lavigne dan Dannenberg sama-sama mulai ramai di tahun 2015 lewat…", "o": ["laporan resmi FDA", "forum ilmiah PubPeer", "komite investigasi Purdue", "tim investigasi Konstanz"], "a": 1, "e": "PubPeer membahas dugaan manipulasi data gambar, lalu jurnal dan kampus meninjau ulang."}, {"id": "latihan8-19", "bab": 4, "type": "Kasus", "q": "Pernyataan yang sesuai dengan kasus Tessier-Lavigne adalah…", "o": ["dinyatakan sendiri membuat data palsu di semua papernya", "dipecat karena plagiarisme besar pada tesis doktornya", "papernya tetap utuh karena tak ada jurnal yang meninjau ulang", "mundur walau tak ada bukti keterlibatan langsung"], "a": 3, "e": "Slide mencatat tidak ada bukti keterlibatan langsung, tetapi integritasnya sebagai peneliti terpengaruh, dan publikasinya ditarik."}, {"id": "latihan8-20", "bab": 4, "type": "Kasus", "q": "Urutan kronologi kasus Dannenberg yang benar adalah…", "o": ["PubPeer 2015, penyelidikan WCMC 2020, bukti 2022, terbukti 2023", "penyelidikan WCMC 2015, PubPeer 2020, terbukti 2022, bukti 2023", "bukti 2015, terbukti 2020, PubPeer 2022, penyelidikan WCMC 2023", "terbukti 2015, PubPeer 2020, bukti 2022, penyelidikan WCMC 2023"], "a": 0, "e": "Mulai dari diskusi PubPeer (2015), investigasi internal WCMC (2020), bukti manipulasi gambar (2022), hingga terbukti memalsukan/merekayasa data pada 12 makalah (2023)."}, {"id": "latihan8-21", "bab": 4, "type": "Konsep", "q": "Dannenberg terbukti memalsukan dan/atau merekayasa data pada berapa makalah?", "o": ["20 makalah", "2 makalah", "5 makalah", "12 makalah"], "a": 3, "e": "12 makalah terbukti; 20 makalah ditarik dan 2 lainnya menerima expression of concern."}, {"id": "latihan8-22", "bab": 4, "type": "Konsep", "q": "Setelah 14 Agustus 2023, Dannenberg dikenai sanksi berupa…", "o": ["dipecat dan gelar doktornya dibatalkan oleh kampus", "diawasi ketat atas riset berdana federal AS", "dimasukkan ke daftar pihak dikecualikan seumur hidup", "dilarang memimpin penelitian pada subjek manusia"], "a": 1, "e": "Ia diawasi ketat atas semua aktivitas riset yang didanai pemerintah federal AS."}, {"id": "latihan8-23", "bab": 4, "type": "Konsep", "q": "Dua makalah Dannenberg lain yang belum ditarik mendapat…", "o": ["pernyataan keprihatinan dari jurnal", "gelar penghargaan dari jurnal yang bersangkutan", "status unpublished dari redaksi jurnal terkait", "hak cipta ulang dari penulis pertamanya"], "a": 0, "e": "Expression of concern adalah peringatan jurnal bahwa data pada makalah dipertanyakan."}, {"id": "latihan8-24", "bab": 5, "type": "Konsep", "q": "Ranga Dias dan timnya mengklaim di Nature (2020 dan 2023)…", "o": ["fusi nuklir lewat getaran ultrasonik kuat", "stem cell embrio dari hasil kloning sel", "superkonduktor suhu kamar di tekanan tinggi", "transistor dari molekul tunggal berskala nano"], "a": 2, "e": "Klaim memakai hidrid belerang karbon pada tekanan tinggi, dan sangat revolusioner."}, {"id": "latihan8-25", "bab": 5, "type": "Kasus", "q": "Jurnal Nature menarik makalah Dias 2020 setelah peneliti lain…", "o": ["menemukan kesalahan format sitasi pada daftar pustakanya", "menolak ikut menjadi rekan penulis pada makalah barunya", "menolak menjadi penelaah naskah makalah miliknya itu", "gagal mereplikasi hasil dan menuduh manipulasi data"], "a": 3, "e": "Replikasi yang gagal ditambah tuduhan manipulasi data berujung pada penarikan makalah."}, {"id": "latihan8-26", "bab": 5, "type": "Konsep", "q": "Berapa kira-kira bagian tesis Dias yang mengandung plagiarisme?", "o": ["sekitar 2%", "sekitar 51%", "sekitar 12%", "sekitar 21%"], "a": 3, "e": "Sekitar 21% isi tesis diambil dari sumber lain tanpa atribusi."}, {"id": "latihan8-27", "bab": 5, "type": "Konsep", "q": "Universitas Rochester memecat Dias pada…", "o": ["September 2016", "Oktober 2023", "Desember 2022", "November 2024"], "a": 3, "e": "Setelah terbukti melanggar integritas penelitian; lima makalahnya juga ditarik."}, {"id": "latihan8-28", "bab": 5, "type": "Kasus", "q": "Kasus Dr. Kang Zhang mencuat setelah FDA menemukan pada uji klinisnya…", "o": ["peserta tak memenuhi syarat dan subjek cedera", "data gambar yang dimanipulasi di banyak paper terbitan", "catatan riset yang dipalsukan di laboratorium kampus", "sel telur yang diambil dari mahasiswa bimbingannya"], "a": 0, "e": "Pelanggaran prosedur dan etika uji klinis; UCSD lalu membuka investigasi internal."}, {"id": "latihan8-29", "bab": 5, "type": "Kasus", "q": "Hal yang tidak dilaporkan Zhang ke UCSD adalah…", "o": ["jumlah makalah yang ia terbitkan setiap tahunnya", "penghargaan yang ia terima dari asosiasi ilmiah", "perusahaan bioteknologi miliknya di Tiongkok", "daftar kolaborator internasional di laboratoriumnya"], "a": 2, "e": "Ia juga tercatat punya hubungan dengan program Thousand Talents Tiongkok."}, {"id": "latihan8-30", "bab": 5, "type": "Konsep", "q": "Sanksi pada Zhang mencakup…", "o": ["dilarang memimpin riset manusia, mundur Juli 2019", "dipecat seketika dan gelar doktor dibatalkan kampus", "diawasi ketat atas dana federal sejak Agustus 2023", "dicopot dari profesor lalu diselidiki secara kriminal"], "a": 0, "e": "Beberapa makalahnya juga ditarik, salah satunya Maret 2020 karena kesalahan signifikan pada data dan gambar."}, {"id": "latihan8-31", "bab": 6, "type": "Konsep", "q": "Membuat-buat data atau hasil lalu melaporkannya disebut…", "o": ["fabrication", "falsification", "plagiarism", "paraphrase"], "a": 0, "e": "Fabrication = membuat-buat data/hasil."}, {"id": "latihan8-32", "bab": 6, "type": "Konsep", "q": "Memanipulasi material, alat, atau proses, atau mengubah dan menghilangkan data, disebut…", "o": ["fabrication", "plagiarism", "summarization", "falsification"], "a": 3, "e": "Falsification = manipulasi, mengubah, atau menghilangkan data."}, {"id": "latihan8-33", "bab": 6, "type": "Kasus", "q": "Mahasiswa membuang tiga data uji yang “mengganggu” agar hipotesisnya terbukti. Ini termasuk…", "o": ["fabrication", "plagiarism", "summarization", "falsification"], "a": 3, "e": "Data asli ada, tetapi dihilangkan atau diubah, jadi falsifikasi."}, {"id": "latihan8-34", "bab": 6, "type": "Kasus", "q": "Mahasiswa menulis angka hasil survei yang tidak pernah ia kumpulkan. Ini termasuk…", "o": ["fabrication", "falsification", "plagiarism", "parafrase"], "a": 0, "e": "Data dibuat-buat tanpa pernah ada, jadi fabrikasi."}, {"id": "latihan8-35", "bab": 6, "type": "Kasus", "q": "Mahasiswa menyalin satu paragraf jurnal dan hanya mengganti beberapa kata tanpa sitasi. Ini…", "o": ["plagiarisme", "parafrase yang benar", "peringkasan yang benar", "kutipan langsung"], "a": 0, "e": "Memakai ide atau kata orang lain tanpa pengakuan = plagiarisme, meski kata diganti sedikit."}, {"id": "latihan8-36", "bab": 6, "type": "Kasus", "q": "Pola yang sama pada kasus Schön, Taleyarkhan, dan Dias sehingga akhirnya terbongkar adalah…", "o": ["penulis sendiri yang melapor ke jurnal terkait", "pendana menarik dananya lebih dulu tanpa alasan", "replikasi oleh peneliti lain yang gagal", "mahasiswa memenangkan gugatan hukum di pengadilan"], "a": 2, "e": "Replikasi yang gagal menjadi pemicu utama di ketiga kasus."}, {"id": "latihan8-37", "bab": 6, "type": "Konsep", "q": "Agar mahasiswa terhindar dari pelanggaran etika, langkah yang paling tepat adalah…", "o": ["hanya memakai data yang sesuai dengan hipotesis", "simpan data mentah dan cantumkan sumber", "mengganti kata saja saat memakai tulisan orang lain", "menerbitkan banyak paper secepat mungkin"], "a": 1, "e": "Data mentah yang terdokumentasi dan sitasi yang jelas menjaga keaslian dan keterlacakan riset."}];
+
+/* ===== util ===== */
+const $ = s => document.querySelector(s);
+const PTS_OK = 3, PTS_BAD = -1;
+const LETTERS = ["W","A","S","D"];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const fmt = v => (v>0?"+":v<0?"−":"")+Math.abs(v);
+const babOf = id => BAB.find(b=>b.id===id);
+const cfg = { babs:new Set(BAB.map(b=>b.id)), shufQ:true, shufO:true };
+let S = null;
+
+/* ===== layar awal ===== */
+function renderChapters(){
+  const box=$("#chapters"); box.innerHTML="";
+  BAB.forEach(b=>{
+    const n=ITEMS.filter(x=>x.bab===b.id).length;
+    const el=document.createElement("button");
+    el.className="chap"; el.setAttribute("aria-pressed",cfg.babs.has(b.id));
+    el.innerHTML=`<span class="box"></span><span><b>${b.short}: ${b.name}</b><span>${n} soal</span></span>`;
+    el.onclick=()=>{ cfg.babs.has(b.id)?cfg.babs.delete(b.id):cfg.babs.add(b.id); $("#chapSec").classList.toggle("hidden",BAB.length<2);
+renderChapters(); updateSummary(); };
+    box.appendChild(el);
+  });
+}
+function updateSummary(){
+  const n=ITEMS.filter(x=>cfg.babs.has(x.bab)).length;
+  $("#selCount").textContent=`${cfg.babs.size} dari ${BAB.length} bagian dipilih`;
+  $("#summary").innerHTML = n ? `<b>${n} soal</b>, tanpa batas waktu. Poin maksimum <b>+${n*PTS_OK}</b>.` : "Pilih minimal satu bagian.";
+  $("#startBtn").disabled = !n;
+}
+$("#tgQ").onclick=e=>{cfg.shufQ=!cfg.shufQ;e.currentTarget.setAttribute("aria-pressed",cfg.shufQ);};
+$("#tgO").onclick=e=>{cfg.shufO=!cfg.shufO;e.currentTarget.setAttribute("aria-pressed",cfg.shufO);};
+
+function buildItems(){
+  let items=ITEMS.filter(x=>cfg.babs.has(x.bab)).map(x=>({...x,o:x.o.slice()}));
+  return cfg.shufQ?shuffle(items):items;
+}
+function permuteOptions(items){
+  return items.map(it=>{ const idx=shuffle([0,1,2,3]); return {...it,o:idx.map(i=>it.o[i]),a:idx.indexOf(it.a)}; });
+}
+function show(id){ ["start","quiz","result"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id)); window.scrollTo(0,0); }
+
+/* ===== sesi ===== */
+function startSession(items){
+  if(cfg.shufO) items=permuteOptions(items);
+  S={items,ans:items.map(()=>null),i:0,done:false};
+  $("#strip").innerHTML=items.map(()=>"<i></i>").join("");
+  show("quiz"); renderQ();
+}
+function counts(){
+  let ok=0,bad=0;
+  S.items.forEach((it,i)=>{ if(S.ans[i]!==null){ S.ans[i]===it.a?ok++:bad++; } });
+  return {ok,bad,pts:ok*PTS_OK+bad*PTS_BAD};
+}
+function paintStrip(){
+  const els=$("#strip").children;
+  S.items.forEach((it,i)=>{
+    const a=S.ans[i]; let c="";
+    if(a!==null) c = a===it.a ? "ok":"bad"; else if(i===S.i) c="cur";
+    els[i].className=c;
+  });
+}
+function renderQ(){
+  const it=S.items[S.i], a=S.ans[S.i], b=babOf(it.bab);
+  $("#hudQ").textContent=`${S.i+1}/${S.items.length}`;
+  $("#qBab").textContent=`${b.short}: ${b.name}`;
+  $("#qType").textContent=it.type;
+  $("#qText").innerHTML=it.q;
+  const box=$("#options"); box.innerHTML=""; box.classList.toggle("locked",a!==null);
+  it.o.forEach((t,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    let mk="";
+    if(a!==null){ if(i===it.a){ el.classList.add("ok"); mk=`<span class="mk">${a===it.a?"Jawabanmu, benar":"Jawaban benar"}</span>`; } else if(i===a){ el.classList.add("bad"); mk=`<span class="mk">Jawabanmu, salah</span>`; } el.disabled=true; }
+    el.innerHTML=`<span class="k">${LETTERS[i]}</span><span class="t">${t}</span>${mk}`;
+    el.onclick=()=>answer(i);
+    box.appendChild(el);
+  });
+  const fb=$("#feedback"); fb.className="feedback";
+  if(a!==null) showFeedback();
+  const last=S.i===S.items.length-1;
+  $("#nextBtn").textContent= last?"Lihat hasil":"Berikutnya";
+  $("#nextBtn").disabled = a===null;
+  $("#hint").textContent = a===null ? "Tekan W A S D untuk menjawab" : "Tekan Enter untuk lanjut";
+  const c=counts(); $("#hudOk").textContent=c.ok; $("#hudBad").textContent=c.bad; $("#hudPts").textContent=fmt(c.pts);
+  paintStrip();
+}
+function showFeedback(){
+  const it=S.items[S.i], a=S.ans[S.i], fb=$("#feedback"), good=a===it.a;
+  fb.className="feedback show "+(good?"ok":"bad");
+  fb.innerHTML = good
+    ? `<h3>Benar, +3 poin</h3><p>${it.e}</p>`
+    : `<h3>Salah, −1 poin</h3><p class="ans">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</p><p>${it.e}</p>`;
+}
+function answer(i){
+  if(!S||S.done||S.ans[S.i]!==null) return;
+  S.ans[S.i]=i; renderQ();
+}
+function next(){
+  if(S.ans[S.i]===null) return;
+  if(S.i===S.items.length-1) finish(); else { S.i++; renderQ(); window.scrollTo({top:0}); }
+}
+$("#nextBtn").onclick=next;
+document.addEventListener("keydown",e=>{
+  const modalOpen=!$("#modal").classList.contains("hidden");
+  if(modalOpen){ if(e.key==="Escape") $("#modal").classList.add("hidden"); return; }
+  if(!S||S.done||$("#quiz").classList.contains("hidden")) return;
+  const k=e.key.toLowerCase(), m={w:0,a:1,s:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if(k in m) answer(m[k]); else if((k==="enter"||k==="arrowright")&&S.ans[S.i]!==null){ e.preventDefault(); next(); }
+});
+
+/* modal selesai */
+$("#finishBtn").onclick=()=>{
+  const un=S.ans.filter(a=>a===null).length;
+  $("#mText").textContent = un? `Masih ada ${un} soal belum dijawab. Soal kosong bernilai 0 poin.` : "Semua soal sudah dijawab.";
+  $("#modal").classList.remove("hidden"); $("#mYes").focus();
+};
+$("#mNo").onclick=()=>$("#modal").classList.add("hidden");
+$("#mYes").onclick=()=>{ $("#modal").classList.add("hidden"); finish(); };
+
+/* ===== hasil ===== */
+function recapRows(keyOf, labelOf, subOf){
+  const keys=[...new Set(S.items.map(keyOf))];
+  return keys.map(k=>{
+    const idx=S.items.map((it,i)=>keyOf(it)===k?i:-1).filter(i=>i>=0);
+    const o=idx.filter(i=>S.ans[i]!==null&&S.ans[i]===S.items[i].a).length;
+    const w=idx.filter(i=>S.ans[i]!==null&&S.ans[i]!==S.items[i].a).length;
+    return {k,label:labelOf(k),sub:subOf(k),t:idx.length,o,w,e:idx.length-o-w,p:Math.round(o/idx.length*100)};
+  });
+}
+const rowHtml = r => `
+  <div class="rrow">
+    <div class="nm"><b>${r.label}</b><small>${r.sub}benar ${r.o}, salah ${r.w}${r.e?`, kosong ${r.e}`:""}</small></div>
+    <div class="bar" title="${r.o} benar, ${r.w} salah, ${r.e} kosong"><i class="g" style="width:${r.o/r.t*100}%"></i><i class="r" style="width:${r.w/r.t*100}%"></i></div>
+    <div class="sc num">${r.o}/${r.t}</div>
+  </div>`;
+
+function finish(){
+  if(S.done) return; S.done=true;
+  const n=S.items.length, {ok,bad,pts}=counts(), blank=n-ok-bad;
+  const min=n*PTS_BAD, max=n*PTS_OK;
+  const score=Math.round((pts-min)/(max-min)*100);
+  const grade = score>=85?"Sangat baik": score>=70?"Baik": score>=55?"Cukup":"Perlu latihan lagi";
+  $("#scoreBig").textContent=score;
+  $("#grade").textContent=grade;
+  $("#gradeSub").textContent=`Kamu menjawab benar ${ok} dari ${n} soal.`;
+  $("#stack").innerHTML=`<i class="g" style="width:${ok/n*100}%"></i><i class="r" style="width:${bad/n*100}%"></i><i class="b" style="width:${blank/n*100}%"></i>`;
+  $("#formula").innerHTML=`Poin mentah: ${ok} × 3 + ${bad} × (−1) + ${blank} × 0 = <b class="num">${fmt(pts)}</b>, dari rentang ${fmt(min)} sampai ${fmt(max)}. Skor = (${fmt(pts)} − (${fmt(min)})) ÷ ${max-min} × 100 = <b class="num">${score}</b>.`;
+  const answered=ok+bad, acc=answered?Math.round(ok/answered*100):0;
+  $("#kpis").innerHTML=`
+    <div class="kpi ok"><small>Benar</small><b class="num">${ok}</b></div>
+    <div class="kpi bad"><small>Salah</small><b class="num">${bad}</b></div>
+    <div class="kpi"><small>Tidak dijawab</small><b class="num">${blank}</b></div>
+    <div class="kpi"><small>Poin mentah</small><b class="num">${fmt(pts)}</b></div>
+    <div class="kpi"><small>Akurasi (yang dijawab)</small><b class="num">${acc}%</b></div>`;
+  $("#recapBabCard").classList.toggle("hidden",BAB.length<2);
+  const rows=recapRows(it=>it.bab, k=>babOf(k).name, k=>babOf(k).short+": ").sort((a,b)=>a.k-b.k);
+  $("#recap").innerHTML=rows.map(rowHtml).join("");
+  const ins=$("#insight");
+  if(rows.length>1){
+    const best=rows.reduce((a,b)=>b.p>a.p?b:a), worst=rows.reduce((a,b)=>b.p<a.p?b:a);
+    ins.innerHTML=`<div class="ins good"><b>Paling kuat</b>${babOf(best.k).short}: ${best.label} (${best.p}% benar)</div>
+                   <div class="ins weak"><b>Perlu diulang</b>${babOf(worst.k).short}: ${worst.label} (${worst.p}% benar)</div>`;
+  } else ins.innerHTML="";
+  $("#recapType").innerHTML=recapRows(it=>it.type, k=>k, k=>"").sort((a,b)=>b.t-a.t).map(rowHtml).join("");
+  const wrong=S.items.map((it,i)=>({it,i})).filter(x=>S.ans[x.i]!==null&&S.ans[x.i]!==x.it.a);
+  $("#revSum").textContent=`Tinjau soal yang salah (${wrong.length})`;
+  $("#review").innerHTML = wrong.length ? wrong.map(({it,i})=>`
+    <div class="rv"><div class="q">${babOf(it.bab).short}: ${it.q}</div>
+    <div class="y">Jawabanmu: ${LETTERS[S.ans[i]]}. ${it.o[S.ans[i]]}</div>
+    <div class="c">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</div>
+    <div class="e">${it.e}</div></div>`).join("") : `<p style="margin:0;color:var(--mut)">Tidak ada jawaban salah.</p>`;
+  $("#revBox").open = false;
+  const redo = S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).length;
+  $("#againWrong").disabled = redo===0;
+  $("#againWrong").textContent = `Ulangi soal yang salah dan kosong (${redo})`;
+  show("result");
+}
+$("#againWrong").onclick=()=>{
+  // ambil ulang dari data asli supaya urutan pilihan tidak teracak dua kali
+  const ids=S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).map(it=>it.id);
+  const items=ids.map(id=>{ const x=ITEMS.find(z=>z.id===id); return {...x,o:x.o.slice()}; });
+  startSession(cfg.shufQ?shuffle(items):items);
+};
+$("#againAll").onclick=()=>startSession(buildItems());
+$("#toMenu").onclick=()=>{ S=null; show("start"); };
+$("#startBtn").onclick=()=>startSession(buildItems());
+
+renderChapters(); updateSummary();
+</script>
+</body>
+</html>

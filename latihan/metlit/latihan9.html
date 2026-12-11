@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Materi 9 | Metlit Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAFF;--ink:#111;--mut:#4B4B4B;--acc:#5A3BE0;--p:#6C4DF6;--s:#FFB300;--red:#FF4B3E;--teal:#00C2A8;--yel:#FFE14D;--oktint:#C8F3EC;--badtint:#FFDAD6;--okink:#0B6F62;--badink:#B3261B;--line:#D8D8D0;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--hw:800}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);padding:32px clamp(16px,5vw,64px) 56px;overflow-x:hidden;background-image:linear-gradient(rgba(108,77,246,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(108,77,246,.14) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:900px;margin:0 auto}
+.hidden{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--hw);margin:0}
+
+/* top */
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.back{font-family:var(--disp);font-weight:var(--hw);font-size:20px;line-height:1.2;color:var(--acc);text-decoration:none;border-bottom:2px solid transparent}
+.back:hover{border-bottom-color:var(--acc)}
+.tag{font-family:var(--disp);font-weight:var(--hw);font-size:20px}
+
+/* header start */
+header.hd{position:relative;margin-bottom:34px}
+header.hd h1{font-size:clamp(44px,8.5vw,92px);line-height:.95;letter-spacing:-.01em}
+header.hd .sub{margin:12px 0 0;font-size:18px;color:var(--mut)}
+.cs{position:absolute;top:2px;right:0;display:block;width:92px;text-decoration:none;transform:rotate(6deg);transition:transform .15s,filter .15s;filter:drop-shadow(4px 4px 0 var(--p))}
+.cs:hover{transform:rotate(2deg) translate(-2px,-2px) scale(1.06);filter:drop-shadow(6px 6px 0 var(--teal))}
+.cs svg{display:block;width:100%;height:auto}
+.cs:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+@media(max-width:900px){header.hd{padding-right:106px}}
+@media(max-width:640px){.cs{width:58px;top:0;filter:drop-shadow(3px 3px 0 var(--p))}header.hd{padding-right:66px}}
+@media(prefers-reduced-motion:reduce){.cs{transition:none}}
+
+/* surfaces */
+.card{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.flat{box-shadow:6px 6px 0 var(--ink)}
+.sec{font-family:var(--disp);font-weight:var(--hw);font-size:24px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec:first-child{margin-top:0}
+.sec small{font:500 14px var(--body);color:var(--mut)}
+
+/* score rule tiles */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:520px){.rules{grid-template-columns:1fr}}
+.rule{border:3px solid var(--ink);padding:10px 14px;display:flex;align-items:baseline;gap:12px;background:#fff}
+.rule b{font-family:var(--disp);font-weight:var(--hw);font-size:34px;line-height:1}
+.rule span{font-size:15px;color:var(--ink)}
+.rule.p{background:var(--oktint)} .rule.m{background:var(--badtint)} .rule.z{background:#EDEDE6}
+.rulenote{margin:10px 0 0;font-size:14px;color:var(--mut)}
+
+/* chapters */
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.chap{display:flex;gap:12px;align-items:flex-start;text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 14px;transition:transform .12s,box-shadow .12s}
+.chap:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--s)}
+.chap[aria-pressed="true"]{background:var(--oktint)}
+.chap .box{width:22px;height:22px;border:3px solid var(--ink);background:#fff;flex:none;margin-top:1px;display:grid;place-items:center}
+.chap[aria-pressed="true"] .box{background:var(--ink)}
+.chap[aria-pressed="true"] .box::after{content:"";width:10px;height:5px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.chap b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.chap span span{font-size:13px;color:var(--mut)}
+
+/* toggles */
+.opts-row{display:flex;flex-wrap:wrap;gap:12px}
+.toggle{display:flex;align-items:center;gap:12px;border:3px solid var(--ink);background:#fff;padding:8px 14px 8px 10px;font-size:15px}
+.toggle .sw{width:42px;height:24px;border:3px solid var(--ink);background:#fff;position:relative;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:1px;left:1px;width:14px;height:14px;background:var(--ink);transition:transform .12s}
+.toggle[aria-pressed="true"]{background:var(--oktint)}
+.toggle[aria-pressed="true"] .sw{background:var(--teal)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(18px)}
+
+.startbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:3px dashed var(--ink)}
+.summary{font-size:16px;max-width:46ch}
+
+/* buttons */
+.btn{display:inline-block;border:3px solid var(--ink);background:var(--p);color:#fff;font-family:var(--disp);font-weight:var(--hw);font-size:19px;line-height:1.1;padding:12px 22px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn:disabled{background:#E6E6DE;color:#77776F;box-shadow:none;cursor:not-allowed;border-color:#77776F}
+
+/* hud */
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.stat{display:flex;flex-direction:column;line-height:1.2}
+.stat small{color:var(--mut);font-size:13px}
+.stat .v{font-weight:700;font-size:22px}
+.stat.right{text-align:right;align-items:flex-end}
+.timer{font-size:30px;font-weight:700;border:3px solid var(--ink);background:#fff;padding:6px 16px;min-width:140px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.timer.warn{background:var(--yel)}
+.timer.crit{background:var(--red);animation:pulse 1s steps(2,end) infinite}
+@keyframes pulse{50%{opacity:.65}}
+.strip{display:flex;gap:2px;height:20px;align-items:flex-end;margin:6px 0 18px}
+.strip i{flex:1;min-width:2px;height:35%;background:var(--line)}
+.strip i.ok{background:var(--teal);height:100%}
+.strip i.bad{background:var(--red);height:70%}
+.strip i.cur{background:var(--ink);height:100%}
+
+/* question */
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-size:13px;font-weight:600;border:2px solid var(--ink);padding:2px 10px;background:var(--oktint)}
+.chip.t{background:var(--yel)}
+.qtext{font-family:var(--disp);font-weight:var(--hw);font-size:clamp(21px,3.6vw,28px);line-height:1.2;margin:0 0 20px}
+.options{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;border:3px solid var(--ink);background:#fff;padding:12px 14px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.opt .k{flex:none;width:32px;height:32px;border:3px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:15px;background:#fff}
+.opt .t{padding-top:3px;flex:1}
+.opt .mk{font-size:13px;font-weight:600;padding-top:5px;white-space:nowrap}
+.options:not(.locked) .opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.opt.ok{background:var(--oktint)} .opt.ok .k{background:var(--teal)} .opt.ok .mk{color:var(--okink)}
+.opt.bad{background:var(--badtint)} .opt.bad .k{background:var(--red)} .opt.bad .mk{color:var(--badink)}
+.options.locked .opt{cursor:default;box-shadow:none}
+.options.locked .opt:not(.ok):not(.bad){opacity:.5}
+.feedback{margin-top:18px;border:3px solid var(--ink);padding:14px 16px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--oktint)} .feedback.bad{background:var(--badtint)}
+.feedback h3{font-size:22px;margin-bottom:4px}
+.feedback p{margin:4px 0 0;font-size:15px}
+.feedback .ans{font-weight:600}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--mut)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(17,17,17,.6);display:grid;place-items:center;padding:20px;z-index:20}
+.modal .box{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--p);padding:22px;max-width:420px;width:100%}
+.modal h3{font-size:26px;margin-bottom:8px}
+.modal p{margin:0 0 18px;color:var(--mut)}
+.modal .row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+
+/* result */
+.res-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media(max-width:620px){.res-head{grid-template-columns:1fr;justify-items:start}}
+.scorebox{border:3px solid var(--ink);background:var(--yel);box-shadow:6px 6px 0 var(--ink);padding:14px 26px 12px;text-align:center;min-width:190px}
+.scorebox .big{font-family:var(--disp);font-weight:var(--hw);font-size:92px;line-height:1;display:block}
+.scorebox small{font-size:14px;font-weight:600}
+.res-head h2{font-size:clamp(30px,5.5vw,46px);line-height:1}
+.res-head p{margin:10px 0 0;color:var(--mut)}
+.stack{display:flex;height:22px;border:3px solid var(--ink);margin-top:22px;background:#fff}
+.stack i{display:block;height:100%}
+.stack .g{background:var(--teal)} .stack .r{background:var(--red)} .stack .b{background:var(--line)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px;background:var(--c)}
+.formula{margin:18px 0 0;border:3px dashed var(--ink);padding:10px 14px;font-size:14.5px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px}
+.kpi{border:3px solid var(--ink);padding:10px 12px;background:#fff}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi b{font-size:22px}
+.kpi.ok{background:var(--oktint)} .kpi.bad{background:var(--badtint)}
+.recap{display:grid;gap:14px}
+.rrow{display:grid;grid-template-columns:minmax(120px,230px) 1fr 64px;gap:14px;align-items:center}
+@media(max-width:560px){.rrow{grid-template-columns:1fr 60px}.rrow .bar{grid-column:1/-1;order:3}}
+.rrow .nm b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.rrow .nm small{color:var(--mut);font-size:13px}
+.bar{height:18px;display:flex;border:3px solid var(--ink);background:#fff}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--teal)} .bar .r{background:var(--red)}
+.rrow .sc{text-align:right;font-weight:700;font-size:15px}
+.insight{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.insight{grid-template-columns:1fr}}
+.ins{border:3px solid var(--ink);padding:12px 14px;font-size:15px}
+.ins b{display:block;margin-bottom:2px}
+.ins.good{background:var(--oktint)} .ins.weak{background:var(--badtint)}
+.review{display:grid;gap:12px;margin-top:14px}
+.rv{border:3px solid var(--ink);border-left-width:10px;border-left-color:var(--red);padding:11px 14px;background:#fff;font-size:15px}
+.rv .q{font-weight:600;margin-bottom:6px}
+.rv .y{color:var(--badink)} .rv .c{color:var(--okink);font-weight:600}
+.rv .e{color:var(--mut);margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+details summary{cursor:pointer;font-family:var(--disp);font-weight:var(--hw);font-size:22px;padding:2px 0}
+.mt{margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:26px;font:800 18px/1.2 var(--disp)}.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}.crumbs [aria-current]{opacity:.65}.crumbs span[aria-hidden]{color:#111}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="start">
+    <nav class="crumbs" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="metlit.html">Metlit</a><span aria-hidden="true">/</span><span aria-current="page">Materi 9</span></nav>
+    <header class="hd">
+      <h1>Materi 9</h1>
+      <p class="sub">TI5004 / Metodologi Penelitian dan Literasi Digital · Literasi dan Etika Digital</p>
+      <a class="cs" href="cheatsheet9.html" aria-label="Buka cheat sheet Materi 9" title="Cheat sheet Materi 9"><svg viewBox="0 0 90 112" aria-hidden="true"><path d="M5 4H66L85 23V108H5Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M66 4V23H85" fill="#FFE14D" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M16 36H52M16 46H72" stroke="#111" stroke-width="3" stroke-linecap="round" opacity=".35"/><rect x="11" y="56" width="68" height="36" fill="#FFB300" stroke="#111" stroke-width="3" transform="rotate(-4 45 74)"/><text x="45" y="71" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">cheat</text><text x="45" y="87" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">sheet</text></svg></a>
+    </header>
+
+    <div class="card">
+      <div class="sec">Aturan skor</div>
+      <div class="rules">
+        <div class="rule p"><b>+3</b><span>jawaban benar</span></div>
+        <div class="rule m"><b>−1</b><span>jawaban salah</span></div>
+        <div class="rule z"><b>0</b><span>tidak dijawab</span></div>
+      </div>
+      <p class="rulenote">Tanpa batas waktu. Poin dinormalkan ke skala 0 sampai 100. Skor 25 setara tidak menjawab sama sekali atau menebak acak.</p>
+
+      <div id="chapSec"><div class="sec" style="margin-top:30px">Pilih bagian <small id="selCount"></small></div>
+      <div class="chapters" id="chapters"></div></div>
+
+      <div class="sec" style="margin-top:30px">Pengaturan</div>
+      <div class="opts-row">
+        <button class="toggle" id="tgQ" aria-pressed="true"><span class="sw"></span>Acak urutan soal</button>
+        <button class="toggle" id="tgO" aria-pressed="true"><span class="sw"></span>Acak urutan pilihan</button>
+      </div>
+
+      <div class="startbar">
+        <div class="summary" id="summary"></div>
+        <button class="btn" id="startBtn">Mulai kuis</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="topbar"><span class="tag">Latihan Metlit · Materi 9</span></div>
+    <div class="hud">
+      <div class="stat"><small>Soal</small><span class="v num" id="hudQ">1/1</span></div>
+      <div class="stat right"><small>Poin (<span id="hudOk">0</span> benar, <span id="hudBad">0</span> salah)</small><span class="v num" id="hudPts">0</span></div>
+    </div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="card flat">
+      <div class="qmeta"><span class="chip" id="qBab"></span><span class="chip t" id="qType"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="finishBtn">Selesaikan sekarang</button>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span class="hint" id="hint">Tekan W A S D untuk menjawab</span>
+          <button class="btn" id="nextBtn" disabled>Berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="topbar"><span class="tag">Hasil Materi 9</span></div>
+    <div class="card">
+      <div class="res-head">
+        <div class="scorebox"><span class="big num" id="scoreBig">0</span><small>skor dari 100</small></div>
+        <div>
+          <h2 id="grade"></h2>
+          <p id="gradeSub"></p>
+        </div>
+      </div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="legend"><span style="--c:var(--teal)">Benar</span><span style="--c:var(--red)">Salah</span><span style="--c:var(--line)">Tidak dijawab</span></div>
+      <p class="formula" id="formula"></p>
+      <div class="kpis" id="kpis"></div>
+    </div>
+
+    <div class="card mt" id="recapBabCard">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per bagian</h2>
+      <div class="recap" id="recap"></div>
+      <div class="insight" id="insight"></div>
+    </div>
+
+    <div class="card mt">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per jenis soal</h2>
+      <div class="recap" id="recapType"></div>
+    </div>
+
+    <div class="card mt">
+      <details id="revBox">
+        <summary id="revSum">Tinjau soal yang salah</summary>
+        <div class="review" id="review"></div>
+      </details>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="againWrong">Ulangi soal yang salah</button>
+      <button class="btn ghost" id="againAll">Ulangi dengan pengaturan sama</button>
+      <button class="btn ghost" id="toMenu">Ubah pengaturan</button>
+      <a class="btn ghost" href="cheatsheet9.html">Buka cheat sheet</a>
+      <a class="btn ghost" href="metlit.html">Daftar materi</a>
+    </div>
+  </section>
+</div>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h3 id="mTitle">Selesaikan sekarang?</h3>
+    <p id="mText"></p>
+    <div class="row"><button class="btn ghost" id="mNo">Lanjut mengerjakan</button><button class="btn" id="mYes">Selesaikan</button></div>
+  </div>
+</div>
+
+<script>
+/* ===== Data: tiap soal {id, bab, type, q, o:[4 pilihan], a:indeks benar, e:bahasan} ===== */
+const BAB = [{"id": 1, "short": "Bagian 1", "name": "Budaya Digital, Kebudayaan & Peradaban"}, {"id": 2, "short": "Bagian 2", "name": "Manusia dan Teknologi"}, {"id": 3, "short": "Bagian 3", "name": "AI dan Kreativitas"}, {"id": 4, "short": "Bagian 4", "name": "Etika dan Nilai Teknologi"}, {"id": 5, "short": "Bagian 5", "name": "Disrupsi dan Patologi Sosial"}, {"id": 6, "short": "Bagian 6", "name": "Isu Etika Digital dan Kritik Digitalisasi"}];
+const ITEMS = [{"id": "latihan9-01", "bab": 1, "type": "Konsep", "q": "Teknologi informasi disebut seperti Janus Face karena…", "o": ["membawa kemudahan sekaligus ancaman bagi nilai budaya dan etika", "membawa kemudahan bagi ekonomi tetapi tidak berdampak pada budaya", "mengubah cara belajar tetapi tidak memengaruhi cara berbisnis", "hanya berdampak pada kalangan akademisi dan peneliti teknologi"], "a": 0, "e": "Janus Face: di satu pihak kemudahan, enabling, dan kecepatan; di pihak lain ancaman terhadap nilai budaya, etika, perilaku, kebiasaan, dan karakter manusia."}, {"id": "latihan9-02", "bab": 1, "type": "Konsep", "q": "Pengetahuan dan kecakapan menggunakan media, alat, dan jaringan digital secara sehat, bijak, cerdas, cermat, tepat, dan taat hukum disebut…", "o": ["etika digital", "literasi digital", "disrupsi digital", "budaya digital"], "a": 1, "e": "Itu definisi literasi digital pada slide, yaitu manusia menuju teknologi digital (media, alat, jaringan)."}, {"id": "latihan9-03", "bab": 1, "type": "Konsep", "q": "Perubahan yang terjadi ketika teknologi digital memengaruhi perilaku, interaksi sosial, mindset, kebiasaan, karakter, worldview, dan nilai disebut…", "o": ["netralitas jaringan", "disrupsi digital", "etika digital", "literasi digital"], "a": 1, "e": "Alur slide: manusia, literasi digital, teknologi digital, disrupsi digital, manusia. Disrupsi digital adalah perubahan pada manusia akibat teknologi digital."}, {"id": "latihan9-04", "bab": 1, "type": "Konsep", "q": "Urutan lingkup konteks studi dari lapisan terdalam ke terluar adalah…", "o": ["literasi digital, etika digital, budaya digital, peradaban", "literasi digital, budaya digital, etika digital, peradaban", "peradaban, budaya digital, etika digital, literasi digital", "etika digital, literasi digital, budaya digital, peradaban"], "a": 0, "e": "Pada diagram lingkaran konsentris: literasi digital di pusat, lalu etika digital, budaya digital, dan peradaban di lapisan terluar."}, {"id": "latihan9-05", "bab": 1, "type": "Konsep", "q": "Budaya digital mengacu pada…", "o": ["kumpulan alat dan jaringan yang dipakai untuk berkomunikasi secara digital", "aturan hukum yang mengatur penggunaan teknologi digital di lingkungan sekolah", "kemampuan teknis mengoperasikan perangkat keras dan perangkat lunak komputer", "praktik, sikap, norma, dan nilai yang berkembang dari penggunaan teknologi digital"], "a": 3, "e": "Budaya digital adalah keseluruhan praktik, perilaku, kapabilitas, pemahaman, sikap, norma, dan nilai yang berkembang dari penggunaan teknologi digital."}, {"id": "latihan9-06", "bab": 1, "type": "Konsep", "q": "Pada model gunung es (iceberg) struktur kebudayaan, unsur yang berada di bawah permukaan (deep structure) adalah…", "o": ["perilaku, bentuk, dan artefak", "nilai, keyakinan, dan karakter", "bentuk, norma, dan keinginan", "artefak, karakter, dan nilai"], "a": 1, "e": "Surface structure (visible): perilaku, bentuk, artefak. Deep structure (invisible): norma, keyakinan, karakter, nilai, keinginan."}, {"id": "latihan9-07", "bab": 1, "type": "Konsep", "q": "Artefak atau produk teknologi pada struktur kebudayaan termasuk…", "o": ["bagian permukaan struktur yang terlihat (visible)", "bagian tersembunyi struktur yang berisi keinginan", "bagian dasar struktur yang menentukan nilai budaya", "bagian dalam struktur yang tidak terlihat (invisible)"], "a": 0, "e": "Artefak (produk teknologi), perilaku, dan bentuk berada di puncak gunung es sebagai surface structure."}, {"id": "latihan9-08", "bab": 1, "type": "Konsep", "q": "Pada gambar determinasi teknologi, bagian sistem budaya yang disorot adalah…", "o": ["moral/nilai, pengetahuan, dan seni", "sosial, ekonomi, dan seni", "seni, sosial, dan moral/nilai", "teknologi, pengetahuan, dan ekonomi"], "a": 3, "e": "Sistem teknologi, sistem pengetahuan, dan sistem ekonomi yang disorot sebagai yang paling ditentukan oleh teknologi."}, {"id": "latihan9-09", "bab": 1, "type": "Konsep", "q": "Menurut slide, peradaban adalah…", "o": ["himpunan adat dan kebiasaan yang dianut satu kelompok etnis tertentu", "masyarakat kompleks, ditandai negara, teknologi, dan regulasi", "sistem keyakinan pribadi yang diwariskan dari generasi ke generasi", "karya seni dan sastra yang dihasilkan oleh satu daerah tertentu"], "a": 1, "e": "Peradaban adalah masyarakat dengan tingkat kompleksitas tertentu, ditunjukkan antara lain oleh negara, teknologi, permukiman, komunikasi, perdagangan, dan regulasi."}, {"id": "latihan9-10", "bab": 1, "type": "Konsep", "q": "Hubungan kebudayaan dan peradaban menurut slide adalah…", "o": ["peradaban menjadi syarat awal lahirnya kebudayaan", "keduanya identik sehingga tidak perlu dibedakan", "kebudayaan menjadi salah satu pembentuk peradaban", "kebudayaan hanya muncul setelah peradaban terbentuk"], "a": 2, "e": "Kebudayaan adalah salah satu pembentuk peradaban karena setiap peradaban memerlukan pemikiran, tindakan, dan karya."}, {"id": "latihan9-11", "bab": 1, "type": "Konsep", "q": "Pada timeline peradaban, penemuan tulisan (invention of writing) terjadi sekitar…", "o": ["476 M", "10000 SM", "3000 SM", "1492 M"], "a": 2, "e": "Invention of writing 3000 SM menandai awal periode History; sebelumnya adalah Prehistory."}, {"id": "latihan9-12", "bab": 1, "type": "Konsep", "q": "Pada timeline peradaban, peradaban modern (Modern Civilization) dinyatakan dimulai sekitar tahun…", "o": ["1760 M", "1789 M", "1788 M", "1492 M"], "a": 0, "e": "Slide menulis Modern Civilization started 1760 AD. Tahun 1789 adalah Revolusi Prancis."}, {"id": "latihan9-13", "bab": 1, "type": "Konsep", "q": "Pintu masuk ke kebudayaan sebuah daerah menurut slide adalah…", "o": ["seni, sastra, adat, musik, dan artefak", "negara, perdagangan, pertanian, dan regulasi", "teknik, infrastruktur, pembagian kerja, dan hukum", "algoritma, jaringan, platform, dan data besar"], "a": 0, "e": "Seni, sastra, adat, moral, musik, filosofi, nilai, hunian, bangunan, dan artefak adalah pintu masuk ke kebudayaan. Negara, perdagangan, dan regulasi adalah penanda peradaban."}, {"id": "latihan9-14", "bab": 2, "type": "Konsep", "q": "Dalam gagasan kediantaraan (in-betweenness) Floridi, pihak di sisi lain teknologi selain pengguna disebut…", "o": ["perancang (designer)", "pengawas (supervisor)", "perantara (mediator)", "pemicu (prompter)"], "a": 3, "e": "Kediantaraan: ada pengguna (user) di satu sisi dan pemicu (prompter) yang memicu perkembangan teknologi di sisi lain."}, {"id": "latihan9-15", "bab": 2, "type": "Konsep", "q": "Pada teknologi orde pertama, teknologi berada di antara pengguna manusia dan…", "o": ["alam sebagai pemicu", "jaringan digital sebagai pemicu", "teknologi lain sebagai pemicu", "robot otonom sebagai pemicu"], "a": 0, "e": "Orde pertama: humanitas, teknologi, alam. Contohnya bajak, roda, payung."}, {"id": "latihan9-16", "bab": 2, "type": "Kasus", "q": "Kebutuhan membersihkan mobil memicu penemuan mesin pencuci mobil. Skema ini termasuk teknologi…", "o": ["orde ketiga", "orde pertama", "orde keempat", "orde kedua"], "a": 3, "e": "Pemicunya adalah kebutuhan terhadap teknologi lain (mobil), sehingga skemanya humanitas, teknologi, teknologi."}, {"id": "latihan9-17", "bab": 2, "type": "Konsep", "q": "Skema teknologi—teknologi—teknologi, dengan teknologi sebagai pengguna dan teknologi lain sebagai pemicu, disebut…", "o": ["teknologi orde pertama", "teknologi bebas nilai", "teknologi orde kedua", "teknologi orde ketiga"], "a": 3, "e": "Perkembangan eksponensial menciptakan relasi baru: teknologi pengguna, teknologi pemicu. Contoh: robot autonomous."}, {"id": "latihan9-18", "bab": 2, "type": "Konsep", "q": "Teknologi orde ketiga (termasuk Internet of Things) dijuluki 'teknologi minus manusia' karena…", "o": ["hanya bisa dioperasikan oleh manusia berkeahlian tinggi", "manusia menjadi satu-satunya pemicu perkembangannya", "kerjanya sepenuhnya bergantung pada energi alam", "relasi kediantaraan dengan manusia dipinggirkan"], "a": 3, "e": "Orde ketiga meminggirkan manusia dari relasi kediantaraan; mesin berinteraksi dengan mesin lain."}, {"id": "latihan9-19", "bab": 2, "type": "Konsep", "q": "Elemen 'interfaces' pada diagram teknologi minus manusia terdiri dari…", "o": ["interface dan protocol", "input dan output", "server dan client", "hardware dan software"], "a": 0, "e": "Diagram slide menunjukkan interface dan protocol yang bersama-sama disebut interfaces."}, {"id": "latihan9-20", "bab": 2, "type": "Konsep", "q": "Kapak batu dalam slide disebut sebagai…", "o": ["teknologi orde kedua paling awal", "teknologi orde ketiga pertama", "teknologi orde pertama paling tua", "teknologi minus manusia tertua"], "a": 2, "e": "Kampak batu adalah teknologi orde pertama paling tua: manusia, teknologi, alam."}, {"id": "latihan9-21", "bab": 3, "type": "Konsep", "q": "Pertanyaan 'akankah AI mengambil alih segala yang dilakukan manusia?' dijawab slide dengan menyebut bahwa hal itu bergantung pada…", "o": ["keputusan hukum internasional tentang penggunaan robot", "jumlah pengguna teknologi digital di seluruh dunia", "kemampuan sains memecahkan hal yang dianggap tak mungkin", "besarnya anggaran riset yang dimiliki setiap negara"], "a": 2, "e": "Mengutip Kaku: batas 'ketidakmungkinan' lebih tepat dilihat sebagai tantangan bagi generasi ilmuwan berikutnya."}, {"id": "latihan9-22", "bab": 3, "type": "Konsep", "q": "Jenis kreativitas yang memperluas batas sesuatu yang sudah ada sambil tetap terikat aturan adalah…", "o": ["kreativitas transformasional", "kreativitas reflektif", "kreativitas eksploratori", "kreativitas kombinasi"], "a": 2, "e": "Menurut du Sautoy: eksploratori menggali sisi luar dari yang sudah ada tanpa keluar dari aturan."}, {"id": "latihan9-23", "bab": 3, "type": "Kasus", "q": "Seorang desainer memadukan dua konstruksi berbeda untuk menghasilkan sesuatu yang baru. Ini kreativitas…", "o": ["eksploratori", "kombinasi", "transformasional", "imitatif"], "a": 1, "e": "Kreativitas kombinasi: pencipta mengombinasikan dua konstruksi berbeda untuk menghasilkan sesuatu yang berbeda."}, {"id": "latihan9-24", "bab": 3, "type": "Konsep", "q": "Kreativitas yang misterius, sukar dipahami, dan menjadi ciri setiap masterpiece adalah…", "o": ["algoritmik", "kombinasi", "transformasional", "eksploratori"], "a": 2, "e": "Kreativitas transformasional adalah momen langka yang mengubah total permainan."}, {"id": "latihan9-25", "bab": 3, "type": "Konsep", "q": "Menurut Domingos, sastra tak sekadar menyusun untaian kata, tetapi juga melibatkan…", "o": ["aturan rima, jumlah baris, dan diksi", "perasaan, imajinasi, mimpi, dan keyakinan", "kecepatan produksi, volume, dan efisiensi", "perhitungan, prediksi, dan pengenalan pola"], "a": 1, "e": "Sastra melibatkan perasaan, emosi, imajinasi, fantasi, mimpi, dan bahkan keyakinan."}, {"id": "latihan9-26", "bab": 3, "type": "Konsep", "q": "Ciri karya seniman manusia yang belum dapat digantikan algoritma menurut slide adalah…", "o": ["kecepatan produksi dan jumlah variasi", "kemampuan menghasilkan karya secara massal", "ketepatan meniru gaya banyak seniman", "unik dalam ruang-waktu dan memiliki 'aura'"], "a": 3, "e": "Ciri yang disebut slide: singular, kepengarangan, signature personal atau komunal, unik dalam ruang-waktu, beraura, dan kontekstual."}, {"id": "latihan9-27", "bab": 3, "type": "Konsep", "q": "Menurut Domingos, posisi AI dalam pengembaraan kreatif manusia ibarat…", "o": ["alat bantu seperti teleskop atau mesin ketik", "guru yang mengajarkan teknik kepada seniman", "pengarang cerita yang menggantikan seniman", "penilai karya yang menentukan mutu seniman"], "a": 0, "e": "AI membantu pengembaraan kreatif, tetapi ia teleskop atau mesin ketik, bukan pengarang cerita (storyteller)."}, {"id": "latihan9-28", "bab": 3, "type": "Konsep", "q": "Robot pelukis yang sepenuhnya menghilangkan input manusia dan berkarya otonom disebut…", "o": ["robot kolaboratif", "social machine", "telerobotic machine", "fully automated robot"], "a": 3, "e": "Telerobotic machines bekerja sama dengan seniman, sedangkan fully automated robot menghilangkan input manusia."}, {"id": "latihan9-29", "bab": 3, "type": "Konsep", "q": "Menurut kerangka ko-kreasi Hendler dan Mulvehill, pembagian kekuatan yang tepat adalah…", "o": ["AI: kalkulasi dan prediksi; manusia: refleksi dan kehendak bebas", "AI: imajinasi dan keyakinan; manusia: kalkulasi dan prediksi", "AI: kehendak bebas dan refleksi; manusia: bahasa dan kalkulasi", "AI: nilai dan perasaan; manusia: rekognisi dan eksplorasi"], "a": 0, "e": "AI: kalkulasi, berpikir, bahasa, rekognisi, eksplorasi, prediksi. Manusia: refleksi, imajinasi, merasa, meyakini, nilai, kehendak bebas. Keduanya saling memperkuat."}, {"id": "latihan9-30", "bab": 3, "type": "Konsep", "q": "Ketika berpikir, belajar, dan penciptaan seni makin diambil alih teknologi, kemampuan unik manusia menjadi…", "o": ["tidak lagi dibutuhkan dalam riset dan inovasi", "kurang relevan bagi pengembangan ilmu pengetahuan", "setara nilainya dengan kemampuan yang dimiliki mesin", "lebih bernilai, berharga, langka, dan penting"], "a": 3, "e": "Slide: kemampuan unik manusia menjadi lebih bernilai, berharga, langka, dan penting, sehingga nilai kemanusiaan menjadi sentral dalam pengembangan ilmu."}, {"id": "latihan9-31", "bab": 4, "type": "Konsep", "q": "Etika didefinisikan sebagai…", "o": ["kumpulan aturan tertulis yang dibuat oleh lembaga pemerintah", "kualitas tindakan manusia yang dinilai baik atau buruk", "prinsip atau filosofi tentang moralitas tindakan manusia", "kebiasaan sosial yang diwariskan dari generasi ke generasi"], "a": 2, "e": "Etika adalah prinsip, ilmu, atau filosofi tentang moralitas tindakan manusia. Moralitas adalah kualitas tindakan yang dianggap baik atau buruk secara etis."}, {"id": "latihan9-32", "bab": 4, "type": "Konsep", "q": "Masalah dasar dalam teori etika menurut slide adalah bahwa…", "o": ["moral hanya dapat dinilai oleh pemerintah dan hukum", "ukuran baik beragam antarkelompok sesuai nilai acuannya", "etika hanya berlaku bagi pengguna teknologi digital", "ukuran baik selalu sama di semua kelompok masyarakat"], "a": 1, "e": "Apa yang dianggap baik beragam antarkelompok masyarakat, bergantung pada nilai atau keyakinan yang dijadikan acuan."}, {"id": "latihan9-33", "bab": 4, "type": "Konsep", "q": "Pandangan bahwa penggunaan bom atom di Hiroshima dan Nagasaki benar secara moral karena manifestasi kekuasaan dan supremasi dikaitkan dengan…", "o": ["Oppenheimer", "Heidegger", "Floridi", "Truman"], "a": 3, "e": "Pada slide etika teknologi: Truman menilai benar, Oppenheimer menilai salah."}, {"id": "latihan9-34", "bab": 4, "type": "Konsep", "q": "Menurut slide, alasan pihak yang menilai penggunaan bom atom secara moral salah adalah…", "o": ["ia adalah cara mempercepat berakhirnya perang", "ia adalah bukti keunggulan sains dan teknologi", "ia adalah bentuk pembinasaan manusia", "ia adalah manifestasi kekuasaan dan supremasi"], "a": 2, "e": "Pihak Oppenheimer menilai salah karena bom atom adalah bentuk pembinasaan manusia."}, {"id": "latihan9-35", "bab": 4, "type": "Kasus", "q": "Seorang pegawai menolak menyuap pejabat meski suap itu menguntungkan perusahaan, karena jujur adalah kewajiban. Sikap ini mencerminkan…", "o": ["pandangan instrumentalis", "determinisme teknologi", "etika deontologi", "etika teleologis"], "a": 2, "e": "Deontologi: berbuat baik adalah kewajiban (duty) karena dipandang baik pada dirinya, terlepas dari konsekuensi."}, {"id": "latihan9-36", "bab": 4, "type": "Konsep", "q": "Menilai benar-salah suatu tindakan dengan 'menghitung' jumlah kebaikan yang dihasilkannya merupakan ciri…", "o": ["determinisme teknologi", "etika teleologis", "etika deontologi", "pandangan instrumentalis"], "a": 1, "e": "Etika teleologis: tujuan (telos) atau konsekuensi menentukan apa yang benar."}, {"id": "latihan9-37", "bab": 4, "type": "Konsep", "q": "Pandangan instrumentalis menilai dampak negatif teknologi di masyarakat sebagai akibat…", "o": ["sifat inheren yang melekat pada teknologi itu sendiri", "kemajuan teknologi yang berjalan terlalu cepat", "ketiadaan regulasi di tingkat pemerintahan global", "penggunaan teknologi secara salah"], "a": 3, "e": "Instrumentalis memandang teknologi bebas nilai; yang salah adalah penggunaannya, bukan teknologinya."}, {"id": "latihan9-38", "bab": 4, "type": "Kasus", "q": "Sebuah kapak baik untuk membelah kayu dan buruk untuk melukai orang. Contoh ini menggambarkan teknologi yang…", "o": ["netral nilai (value neutral)", "bermuatan nilai (value laden)", "membingkai realitas (Gestell)", "menentukan perubahan masyarakat"], "a": 0, "e": "Teknologi netral nilai: tidak baik dan tidak buruk pada dirinya, tergantung penggunaannya."}, {"id": "latihan9-39", "bab": 4, "type": "Kasus", "q": "Kehadiran telepon genggam mengubah model relasi dan interaksi sosial. Pandangan ini sejalan dengan…", "o": ["netralitas jaringan", "determinisme teknologi", "etika deontologi", "instrumentalisme"], "a": 1, "e": "Determinisme teknologi: teknologi menentukan atau menyebabkan perubahan pada masyarakat, bahkan mengendalikannya."}, {"id": "latihan9-40", "bab": 4, "type": "Konsep", "q": "Menurut Heidegger (Gestell), teknologi bekerja dengan cara…", "o": ["menghapus semua realitas yang pernah ada sebelumnya", "membukakan satu realitas sambil menutup realitas lain", "menjamin semua realitas terbuka bagi para penggunanya", "memisahkan realitas dari kehendak bebas manusia"], "a": 1, "e": "Teknologi membingkai: menyingkapkan satu dunia (bermain, membaca, bekerja) sekaligus menutup dunia yang lain."}, {"id": "latihan9-41", "bab": 4, "type": "Konsep", "q": "Pada dimensi etika teknologi, 'resources ethics' berkaitan dengan masalah…", "o": ["kebebasan (political ethics)", "kesetaraan dan keadilan", "keberlanjutan (sustainability)", "efisiensi (economic ethics)"], "a": 2, "e": "Economic: efisiensi. Social: kesetaraan dan keadilan. Environment: bertahan hidup. Political: kebebasan. Resources: keberlanjutan. Cultural: pencerahan."}, {"id": "latihan9-42", "bab": 4, "type": "Konsep", "q": "Pada dimensi etika teknologi, 'cultural ethics' berkaitan dengan nilai…", "o": ["efisiensi", "pencerahan", "kebebasan", "bertahan hidup (survival)"], "a": 1, "e": "Cultural ethics: nilai pencerahan."}, {"id": "latihan9-43", "bab": 5, "type": "Konsep", "q": "Teknologi baru dapat mendisrupsi produk sebelumnya karena menawarkan nilai baru berupa…", "o": ["kepatuhan hukum, standar etika, sertifikasi, dan reputasi", "kekuatan, daya tahan, ketahanan cuaca, dan prestise merek", "kerumitan fitur, kapasitas besar, spesifikasi tinggi, dan eksklusivitas", "simplisitas, harga murah, ukuran kecil, atau kenyamanan"], "a": 3, "e": "Technological disruption: nilai baru seperti simplisitas, harga murah, ukuran kecil, atau kenyamanan."}, {"id": "latihan9-44", "bab": 5, "type": "Konsep", "q": "Social disruption terjadi ketika teknologi baru…", "o": ["dilarang penggunaannya oleh lembaga pemerintah", "secara radikal mengubah bentuk kehidupan", "memperlambat kecepatan jaringan komunikasi dunia", "menggantikan produk lama karena harganya lebih murah"], "a": 1, "e": "Social disruption: teknologi baru mengubah bentuk kehidupan secara radikal, terutama saat bersinggungan dengan nilai sosial, kultural, ekonomi, politik, dan moral."}, {"id": "latihan9-45", "bab": 5, "type": "Konsep", "q": "Pada alur teknologi disruptif, nilai baru yang ditawarkan adalah…", "o": ["otomatisasi penuh tanpa kebutuhan jaringan listrik", "penyimpanan data permanen di perangkat lokal", "penghapusan seluruh biaya produksi massal", "real-time interconnection produk dalam jaringan digital"], "a": 3, "e": "Disruptive technology, new value (real-time interconnection), disruptive effect (dinamika sosial baru)."}, {"id": "latihan9-46", "bab": 5, "type": "Konsep", "q": "Aspek 'culture' pada kerangka teknologi dan kebudayaan mencakup…", "o": ["prosedur, praktik, dan teknik pemecahan masalah", "konsekuensi tindakan terhadap sistem yang ada", "sumber daya individu dan kelompok yang tersedia", "makna, tujuan, perasaan, kognisi, dan penilaian"], "a": 3, "e": "Context: masalah dan keadaan. Culture: makna, tujuan, perasaan, kognisi, penilaian. Structure: sumber daya. Process: prosedur dan teknik. Effect: konsekuensi."}, {"id": "latihan9-47", "bab": 5, "type": "Konsep", "q": "Tercabutnya manusia dari dunia realitas akibat interaksi sosial yang dimediasi teknologi digital disebut…", "o": ["cybercrime", "noise", "disosiasi", "post-truth"], "a": 2, "e": "Disosiasi dapat menimbulkan krisis tatanan sosial, nilai budaya, dan moralitas (Serres)."}, {"id": "latihan9-48", "bab": 5, "type": "Kasus", "q": "Pusat Data Nasional diretas dengan ransomware. Peristiwa ini adalah contoh…", "o": ["noise", "disosiasi", "cybercrime", "post-truth"], "a": 2, "e": "Cybercrime: kejahatan yang melibatkan komputer dan jaringan digital dan mengancam keamanan pribadi, perusahaan, atau negara."}, {"id": "latihan9-49", "bab": 5, "type": "Kasus", "q": "Seorang warga lebih memercayai pesan berantai yang cocok dengan keyakinannya daripada data resmi. Gejala ini disebut…", "o": ["cybercrime", "post-truth", "noise", "immediacy"], "a": 1, "e": "Post-truth (McIntyre): fakta objektif kalah berpengaruh dibanding emosi dan keyakinan personal; contohnya hoaks."}, {"id": "latihan9-50", "bab": 5, "type": "Konsep", "q": "Information overload dan speed culture merupakan contoh patologi sosial berupa…", "o": ["noise", "cybercrime", "disosiasi", "post-truth"], "a": 0, "e": "Noise: kekacauan pada sistem yang mapan sehingga muncul situasi chaos, tak pasti, dan tak tentu."}, {"id": "latihan9-51", "bab": 5, "type": "Konsep", "q": "Menurut Tomlinson, budaya keseketikaan dibentuk oleh pengiriman cepat, ketersediaan di mana-mana, dan…", "o": ["refleksi mendalam", "kontemplasi komprehensif", "kepuasan instan", "pertimbangan jangka panjang"], "a": 2, "e": "Instantaneity dibentuk oleh pengiriman cepat, ubiquitous availability, dan kepuasan instan, ditandai meningkatnya tempo kehidupan."}, {"id": "latihan9-52", "bab": 5, "type": "Konsep", "q": "Tanggapan instan tanpa pertimbangan dan kedalaman, berupa otomatisme rangsangan saraf, disebut…", "o": ["debat akademik", "diskusi ilmiah", "refleksi (reflection)", "refleks (reflex)"], "a": 3, "e": "Kairos, reflex (talk-show TV, diskusi Twitter). Kronos, reflection (diskusi ilmiah, debat akademik)."}, {"id": "latihan9-53", "bab": 5, "type": "Konsep", "q": "Aktivitas yang termasuk refleksi (reflection) menurut slide adalah…", "o": ["diskusi ilmiah dan debat akademik", "membalas pesan secara instan", "talk-show TV dan diskusi Twitter", "menggulir linimasa tanpa tujuan"], "a": 0, "e": "Refleksi memperoleh makna mendalam lewat pertimbangan dan kontemplasi komprehensif: diskusi ilmiah, debat akademik."}, {"id": "latihan9-54", "bab": 6, "type": "Konsep", "q": "Jaringan digital sebagai alat pengawasan massal oleh korporasi maupun pemerintah termasuk isu…", "o": ["privacy", "komodifikasi data", "big data", "netralitas jaringan"], "a": 0, "e": "Privacy: jaringan digital menjadi alat mass surveillance."}, {"id": "latihan9-55", "bab": 6, "type": "Kasus", "q": "Data pengguna dijual kepada pihak ketiga tanpa kehendak pengguna. Isu etika digital ini disebut…", "o": ["netralitas jaringan", "komodifikasi data", "bias AI", "penyalahgunaan data"], "a": 1, "e": "Komodifikasi data: data pengguna sering dikomodifikasi dan dijual tanpa kehendak pengguna."}, {"id": "latihan9-56", "bab": 6, "type": "Konsep", "q": "Masalah bahwa pengendali saluran internet tidak dapat memilih di antara berbagai jenis konten yang tersedia disebut…", "o": ["netralitas jaringan", "komodifikasi data pengguna", "privasi data pribadi", "kode etik AI umum"], "a": 0, "e": "Netralitas jaringan: pengendali saluran tidak dapat mengambil dan memilih di antara jenis konten yang tersedia."}, {"id": "latihan9-57", "bab": 6, "type": "Kasus", "q": "AI keliru mengidentifikasi dua orang kulit hitam sebagai 'gorila'. Contoh ini menggambarkan…", "o": ["pelanggaran copyright", "bias AI", "kendali AI atas manusia", "misinformasi ditarget"], "a": 1, "e": "Bias pada manusia kini menemukan jalan pada AI: gender, ras, usia, orientasi seksual."}, {"id": "latihan9-58", "bab": 6, "type": "Konsep", "q": "Menduplikasi konten berhak cipta tanpa persetujuan pencipta dan mengakses informasi pribadi pihak lain termasuk…", "o": ["pelanggaran prinsip etika digital", "tahap awal literasi digital", "praktik kreativitas transformasional", "bentuk netralitas jaringan"], "a": 0, "e": "Itu contoh pelanggaran copyright dan pelanggaran prinsip etika digital pada slide."}, {"id": "latihan9-59", "bab": 6, "type": "Konsep", "q": "Manipulasi opini publik untuk tujuan politik atau penipuan keuangan melalui media sosial disebut…", "o": ["analisis big data korporasi", "misinformasi ditarget", "komodifikasi data pengguna", "bias algoritma pada AI"], "a": 1, "e": "Misinformasi ditarget: manipulasi opini publik demi tujuan pribadi atau politik, penipuan keuangan, atau kekacauan."}, {"id": "latihan9-60", "bab": 6, "type": "Konsep", "q": "Ketika AI menjadi umum, membangun kepercayaan publik bahwa AI berbuat baik menjadi…", "o": ["keharusan, bukan sekadar hal yang baik dilakukan", "tugas pemerintah semata tanpa peran pihak industri", "urusan pribadi pengguna aplikasi kecerdasan buatan", "pilihan tambahan bagi pengembang yang berminat saja"], "a": 0, "e": "Kode etik AI: fungsi 'harus dilakukan', bukan 'baik dilakukan'."}, {"id": "latihan9-61", "bab": 6, "type": "Konsep", "q": "Iklan tertarget yang dikendalikan algoritma menimbulkan pertanyaan etika tentang…", "o": ["efisiensi biaya iklan", "kebebasan manusia", "kecepatan jaringan seluler", "hak cipta konten digital"], "a": 1, "e": "Kendali AI atas manusia: iklan tertarget oleh algoritma menjadi pertanyaan etika tentang kebebasan manusia."}, {"id": "latihan9-62", "bab": 6, "type": "Konsep", "q": "Argumen 'not desirable' dalam pembahasan apakah AI akan menggantikan manusia menyatakan bahwa…", "o": ["nilai manusia tetap ada meski tugasnya diambil mesin", "mesin belum mampu mengerjakan semua pekerjaan manusia", "tidak diinginkan mesin mengerjakan semua tugas manusia", "manusia tidak boleh bekerja berdampingan dengan mesin"], "a": 2, "e": "Argumen not desirable: bahkan jika mungkin, tidak diinginkan mesin melakukan semua tugas manusia."}, {"id": "latihan9-63", "bab": 6, "type": "Konsep", "q": "Contoh 'AI menjadi kiai atau pendeta' dalam slide dipakai untuk menunjukkan hal yang…", "o": ["tidak mungkin (not feasible)", "sudah terjadi di masyarakat", "tidak diinginkan (not desirable)", "tidak memengaruhi nilai manusia"], "a": 2, "e": "Contoh itu mengilustrasikan argumen not desirable."}, {"id": "latihan9-64", "bab": 6, "type": "Konsep", "q": "Argumen bahwa nilai manusia tidak hanya berasal dari pekerjaan yang dilakukannya termasuk argumen…", "o": ["not reversible", "not feasible", "not desirable", "not remove"], "a": 3, "e": "Not remove: meski mesin mengerjakan semua pekerjaan, nilai manusia tidak tersingkir karena tidak semata berasal dari pekerjaan."}, {"id": "latihan9-65", "bab": 6, "type": "Konsep", "q": "Nilai kemanusiaan yang unik menurut slide mencakup…", "o": ["subjektivitas, cinta, ketuhanan, iman, dan moral", "kalkulasi, bahasa, rekognisi visual, dan belajar", "prediksi, eksplorasi, kalkulasi, dan rekognisi", "berpikir, belajar, penciptaan seni, dan bahasa"], "a": 0, "e": "Daftar kemampuan AI: kalkulasi, berpikir, bahasa, rekognisi visual, belajar, penciptaan seni. Nilai unik manusia: subjektivitas, imajinasi, fantasi, rasa, cinta, ketuhanan, iman, moral."}, {"id": "latihan9-66", "bab": 6, "type": "Konsep", "q": "Menurut slide, manusia memiliki kemuliaan (dignity) sehingga menjadi…", "o": ["penyedia data bagi algoritma", "pemicu tunggal disrupsi teknologi", "penyandang hak dan kebebasan", "pengguna utama teknologi orde ketiga"], "a": 2, "e": "Manusia memiliki kemuliaan (dignity) dan karenanya menyandang hak dan kebebasan, misalnya untuk hidup, merdeka, dan memperoleh kebahagiaan."}];
+
+/* ===== util ===== */
+const $ = s => document.querySelector(s);
+const PTS_OK = 3, PTS_BAD = -1;
+const LETTERS = ["W","A","S","D"];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const fmt = v => (v>0?"+":v<0?"−":"")+Math.abs(v);
+const babOf = id => BAB.find(b=>b.id===id);
+const cfg = { babs:new Set(BAB.map(b=>b.id)), shufQ:true, shufO:true };
+let S = null;
+
+/* ===== layar awal ===== */
+function renderChapters(){
+  const box=$("#chapters"); box.innerHTML="";
+  BAB.forEach(b=>{
+    const n=ITEMS.filter(x=>x.bab===b.id).length;
+    const el=document.createElement("button");
+    el.className="chap"; el.setAttribute("aria-pressed",cfg.babs.has(b.id));
+    el.innerHTML=`<span class="box"></span><span><b>${b.short}: ${b.name}</b><span>${n} soal</span></span>`;
+    el.onclick=()=>{ cfg.babs.has(b.id)?cfg.babs.delete(b.id):cfg.babs.add(b.id); $("#chapSec").classList.toggle("hidden",BAB.length<2);
+renderChapters(); updateSummary(); };
+    box.appendChild(el);
+  });
+}
+function updateSummary(){
+  const n=ITEMS.filter(x=>cfg.babs.has(x.bab)).length;
+  $("#selCount").textContent=`${cfg.babs.size} dari ${BAB.length} bab dipilih`;
+  $("#summary").innerHTML = n ? `<b>${n} soal</b>, tanpa batas waktu. Poin maksimum <b>+${n*PTS_OK}</b>.` : "Pilih minimal satu bab.";
+  $("#startBtn").disabled = !n;
+}
+$("#tgQ").onclick=e=>{cfg.shufQ=!cfg.shufQ;e.currentTarget.setAttribute("aria-pressed",cfg.shufQ);};
+$("#tgO").onclick=e=>{cfg.shufO=!cfg.shufO;e.currentTarget.setAttribute("aria-pressed",cfg.shufO);};
+
+function buildItems(){
+  let items=ITEMS.filter(x=>cfg.babs.has(x.bab)).map(x=>({...x,o:x.o.slice()}));
+  return cfg.shufQ?shuffle(items):items;
+}
+function permuteOptions(items){
+  return items.map(it=>{ const idx=shuffle([0,1,2,3]); return {...it,o:idx.map(i=>it.o[i]),a:idx.indexOf(it.a)}; });
+}
+function show(id){ ["start","quiz","result"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id)); window.scrollTo(0,0); }
+
+/* ===== sesi ===== */
+function startSession(items){
+  if(cfg.shufO) items=permuteOptions(items);
+  S={items,ans:items.map(()=>null),i:0,done:false};
+  $("#strip").innerHTML=items.map(()=>"<i></i>").join("");
+  show("quiz"); renderQ();
+}
+function counts(){
+  let ok=0,bad=0;
+  S.items.forEach((it,i)=>{ if(S.ans[i]!==null){ S.ans[i]===it.a?ok++:bad++; } });
+  return {ok,bad,pts:ok*PTS_OK+bad*PTS_BAD};
+}
+function paintStrip(){
+  const els=$("#strip").children;
+  S.items.forEach((it,i)=>{
+    const a=S.ans[i]; let c="";
+    if(a!==null) c = a===it.a ? "ok":"bad"; else if(i===S.i) c="cur";
+    els[i].className=c;
+  });
+}
+function renderQ(){
+  const it=S.items[S.i], a=S.ans[S.i], b=babOf(it.bab);
+  $("#hudQ").textContent=`${S.i+1}/${S.items.length}`;
+  $("#qBab").textContent=`${b.short}: ${b.name}`;
+  $("#qType").textContent=it.type;
+  $("#qText").innerHTML=it.q;
+  const box=$("#options"); box.innerHTML=""; box.classList.toggle("locked",a!==null);
+  it.o.forEach((t,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    let mk="";
+    if(a!==null){ if(i===it.a){ el.classList.add("ok"); mk=`<span class="mk">${a===it.a?"Jawabanmu, benar":"Jawaban benar"}</span>`; } else if(i===a){ el.classList.add("bad"); mk=`<span class="mk">Jawabanmu, salah</span>`; } el.disabled=true; }
+    el.innerHTML=`<span class="k">${LETTERS[i]}</span><span class="t">${t}</span>${mk}`;
+    el.onclick=()=>answer(i);
+    box.appendChild(el);
+  });
+  const fb=$("#feedback"); fb.className="feedback";
+  if(a!==null) showFeedback();
+  const last=S.i===S.items.length-1;
+  $("#nextBtn").textContent= last?"Lihat hasil":"Berikutnya";
+  $("#nextBtn").disabled = a===null;
+  $("#hint").textContent = a===null ? "Tekan W A S D untuk menjawab" : "Tekan Enter untuk lanjut";
+  const c=counts(); $("#hudOk").textContent=c.ok; $("#hudBad").textContent=c.bad; $("#hudPts").textContent=fmt(c.pts);
+  paintStrip();
+}
+function showFeedback(){
+  const it=S.items[S.i], a=S.ans[S.i], fb=$("#feedback"), good=a===it.a;
+  fb.className="feedback show "+(good?"ok":"bad");
+  fb.innerHTML = good
+    ? `<h3>Benar, +3 poin</h3><p>${it.e}</p>`
+    : `<h3>Salah, −1 poin</h3><p class="ans">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</p><p>${it.e}</p>`;
+}
+function answer(i){
+  if(!S||S.done||S.ans[S.i]!==null) return;
+  S.ans[S.i]=i; renderQ();
+}
+function next(){
+  if(S.ans[S.i]===null) return;
+  if(S.i===S.items.length-1) finish(); else { S.i++; renderQ(); window.scrollTo({top:0}); }
+}
+$("#nextBtn").onclick=next;
+document.addEventListener("keydown",e=>{
+  const modalOpen=!$("#modal").classList.contains("hidden");
+  if(modalOpen){ if(e.key==="Escape") $("#modal").classList.add("hidden"); return; }
+  if(!S||S.done||$("#quiz").classList.contains("hidden")) return;
+  const k=e.key.toLowerCase(), m={w:0,a:1,s:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if(k in m) answer(m[k]); else if((k==="enter"||k==="arrowright")&&S.ans[S.i]!==null){ e.preventDefault(); next(); }
+});
+
+/* modal selesai */
+$("#finishBtn").onclick=()=>{
+  const un=S.ans.filter(a=>a===null).length;
+  $("#mText").textContent = un? `Masih ada ${un} soal belum dijawab. Soal kosong bernilai 0 poin.` : "Semua soal sudah dijawab.";
+  $("#modal").classList.remove("hidden"); $("#mYes").focus();
+};
+$("#mNo").onclick=()=>$("#modal").classList.add("hidden");
+$("#mYes").onclick=()=>{ $("#modal").classList.add("hidden"); finish(); };
+
+/* ===== hasil ===== */
+function recapRows(keyOf, labelOf, subOf){
+  const keys=[...new Set(S.items.map(keyOf))];
+  return keys.map(k=>{
+    const idx=S.items.map((it,i)=>keyOf(it)===k?i:-1).filter(i=>i>=0);
+    const o=idx.filter(i=>S.ans[i]!==null&&S.ans[i]===S.items[i].a).length;
+    const w=idx.filter(i=>S.ans[i]!==null&&S.ans[i]!==S.items[i].a).length;
+    return {k,label:labelOf(k),sub:subOf(k),t:idx.length,o,w,e:idx.length-o-w,p:Math.round(o/idx.length*100)};
+  });
+}
+const rowHtml = r => `
+  <div class="rrow">
+    <div class="nm"><b>${r.label}</b><small>${r.sub}benar ${r.o}, salah ${r.w}${r.e?`, kosong ${r.e}`:""}</small></div>
+    <div class="bar" title="${r.o} benar, ${r.w} salah, ${r.e} kosong"><i class="g" style="width:${r.o/r.t*100}%"></i><i class="r" style="width:${r.w/r.t*100}%"></i></div>
+    <div class="sc num">${r.o}/${r.t}</div>
+  </div>`;
+
+function finish(){
+  if(S.done) return; S.done=true;
+  const n=S.items.length, {ok,bad,pts}=counts(), blank=n-ok-bad;
+  const min=n*PTS_BAD, max=n*PTS_OK;
+  const score=Math.round((pts-min)/(max-min)*100);
+  const grade = score>=85?"Sangat baik": score>=70?"Baik": score>=55?"Cukup":"Perlu latihan lagi";
+  $("#scoreBig").textContent=score;
+  $("#grade").textContent=grade;
+  $("#gradeSub").textContent=`Kamu menjawab benar ${ok} dari ${n} soal.`;
+  $("#stack").innerHTML=`<i class="g" style="width:${ok/n*100}%"></i><i class="r" style="width:${bad/n*100}%"></i><i class="b" style="width:${blank/n*100}%"></i>`;
+  $("#formula").innerHTML=`Poin mentah: ${ok} × 3 + ${bad} × (−1) + ${blank} × 0 = <b class="num">${fmt(pts)}</b>, dari rentang ${fmt(min)} sampai ${fmt(max)}. Skor = (${fmt(pts)} − (${fmt(min)})) ÷ ${max-min} × 100 = <b class="num">${score}</b>.`;
+  const answered=ok+bad, acc=answered?Math.round(ok/answered*100):0;
+  $("#kpis").innerHTML=`
+    <div class="kpi ok"><small>Benar</small><b class="num">${ok}</b></div>
+    <div class="kpi bad"><small>Salah</small><b class="num">${bad}</b></div>
+    <div class="kpi"><small>Tidak dijawab</small><b class="num">${blank}</b></div>
+    <div class="kpi"><small>Poin mentah</small><b class="num">${fmt(pts)}</b></div>
+    <div class="kpi"><small>Akurasi (yang dijawab)</small><b class="num">${acc}%</b></div>`;
+  $("#recapBabCard").classList.toggle("hidden",BAB.length<2);
+  const rows=recapRows(it=>it.bab, k=>babOf(k).name, k=>babOf(k).short+": ").sort((a,b)=>a.k-b.k);
+  $("#recap").innerHTML=rows.map(rowHtml).join("");
+  const ins=$("#insight");
+  if(rows.length>1){
+    const best=rows.reduce((a,b)=>b.p>a.p?b:a), worst=rows.reduce((a,b)=>b.p<a.p?b:a);
+    ins.innerHTML=`<div class="ins good"><b>Paling kuat</b>${babOf(best.k).short}: ${best.label} (${best.p}% benar)</div>
+                   <div class="ins weak"><b>Perlu diulang</b>${babOf(worst.k).short}: ${worst.label} (${worst.p}% benar)</div>`;
+  } else ins.innerHTML="";
+  $("#recapType").innerHTML=recapRows(it=>it.type, k=>k, k=>"").sort((a,b)=>b.t-a.t).map(rowHtml).join("");
+  const wrong=S.items.map((it,i)=>({it,i})).filter(x=>S.ans[x.i]!==null&&S.ans[x.i]!==x.it.a);
+  $("#revSum").textContent=`Tinjau soal yang salah (${wrong.length})`;
+  $("#review").innerHTML = wrong.length ? wrong.map(({it,i})=>`
+    <div class="rv"><div class="q">${babOf(it.bab).short}: ${it.q}</div>
+    <div class="y">Jawabanmu: ${LETTERS[S.ans[i]]}. ${it.o[S.ans[i]]}</div>
+    <div class="c">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</div>
+    <div class="e">${it.e}</div></div>`).join("") : `<p style="margin:0;color:var(--mut)">Tidak ada jawaban salah.</p>`;
+  $("#revBox").open = false;
+  const redo = S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).length;
+  $("#againWrong").disabled = redo===0;
+  $("#againWrong").textContent = `Ulangi soal yang salah dan kosong (${redo})`;
+  show("result");
+}
+$("#againWrong").onclick=()=>{
+  // ambil ulang dari data asli supaya urutan pilihan tidak teracak dua kali
+  const ids=S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).map(it=>it.id);
+  const items=ids.map(id=>{ const x=ITEMS.find(z=>z.id===id); return {...x,o:x.o.slice()}; });
+  startSession(cfg.shufQ?shuffle(items):items);
+};
+$("#againAll").onclick=()=>startSession(buildItems());
+$("#toMenu").onclick=()=>{ S=null; show("start"); };
+$("#startBtn").onclick=()=>startSession(buildItems());
+
+renderChapters(); updateSummary();
+</script>
+</body>
+</html>

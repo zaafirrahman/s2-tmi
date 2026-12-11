@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Sheet Materi 6 | Metlit Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAFF;--ink:#111;--mut:#4B4B4B;--acc:#5A3BE0;--p:#6C4DF6;--s:#FFB300;--y:#FFE14D;--teal:#00C2A8;--tint:#E6E0FF;--amb:#FFF0C2;--tt:#C8F3EC;--disp:'Bricolage Grotesque','Arial Black',sans-serif;--body:'IBM Plex Sans','Liberation Sans',Arial,Helvetica,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--body);padding:34px clamp(16px,4vw,48px) 48px;background-image:linear-gradient(rgba(108,77,246,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(108,77,246,.14) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1240px;margin:0 auto}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:18px;font:800 17px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:16px;color:var(--mut)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--p);font:800 15px/1.1 var(--disp);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.tb:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.tb.pri{background:var(--s)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sheet{column-width:292px;column-gap:22px}
+.box{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--p);margin:0 5px 24px 0}
+.box>h2{margin:0;padding:6px 12px;font:800 18px/1.15 var(--disp);border-bottom:3px solid var(--ink);background:var(--g);color:var(--gi)}
+.box.g1{--g:var(--p);--gi:#fff}.box.g2{--g:var(--s);--gi:var(--ink)}.box.g3{--g:var(--y);--gi:var(--ink)}.box.g4{--g:var(--acc);--gi:#fff}
+.in{padding:8px 12px 10px;font-size:13.2px;line-height:1.42}
+.in p{margin:4px 0}
+.in ul,.in ol{margin:4px 0;padding-left:18px}.in li{margin:2px 0}
+.in b{font-weight:600}
+.hl{background:var(--y);padding:0 3px}
+.f{font:500 12.8px/1.4 var(--mono);background:var(--y);border:2px solid var(--ink);padding:4px 8px;margin:6px 0}
+.f small{font:400 11.5px var(--body);display:block;margin-top:2px}
+.sm{font-size:12px;color:var(--mut)}
+table.t{border-collapse:collapse;width:100%;table-layout:auto;font-size:12px;margin:5px 0}
+.t th,.t td{border:1.5px solid var(--ink);padding:3px 5px;vertical-align:top;text-align:left}
+.t th{background:var(--tint);font-weight:600}
+.t td.c,.t th.c{text-align:center}
+.t td.k{background:var(--tint);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.chip{border:2px solid var(--ink);padding:1px 7px;font-size:12px;background:var(--tt)}
+.chip.p{background:var(--tint)}.chip.y{background:var(--y)}
+.fig{width:100%;height:auto;display:block;margin:6px 0}
+.fig text{font-family:var(--body);fill:#111}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two>div{border:2px solid var(--ink);padding:4px 7px;font-size:12.4px;background:#fff}
+.two h3{margin:0 0 3px;font:800 14px var(--disp)}
+.note{border-left:5px solid var(--s);padding:2px 8px;margin:6px 0;font-size:12.6px;background:var(--amb)}
+.foot{margin-top:6px;font-size:12px;color:var(--mut);text-align:right}
+@page{size:A4;margin:7mm}
+@media print{
+ body{background:#fff;padding:0;font-size:8pt}
+ .noprint{display:none!important}
+ .head{margin-bottom:6px;align-items:flex-end}
+ h1{font-size:19pt}.sub{font-size:8.5pt;margin:2px 0 0}
+ .sheet{column-count:3;column-width:auto;column-gap:7px;zoom:var(--z,1)}
+ .box{box-shadow:none;border-width:1.3px;margin:0 0 7px 0}
+ .box>h2{font-size:9.5pt;padding:2px 6px;border-bottom-width:1.3px}
+ .in{font-size:7.4pt;line-height:1.28;padding:3px 6px 4px}
+ .in ul,.in ol{padding-left:12px;margin:2px 0}.in li{margin:1px 0}
+ .f{font-size:7pt;border-width:1px;padding:2px 4px;margin:3px 0}.f small{font-size:6.5pt}
+ table.t{font-size:6.8pt;margin:3px 0}.t th,.t td{padding:1px 3px;border-width:1px}
+ .chip{font-size:6.8pt;border-width:1px;padding:0 4px}
+ .two>div{font-size:7pt;padding:2px 4px;border-width:1px}.two h3{font-size:8pt}
+ .note{font-size:7pt;padding:1px 5px;margin:3px 0;border-left-width:3px}
+ .sm{font-size:6.8pt}.foot{font-size:6.5pt}
+ .fig{margin:3px 0}
+}
+@media (prefers-reduced-motion:reduce){.tb{transition:none}}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body style="--z:0.92">
+<svg class="defs" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs></svg>
+<div class="wrap">
+<nav class="crumbs noprint" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="metlit.html">Metlit</a><span aria-hidden="true">/</span><span aria-current="page">Cheat sheet 6</span></nav>
+<header class="head">
+  <div><h1>Cheat Sheet Materi 6</h1><p class="sub">TI5004 / Metodologi Penelitian dan Literasi Digital · Etika Penulisan Karya Ilmiah</p></div>
+  <div class="tools noprint">
+    <a class="tb" href="latihan6.html">Latihan soal</a>
+    <a class="tb pri" href="cheatsheet6.pdf" download>Unduh PDF</a>
+    <button class="tb" onclick="window.print()" type="button">Cetak</button>
+  </div>
+</header>
+<main class="sheet">
+<section class="box g1"><h2>1 &middot; Prinsip integritas riset</h2><div class="in"><ul><li><b>Honesty</b> dalam semua aspek penelitian</li><li><b>Accountability</b> dalam pelaksanaan penelitian</li><li><b>Professional courtesy &amp; fairness</b> saat bekerja dengan pihak lain</li><li><b>Good stewardship</b> penelitian atas nama pihak lain</li></ul>
+<p><b>COPE</b> (Committee on Publication Ethics): mendidik &amp; mendukung editor, penerbit, universitas; mendorong budaya etika lewat <b>edukasi, sumber daya, dukungan, debat profesional</b></p>
+<p class="sm">Tidak ada jalan pintas menulis artikel bagus; misconduct yang terdeteksi bisa dihukum berat.</p></div></section>
+<section class="box g2"><h2>2 &middot; Tanggung jawab peneliti</h2><div class="in"><ul><li><b>Integrity:</b> tanggung jawab atas kepercayaan terhadap riset</li><li><b>Regulasi:</b> kenali &amp; patuhi aturan</li><li><b>Metode:</b> tepat; simpulan dari analisis kritis; lapor lengkap &amp; objektif</li><li><b>Catatan:</b> jelas &amp; akurat agar bisa diverifikasi &amp; direplikasi</li><li><b>Temuan:</b> bagikan terbuka &amp; segera, setelah klaim prioritas &amp; kepemilikan mantap</li><li><b>Authorship:</b> daftar penulis = semua dan hanya yang memenuhi kriteria</li><li><b>Acknowledgment:</b> sebut kontributor yang tidak memenuhi kriteria penulis</li><li><b>Peer review:</b> adil, cepat, ketat, rahasia</li><li><b>Conflict of interest:</b> ungkapkan di proposal, publikasi, komunikasi publik, review</li><li><b>Komunikasi publik:</b> batasi pada keahlian; bedakan dari opini pribadi</li><li><b>Lapor</b> dugaan misconduct (FFP, ceroboh, penulis keliru, data bertentangan tak dilaporkan, metode analisis menyesatkan)</li><li>Institusi: prosedur tanggapi tuduhan, lindungi pelapor beritikad baik, koreksi rekam riset; timbang manfaat vs risiko bagi masyarakat</li></ul></div></section>
+<section class="box g3"><h2>3 &middot; Persiapan sebelum menulis</h2><div class="in"><ul><li>Desain eksperimen &amp; pengumpulan data &rarr; olah data &rarr; sajikan (grafik, tabel, skema, gambar) &rarr; interpretasi</li><li>Ringkas semua interpretasi jadi <span class="hl">kesimpulan satu kalimat</span></li><li>Desain eksperimen: tentukan data yang dibutuhkan untuk kesimpulan itu; setup konvensional atau custom (rancang, bangun, beli)</li><li>Data kurang lengkap? <b>eksperimen tambahan</b>, informasi referensi, atau pendekatan teoretis (pemodelan, komputasi)</li></ul>
+<div class="chips"><span class="chip y">Research group</span><span class="chip y">Research plan</span><span class="chip y">Execution</span><span class="chip y">Outcome</span></div>
+<p class="sm">Outcome: artikel, book chapter, paten. Kolaborasi = berbagi <b>sumber daya</b> (fasilitas, dana, data), <b>gagasan</b> (topik, metode), <b>hasil</b> (publikasi, paten, prototipe, produk, buku).</p></div></section>
+<section class="box g4"><h2>4 &middot; Memilih jurnal</h2><div class="in"><ul><li><b>Mengapa terbit:</b> memajukan bidang, perkembangan profesional, menunjukkan kualitas, tuntutan institusi</li><li><b>Di mana:</b> target tinggi tapi realistis &middot; kecocokan jurnal &middot; dampak &amp; pembaca &middot; hindari topik jenuh &middot; standar kualitas &middot; hindari predator</li><li>Hindari jurnal tanpa proses peer review yang <b>jelas &amp; ketat</b>; cek integritas, riwayat, praktik, reputasi sebelum submit</li><li>Alat: <b>Elsevier JournalFinder</b> (judul + abstrak; editor memutuskan kecocokan), Springer Nature (A-Z &amp; keyword)</li><li>Naskah tak sesuai jurnal &rarr; ditolak editor <b>sebelum</b> peer review</li></ul></div></section>
+<section class="box g1"><h2>5 &middot; Predatory publishing</h2><div class="in"><table class="t"><tr><th>Ciri</th><th>Tips peneliti</th></tr><tr><td>solisitasi agresif<br>janji terbit cepat<br>kurang transparan<br>kontrol kualitas lemah<br>info menyesatkan<br>praktik editorial meragukan</td><td>cek <b>Beall's List</b><br>evaluasi klaim indeksasi<br>transparansi &amp; kebijakan<br>daftar rujukan tepercaya<br>periksa dewan editor<br>proses peer review, biaya, kualitas artikel</td></tr></table></div></section>
+<section class="box g2"><h2>6 &middot; Menulis dengan baik</h2><div class="in"><ol><li><b>Read a lot</b></li><li><b>Write a lot</b></li><li><b>Edit a lot:</b> <i>kill your darlings</i> (buang yang redundan / tak bernilai)</li><li><b>Know your story:</b> bercerita, sederhanakan ide rumit</li><li><b>Own style:</b> orisinal, sintesis, inovasi</li></ol>
+<table class="t"><tr><td class="k">Judul</td><td>ringkas (umumnya &lt; 15 kata), kata kunci kebaruan, hindari singkatan tak umum</td></tr><tr><td class="k">Abstrak</td><td>150&ndash;300 kata: bidang, metode, temuan, signifikansi; tanpa metode rinci, hasil, diskusi, persamaan, referensi</td></tr><tr><td class="k">TOC graphic</td><td>resolusi tinggi, label singkat, terbaca di <b>3,25 &times; 1,75 inci</b></td></tr></table></div></section>
+<section class="box g3"><h2>7 &middot; Authorship</h2><div class="in"><ul><li>Penulis: kontribusi substansial (konsep/desain, data, analisis, perangkat lunak, drafting/revisi) &middot; <b>menyetujui versi dikirim</b> &middot; <b>akuntabel</b> atas kontribusinya &amp; integritas karya</li></ul>
+<p><b>Corresponding author:</b></p><ul><li>pastikan semua penulis setuju sebelum submit &amp; menerima korespondensi</li><li>verifikasi data, materi, kode sesuai standar transparansi &amp; reprodusibilitas</li><li>simpan data asli agar bisa dianalisis ulang; presentasi data sesuai aslinya</li><li>minimalkan hambatan berbagi data; pastikan semua penulis patuh</li></ul></div></section>
+<section class="box g4"><h2>8 &middot; CRediT (14 peran)</h2><div class="in"><div class="chips"><span class="chip">Conceptualization</span><span class="chip">Data curation</span><span class="chip">Formal analysis</span><span class="chip">Funding acquisition</span><span class="chip">Investigation</span><span class="chip">Methodology</span><span class="chip">Project administration</span><span class="chip">Software</span><span class="chip">Resources</span><span class="chip">Supervision</span><span class="chip">Validation</span><span class="chip">Visualization</span><span class="chip">Writing: original draft</span><span class="chip">Writing: review &amp; editing</span></div>
+<p class="sm"><b>Investigation</b> = eksperimen / pengumpulan data. <b>Validation</b> = verifikasi replikasi. <b>Data curation</b> = metadata, pembersihan, pemeliharaan data. <b>Resources</b> = bahan, reagen, alat. Fungsi: <b>menjelaskan kontribusi</b>, bukan menetapkan standar kepenulisan.</p></div></section>
+<section class="box g1"><h2>9 &middot; Scientific misconduct (FFP)</h2><div class="in"><table class="t"><tr><td class="k">Fabrication</td><td>membuat-buat data / hasil (<i>drylabbing</i>), melaporkan sebagai benar</td></tr><tr><td class="k">Falsification</td><td>manipulasi bahan, alat, proses; ubah / hilangkan data (buang outlier, edit gambar, ubah data agar cocok)</td></tr><tr><td class="k">Plagiarism</td><td>pakai karya, ide, kata orang tanpa kredit; sengaja / tidak; semua tahap; cetak &amp; elektronik; salah sumber, ide belum terbit tanpa rujukan, kirim karya orang atas nama sendiri</td></tr></table>
+<p class="sm">Fabrikasi = mengarang. Falsifikasi = mengubah yang ada. Dapat terjadi saat mengusulkan, melakukan, mereview, melaporkan riset.</p></div></section>
+<section class="box g2"><h2>10 &middot; Misconduct authorship</h2><div class="in"><table class="t"><tr><td class="k">Ghost</td><td>kontributor substansial tidak disebut (sering sembunyikan konflik kepentingan)</td></tr><tr><td class="k">Guest / gift / honorific</td><td>dicantumkan karena stature, tanpa kontribusi</td></tr><tr><td class="k">Orphan</td><td>berkontribusi tetapi dihilangkan tidak adil oleh tim penyusun</td></tr><tr><td class="k">Forged</td><td>nama dipasang tanpa sepengetahuan, agar peluang terbit naik</td></tr></table></div></section>
+<section class="box g3"><h2>11 &middot; Misconduct lain</h2><div class="in"><ul><li><b>Poor research design:</b> misconduct bila ada misrepresentasi yang disengaja</li><li><b>Data misinterpretation:</b> tafsir tak sesuai hasil (opini pribadi di Diskusi)</li><li><b>Improper use of information:</b> mis. bocorkan / ambil ide naskah saat review rahasia</li><li><b>Citation manipulation:</b> swasitasi berlebihan, sitasi berlebihan ke jurnal tujuan, honorary citation, citation stacking</li><li><b>Text recycling</b> (self-plagiarism): Intro &amp; Methods mungkin tak terhindar; Discussion mungkin; <b>Results &amp; Conclusion hampir selalu tidak</b></li><li><b>Paper mill:</b> naskah buatan dikirim berbayar, terbit dijamin, authorship dijual, sogok editor, incar jurnal rentan</li></ul></div></section>
+<section class="box g4"><h2>12 &middot; Lanskap etika penerbitan</h2><div class="in"><table class="t"><tr><td class="k">Penulis / riset</td><td>desain buruk, manipulasi, fabrikasi, plagiarisme</td></tr><tr><td class="k">Editorial</td><td>bias hasil positif, swasitasi, <i>citation cartel</i></td></tr><tr><td class="k">Penerbitan</td><td>open access vs penerbit predator (biaya tinggi tanpa peer review)</td></tr><tr><td class="k">Pemulihan</td><td>antiplagiarisme, peer review ketat, registrasi uji coba, mentoring etis</td></tr><tr><td class="k">Masa depan</td><td>repositori / arsip, metrik dampak baru</td></tr></table></div></section>
+<section class="box g1"><h2>13 &middot; GenAI dalam penulisan</h2><div class="in"><ul><li>Boleh meningkatkan produktivitas bila aman, etis, terjaga</li><li>GenAI <b>tidak</b> memulai riset orisinal tanpa arahan manusia</li><li>Pakai GenAI = <b>jelaskan transparan &amp; rinci</b> (Methods / pengungkapan / Acknowledgements)</li><li>Penulis <b>bertanggung jawab penuh</b> atas akurasi &amp; rujukan</li><li><span class="hl">Dilarang</span> membuat / mengubah / memanipulasi data &amp; hasil asli</li><li>Alat ejaan, tata bahasa, editing umum: di luar cakupan pedoman</li></ul>
+<p class="sm">Contoh tak etis: kalimat sisa prompt AI ("Certainly, here is...", "I'm very sorry, but...") tertinggal di artikel terbit.</p></div></section>
+<section class="box g2"><h2>14 &middot; Peer review &amp; penolakan</h2><div class="in"><svg class='fig' viewBox='0 0 300 120' role='img' aria-label='Alur peer review'><g font-size='7.6' text-anchor='middle' font-weight="600" stroke='#111' stroke-width='2'>
+<rect x='4' y='4' width='84' height='24' fill='#C8F3EC'/><rect x='108' y='4' width='84' height='24' fill='#fff'/><rect x='212' y='4' width='84' height='24' fill='#E6E0FF'/>
+<rect x='212' y='46' width='84' height='24' fill='#E6E0FF'/><rect x='108' y='46' width='84' height='24' fill='#FFE14D'/><rect x='4' y='46' width='84' height='24' fill='#FFB300'/>
+<rect x='4' y='90' width='84' height='22' fill='#C8F3EC'/><rect x='108' y='90' width='84' height='22' fill='#FFE14D'/><rect x='212' y='90' width='84' height='22' fill='#FFDAD6'/></g>
+<g font-size='7.6' text-anchor='middle' font-weight="600"><text x='46' y='19'>Submit</text><text x='150' y='19'>Initial check</text><text x='254' y='19'>EiC pre-screen</text><text x='254' y='61'>AE pre-screen</text><text x='150' y='61'>Peer review</text><text x='46' y='61'>AE decision</text><text x='46' y='104'>Accept</text><text x='150' y='104'>Revise (ulang review)</text><text x='254' y='104'>Reject / Transfer</text></g>
+<g fill='none' stroke='#111' stroke-width='2'><path d='M88 16H106' marker-end='url(#ah)'/><path d='M192 16H210' marker-end='url(#ah)'/><path d='M254 28V44' marker-end='url(#ah)'/><path d='M212 58H194' marker-end='url(#ah)'/><path d='M108 58H90' marker-end='url(#ah)'/><path d='M46 70V88' marker-end='url(#ah)'/><path d='M46 80H150V88' marker-end='url(#ah)'/><path d='M46 80H254V88' marker-end='url(#ah)'/></g></svg><ul><li><b>Alasan teknis:</b> data tak lengkap (sampel kecil, kontrol buruk), analisis buruk, metodologi tak tepat, motif lemah, simpulan tak didukung data</li><li><b>Alasan editorial:</b> di luar scope, dampak kurang, etika diabaikan, format / struktur buruk, detail kurang, referensi usang / swasitasi tinggi, bahasa buruk, logika sulit diikuti, langgar etika publikasi</li></ul>
+<p><b>5 opsi setelah ditolak:</b> (1) revisi &amp; kirim ulang ke jurnal sama (2) revisi &amp; kirim ke jurnal lain (3) kirim ke jurnal lain tanpa revisi (4) buang naskah (5) banding</p></div></section>
+</main>
+<p class="foot">Dirangkum dari slide Prof. Dr. Veinardi Suendo, "Prinsip Etika dalam Penulisan Karya Ilmiah" (Materi 6). Cocokkan lagi dengan slide untuk detail lengkap.</p>
+</div>
+</body>
+</html>

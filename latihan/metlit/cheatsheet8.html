@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Sheet Materi 8 | Metlit Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAFF;--ink:#111;--mut:#4B4B4B;--acc:#5A3BE0;--p:#6C4DF6;--s:#FFB300;--y:#FFE14D;--teal:#00C2A8;--tint:#E6E0FF;--amb:#FFF0C2;--tt:#C8F3EC;--disp:'Bricolage Grotesque','Arial Black',sans-serif;--body:'IBM Plex Sans','Liberation Sans',Arial,Helvetica,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--body);padding:34px clamp(16px,4vw,48px) 48px;background-image:linear-gradient(rgba(108,77,246,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(108,77,246,.14) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1240px;margin:0 auto}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:18px;font:800 17px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:16px;color:var(--mut)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--p);font:800 15px/1.1 var(--disp);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.tb:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.tb.pri{background:var(--s)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sheet{column-width:292px;column-gap:22px}
+.box{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--p);margin:0 5px 24px 0}
+.box>h2{margin:0;padding:6px 12px;font:800 18px/1.15 var(--disp);border-bottom:3px solid var(--ink);background:var(--g);color:var(--gi)}
+.box.g1{--g:var(--p);--gi:#fff}.box.g2{--g:var(--s);--gi:var(--ink)}.box.g3{--g:var(--y);--gi:var(--ink)}.box.g4{--g:var(--acc);--gi:#fff}
+.in{padding:8px 12px 10px;font-size:13.2px;line-height:1.42}
+.in p{margin:4px 0}
+.in ul,.in ol{margin:4px 0;padding-left:18px}.in li{margin:2px 0}
+.in b{font-weight:600}
+.hl{background:var(--y);padding:0 3px}
+.f{font:500 12.8px/1.4 var(--mono);background:var(--y);border:2px solid var(--ink);padding:4px 8px;margin:6px 0}
+.f small{font:400 11.5px var(--body);display:block;margin-top:2px}
+.sm{font-size:12px;color:var(--mut)}
+table.t{border-collapse:collapse;width:100%;table-layout:auto;font-size:12px;margin:5px 0}
+.t th,.t td{border:1.5px solid var(--ink);padding:3px 5px;vertical-align:top;text-align:left}
+.t th{background:var(--tint);font-weight:600}
+.t td.c,.t th.c{text-align:center}
+.t td.k{background:var(--tint);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.chip{border:2px solid var(--ink);padding:1px 7px;font-size:12px;background:var(--tt)}
+.chip.p{background:var(--tint)}.chip.y{background:var(--y)}
+.fig{width:100%;height:auto;display:block;margin:6px 0}
+.fig text{font-family:var(--body);fill:#111}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two>div{border:2px solid var(--ink);padding:4px 7px;font-size:12.4px;background:#fff}
+.two h3{margin:0 0 3px;font:800 14px var(--disp)}
+.note{border-left:5px solid var(--s);padding:2px 8px;margin:6px 0;font-size:12.6px;background:var(--amb)}
+.foot{margin-top:6px;font-size:12px;color:var(--mut);text-align:right}
+@page{size:A4;margin:7mm}
+@media print{
+ body{background:#fff;padding:0;font-size:8pt}
+ .noprint{display:none!important}
+ .head{margin-bottom:6px;align-items:flex-end}
+ h1{font-size:19pt}.sub{font-size:8.5pt;margin:2px 0 0}
+ .sheet{column-count:3;column-width:auto;column-gap:7px;zoom:var(--z,1)}
+ .box{box-shadow:none;border-width:1.3px;margin:0 0 7px 0}
+ .box>h2{font-size:9.5pt;padding:2px 6px;border-bottom-width:1.3px}
+ .in{font-size:7.4pt;line-height:1.28;padding:3px 6px 4px}
+ .in ul,.in ol{padding-left:12px;margin:2px 0}.in li{margin:1px 0}
+ .f{font-size:7pt;border-width:1px;padding:2px 4px;margin:3px 0}.f small{font-size:6.5pt}
+ table.t{font-size:6.8pt;margin:3px 0}.t th,.t td{padding:1px 3px;border-width:1px}
+ .chip{font-size:6.8pt;border-width:1px;padding:0 4px}
+ .two>div{font-size:7pt;padding:2px 4px;border-width:1px}.two h3{font-size:8pt}
+ .note{font-size:7pt;padding:1px 5px;margin:3px 0;border-left-width:3px}
+ .sm{font-size:6.8pt}.foot{font-size:6.5pt}
+ .fig{margin:3px 0}
+}
+@media (prefers-reduced-motion:reduce){.tb{transition:none}}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body style="--z:1.12">
+<svg class="defs" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs></svg>
+<div class="wrap">
+<nav class="crumbs noprint" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="metlit.html">Metlit</a><span aria-hidden="true">/</span><span aria-current="page">Cheat sheet 8</span></nav>
+<header class="head">
+  <div><h1>Cheat Sheet Materi 8</h1><p class="sub">TI5004 / Metodologi Penelitian dan Literasi Digital · Pelanggaran Etika Riset</p></div>
+  <div class="tools noprint">
+    <a class="tb" href="latihan8.html">Latihan soal</a>
+    <a class="tb pri" href="cheatsheet8.pdf" download>Unduh PDF</a>
+    <button class="tb" onclick="window.print()" type="button">Cetak</button>
+  </div>
+</header>
+<main class="sheet">
+<section class="box g1"><h2>1 &middot; Jenis pelanggaran</h2><div class="in"><table class='t'><tr><th>Misconduct</th><th>Arti</th></tr><tr><td><b>Fabrication</b></td><td>membuat-buat data / hasil lalu melaporkannya</td></tr><tr><td><b>Falsification</b></td><td>manipulasi material, alat, proses; ubah / hilangkan data</td></tr><tr><td><b>Plagiarism</b></td><td>pakai ide, proses, hasil, kata orang lain tanpa pengakuan</td></tr></table><p class='sm'>Di slide juga muncul: pelanggaran etika uji klinis (Zhang) dan konflik kepentingan yang tidak dilaporkan (perusahaan di Tiongkok).</p></div></section>
+<section class="box g2"><h2>2 &middot; Schön Scandal</h2><div class="in"><ul><li>Lahir 1970; Ph.D. Univ. Konstanz 1997; <b>nanoteknologi &amp; fisika zat padat</b></li><li>2000: 5 paper Science + 3 Nature; 2001: 4 Science + 4 Nature (semua first author); <b>1 paper / 8 hari</b></li><li>Hadiah: Otto-Klung-Weberbank (2001), Braunschweig (2001), MRS Outstanding Young Investigator (2002)</li><li>2002: paper <b>transistor skala molekular</b>; Delft &amp; Watson Research Center <b>gagal menduplikasi</b></li><li>Mei 2002: tim investigasi &rarr; <span class='hl'>16 pelanggaran</span>: substitution of data (data dipakai ulang di beberapa paper), unrealistic precision, contradictory of physics</li><li><b>Sanksi:</b> dipecat 25 Sep 2002; gelar doktor dibatalkan Juni 2004 (&ldquo;perilaku tidak terhormat&rdquo;); Okt 2004 DFG cabut keanggotaan &amp; larang ajukan dana</li></ul></div></section>
+<section class="box g3"><h2>3 &middot; Hwang Scandal</h2><div class="in"><ul><li>Lahir 1953; profesor theriogenologi &amp; bioteknologi, <b>Seoul National Univ.</b>; julukan &ldquo;pride of Korea&rdquo;</li><li>Science 2004 &amp; 2005: <b>stem cell embrio manusia lewat kloning</b></li><li>Nature: sel telur dari <b>dua mahasiswa</b> (disangkal)</li><li>Gerald Schatten (Pittsburgh) akhiri kolaborasi: praktik pengambilan sel telur tidak etis</li><li>NISI: <b>semua 11</b> penelitian stem sel di makalah 2005 = data palsu; Hwang mengakui data 2004 palsu</li><li><b>Sanksi:</b> dicopot dari profesor; dukungan &amp; dana riset dihentikan; penyelidikan kriminal &amp; gugatan hukum</li></ul></div></section>
+<section class="box g4"><h2>4 &middot; Rusi Taleyarkhan</h2><div class="in"><ul><li>Profesor Purdue (2003), Dept. Teknik Nuklir</li><li>2002: klaim <b>fusi nuklir via sonofusi</b> (bubble fusion): cairan + getaran ultrasonik kuat; banyak paper di jurnal terkenal</li><li>Peneliti lain <b>tidak dapat menduplikasi</b></li><li>2008: komite Purdue: <span class='hl'>pemalsuan catatan penelitian</span></li><li><b>Sanksi:</b> peran akademik dibatasi; gelar Arden Bement Jr. Professorship dicabut; masuk <b>Excluded Parties List</b> (tak boleh terima hibah lembaga pemerintah)</li></ul></div></section>
+<section class="box g1"><h2>5 &middot; Tessier-Lavigne (Presiden Stanford)</h2><div class="in"><ul><li>Profesor UCSF; <b>Presiden Stanford Sep 2016 &ndash; Agu 2023</b>; Nature 2009: klaim penyebab degenerasi otak pada Alzheimer</li><li>2001&ndash;2015 risetnya diakui luas (termasuk Genentech)</li><li>2015: <b>PubPeer</b> curiga manipulasi data gambar; EMBO Journal &amp; Science meninjau ulang</li><li>Ditemukan manipulasi data gambar di beberapa makalah</li><li><b>Sanksi:</b> mundur sebagai presiden (2023); publikasi ditarik (Science, EMBO J.)</li></ul><p class='note'>Tidak ada bukti ia langsung terlibat manipulasi, tetapi integritasnya sebagai peneliti terpengaruh.</p></div></section>
+<section class="box g2"><h2>6 &middot; Andrew Dannenberg</h2><div class="in"><ul><li>Profesor Weill Cornell Medical College; peneliti kanker (COX-2, inflamasi, obesitas &amp; jaringan payudara)</li></ul><table class='t'><tr><td class='k c'>2015</td><td>PubPeer bahas dugaan manipulasi data gambar</td></tr><tr><td class='k c'>2020</td><td>WCMC mulai penyelidikan internal</td></tr><tr><td class='k c'>2022</td><td>bukti manipulasi gambar di banyak publikasi</td></tr><tr><td class='k c'>2023</td><td>terbukti palsukan / rekayasa data di <b>12 makalah</b></td></tr></table><ul><li><b>Sanksi:</b> sejak 14 Agu 2023 diawasi ketat atas riset berdana pemerintah federal AS; <b>20 makalah ditarik</b>; 2 makalah &ldquo;expression of concern&rdquo;</li></ul></div></section>
+<section class="box g3"><h2>7 &middot; Ranga Dias</h2><div class="in"><ul><li>Asisten profesor Univ. Rochester; Time 100 Next</li><li>Nature 2020 &amp; 2023: <b>superkonduktor suhu kamar</b> (hidrid belerang karbon, tekanan tinggi)</li><li>Peneliti lain sulit mereplikasi &rarr; Nature <b>menarik makalah 2020</b> setelah tuduhan manipulasi data</li><li>Sekitar <span class='hl'>21% tesis</span> plagiarisme (tanpa atribusi)</li><li><b>Sanksi:</b> dipecat Rochester (Nov 2024); 5 makalah ditarik (termasuk Nature); reputasi hancur, kolaborasi &amp; dana terhambat</li></ul></div></section>
+<section class="box g4"><h2>8 &middot; Kang Zhang</h2><div class="in"><ul><li>Profesor oftalmologi &amp; direktur pendiri Institute for Genomic Medicine, UCSD; riset terapi katarak non-bedah</li><li>FDA: pelanggaran uji klinis (peserta <b>tidak memenuhi syarat</b>, <b>cedera</b> pada subjek) &rarr; UCSD investigasi internal</li><li>Terkait program <b>Thousand Talents</b> Tiongkok; mendirikan perusahaan biotek di Tiongkok <b>tanpa lapor</b> ke UCSD</li><li><b>Sanksi:</b> dilarang memimpin penelitian manusia; mundur Juli 2019; beberapa makalah ditarik (salah satunya Maret 2020: data &amp; gambar salah)</li></ul></div></section>
+<section class="box g2"><h2>9 &middot; Pola: bagaimana terbongkar</h2><div class="in"><table class='t'><tr><th>Pemicu</th><th>Kasus</th></tr><tr><td><b>Gagal direplikasi</b></td><td>Schön, Taleyarkhan, Dias</td></tr><tr><td><b>Forum PubPeer</b> &rarr; jurnal / kampus tinjau</td><td>Tessier-Lavigne, Dannenberg</td></tr><tr><td><b>Media / jurnal &amp; mitra</b></td><td>Hwang (Nature, Schatten, NISI)</td></tr><tr><td><b>Audit regulator</b></td><td>Zhang (FDA)</td></tr></table><div class='chips'><span class='chip y'>data palsu</span><span class='chip y'>gambar dimanipulasi</span><span class='chip y'>plagiarisme</span><span class='chip y'>etika subjek</span></div></div></section>
+<section class="box g3"><h2>10 &middot; Pelajaran &amp; tugas</h2><div class="in"><p><b>Tugas:</b> (1) cari kasus pelanggaran etika yang terekspos; (2) kronologi &amp; cara terbongkar; (3) hukuman pelaku; (4) pelajaran agar mahasiswa tidak melanggar.</p><ul><li>Simpan <b>data mentah</b> &amp; catatan asli; hasil harus <b>dapat direplikasi</b></li><li>Jangan buat / ubah / buang data demi hipotesis</li><li>Cantumkan sumber; quotation, parafrase, ringkasan tetap disitasi (Harvard Style)</li><li>Patuhi etika subjek riset &amp; laporkan konflik kepentingan</li><li>Jangan tergiur jumlah paper atau nama besar</li></ul><p class='sm'>Poin pelajaran = rangkuman, bukan kutipan slide.</p></div></section>
+</main>
+<p class="foot">Dirangkum dari slide Prof. Brian Yuliarto, Ph.D. (Teknik Fisika ITB), &ldquo;Contoh-contoh Pelanggaran Etika dalam Riset dan Publikasi&rdquo;. Cocokkan lagi dengan slide.</p>
+</div>
+</body>
+</html>
