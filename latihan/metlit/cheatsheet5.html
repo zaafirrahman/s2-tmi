@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Sheet Materi 5 | Metlit Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAFF;--ink:#111;--mut:#4B4B4B;--acc:#5A3BE0;--p:#6C4DF6;--s:#FFB300;--y:#FFE14D;--teal:#00C2A8;--tint:#E6E0FF;--amb:#FFF0C2;--tt:#C8F3EC;--disp:'Bricolage Grotesque','Arial Black',sans-serif;--body:'IBM Plex Sans','Liberation Sans',Arial,Helvetica,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--body);padding:34px clamp(16px,4vw,48px) 48px;background-image:linear-gradient(rgba(108,77,246,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(108,77,246,.14) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1240px;margin:0 auto}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:18px;font:800 17px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:16px;color:var(--mut)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--p);font:800 15px/1.1 var(--disp);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.tb:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.tb.pri{background:var(--s)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sheet{column-width:292px;column-gap:22px}
+.box{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--p);margin:0 5px 24px 0}
+.box>h2{margin:0;padding:6px 12px;font:800 18px/1.15 var(--disp);border-bottom:3px solid var(--ink);background:var(--g);color:var(--gi)}
+.box.g1{--g:var(--p);--gi:#fff}.box.g2{--g:var(--s);--gi:var(--ink)}.box.g3{--g:var(--y);--gi:var(--ink)}.box.g4{--g:var(--acc);--gi:#fff}
+.in{padding:8px 12px 10px;font-size:13.2px;line-height:1.42}
+.in p{margin:4px 0}
+.in ul,.in ol{margin:4px 0;padding-left:18px}.in li{margin:2px 0}
+.in b{font-weight:600}
+.hl{background:var(--y);padding:0 3px}
+.f{font:500 12.8px/1.4 var(--mono);background:var(--y);border:2px solid var(--ink);padding:4px 8px;margin:6px 0}
+.f small{font:400 11.5px var(--body);display:block;margin-top:2px}
+.sm{font-size:12px;color:var(--mut)}
+table.t{border-collapse:collapse;width:100%;table-layout:auto;font-size:12px;margin:5px 0}
+.t th,.t td{border:1.5px solid var(--ink);padding:3px 5px;vertical-align:top;text-align:left}
+.t th{background:var(--tint);font-weight:600}
+.t td.c,.t th.c{text-align:center}
+.t td.k{background:var(--tint);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.chip{border:2px solid var(--ink);padding:1px 7px;font-size:12px;background:var(--tt)}
+.chip.p{background:var(--tint)}.chip.y{background:var(--y)}
+.fig{width:100%;height:auto;display:block;margin:6px 0}
+.fig text{font-family:var(--body);fill:#111}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two>div{border:2px solid var(--ink);padding:4px 7px;font-size:12.4px;background:#fff}
+.two h3{margin:0 0 3px;font:800 14px var(--disp)}
+.note{border-left:5px solid var(--s);padding:2px 8px;margin:6px 0;font-size:12.6px;background:var(--amb)}
+.foot{margin-top:6px;font-size:12px;color:var(--mut);text-align:right}
+@page{size:A4;margin:7mm}
+@media print{
+ body{background:#fff;padding:0;font-size:8pt}
+ .noprint{display:none!important}
+ .head{margin-bottom:6px;align-items:flex-end}
+ h1{font-size:19pt}.sub{font-size:8.5pt;margin:2px 0 0}
+ .sheet{column-count:3;column-width:auto;column-gap:7px;zoom:var(--z,1)}
+ .box{box-shadow:none;border-width:1.3px;margin:0 0 7px 0}
+ .box>h2{font-size:9.5pt;padding:2px 6px;border-bottom-width:1.3px}
+ .in{font-size:7.4pt;line-height:1.28;padding:3px 6px 4px}
+ .in ul,.in ol{padding-left:12px;margin:2px 0}.in li{margin:1px 0}
+ .f{font-size:7pt;border-width:1px;padding:2px 4px;margin:3px 0}.f small{font-size:6.5pt}
+ table.t{font-size:6.8pt;margin:3px 0}.t th,.t td{padding:1px 3px;border-width:1px}
+ .chip{font-size:6.8pt;border-width:1px;padding:0 4px}
+ .two>div{font-size:7pt;padding:2px 4px;border-width:1px}.two h3{font-size:8pt}
+ .note{font-size:7pt;padding:1px 5px;margin:3px 0;border-left-width:3px}
+ .sm{font-size:6.8pt}.foot{font-size:6.5pt}
+ .fig{margin:3px 0}
+}
+@media (prefers-reduced-motion:reduce){.tb{transition:none}}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body style="--z:1.06">
+<svg class="defs" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs></svg>
+<div class="wrap">
+<nav class="crumbs noprint" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="metlit.html">Metlit</a><span aria-hidden="true">/</span><span aria-current="page">Cheat sheet 5</span></nav>
+<header class="head">
+  <div><h1>Cheat Sheet Materi 5</h1><p class="sub">TI5004 / Metodologi Penelitian dan Literasi Digital · Etika Penelitian</p></div>
+  <div class="tools noprint">
+    <a class="tb" href="latihan5.html">Latihan soal</a>
+    <a class="tb pri" href="cheatsheet5.pdf" download>Unduh PDF</a>
+    <button class="tb" onclick="window.print()" type="button">Cetak</button>
+  </div>
+</header>
+<main class="sheet">
+<section class="box g1"><h2>1 &middot; Pengertian etika</h2><div class="in">
+<ul><li><b>Indonesia:</b> aturan, norma, kaidah, atau tata cara yang jadi <b>pedoman</b> individu dalam berbuat &amp; bertingkah laku; erat kaitannya dengan sifat <b>baik &amp; buruk</b> individu di masyarakat</li>
+<li><b>Britannica:</b> disiplin tentang apa yang <b>secara moral baik &amp; buruk, benar &amp; salah</b>; juga sistem / teori nilai &amp; prinsip moral</li>
+<li><b>Cambridge:</b> studi tentang apa yang secara moral benar &amp; salah, atau seperangkat keyakinan tentangnya</li>
+<li><b>Oxford:</b> moral principles yang <b>mengatur perilaku</b> seseorang atau pelaksanaan suatu kegiatan; cabang ilmu tentang prinsip moral</li></ul>
+<div class="chips"><span class="chip y">Etika</span><span class="chip y">&hArr;</span><span class="chip y">Hukum</span></div>
+<p class="sm">Etika dan hukum digambarkan saling berkaitan (panah dua arah).</p></div></section>
+<section class="box g2"><h2>2 &middot; Mengapa etika penelitian penting</h2><div class="in">
+<ol><li><b>Protecting participant safety</b>: melindungi keselamatan partisipan</li>
+<li><b>Maintaining scientific integrity</b>: menjaga integritas ilmiah</li>
+<li><b>Upholding human rights &amp; dignity</b>: menjunjung hak &amp; martabat manusia</li>
+<li><b>Ensuring social responsibility</b>: tanggung jawab sosial</li>
+<li><b>Building trust</b> in research &amp; institutions</li>
+<li><b>Complying with legal &amp; regulatory</b> compliance</li></ol>
+<p class="sm">Sumber gambar: Enago Academy.</p></div></section>
+<section class="box g3"><h2>3 &middot; 8 contoh isu etika</h2><div class="in">
+<table class="t"><tr><th class="c">#</th><th>Isu</th><th>Ingat sebagai</th></tr>
+<tr><td class="c">1</td><td><b>Lack of informed consent</b></td><td>tanpa persetujuan</td></tr>
+<tr><td class="c">2</td><td><b>Privacy &amp; confidentiality breach</b></td><td>data / identitas bocor</td></tr>
+<tr><td class="c">3</td><td><b>Deceptive practices</b></td><td>praktik menipu</td></tr>
+<tr><td class="c">4</td><td><b>Conflict of interest</b></td><td>kepentingan pribadi / pendana</td></tr>
+<tr><td class="c">5</td><td><b>Data fabrication &amp; falsification</b></td><td>data dibuat / diubah</td></tr>
+<tr><td class="c">6</td><td><b>Plagiarism of data</b></td><td>menjiplak</td></tr>
+<tr><td class="c">7</td><td><b>Publication bias</b></td><td>hanya hasil tertentu terbit</td></tr>
+<tr><td class="c">8</td><td><b>Dual use &amp; misuse</b></td><td>riset disalahgunakan</td></tr></table>
+<p class="sm">Definisi fabrication, falsification, plagiarism: lihat Cheat Sheet 4 bagian 10.</p></div></section>
+<section class="box g4"><h2>4 &middot; 18 prinsip etika (adopsi NIH)</h2><div class="in">
+<p>Dikelompokkan per slide, <b>6 + 6 + 6</b>:</p>
+<div class="chips"><span class="chip y">Kejujuran</span><span class="chip y">Objektif</span><span class="chip y">Integritas</span><span class="chip y">Kehati-hatian</span><span class="chip y">Terbuka</span><span class="chip y">Transparan</span></div>
+<div class="chips"><span class="chip p">KI</span><span class="chip p">Akuntabel</span><span class="chip p">Konfidensial</span><span class="chip p">Tanggung jawab publikasi</span><span class="chip p">Hargai kolega</span><span class="chip p">Tanggung jawab mentor</span></div>
+<div class="chips"><span class="chip">Tidak diskriminasi</span><span class="chip">Tanggung jawab sosial</span><span class="chip">Kompeten</span><span class="chip">Legal</span><span class="chip">Human subject protection</span><span class="chip">Animal care</span></div>
+<p class="sm">Angka 1 sampai 18 ada di slide, tetapi urutan tiap prinsip cukup dihafal per kelompok.</p></div></section>
+<section class="box g1"><h2>5 &middot; Prinsip kelompok 1 (ilmiah)</h2><div class="in">
+<table class="t"><tr><th>Prinsip</th><th>Inti</th></tr>
+<tr><td class="k">Kejujuran (honesty)</td><td>jujur di semua komunikasi saintifik (data, hasil, metode, prosedur, status publikasi); <b>tidak memalsukan, memutarbalikkan, menyalahartikan</b>, tidak menipu rekan, sponsor, publik</td></tr>
+<tr><td class="k">Objektif (objectivity)</td><td>hindari <b>bias</b> dalam desain, analisis, interpretasi, review, keputusan, grant, testimoni ahli; hindari pengaruh konflik pribadi &amp; <b>penyandang dana</b></td></tr>
+<tr><td class="k">Integritas</td><td>ingat janji &amp; kesepakatan; kerja <b>tulus</b> (sincerity); <b>konsisten</b> antara ucapan &amp; tindakan</td></tr>
+<tr><td class="k">Kehati-hatian (carefulness)</td><td>hindari kesalahan karena ceroboh; <b>kritisi pekerjaan sendiri &amp; orang lain</b>; jaga rekam jejak (koleksi data, desain riset, hubungan dengan jurnal)</td></tr>
+<tr><td class="k">Terbuka (openness)</td><td>data, hasil, perangkat, sumber <b>terbuka</b>; bersedia <b>dikritisi</b>; menerima ide baru</td></tr>
+<tr><td class="k">Transparan</td><td><b>metode, material, asumsi, analisis</b>, info yang dibutuhkan untuk <b>mengevaluasi</b> riset</td></tr></table></div></section>
+<section class="box g2"><h2>6 &middot; Prinsip kelompok 2 (karya &amp; relasi)</h2><div class="in">
+<table class="t"><tr><th>Prinsip</th><th>Inti</th></tr>
+<tr><td class="k">KI (intellectual property)</td><td>hargai <b>paten &amp; copyright</b>; jangan pakai data / metode / hasil <b>unpublished tanpa izin</b>; beri penghargaan kontributor; <b>tidak plagiat</b></td></tr>
+<tr><td class="k">Akuntabel</td><td>dapat dipertanggungjawabkan &amp; terukur; bertanggung jawab atas bagian riset yang dikerjakan, mampu <b>menjelaskan &amp; memberi justifikasi</b></td></tr>
+<tr><td class="k">Konfidensial</td><td>jaga komunikasi rahasia: <b>paper / grant untuk publikasi</b>, catatan personal, rahasia dagang, militer, pasien</td></tr>
+<tr><td class="k">Tanggung jawab publikasi</td><td>publikasi untuk <b>riset &amp; pengembangan pengetahuan</b>, tidak hanya karier sendiri; hindari <b>publikasi sampah &amp; duplikasi</b></td></tr>
+<tr><td class="k">Hargai kolega</td><td>hargai &amp; perlakukan secara <b>adil</b></td></tr>
+<tr><td class="k">Tanggung jawab mentor</td><td>bantu <b>edukasi, mentor, supervisi</b> mahasiswa; motivasi &amp; tambah pengetahuan agar berkembang</td></tr></table></div></section>
+<section class="box g3"><h2>7 &middot; Prinsip kelompok 3 (sosial &amp; hukum)</h2><div class="in">
+<table class="t"><tr><th>Prinsip</th><th>Inti</th></tr>
+<tr><td class="k">Tidak diskriminasi</td><td>hindari diskriminasi terhadap kolega / mahasiswa berbasis <b>SARA</b> &amp; hal lain yang tidak terkait kompetensi saintifik &amp; integritas</td></tr>
+<tr><td class="k">Tanggung jawab sosial</td><td>promosikan <b>social good</b>; cegah / mitigasi keburukan lewat riset, pendidikan publik, advokasi</td></tr>
+<tr><td class="k">Kompeten</td><td>jaga &amp; tingkatkan kompetensi lewat <b>pembelajaran berkelanjutan</b></td></tr>
+<tr><td class="k">Legal</td><td>pelajari aspek legal &amp; regulasi: institusi, pemerintah, lokal, nasional, global</td></tr>
+<tr><td class="k">Human subject protection</td><td><b>minimalkan kerugian, maksimalkan benefit</b>; hormati harga diri, privasi, otonomi; <span class="hl">harus melalui komisi etik manusia</span></td></tr>
+<tr><td class="k">Animal care</td><td>respek &amp; jaga hewan uji; <span class="hl">melalui komisi etik hewan</span></td></tr></table></div></section>
+<section class="box g4"><h2>8 &middot; Jangan tertukar</h2><div class="in">
+<div class="two"><div><h3>Terbuka</h3>data, hasil, perangkat dibuka; siap dikritisi</div><div><h3>Transparan</h3>metode, material, asumsi, analisis dibuka agar bisa dievaluasi</div></div>
+<div class="two" style="margin-top:6px"><div><h3>Kejujuran</h3>tidak memalsukan &amp; menipu</div><div><h3>Objektif</h3>bebas bias &amp; pengaruh pendana</div></div>
+<div class="two" style="margin-top:6px"><div><h3>KI</h3>karya &amp; data orang lain: izin, pengakuan</div><div><h3>Konfidensial</h3>rahasia: naskah review, dagang, pasien</div></div>
+<div class="note">Kasus: tanpa persetujuan = <b>informed consent</b>; hanya hasil bagus terbit = <b>publication bias</b>; satu artikel dikirim ke banyak jurnal = <b>duplikasi</b> (tanggung jawab publikasi).</div></div></section>
+</main>
+<p class="foot">Dirangkum dari slide Prof. Dr. apt. Elfahmi, M.Si. (Materi 5). Cocokkan lagi dengan slide untuk detail lengkap.</p>
+</div>
+</body>
+</html>
