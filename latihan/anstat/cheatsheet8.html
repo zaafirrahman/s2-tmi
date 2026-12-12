@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Sheet Materi 8 | Anstat Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFBF8;--ink:#111;--mut:#4B4B4B;--acc:#E2362A;--p:#12A594;--s:#FF4B3E;--y:#FFE14D;--tint:#CDEFE9;--pink:#FFDAD6;--disp:'Bricolage Grotesque','Arial Black',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--body);padding:34px clamp(16px,4vw,48px) 48px;background-image:linear-gradient(rgba(18,165,148,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(18,165,148,.16) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1240px;margin:0 auto}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:18px;font:800 17px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:16px;color:var(--mut)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--p);font:800 15px/1.1 var(--disp);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.tb:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.tb.pri{background:var(--s)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sheet{column-width:292px;column-gap:22px}
+.box{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--s);margin:0 5px 24px 0}
+.box>h2{margin:0;padding:6px 12px;font:800 18px/1.15 var(--disp);border-bottom:3px solid var(--ink);background:var(--g);color:var(--gi)}
+.box.g1{--g:var(--p);--gi:#111}.box.g2{--g:var(--s);--gi:#111}.box.g3{--g:var(--y);--gi:#111}.box.g4{--g:#111;--gi:#fff}
+.in{padding:8px 12px 10px;font-size:13.2px;line-height:1.42}
+.in p{margin:4px 0}
+.in ul,.in ol{margin:4px 0;padding-left:18px}.in li{margin:2px 0}
+.in b{font-weight:600}
+.hl{background:var(--y);padding:0 3px}
+.f{font:500 12.8px/1.4 var(--mono);background:var(--y);border:2px solid var(--ink);padding:4px 8px;margin:6px 0}
+.f small{font:400 11.5px var(--body);display:block;margin-top:2px}
+.sm{font-size:12px;color:var(--mut)}
+table.t{border-collapse:collapse;width:100%;table-layout:auto;font-size:12px;margin:5px 0}
+.t th,.t td{border:1.5px solid var(--ink);padding:3px 5px;vertical-align:top;text-align:left}
+.t th{background:var(--tint);font-weight:600}
+.t td.c,.t th.c{text-align:center}
+table.fx{table-layout:fixed}.fx td,.fx th{overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.chip{border:2px solid var(--ink);padding:1px 7px;font-size:12px;background:var(--tint)}
+.chip.p{background:var(--pink)}.chip.y{background:var(--y)}
+.fig{width:100%;height:auto;display:block;margin:6px 0}
+.fig text{font-family:var(--body);fill:#111}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two>div{border:2px solid var(--ink);padding:4px 7px;font-size:12.4px;background:#fff}
+.two h3{margin:0 0 3px;font:800 14px var(--disp)}
+.note{border-left:5px solid var(--s);padding:2px 8px;margin:6px 0;font-size:12.6px;background:var(--pink)}
+.ex{border:2px dashed var(--ink);padding:3px 8px;margin:6px 0;font-size:12.4px;background:#fff}
+.ex::before{content:"Contoh ";font:800 12px var(--disp);background:var(--ink);color:#fff;padding:0 5px;margin-right:4px}
+.foot{margin-top:6px;font-size:12px;color:var(--mut);text-align:right}
+@page{size:A4;margin:7mm}
+@media print{
+ body{background:#fff;padding:0;font-size:8pt}
+ .noprint{display:none!important}
+ .head{margin-bottom:6px;align-items:flex-end}
+ h1{font-size:19pt}.sub{font-size:8.5pt;margin:2px 0 0}
+ .sheet{column-count:3;column-width:auto;column-gap:7px;zoom:var(--z,1)}
+ .box{box-shadow:none;border-width:1.3px;margin:0 0 7px 0}
+ .box>h2{font-size:9.5pt;padding:2px 6px;border-bottom-width:1.3px}
+ .in{font-size:7.4pt;line-height:1.28;padding:3px 6px 4px}
+ .in ul,.in ol{padding-left:12px;margin:2px 0}.in li{margin:1px 0}
+ .f{font-size:7pt;border-width:1px;padding:2px 4px;margin:3px 0}.f small{font-size:6.5pt}
+ table.t{font-size:6.8pt;margin:3px 0}.t th,.t td{padding:1px 3px;border-width:1px}
+ .chip{font-size:6.8pt;border-width:1px;padding:0 4px}
+ .two>div{font-size:7pt;padding:2px 4px;border-width:1px}.two h3{font-size:8pt}
+ .note{font-size:7pt;padding:1px 5px;margin:3px 0;border-left-width:3px}
+ .ex{font-size:7pt;padding:1px 4px;margin:3px 0;border-width:1px}.ex::before{font-size:6.5pt}
+ .sm{font-size:6.8pt}.foot{font-size:6.5pt}
+ .fig{margin:3px 0}
+}
+@media (prefers-reduced-motion:reduce){.tb{transition:none}}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body style="--z:0.922">
+<svg class='defs' aria-hidden='true'><defs><marker id='ah' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#111'/></marker></defs></svg>
+<div class="wrap">
+<nav class="crumbs noprint" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="anstat.html">Anstat</a><span aria-hidden="true">/</span><span aria-current="page">Cheat sheet 8</span></nav>
+<header class="head">
+  <div><h1>Cheat Sheet Materi 8</h1><p class="sub">TI5102 / Analisis Statistik &middot; ANOVA Completely Randomized Design</p></div>
+  <div class="tools noprint">
+    <a class="tb" href="latihan8.html">Latihan soal</a>
+    <a class="tb pri" href="cheatsheet8.pdf" download>Unduh PDF</a>
+    <button class="tb" onclick="window.print()" type="button">Cetak</button>
+  </div>
+</header>
+<main class="sheet">
+<section class="box g1"><h2>1 &middot; Ide dasar ANOVA</h2><div class="in"><p>Membandingkan <b>k rataan</b> sekaligus. Satu per satu butuh <b>kC2</b> uji (34 provinsi &rarr; 561) &rarr; risiko galat tipe I menumpuk.</p><ul><li><b>Variasi sistematik</b>: antar perlakuan (kolom berbeda)</li><li><b>Variasi acak</b>: dalam satu perlakuan (galat)</li></ul><div class='note'>Perlakuan berpengaruh bila variasi antar perlakuan &gt; variasi acak.</div><p class='sm'>Terima H0 &ne; H0 benar; hanya belum cukup bukti H0 salah.</p></div></section>
+<section class="box g2"><h2>2 &middot; Model &amp; hipotesis</h2><div class="in"><div class='f'>y<sub>ij</sub> = &mu; + &alpha;<sub>i</sub> + &epsilon;<sub>ij</sub><small>i = perlakuan (kolom), j = replikasi (baris)</small></div><p><b>H0:</b> &mu;<sub>1</sub>=&hellip;=&mu;<sub>k</sub> &#8660; &alpha;<sub>1</sub>=&hellip;=&alpha;<sub>k</sub>=0<br><b>H1:</b> minimal satu &alpha;<sub>i</sub> &ne; 0</p><div class='two'><div><h3>Fixed</h3>taraf ditetapkan; kesimpulan hanya untuk taraf itu</div><div><h3>Random</h3>taraf sampel dari populasi taraf; kesimpulan lebih luas</div></div></div></section>
+<section class="box g3"><h2>3 &middot; Dekomposisi &amp; tabel ANOVA</h2><div class="in"><div class='f'>JKT = JKA + JKG<br>JKA = n&Sigma;(ȳ<sub>i&bull;</sub>&minus;ȳ)&sup2; = &Sigma;T<sub>i&bull;</sub>&sup2;/n &minus; T&sup2;/nk<br>JKT = &Sigma;&Sigma;y&sup2; &minus; T&sup2;/nk</div><table class='t'><tr><th>Sumber</th><th>JK</th><th>dof</th><th>RK</th><th>f</th></tr><tr><td>Perlakuan</td><td>JKA</td><td>k&minus;1</td><td>s<sub>1</sub>&sup2;=JKA/(k&minus;1)</td><td rowspan=2>s<sub>1</sub>&sup2;/s&sup2;</td></tr><tr><td>Galat</td><td>JKG</td><td>k(n&minus;1)</td><td>s&sup2;=JKG/k(n&minus;1)</td></tr><tr><td>Total</td><td>JKT</td><td>nk&minus;1</td><td></td><td></td></tr></table><p><b>n tidak sama:</b> JKT=&Sigma;&Sigma;y&sup2;&minus;T&sup2;/N; JKA=&Sigma;T<sub>i&bull;</sub>&sup2;/n<sub>i</sub>&minus;T&sup2;/N; N=&Sigma;n<sub>i</sub>; dof N&minus;1 dan k&minus;1.</p></div></section>
+<section class="box g4"><h2>4 &middot; Mengapa F? Keputusan</h2><div class="in"><p>E(JKA) = (k&minus;1)&sigma;&sup2; + n&Sigma;&alpha;<sub>i</sub>&sup2;; E(s&sup2;) = &sigma;&sup2;.</p><ul><li>H0 benar &rarr; s<sub>1</sub>&sup2; dan s&sup2; sama-sama menaksir &sigma;&sup2; &rarr; <b>F &approx; 1</b></li><li>Ada efek &rarr; hanya pembilang membesar &rarr; <b>F besar</b></li></ul><div class='f'>Tolak H0 bila f &gt; f<sub>&alpha;; k&minus;1, k(n&minus;1)</sub></div><div class='ex'>Lab: JKA 84,8; JKG 10,4; F = 28,3/0,65 = 43,5 &gt; f<sub>0,05(3;16)</sub> = 3,14 &rarr; tolak H0 (minimal satu lab berbeda).</div></div></section>
+<section class="box g1"><h2>5 &middot; Asumsi &amp; uji</h2><div class="in"><table class='t'><tr><th>Asumsi</th><th>Uji</th></tr><tr><td>Galat normal</td><td>Kolmogorov-Smirnov, goodness of fit</td></tr><tr><td>Variansi sama</td><td>Bartlett, Cochran (butuh normal); Levene (median, robust)</td></tr><tr><td>Galat independen</td><td>pengacakan / desain</td></tr></table><div class='f'>Bartlett: s<sub>p</sub>&sup2;=&Sigma;(n<sub>i</sub>&minus;1)s<sub>i</sub>&sup2;/(N&minus;k)<br>q=(N&minus;k)log s<sub>p</sub>&sup2;&minus;&Sigma;(n<sub>i</sub>&minus;1)log s<sub>i</sub>&sup2;<br>h=1+[&Sigma;1/(n<sub>i</sub>&minus;1)&minus;1/(N&minus;k)]/(3(k&minus;1)); b=2,3026&middot;q/h<br>Cochran: G = s<sub>maks</sub>&sup2;/&Sigma;s<sub>i</sub>&sup2;</div><p class='sm'>H0: &sigma;<sub>1</sub>&sup2;=&hellip;=&sigma;<sub>k</sub>&sup2;. Tolak bila statistik masuk daerah kritis.</p></div></section>
+<section class="box g2"><h2>6 &middot; Post hoc: Duncan &amp; Tukey</h2><div class="in"><p><b>Duncan</b> (n sama): R<sub>p</sub> = r<sub>p</sub>&radic;(s&sup2;/n). Urutkan rataan; selisih dalam rentang <b>p</b> rataan &gt; R<sub>p</sub> &rarr; beda signifikan.</p><div class='ex'>s&sup2;=2,45; n=5; R<sub>6</sub>=2,293; ȳ<sub>4</sub>&minus;ȳ<sub>2</sub>=8,7 &gt; 2,293 &rarr; signifikan.</div><p><b>Tukey</b> (semua pasangan):</p><div class='f'>X&#772;<sub>m</sub>&minus;X&#772;<sub>n</sub> &plusmn; k, k = k*&radic;(s&sup2;/n)</div><p>Selang memuat 0 &rarr; tidak beda.</p><div class='ex'>k*=4,05; k=4,05&times;0,36=1,46; A&minus;C: 3,34 &lt; &alpha;<sub>A</sub>&minus;&alpha;<sub>C</sub> &lt; 6,26 &rarr; A &gt; C.</div></div></section>
+<section class="box g3"><h2>7 &middot; Dunnett &amp; Hsu</h2><div class="in"><p><b>Dunnett</b> (vs kontrol): D = d<sub>&alpha;,k,&nu;</sub>&radic;(2s&sup2;/r); selang ȳ<sub>i</sub>&minus;ȳ<sub>c</sub> &plusmn; D. Satu sisi: lebih tinggi &rarr; batas bawah (&minus;D); lebih rendah &rarr; batas atas (+D).</p><p><b>Hsu MCB</b>: D<sub>i</sub> = ȳ<sub>i</sub> &minus; maks<sub>j&ne;i</sub>ȳ<sub>j</sub>; M = d&radic;(2s&sup2;/r); L=D&minus;M (bila &lt;0, else 0); U=D+M (bila &gt;0, else 0).</p><table class='t'><tr><th>Selang</th><th>Terbesar terbaik</th><th>Terkecil terbaik</th></tr><tr><td>batas bawah 0</td><td>the best</td><td>not best</td></tr><tr><td>memuat 0</td><td>one of the best</td><td>one of the best</td></tr><tr><td>batas atas 0</td><td>not best</td><td>the best</td></tr></table></div></section>
+<section class="box g4"><h2>8 &middot; Membaca output Minitab (katalis)</h2><div class="in"><p>F=21,08; p=0,000; JKA 96,19 (dof 3), JKG 18,25 (dof 12), JKT 114,44; MSE=1,521; R-sq 84,05%.</p><ul><li><b>Tukey:</b> D (A), B (B), A (BC), C (C). Tidak berbagi huruf = beda. B&ne;C, tetapi A tidak beda dari B maupun C.</li><li><b>Dunnett (kontrol A):</b> hanya D&minus;A=4,5 signifikan (p=0,001). C&minus;A p=0,060 &rarr; belum signifikan.</li><li><b>Hsu (terbesar terbaik):</b> D&minus;B (0; 4,995) &rarr; D the best; A, B, C not best.</li></ul><p class='sm'>Response harus interval/rasio; opsi equal variances dicentang.</p></div></section>
+<section class="box g1"><h2>9 &middot; Jika&ndash;maka (cepat)</h2><div class="in"><ul><li>F besar / p &lt; &alpha; &rarr; tolak H0, <b>minimal satu</b> rataan beda</li><li>Mau tahu yang mana &rarr; post hoc</li><li>Ada kontrol &rarr; Dunnett; cari terbaik &rarr; Hsu; semua pasangan &rarr; Tukey</li><li>n tiap perlakuan sama &rarr; boleh Duncan</li><li>Selang beda rataan memuat 0 &rarr; tidak signifikan</li><li>Variansi diragukan &rarr; Levene/Bartlett dulu</li></ul></div></section>
+
+</main>
+<p class="foot">Dirangkum dari slide dan catatan Minggu 10 (TI5102). Cocokkan lagi dengan slide untuk detail lengkap.</p>
+</div>
+</body>
+</html>

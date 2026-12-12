@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Sheet Materi 12 | Anstat Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFBF8;--ink:#111;--mut:#4B4B4B;--acc:#E2362A;--p:#12A594;--s:#FF4B3E;--y:#FFE14D;--tint:#CDEFE9;--pink:#FFDAD6;--disp:'Bricolage Grotesque','Arial Black',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--body);padding:34px clamp(16px,4vw,48px) 48px;background-image:linear-gradient(rgba(18,165,148,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(18,165,148,.16) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1240px;margin:0 auto}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:18px;font:800 17px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:16px;color:var(--mut)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--p);font:800 15px/1.1 var(--disp);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.tb:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.tb.pri{background:var(--s)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sheet{column-width:292px;column-gap:22px}
+.box{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--s);margin:0 5px 24px 0}
+.box>h2{margin:0;padding:6px 12px;font:800 18px/1.15 var(--disp);border-bottom:3px solid var(--ink);background:var(--g);color:var(--gi)}
+.box.g1{--g:var(--p);--gi:#111}.box.g2{--g:var(--s);--gi:#111}.box.g3{--g:var(--y);--gi:#111}.box.g4{--g:#111;--gi:#fff}
+.in{padding:8px 12px 10px;font-size:13.2px;line-height:1.42}
+.in p{margin:4px 0}
+.in ul,.in ol{margin:4px 0;padding-left:18px}.in li{margin:2px 0}
+.in b{font-weight:600}
+.hl{background:var(--y);padding:0 3px}
+.f{font:500 12.8px/1.4 var(--mono);background:var(--y);border:2px solid var(--ink);padding:4px 8px;margin:6px 0}
+.f small{font:400 11.5px var(--body);display:block;margin-top:2px}
+.sm{font-size:12px;color:var(--mut)}
+table.t{border-collapse:collapse;width:100%;table-layout:auto;font-size:12px;margin:5px 0}
+.t th,.t td{border:1.5px solid var(--ink);padding:3px 5px;vertical-align:top;text-align:left}
+.t th{background:var(--tint);font-weight:600}
+.t td.c,.t th.c{text-align:center}
+table.fx{table-layout:fixed}.fx td,.fx th{overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.chip{border:2px solid var(--ink);padding:1px 7px;font-size:12px;background:var(--tint)}
+.chip.p{background:var(--pink)}.chip.y{background:var(--y)}
+.fig{width:100%;height:auto;display:block;margin:6px 0}
+.fig text{font-family:var(--body);fill:#111}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two>div{border:2px solid var(--ink);padding:4px 7px;font-size:12.4px;background:#fff}
+.two h3{margin:0 0 3px;font:800 14px var(--disp)}
+.note{border-left:5px solid var(--s);padding:2px 8px;margin:6px 0;font-size:12.6px;background:var(--pink)}
+.ex{border:2px dashed var(--ink);padding:3px 8px;margin:6px 0;font-size:12.4px;background:#fff}
+.ex::before{content:"Contoh ";font:800 12px var(--disp);background:var(--ink);color:#fff;padding:0 5px;margin-right:4px}
+.foot{margin-top:6px;font-size:12px;color:var(--mut);text-align:right}
+@page{size:A4;margin:7mm}
+@media print{
+ body{background:#fff;padding:0;font-size:8pt}
+ .noprint{display:none!important}
+ .head{margin-bottom:6px;align-items:flex-end}
+ h1{font-size:19pt}.sub{font-size:8.5pt;margin:2px 0 0}
+ .sheet{column-count:3;column-width:auto;column-gap:7px;zoom:var(--z,1)}
+ .box{box-shadow:none;border-width:1.3px;margin:0 0 7px 0}
+ .box>h2{font-size:9.5pt;padding:2px 6px;border-bottom-width:1.3px}
+ .in{font-size:7.4pt;line-height:1.28;padding:3px 6px 4px}
+ .in ul,.in ol{padding-left:12px;margin:2px 0}.in li{margin:1px 0}
+ .f{font-size:7pt;border-width:1px;padding:2px 4px;margin:3px 0}.f small{font-size:6.5pt}
+ table.t{font-size:6.8pt;margin:3px 0}.t th,.t td{padding:1px 3px;border-width:1px}
+ .chip{font-size:6.8pt;border-width:1px;padding:0 4px}
+ .two>div{font-size:7pt;padding:2px 4px;border-width:1px}.two h3{font-size:8pt}
+ .note{font-size:7pt;padding:1px 5px;margin:3px 0;border-left-width:3px}
+ .ex{font-size:7pt;padding:1px 4px;margin:3px 0;border-width:1px}.ex::before{font-size:6.5pt}
+ .sm{font-size:6.8pt}.foot{font-size:6.5pt}
+ .fig{margin:3px 0}
+}
+@media (prefers-reduced-motion:reduce){.tb{transition:none}}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body style="--z:0.927">
+<svg class='defs' aria-hidden='true'><defs><marker id='ah' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#111'/></marker></defs></svg>
+<div class="wrap">
+<nav class="crumbs noprint" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="anstat.html">Anstat</a><span aria-hidden="true">/</span><span aria-current="page">Cheat sheet 12</span></nav>
+<header class="head">
+  <div><h1>Cheat Sheet Materi 12</h1><p class="sub">TI5002 / Analisis Data dan Statistika &middot; Response Surface Design</p></div>
+  <div class="tools noprint">
+    <a class="tb" href="latihan12.html">Latihan soal</a>
+    <a class="tb pri" href="cheatsheet12.pdf" download>Unduh PDF</a>
+    <button class="tb" onclick="window.print()" type="button">Cetak</button>
+  </div>
+</header>
+<main class="sheet">
+<section class="box g1"><h2>1 &middot; Apa itu response surface design?</h2><div class="in"><ul><li><b>RSD</b>: metodologi desain eksperimen untuk mencari <span class='hl'>level faktor kuantitatif</span> yang menghasilkan <b>respons optimal</b></li>
+<li>Hasilnya model (persamaan) <b>polinomial</b> yang menggambarkan response surface sebagai fungsi faktor-faktor percobaan</li>
+<li>Faktor harus <b>kuantitatif</b>: permukaan dibangun dari level numerik yang bisa diinterpolasi</li></ul>
+<svg class='fig' viewBox='0 0 300 126' role='img' aria-label='Contoh contour plot response surface'>
+<clipPath id='cp'><rect x='34' y='4' width='258' height='92'/></clipPath>
+<rect x='34' y='4' width='258' height='92' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<g clip-path='url(#cp)'><g transform='rotate(-18 190 50)' stroke='#111' stroke-width='1.4'><ellipse cx='190' cy='50' rx='86' ry='36' fill='#EAF8F5'/><ellipse cx='190' cy='50' rx='62' ry='26' fill='#CDEFE9'/><ellipse cx='190' cy='50' rx='40' ry='16' fill='#9FE0D5'/><ellipse cx='190' cy='50' rx='18' ry='7' fill='#FFE14D'/></g><text x='274' y='22' font-size='7.5' font-weight='600'>40</text><text x='251' y='30' font-size='7.5' font-weight='600'>50</text><text x='230' y='37' font-size='7.5' font-weight='600'>60</text><text x='209' y='43' font-size='7.5' font-weight='600'>70</text></g>
+<circle cx='190' cy='50' r='2.6' fill='#111'/><text x='196' y='62' font-size='7.5' font-weight='600'>maks.</text>
+<circle cx='74' cy='78' r='3.2' fill='#FF4B3E' stroke='#111' stroke-width='1.2'/><text x='40' y='91' font-size='7.5'>kondisi saat ini</text>
+<path d='M80 74L182 54' stroke='#111' stroke-width='1.3' stroke-dasharray='3 2' fill='none' marker-end='url(#ah)'/>
+<text x='163' y='111' font-size='8.5' text-anchor='middle'>x₁ (mis. suhu)</text>
+<text x='12' y='50' font-size='8.5' text-anchor='middle' transform='rotate(-90 12 50)'>x₂ (mis. tekanan)</text>
+<text x='34' y='105' font-size='7.5' fill='#4B4B4B'>garis kontur = respons sama</text></svg>
+<p class='sm'>Suhu &times; tekanan berbeda &rarr; yield berbeda (catatan: puncak sekitar T 130, P 30). <b>Contour plot</b>: kontur rapat = lereng curam.</p></div></section>
+
+<section class="box g3"><h2>2 &middot; Langkah umum</h2><div class="in"><ol><li>Faktorial 2<sup>n</sup> (fraksional) &rarr; <b>saring</b> faktor paling signifikan</li>
+<li>Tentukan <b>region</b> respons maks/min (uji curvature; <b>steepest ascent/descent</b> bila belum)</li>
+<li>Percobaan untuk <b>mengestimasi surface</b> (CCD / Box-Behnken)</li>
+<li><b>Estimasi parameter</b> fungsi response surface (orde-2 + ANOVA)</li>
+<li><b>Eksplorasi</b> surface &rarr; kombinasi faktor optimal</li></ol>
+<svg class='fig' viewBox='0 0 300 122' role='img' aria-label='Jalur perbaikan menuju region optimum'>
+<path d='M30 40C40 14 120 8 190 12C250 16 290 40 284 74C278 106 222 116 152 114C80 112 22 98 30 40Z' fill='#fff' stroke='#111' stroke-width='1.6'/>
+<path d='M246 112Q268 80 272 30' fill='none' stroke='#111' stroke-width='1.2'/><text x='270' y='26' font-size='7'>60</text><path d='M196 112Q226 78 236 14' fill='none' stroke='#111' stroke-width='1.2'/><text x='236' y='10' font-size='7'>70</text><path d='M146 110Q180 74 192 12' fill='none' stroke='#111' stroke-width='1.2'/><text x='192' y='8' font-size='7'>80</text><path d='M98 104Q134 70 148 12' fill='none' stroke='#111' stroke-width='1.2'/><text x='150' y='8' font-size='7'>90</text>
+<circle cx='64' cy='52' r='24' fill='#FFE14D' fill-opacity='.7' stroke='#111' stroke-width='1.3' stroke-dasharray='4 2'/>
+<g stroke='#111' stroke-width='1'><path d='M52 52H76M64 40V64'/></g><g fill='#111'><circle cx='52' cy='52' r='2'/><circle cx='76' cy='52' r='2'/><circle cx='64' cy='40' r='2'/><circle cx='64' cy='64' r='2'/><circle cx='64' cy='52' r='2'/></g>
+<rect x='216' y='82' width='22' height='18' fill='#CDEFE9' stroke='#111' stroke-width='1.4'/><circle cx='227' cy='91' r='2.4' fill='#FF4B3E' stroke='#111'/>
+<path d='M214 88L92 56' stroke='#111' stroke-width='1.8' fill='none' marker-end='url(#ah)'/>
+<text x='64' y='86' font-size='7.5' text-anchor='middle' font-weight='600'>region optimum</text>
+<text x='160' y='60' font-size='7.5' font-weight='600' transform='rotate(17 160 60)'>jalur perbaikan</text>
+<text x='227' y='111' font-size='7.5' text-anchor='middle' font-weight='600'>kondisi saat ini</text></svg>
+<p class='sm'>Kotak awal (faktorial + pusat) baru eksplorasi, belum tentu di region optimum.</p></div></section>
+
+<section class="box g2"><h2>3 &middot; Coding &amp; model orde-1</h2><div class="in"><ul><li><b>Coding</b>: x = (&xi; &minus; nilai pusat)/(&frac12; rentang) &rarr; level &minus;1, 0, +1. Koefisien antar faktor jadi <b>sebanding</b> walau satuan beda</li></ul>
+<div class='f'>x<sub>1</sub> = (T &minus; 145)/15 &middot; x<sub>2</sub> = (P &minus; 400)/75</div>
+<p>Faktorial 2&sup2; &rarr; model linier <b>&ycirc; = b<sub>0</sub> + b<sub>1</sub>x<sub>1</sub> + b<sub>2</sub>x<sub>2</sub></b>; b<sub>0</sub> = rataan, b<sub>i</sub> = &frac14; &Sigma; x<sub>i</sub>y</p>
+<div class='ex'>faktorial 8, 24, 16, 32 &rarr; b<sub>0</sub> = 20; b<sub>1</sub> = 8; b<sub>2</sub> = 4 &rarr; <b>&ycirc; = 20 + 8x<sub>1</sub> + 4x<sub>2</sub></b></div>
+<p><b>Titik pusat</b> (m ulangan, mis. 21, 23, 20, 24) &rarr; <b>galat murni</b> s&sup2;<sub>c</sub> = 3,33. Titik tepi hanya 1 replikasi, variasinya tak bisa ditaksir.</p></div></section>
+
+<section class="box g4"><h2>4 &middot; Uji curvature: sudah di region optimum?</h2><div class="in"><div class='f'>t = (&ybar;<sub>f</sub> &minus; &ybar;<sub>c</sub>) / &radic;[ s&sup2;<sub>c</sub> (1/n<sub>f</sub> + 1/n<sub>c</sub>) ]<small>s&sup2;<sub>c</sub> = variansi replikasi pusat (db = n<sub>c</sub> &minus; 1)</small></div>
+<table class='t'><tr><th>Selisih f vs c</th><th>Arti</th><th>Langkah</th></tr>
+<tr><td><b>tidak signifikan</b></td><td>tak ada curvature, masih lereng &rarr; <b>belum</b> di region optimum</td><td>steepest ascent / descent</td></tr>
+<tr><td><b>signifikan</b></td><td>ada curvature &rarr; sudah <b>di</b> region optimum</td><td>desain RS (CCD/BB), model orde-2</td></tr></table>
+<div class='ex'>&ybar;<sub>f</sub> = 20, &ybar;<sub>c</sub> = 22, selisih &minus;2; SE = &radic;[3,33(&frac14;+&frac14;)] = <b>1,29</b>; |t| = 1,55 &lt; t<sub>0,025;3</sub> = 3,18 &rarr; tidak signifikan &rarr; <b>belum optimum</b>.</div></div></section>
+
+<section class="box g1"><h2>5 &middot; Steepest ascent / descent</h2><div class="in"><ul><li>Arah sebanding koefisien orde-1: <b>&Delta;x<sub>i</sub> &prop; b<sub>i</sub></b>. Ascent (maks) = tanda sama; <b>descent</b> (min) = tanda dibalik</li>
+<li>Pilih 1 faktor = 1 unit coded, faktor lain = b<sub>j</sub>/b<sub>i</sub>; konversi ke satuan asli &times; &frac12; rentang</li></ul>
+<div class='ex'>&ycirc; = 20 + 8x<sub>1</sub> + 4x<sub>2</sub> &rarr; 4/8 = <b>0,5</b> unit x<sub>2</sub> per 1 unit x<sub>1</sub> &rarr; &Delta;T = +15, &Delta;P = +37,5 per langkah</div>
+<table class='t'><tr><th>Langkah</th><th class='c'>x<sub>1</sub></th><th class='c'>x<sub>2</sub></th><th class='c'>T</th><th class='c'>P</th><th class='c'>% konv.</th></tr>
+<tr><td>0</td><td class='c'>0</td><td class='c'>0</td><td class='c'>145</td><td class='c'>400</td><td class='c'>20</td></tr>
+<tr><td>1</td><td class='c'>1</td><td class='c'>0,5</td><td class='c'>160</td><td class='c'>437,5</td><td class='c'>30</td></tr>
+<tr><td>2</td><td class='c'>2</td><td class='c'>1</td><td class='c'>175</td><td class='c'>475</td><td class='c'>34</td></tr>
+<tr><td><b>3</b></td><td class='c'>3</td><td class='c'>1,5</td><td class='c'>190</td><td class='c'>512,5</td><td class='c'><b>36</b></td></tr>
+<tr><td>4</td><td class='c'>4</td><td class='c'>2</td><td class='c'>205</td><td class='c'>550</td><td class='c'>32</td></tr></table>
+<p>Lanjut sampai respons <b>turun</b> &rarr; region optimum &asymp; langkah 3 (T &asymp; 190, P &asymp; 512,5) &rarr; percobaan baru di sana.</p></div></section>
+
+<section class="box g2"><h2>6 &middot; Central Composite Design (CCD)</h2><div class="in"><ul><li>1 replikasi: <b>N<sub>f</sub> = 2<sup>n</sup></b> faktorial + <b>N<sub>a</sub> = 2n</b> axial + <b>m</b> pusat</li>
+<li><b>&alpha; = (2<sup>n</sup>)<sup>1/4</sup></b> (rotatable): n = 2 &rarr; 1,414; n = 3 &rarr; 1,682; n = 4 &rarr; 2</li>
+<li>Axial memberi level ke-3 dst &rarr; suku <b>kuadrat</b> bisa ditaksir (&alpha; &gt; 1: di luar kubus)</li></ul>
+<table class='t fx'><tr><th colspan='2' class='c'>Faktorial</th><th colspan='2' class='c'>Axial</th><th colspan='2' class='c'>Pusat</th></tr>
+<tr><td class='c'>&minus;1</td><td class='c'>&minus;1</td><td class='c'>&minus;&alpha;</td><td class='c'>0</td><td class='c' rowspan='4'>0</td><td class='c' rowspan='4'>0</td></tr>
+<tr><td class='c'>1</td><td class='c'>&minus;1</td><td class='c'>&alpha;</td><td class='c'>0</td></tr>
+<tr><td class='c'>&minus;1</td><td class='c'>1</td><td class='c'>0</td><td class='c'>&minus;&alpha;</td></tr>
+<tr><td class='c'>1</td><td class='c'>1</td><td class='c'>0</td><td class='c'>&alpha;</td></tr></table>
+<div class='ex'>3 faktor, 3 pusat: 8 + 6 + 3 = <b>17</b> percobaan. Replikasi hanya di <b>pusat</b> (biasanya 3 sampai 6).</div></div></section>
+
+<section class="box g3"><h2>7 &middot; Box-Behnken &amp; perbandingan</h2><div class="in"><svg class='fig' viewBox='0 0 300 120' role='img' aria-label='Perbandingan CCD dan Box-Behnken tiga faktor'>
+<line x1='42.0' y1='91.0' x2='42.0' y2='47.0' stroke='#111' stroke-width='1'/><line x1='42.0' y1='91.0' x2='64.0' y2='77.0' stroke='#111' stroke-width='1'/><line x1='42.0' y1='91.0' x2='86.0' y2='91.0' stroke='#111' stroke-width='1'/><line x1='42.0' y1='47.0' x2='64.0' y2='33.0' stroke='#111' stroke-width='1'/><line x1='42.0' y1='47.0' x2='86.0' y2='47.0' stroke='#111' stroke-width='1'/><line x1='64.0' y1='77.0' x2='64.0' y2='33.0' stroke='#111' stroke-width='1'/><line x1='64.0' y1='77.0' x2='108.0' y2='77.0' stroke='#111' stroke-width='1'/><line x1='64.0' y1='33.0' x2='108.0' y2='33.0' stroke='#111' stroke-width='1'/><line x1='86.0' y1='91.0' x2='86.0' y2='47.0' stroke='#111' stroke-width='1'/><line x1='86.0' y1='91.0' x2='108.0' y2='77.0' stroke='#111' stroke-width='1'/><line x1='86.0' y1='47.0' x2='108.0' y2='33.0' stroke='#111' stroke-width='1'/><line x1='108.0' y1='77.0' x2='108.0' y2='33.0' stroke='#111' stroke-width='1'/><line x1='38.0' y1='62.0' x2='112.0' y2='62.0' stroke='#111' stroke-width='.9'/><line x1='56.5' y1='73.8' x2='93.5' y2='50.2' stroke='#111' stroke-width='.9'/><line x1='75.0' y1='99.0' x2='75.0' y2='25.0' stroke='#111' stroke-width='.9'/><circle cx='42.0' cy='91.0' r='2.6' fill='#111'/><circle cx='42.0' cy='47.0' r='2.6' fill='#111'/><circle cx='64.0' cy='77.0' r='2.6' fill='#111'/><circle cx='64.0' cy='33.0' r='2.6' fill='#111'/><circle cx='86.0' cy='91.0' r='2.6' fill='#111'/><circle cx='86.0' cy='47.0' r='2.6' fill='#111'/><circle cx='108.0' cy='77.0' r='2.6' fill='#111'/><circle cx='108.0' cy='33.0' r='2.6' fill='#111'/><circle cx='38.0' cy='62.0' r='2.8' fill='#FF4B3E' stroke='#111' stroke-width='.9'/><circle cx='112.0' cy='62.0' r='2.8' fill='#FF4B3E' stroke='#111' stroke-width='.9'/><circle cx='56.5' cy='73.8' r='2.8' fill='#FF4B3E' stroke='#111' stroke-width='.9'/><circle cx='93.5' cy='50.2' r='2.8' fill='#FF4B3E' stroke='#111' stroke-width='.9'/><circle cx='75.0' cy='99.0' r='2.8' fill='#FF4B3E' stroke='#111' stroke-width='.9'/><circle cx='75.0' cy='25.0' r='2.8' fill='#FF4B3E' stroke='#111' stroke-width='.9'/><circle cx='75.0' cy='62.0' r='2.6' fill='#FFE14D' stroke='#111' stroke-width='1'/><line x1='192.0' y1='91.0' x2='192.0' y2='47.0' stroke='#111' stroke-width='1'/><line x1='192.0' y1='91.0' x2='214.0' y2='77.0' stroke='#111' stroke-width='1'/><line x1='192.0' y1='91.0' x2='236.0' y2='91.0' stroke='#111' stroke-width='1'/><line x1='192.0' y1='47.0' x2='214.0' y2='33.0' stroke='#111' stroke-width='1'/><line x1='192.0' y1='47.0' x2='236.0' y2='47.0' stroke='#111' stroke-width='1'/><line x1='214.0' y1='77.0' x2='214.0' y2='33.0' stroke='#111' stroke-width='1'/><line x1='214.0' y1='77.0' x2='258.0' y2='77.0' stroke='#111' stroke-width='1'/><line x1='214.0' y1='33.0' x2='258.0' y2='33.0' stroke='#111' stroke-width='1'/><line x1='236.0' y1='91.0' x2='236.0' y2='47.0' stroke='#111' stroke-width='1'/><line x1='236.0' y1='91.0' x2='258.0' y2='77.0' stroke='#111' stroke-width='1'/><line x1='236.0' y1='47.0' x2='258.0' y2='33.0' stroke='#111' stroke-width='1'/><line x1='258.0' y1='77.0' x2='258.0' y2='33.0' stroke='#111' stroke-width='1'/><circle cx='214.0' cy='91.0' r='2.7' fill='#111'/><circle cx='214.0' cy='47.0' r='2.7' fill='#111'/><circle cx='236.0' cy='77.0' r='2.7' fill='#111'/><circle cx='236.0' cy='33.0' r='2.7' fill='#111'/><circle cx='203.0' cy='84.0' r='2.7' fill='#111'/><circle cx='203.0' cy='40.0' r='2.7' fill='#111'/><circle cx='247.0' cy='84.0' r='2.7' fill='#111'/><circle cx='247.0' cy='40.0' r='2.7' fill='#111'/><circle cx='192.0' cy='69.0' r='2.7' fill='#111'/><circle cx='214.0' cy='55.0' r='2.7' fill='#111'/><circle cx='236.0' cy='69.0' r='2.7' fill='#111'/><circle cx='258.0' cy='55.0' r='2.7' fill='#111'/><circle cx='225.0' cy='62.0' r='2.6' fill='#FFE14D' stroke='#111' stroke-width='1'/>
+<text x='75' y='116' font-size='8' text-anchor='middle' font-weight='600'>CCD: sudut + axial (merah) + pusat</text>
+<text x='225' y='116' font-size='8' text-anchor='middle' font-weight='600'>Box-Behnken: tengah rusuk + pusat</text></svg>
+<ul><li><b>Box-Behnken</b>: faktorial 2&sup2; tiap <b>pasang</b> faktor (A,B | A,C | B,C), faktor sisa di 0, + titik pusat (&plusmn;3)</li></ul>
+<table class='t'><tr><th></th><th>CCD</th><th>Box-Behnken</th></tr>
+<tr><td>Titik</td><td>sudut + axial + pusat</td><td>tengah rusuk + pusat</td></tr>
+<tr><td>Level/faktor</td><td>5 (&alpha; &gt; 1)</td><td>3 (&minus;1, 0, +1)</td></tr>
+<tr><td>Sudut kubus</td><td>ada</td><td><b>tidak ada</b></td></tr>
+<tr><td>Luar &plusmn;1</td><td>ada (axial)</td><td>tidak ada</td></tr>
+<tr><td>3 faktor, 3 pusat</td><td>17</td><td><b>15</b> (hemat 2)</td></tr></table></div></section>
+
+<section class="box g4"><h2>8 &middot; Model orde-2 &amp; ANOVA</h2><div class="in"><div class='f'>&ycirc; = b<sub>0</sub> + &Sigma;b<sub>i</sub>x<sub>i</sub> + &Sigma;b<sub>ii</sub>x<sub>i</sub>&sup2; + &Sigma;&Sigma;b<sub>ij</sub>x<sub>i</sub>x<sub>j</sub><small>n = 2 &rarr; 6 parameter; n = 3 &rarr; 10 parameter</small></div>
+<div class='ex'>usia pahat (Minitab): &ycirc; = 169 + 6,747x<sub>1</sub> + 26,385x<sub>2</sub> &minus; 10,875x<sub>1</sub>&sup2; &minus; 21,625x<sub>2</sub>&sup2; &minus; 15,250x<sub>1</sub>x<sub>2</sub></div>
+<table class='t'><tr><th>Sumber</th><th class='c'>db</th><th class='c'>JK</th><th class='c'>KT</th></tr>
+<tr><td>Total</td><td class='c'>13</td><td class='c'>11317</td><td class='c'></td></tr>
+<tr><td>Regresi</td><td class='c'>5</td><td class='c'>10946</td><td class='c'>2189</td></tr>
+<tr><td>&nbsp;&nbsp;Linear / Kuadratik</td><td class='c'>2 / 3</td><td class='c'>5933 / 5013</td><td class='c'>2966 / 1671</td></tr>
+<tr><td>Error</td><td class='c'>8</td><td class='c'>371</td><td class='c'>46,4</td></tr>
+<tr><td>&nbsp;&nbsp;Lack of fit</td><td class='c'>3</td><td class='c'>111</td><td class='c'>37</td></tr>
+<tr><td>&nbsp;&nbsp;Pure error</td><td class='c'>5</td><td class='c'>260</td><td class='c'>52</td></tr></table>
+<ul><li><b>Pure error</b>: replikasi pusat (db = m &minus; 1), tak bergantung x. <b>Lack of fit</b>: suku pangkat 3 dst yang tak dimodelkan (masih bergantung x)</li>
+<li>F<sub>LOF</sub> = 37/52 = 0,71 &rarr; <b>tidak signifikan</b> &rarr; orde-2 cukup, tak perlu orde lebih tinggi</li></ul></div></section>
+
+<section class="box g1"><h2>9 &middot; Eksplorasi response surface</h2><div class="in"><ol><li>Turunan parsial terhadap tiap faktor</li><li>Set masing-masing = 0</li><li>Selesaikan sistem persamaan &rarr; titik stasioner</li><li>Hasil masih <b>coded</b> &rarr; konversi ke satuan asli</li></ol>
+<div class='f'>6,747 + 2(&minus;10,875)x<sub>1</sub> + (&minus;15,250)x<sub>2</sub> = 0<br>26,385 + (&minus;15,250)x<sub>1</sub> + 2(&minus;21,625)x<sub>2</sub> = 0</div>
+<div class='ex'>x<sub>1</sub> = &minus;0,156; x<sub>2</sub> = 0,665; &ycirc;<sub>maks</sub> = <b>177,25</b>. Dari x<sub>1</sub> = (S&minus;400)/200 &amp; x<sub>2</sub> = (D&minus;0,075)/0,025: <b>S = 368,8; D = 0,092</b></div>
+<p class='sm'>Titik stasioner bisa maks, min, atau pelana: cek kelengkungan (kontur elips tertutup = maks/min; hiperbola = pelana). Pastikan di dalam daerah percobaan.</p></div></section>
+
+<section class="box g2"><h2>10 &middot; Langkah di Minitab</h2><div class="in"><table class='t'><tr><th>Tugas</th><th>Menu</th></tr>
+<tr><td>Regresi sampel faktorial (orde-1)</td><td>Stat &gt; Regression &gt; Regression &gt; Fit Regression Model</td></tr>
+<tr><td>Bangkitkan desain RS (CCD / Box-Behnken)</td><td>Stat &gt; DOE &gt; Response Surface &gt; Create Response Surface Design (Design: fraksi, blok, titik pusat)</td></tr>
+<tr><td>Persamaan + ANOVA orde-2</td><td>Stat &gt; DOE &gt; Response Surface &gt; Analyze Response Surface Design</td></tr>
+<tr><td>Peta kontur</td><td>Stat &gt; DOE &gt; Response Surface &gt; Contour Plot</td></tr></table></div></section>
+
+<section class="box g3"><h2>11 &middot; Contoh soal: Latihan 1 &amp; 2</h2><div class="in"><p><b>Latihan 1 (oksigen).</b> Faktorial 82,8; 83,5; 84,7; 85,0 (&ybar;<sub>f</sub> = 84,0); pusat 84,1; 84,5; 83,9; 84,3 (&ybar;<sub>c</sub> = 84,2; s&sup2; = 0,0667).</p>
+<div class='ex'>SE = 0,183; |t| = 1,10 &lt; 3,18 &rarr; <b>belum</b> di region optimum. x<sub>1</sub> = (T+220)/5, x<sub>2</sub> = (P&minus;1,2)/0,1: &ycirc; = 84,0 + 0,85x<sub>1</sub> + 0,25x<sub>2</sub> &rarr; x<sub>2</sub>/x<sub>1</sub> = 0,29 &rarr; per langkah T +5 &deg;C, rasio tekanan +0,029.</div>
+<p><b>Latihan 2 (kristal, CCD 3 faktor, 20 run, &alpha; = 1,682).</b></p>
+<div class='ex'>&ycirc; = 100,67 + 1,27x<sub>1</sub> + 1,36x<sub>2</sub> &minus; 1,49x<sub>3</sub> &minus; 3,77x<sub>1</sub>&sup2; &minus; 12,43x<sub>2</sub>&sup2; &minus; 9,60x<sub>3</sub>&sup2; + 2,88x<sub>1</sub>x<sub>2</sub> &minus; 2,63x<sub>1</sub>x<sub>3</sub> &minus; 4,63x<sub>2</sub>x<sub>3</sub>. Titik stasioner (0,26; 0,11; &minus;0,14), &ycirc; &asymp; <b>101,0</b> (maksimum). R&sup2; &asymp; 0,66; F<sub>LOF</sub> = 1,17 (tidak signifikan).</div>
+<p class='sm'>Hasil Latihan 2 dihitung ulang dengan kuadrat terkecil; cocokkan dengan Minitab.</p></div></section>
+
+<section class="box g1"><h2>12 &middot; Jika&ndash;maka &amp; jebakan</h2><div class="in"><ul><li>Faktor kuantitatif + cari optimum &rarr; <b>RSD</b></li>
+<li>Curvature <b>tidak</b> signifikan &rarr; steepest ascent/descent, <b>bukan</b> model kuadrat</li>
+<li>Curvature signifikan &rarr; dekat optimum &rarr; CCD/BB, model orde-2</li>
+<li>Sudut kubus berbahaya / ingin hemat &rarr; <b>Box-Behnken</b></li>
+<li>Target <b>minimum</b> &rarr; steepest <b>descent</b> (balik tanda)</li>
+<li>Lack of fit signifikan &rarr; model kurang; tak signifikan &rarr; orde-2 cukup</li>
+<li><b>Jebakan:</b> hasil coded harus dikonversi; titik stasioner belum tentu maksimum; jangan ekstrapolasi di luar daerah percobaan</li></ul></div></section>
+
+</main>
+<p class="foot">Dirangkum dari slide Materi 12 (Minggu 13, TI5002) dan catatan kuliah. Cocokkan lagi dengan slide untuk detail lengkap.</p>
+</div>
+</body>
+</html>

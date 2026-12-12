@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Materi 12 | EZ Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFBF8;--ink:#111;--mut:#4B4B4B;--acc:#E2362A;--red:#FF4B3E;--teal:#12A594;--yel:#FFE14D;--oktint:#CDEFE9;--badtint:#FFDAD6;--okink:#0B6F62;--badink:#B3261B;--line:#D8D8D0;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--hw:800}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);padding:32px clamp(16px,5vw,64px) 56px;overflow-x:hidden;background-image:linear-gradient(rgba(18,165,148,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(18,165,148,.16) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:900px;margin:0 auto}
+.hidden{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--hw);margin:0}
+
+/* top */
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.back{font-family:var(--disp);font-weight:var(--hw);font-size:20px;line-height:1.2;color:var(--acc);text-decoration:none;border-bottom:2px solid transparent}
+.back:hover{border-bottom-color:var(--acc)}
+.tag{font-family:var(--disp);font-weight:var(--hw);font-size:20px}
+
+/* header start */
+header.hd{position:relative;margin-bottom:34px}
+header.hd h1{font-size:clamp(44px,8.5vw,92px);line-height:.95;letter-spacing:-.01em}
+header.hd .sub{margin:12px 0 0;font-size:18px;color:var(--mut)}
+
+/* surfaces */
+.card{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--red);padding:22px}
+.card.flat{box-shadow:6px 6px 0 var(--ink)}
+.sec{font-family:var(--disp);font-weight:var(--hw);font-size:24px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec:first-child{margin-top:0}
+.sec small{font:500 14px var(--body);color:var(--mut)}
+
+/* score rule tiles */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:520px){.rules{grid-template-columns:1fr}}
+.rule{border:3px solid var(--ink);padding:10px 14px;display:flex;align-items:baseline;gap:12px;background:#fff}
+.rule b{font-family:var(--disp);font-weight:var(--hw);font-size:34px;line-height:1}
+.rule span{font-size:15px;color:var(--ink)}
+.rule.p{background:var(--oktint)} .rule.m{background:var(--badtint)} .rule.z{background:#EDEDE6}
+.rulenote{margin:10px 0 0;font-size:14px;color:var(--mut)}
+
+/* chapters */
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.chap{display:flex;gap:12px;align-items:flex-start;text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 14px;transition:transform .12s,box-shadow .12s}
+.chap:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--teal)}
+.chap[aria-pressed="true"]{background:var(--oktint)}
+.chap .box{width:22px;height:22px;border:3px solid var(--ink);background:#fff;flex:none;margin-top:1px;display:grid;place-items:center}
+.chap[aria-pressed="true"] .box{background:var(--ink)}
+.chap[aria-pressed="true"] .box::after{content:"";width:10px;height:5px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.chap b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.chap span span{font-size:13px;color:var(--mut)}
+
+/* toggles */
+.opts-row{display:flex;flex-wrap:wrap;gap:12px}
+.toggle{display:flex;align-items:center;gap:12px;border:3px solid var(--ink);background:#fff;padding:8px 14px 8px 10px;font-size:15px}
+.toggle .sw{width:42px;height:24px;border:3px solid var(--ink);background:#fff;position:relative;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:1px;left:1px;width:14px;height:14px;background:var(--ink);transition:transform .12s}
+.toggle[aria-pressed="true"]{background:var(--oktint)}
+.toggle[aria-pressed="true"] .sw{background:var(--teal)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(18px)}
+
+.startbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:3px dashed var(--ink)}
+.summary{font-size:16px;max-width:46ch}
+
+/* buttons */
+.btn{display:inline-block;border:3px solid var(--ink);background:var(--red);color:var(--ink);font-family:var(--disp);font-weight:var(--hw);font-size:19px;line-height:1.1;padding:12px 22px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.btn:disabled{background:#E6E6DE;color:#77776F;box-shadow:none;cursor:not-allowed;border-color:#77776F}
+
+/* hud */
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.stat{display:flex;flex-direction:column;line-height:1.2}
+.stat small{color:var(--mut);font-size:13px}
+.stat .v{font-weight:700;font-size:22px}
+.stat.right{text-align:right;align-items:flex-end}
+.timer{font-size:30px;font-weight:700;border:3px solid var(--ink);background:#fff;padding:6px 16px;min-width:140px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.timer.warn{background:var(--yel)}
+.timer.crit{background:var(--red);animation:pulse 1s steps(2,end) infinite}
+@keyframes pulse{50%{opacity:.65}}
+.strip{display:flex;gap:2px;height:20px;align-items:flex-end;margin:6px 0 18px}
+.strip i{flex:1;min-width:2px;height:35%;background:var(--line)}
+.strip i.ok{background:var(--teal);height:100%}
+.strip i.bad{background:var(--red);height:70%}
+.strip i.cur{background:var(--ink);height:100%}
+
+/* question */
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-size:13px;font-weight:600;border:2px solid var(--ink);padding:2px 10px;background:var(--oktint)}
+.chip.t{background:var(--yel)}
+.qtext{font-family:var(--disp);font-weight:var(--hw);font-size:clamp(21px,3.6vw,28px);line-height:1.2;margin:0 0 20px}
+.options{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;border:3px solid var(--ink);background:#fff;padding:12px 14px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.opt .k{flex:none;width:32px;height:32px;border:3px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:15px;background:#fff}
+.opt .t{padding-top:3px;flex:1}
+.opt .mk{font-size:13px;font-weight:600;padding-top:5px;white-space:nowrap}
+.options:not(.locked) .opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--teal)}
+.opt.ok{background:var(--oktint)} .opt.ok .k{background:var(--teal)} .opt.ok .mk{color:var(--okink)}
+.opt.bad{background:var(--badtint)} .opt.bad .k{background:var(--red)} .opt.bad .mk{color:var(--badink)}
+.options.locked .opt{cursor:default;box-shadow:none}
+.options.locked .opt:not(.ok):not(.bad){opacity:.5}
+.feedback{margin-top:18px;border:3px solid var(--ink);padding:14px 16px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--oktint)} .feedback.bad{background:var(--badtint)}
+.feedback h3{font-size:22px;margin-bottom:4px}
+.feedback p{margin:4px 0 0;font-size:15px}
+.feedback .ans{font-weight:600}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--mut)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(17,17,17,.6);display:grid;place-items:center;padding:20px;z-index:20}
+.modal .box{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);padding:22px;max-width:420px;width:100%}
+.modal h3{font-size:26px;margin-bottom:8px}
+.modal p{margin:0 0 18px;color:var(--mut)}
+.modal .row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+
+/* result */
+.res-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media(max-width:620px){.res-head{grid-template-columns:1fr;justify-items:start}}
+.scorebox{border:3px solid var(--ink);background:var(--yel);box-shadow:6px 6px 0 var(--ink);padding:14px 26px 12px;text-align:center;min-width:190px}
+.scorebox .big{font-family:var(--disp);font-weight:var(--hw);font-size:92px;line-height:1;display:block}
+.scorebox small{font-size:14px;font-weight:600}
+.res-head h2{font-size:clamp(30px,5.5vw,46px);line-height:1}
+.res-head p{margin:10px 0 0;color:var(--mut)}
+.stack{display:flex;height:22px;border:3px solid var(--ink);margin-top:22px;background:#fff}
+.stack i{display:block;height:100%}
+.stack .g{background:var(--teal)} .stack .r{background:var(--red)} .stack .b{background:var(--line)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px;background:var(--c)}
+.formula{margin:18px 0 0;border:3px dashed var(--ink);padding:10px 14px;font-size:14.5px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px}
+.kpi{border:3px solid var(--ink);padding:10px 12px;background:#fff}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi b{font-size:22px}
+.kpi.ok{background:var(--oktint)} .kpi.bad{background:var(--badtint)}
+.recap{display:grid;gap:14px}
+.rrow{display:grid;grid-template-columns:minmax(120px,230px) 1fr 64px;gap:14px;align-items:center}
+@media(max-width:560px){.rrow{grid-template-columns:1fr 60px}.rrow .bar{grid-column:1/-1;order:3}}
+.rrow .nm b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.rrow .nm small{color:var(--mut);font-size:13px}
+.bar{height:18px;display:flex;border:3px solid var(--ink);background:#fff}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--teal)} .bar .r{background:var(--red)}
+.rrow .sc{text-align:right;font-weight:700;font-size:15px}
+.insight{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.insight{grid-template-columns:1fr}}
+.ins{border:3px solid var(--ink);padding:12px 14px;font-size:15px}
+.ins b{display:block;margin-bottom:2px}
+.ins.good{background:var(--oktint)} .ins.weak{background:var(--badtint)}
+.review{display:grid;gap:12px;margin-top:14px}
+.rv{border:3px solid var(--ink);border-left-width:10px;border-left-color:var(--red);padding:11px 14px;background:#fff;font-size:15px}
+.rv .q{font-weight:600;margin-bottom:6px}
+.rv .y{color:var(--badink)} .rv .c{color:var(--okink);font-weight:600}
+.rv .e{color:var(--mut);margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+details summary{cursor:pointer;font-family:var(--disp);font-weight:var(--hw);font-size:22px;padding:2px 0}
+.mt{margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;position:relative;z-index:2;margin-bottom:26px;font:800 18px/1.2 var(--disp)}.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}.crumbs [aria-current]{opacity:.65}.crumbs span[aria-hidden]{color:#111}
+.cs{position:absolute;top:2px;right:0;display:block;width:92px;text-decoration:none;transform:rotate(6deg);transition:transform .15s,filter .15s;filter:drop-shadow(4px 4px 0 var(--teal))}
+.cs:hover{transform:rotate(2deg) translate(-2px,-2px) scale(1.06);filter:drop-shadow(6px 6px 0 var(--red))}
+.cs svg{display:block;width:100%;height:auto}
+.cs:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+@media(max-width:640px){.cs{width:58px;top:0;filter:drop-shadow(3px 3px 0 var(--teal))}header.hd{padding-right:66px}}
+@media(prefers-reduced-motion:reduce){.cs{transition:none}}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="anstat.html">Anstat</a><span aria-hidden="true">/</span><span aria-current="page">Materi 12</span></nav>
+
+  <!-- START -->
+  <section id="start">
+    <header class="hd">
+      <h1>Materi 12</h1>
+      <p class="sub">TI5002 / Analisis Data dan Statistika · Response Surface Design</p>
+      <a class="cs" href="cheatsheet12.html" aria-label="Buka cheat sheet Materi 12" title="Cheat sheet Materi 12"><svg viewBox="0 0 90 112" aria-hidden="true"><path d="M5 4H66L85 23V108H5Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M66 4V23H85" fill="#FFE14D" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M16 36H52M16 46H72" stroke="#111" stroke-width="3" stroke-linecap="round" opacity=".35"/><rect x="11" y="56" width="68" height="36" fill="#FF4B3E" stroke="#111" stroke-width="3" transform="rotate(-4 45 74)"/><text x="45" y="71" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">cheat</text><text x="45" y="87" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">sheet</text></svg></a>
+    </header>
+
+    <div class="card">
+      <div class="sec">Aturan skor</div>
+      <div class="rules">
+        <div class="rule p"><b>+3</b><span>jawaban benar</span></div>
+        <div class="rule m"><b>−1</b><span>jawaban salah</span></div>
+        <div class="rule z"><b>0</b><span>tidak dijawab</span></div>
+      </div>
+      <p class="rulenote">Tanpa batas waktu. Poin dinormalkan ke skala 0 sampai 100. Skor 25 setara tidak menjawab sama sekali atau menebak acak.</p>
+
+      <div id="chapSec"><div class="sec" style="margin-top:30px">Pilih bagian <small id="selCount"></small></div>
+      <div class="chapters" id="chapters"></div></div>
+
+      <div class="sec" style="margin-top:30px">Pengaturan</div>
+      <div class="opts-row">
+        <button class="toggle" id="tgQ" aria-pressed="true"><span class="sw"></span>Acak urutan soal</button>
+        <button class="toggle" id="tgO" aria-pressed="true"><span class="sw"></span>Acak urutan pilihan</button>
+      </div>
+
+      <div class="startbar">
+        <div class="summary" id="summary"></div>
+        <button class="btn" id="startBtn">Mulai kuis</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="topbar"><span class="tag">Latihan Anstat · Materi 12</span></div>
+    <div class="hud">
+      <div class="stat"><small>Soal</small><span class="v num" id="hudQ">1/1</span></div>
+      <div class="stat right"><small>Poin (<span id="hudOk">0</span> benar, <span id="hudBad">0</span> salah)</small><span class="v num" id="hudPts">0</span></div>
+    </div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="card flat">
+      <div class="qmeta"><span class="chip" id="qBab"></span><span class="chip t" id="qType"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="finishBtn">Selesaikan sekarang</button>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span class="hint" id="hint">Tekan W, A, S, atau D untuk menjawab, Enter untuk lewati</span>
+          <button class="btn ghost" id="nextBtn">Lewati</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="topbar"><span class="tag">Hasil Materi 12</span></div>
+    <div class="card">
+      <div class="res-head">
+        <div class="scorebox"><span class="big num" id="scoreBig">0</span><small>skor dari 100</small></div>
+        <div>
+          <h2 id="grade"></h2>
+          <p id="gradeSub"></p>
+        </div>
+      </div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="legend"><span style="--c:var(--teal)">Benar</span><span style="--c:var(--red)">Salah</span><span style="--c:var(--line)">Tidak dijawab</span></div>
+      <p class="formula" id="formula"></p>
+      <div class="kpis" id="kpis"></div>
+    </div>
+
+    <div class="card mt" id="recapBabCard">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per bagian</h2>
+      <div class="recap" id="recap"></div>
+      <div class="insight" id="insight"></div>
+    </div>
+
+    <div class="card mt">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per jenis soal</h2>
+      <div class="recap" id="recapType"></div>
+    </div>
+
+    <div class="card mt">
+      <details id="revBox">
+        <summary id="revSum">Tinjau soal yang salah</summary>
+        <div class="review" id="review"></div>
+      </details>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="againWrong">Ulangi soal yang salah</button>
+      <button class="btn ghost" id="againAll">Ulangi dengan pengaturan sama</button>
+      <button class="btn ghost" id="toMenu">Ubah pengaturan</button>
+      <a class="btn ghost" href="cheatsheet12.html">Buka cheat sheet</a>
+      <a class="btn ghost" href="anstat.html">Daftar materi</a>
+    </div>
+  </section>
+</div>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h3 id="mTitle">Selesaikan sekarang?</h3>
+    <p id="mText"></p>
+    <div class="row"><button class="btn ghost" id="mNo">Lanjut mengerjakan</button><button class="btn" id="mYes">Selesaikan</button></div>
+  </div>
+</div>
+
+<script>
+/* ===== Data: tiap soal {id, bab, type, q, o:[4 pilihan], a:indeks benar, e:bahasan} ===== */
+const BAB = [{"id": 1, "short": "Materi 12", "name": "Response Surface Design"}];
+const ITEMS = [{"id": "latihan12-01", "bab": 1, "type": "Fondasi", "q": "Response surface design (RSD) pada dasarnya dipakai untuk…", "o": ["membandingkan rata-rata respons dari beberapa perlakuan kategorik sekaligus", "menguji kenormalan galat pada eksperimen faktorial dua level yang sederhana", "menaksir ukuran sampel minimum agar uji hipotesis berdaya tinggi", "menentukan kombinasi level faktor kuantitatif yang memberi respons optimal"], "a": 3, "e": "RSD membangun model polinomial dari respons terhadap faktor kuantitatif, lalu memakainya untuk menelusuri dan menemukan kondisi optimum. Tiga opsi lain adalah tujuan ANOVA, uji asumsi, dan perencanaan sampel."}, {"id": "latihan12-02", "bab": 1, "type": "Fondasi", "q": "Mengapa RSD mensyaratkan faktor yang bersifat kuantitatif?", "o": ["karena faktor kategorik tidak boleh memiliki titik pusat dalam desain eksperimen apa pun", "karena software seperti Minitab otomatis menolak faktor yang berskala nominal atau ordinal", "karena permukaan polinomial dibangun dari level numerik yang bisa diinterpolasi", "karena RSD hanya sah dipakai bila jumlah faktor persis dua atau tiga, tidak lebih"], "a": 2, "e": "Response surface adalah fungsi kontinu dari faktor. Titik di antara level yang diuji, jalur steepest ascent, dan turunan parsial hanya bermakna bila faktor berupa angka. Faktor kategorik (mis. jenis katalis) tidak punya posisi \"di antara\" A dan B."}, {"id": "latihan12-03", "bab": 1, "type": "Fondasi", "q": "Pada contour plot, setiap garis kontur menghubungkan titik-titik yang…", "o": ["memakai level faktor pertama yang sama pada setiap percobaan yang dijalankan", "memiliki nilai respons yang sama pada kombinasi faktor berbeda", "memiliki galat pengukuran yang sama besar pada seluruh percobaan", "direplikasi dengan jumlah ulangan yang sama pada tiap kombinasi"], "a": 1, "e": "Kontur adalah irisan horizontal response surface: respons konstan sepanjang satu garis. Kontur rapat berarti respons berubah cepat (lereng curam), kontur renggang berarti permukaan relatif landai."}, {"id": "latihan12-04", "bab": 1, "type": "Fondasi", "q": "Mengapa langkah pertama RSD umumnya berupa faktorial 2<sup>n<\/sup> (atau fraksional)?", "o": ["untuk menyaring faktor yang paling berpengaruh sebelum tahap yang lebih mahal", "untuk langsung memperoleh persamaan kuadrat lengkap beserta semua suku interaksinya", "untuk memastikan seluruh faktor memiliki pengaruh yang sama besar terhadap respons", "untuk menghindari kebutuhan titik pusat pada tahap percobaan berikutnya"], "a": 0, "e": "Desain RSD (CCD atau Box-Behnken) membutuhkan banyak percobaan, jumlahnya naik cepat bersama banyaknya faktor. Faktorial/fraksional dua level murah untuk menyisihkan faktor yang tidak penting lebih dulu. Model kuadrat belum bisa ditaksir dari desain dua level."}, {"id": "latihan12-05", "bab": 1, "type": "Fondasi", "q": "Titik pusat (center points) ditambahkan pada faktorial 2<sup>n<\/sup> terutama untuk…", "o": ["mengestimasi efek utama tiap faktor dengan presisi yang lebih tinggi", "menaksir galat murni dan menguji ada tidaknya curvature", "menggantikan titik axial ketika model kuadrat hendak ditaksir", "mengurangi jumlah faktor yang harus diteliti pada tahap berikutnya"], "a": 1, "e": "Replikasi pusat memberi variansi galat murni (tidak bergantung pada model), dan perbandingan rataan pusat dengan rataan faktorial menguji curvature. Titik pusat hanya mendeteksi curvature secara keseluruhan; ia tidak bisa memisahkan suku kuadrat tiap faktor (itu tugas titik axial)."}, {"id": "latihan12-06", "bab": 1, "type": "Fondasi", "q": "Faktor di-coding menjadi −1, 0, dan +1 terutama supaya…", "o": ["model otomatis menjadi nonlinier terhadap variabel asli walau tanpa suku tambahan apa pun", "hasil optimum langsung terbaca dalam satuan asli sehingga tidak perlu dikonversi lagi", "galat percobaan ikut menyusut karena seluruh data telah dibakukan lebih dulu", "koefisien antar faktor (suhu vs tekanan) sebanding dan hitungannya lebih sederhana"], "a": 3, "e": "Coding x = (ξ − nilai pusat)/(setengah rentang) membuat semua faktor berskala −1…+1, sehingga koefisien bisa dibandingkan langsung (mis. 8 vs 4 pada ŷ = 20 + 8x<sub>1<\/sub> + 4x<sub>2<\/sub>). Konsekuensinya, hasil analisis (jalur, titik optimum) masih dalam coded dan harus dikonversi kembali ke satuan asli."}, {"id": "latihan12-07", "bab": 1, "type": "Fondasi", "q": "Selisih rataan faktorial dan rataan pusat yang tidak signifikan pada uji curvature berarti…", "o": ["permukaan sudah berada di puncak sehingga percobaan lanjutan boleh dihentikan", "curvature kuat terdeteksi sehingga model kuadrat wajib segera dipasang untuk seluruh faktor", "belum ada curvature, daerah masih berupa lereng sehingga perlu steepest ascent/descent", "galat murni bernilai nol sehingga uji curvature tidak dapat dilakukan sama sekali"], "a": 2, "e": "Bila rataan faktorial ≈ rataan pusat, permukaan di daerah itu masih berupa bidang (miring): belum ada lengkungan. Berarti belum di region optimum, jadi telusuri jalur steepest ascent/descent. Hanya bila selisihnya signifikan (curvature) region optimum dianggap sudah dekat dan model orde-2 diperlukan."}, {"id": "latihan12-08", "bab": 1, "type": "Fondasi", "q": "Arah steepest ascent pada model orde-1 ditentukan oleh…", "o": ["perbandingan rentang level asli dari masing-masing faktor yang diteliti", "perbandingan koefisien b<sub>1<\/sub> : b<sub>2<\/sub> pada model linier (satuan coded)", "besarnya intersep b<sub>0<\/sub> relatif terhadap galat murni percobaan", "banyak replikasi di titik pusat dibanding banyak titik faktorial"], "a": 1, "e": "Gradien ŷ = b<sub>0<\/sub> + b<sub>1x<\/sub>_1 + b<sub>2x<\/sub>_2 adalah (b<sub>1<\/sub>, b<sub>2<\/sub>): kenaikan respons terbesar per jarak terjadi searah vektor ini, jadi langkah Δx<sub>i<\/sub> sebanding dengan b<sub>i<\/sub>. Contoh: 8 dan 4 → x<sub>2<\/sub> naik 0,5 untuk tiap kenaikan x<sub>1<\/sub> sebesar 1. Karena dihitung dalam coded, koefisien sudah sebanding antar faktor."}, {"id": "latihan12-09", "bab": 1, "type": "Fondasi", "q": "Jika tujuan percobaan adalah meminimumkan respons, jalur yang dipakai adalah…", "o": ["steepest ascent dengan ukuran langkah yang dibuat jauh lebih kecil dari biasanya", "langsung CCD di titik pusat tanpa penelusuran jalur terlebih dahulu", "steepest descent, yaitu bergerak berlawanan tanda dengan koefisien model", "pemindahan titik pusat ke level terendah dari setiap faktor yang diteliti"], "a": 2, "e": "Minimum dicari dengan steepest descent: Δx<sub>i<\/sub> sebanding dengan −b<sub>i<\/sub>. Ukuran langkah tidak mengubah arah. Melewati penelusuran jalur berarti mengasumsikan sudah dekat optimum, padahal itu yang diuji lewat curvature."}, {"id": "latihan12-10", "bab": 1, "type": "Fondasi", "q": "Titik axial pada CCD diperlukan karena…", "o": ["titik axial berfungsi menggantikan titik pusat dalam menaksir galat murni secara hemat", "desain dua level tidak bisa menaksir suku kuadrat; axial menambah level ketiga", "titik axial menjaga seluruh level tetap berada di dalam rentang percobaan awal", "titik axial membuat interaksi antar faktor hilang dari model respons"], "a": 1, "e": "Faktorial 2<sup>n<\/sup> hanya punya dua level per faktor: cukup untuk garis lurus (plus interaksi), tidak untuk lengkungan. Titik axial (±α pada sumbu) memberi level tambahan sehingga suku x² bisa ditaksir. Pada α &gt; 1, titik axial justru berada di luar kubus faktorial."}, {"id": "latihan12-11", "bab": 1, "type": "Fondasi", "q": "Ciri yang membedakan desain Box-Behnken dari CCD adalah…", "o": ["memakai titik axial pada jarak α dari pusat, sedangkan CCD sama sekali tidak memakainya", "hanya berlaku untuk dua faktor saja, sedangkan CCD untuk tiga faktor atau lebih", "tidak memerlukan titik pusat sama sekali, sedangkan CCD mewajibkan beberapa titik pusat", "tanpa titik sudut dan tanpa titik axial, semua titik tetap dalam rentang −1 sampai +1"], "a": 3, "e": "Box-Behnken: tiap pasang faktor dibuat faktorial 2² (±1) sementara faktor lainnya di 0, ditambah titik pusat. Hasilnya titik-titik di tengah rusuk kubus: 3 level, tanpa kombinasi ekstrem di sudut dan tanpa titik axial di luar kubus. CCD berisi sudut + axial + pusat."}, {"id": "latihan12-12", "bab": 1, "type": "Fondasi", "q": "Pada tabel ANOVA response surface, pure error diperoleh dari…", "o": ["selisih antara prediksi model orde-1 dan model orde-2 di seluruh titik faktorial", "replikasi di titik pusat, yaitu keragaman yang tidak bergantung pada bentuk model", "suku pangkat tiga dan seterusnya yang sengaja tidak dimasukkan ke dalam model", "jumlah kuadrat regresi yang dibagi derajat bebas total seluruh percobaan"], "a": 1, "e": "Pure error = variasi antar ulangan pada kondisi identik (titik pusat); ia tidak bergantung pada x. Suku pangkat tiga dst yang tidak dimodelkan masuk ke lack of fit karena masih bergantung x. Error total = lack of fit + pure error."}, {"id": "latihan12-13", "bab": 1, "type": "Fondasi", "q": "Titik stasioner hasil penyelesaian turunan parsial = 0 belum tentu maksimum karena…", "o": ["turunan parsial hanya berlaku untuk model orde-1 dan tidak dapat dipakai pada model orde-2", "titik itu selalu jatuh di luar daerah percobaan sehingga tidak pernah dapat diuji langsung", "bisa berupa minimum atau titik pelana, tergantung kelengkungan permukaannya", "model kuadrat dengan dua faktor selalu memiliki tepat dua titik stasioner yang berbeda"], "a": 2, "e": "Turunan pertama = 0 hanya syarat perlu. Jenisnya (maksimum, minimum, pelana) ditentukan oleh kelengkungan permukaan. Pada contoh alat potong kelengkungannya menurun ke semua arah, sehingga ŷ = 177,25 adalah maksimum. Kontur elips tertutup menandakan maks/min; kontur hiperbola menandakan pelana."}, {"id": "latihan12-14", "bab": 1, "type": "Fondasi", "q": "Nilai α = (2<sup>n<\/sup>)<sup>1/4<\/sup> pada CCD dipilih agar desain bersifat…", "o": ["seimbang, yaitu setiap level faktor muncul sama banyak di seluruh desain", "rotatable, yaitu varians prediksi hanya bergantung pada jarak dari pusat", "robust, yaitu tahan terhadap data respons yang tidak berdistribusi normal", "hemat, yaitu memakai jumlah percobaan minimum untuk model kuadrat"], "a": 1, "e": "α = (N<sub>f<\/sub>)<sup>1/4<\/sup> membuat CCD rotatable: ketelitian prediksi sama di semua titik yang berjarak sama dari pusat, tanpa memihak arah tertentu. Nilainya 1,414 (n = 2), 1,682 (n = 3), 2 (n = 4)."}, {"id": "latihan12-15", "bab": 1, "type": "Fondasi", "q": "Model polinomial hasil RSD paling tepat dipakai sebagai…", "o": ["peramal respons pada seluruh rentang operasi mesin tanpa batas", "model yang boleh diekstrapolasi selama nilai R² berada di atas 0,9", "pendekatan lokal yang hanya andal di sekitar daerah yang dieksplorasi", "model yang sah jika seluruh faktor telah berskala −1 dan +1"], "a": 2, "e": "Polinomial orde-2 adalah aproksimasi lokal. Di luar daerah percobaan bentuk permukaan sebenarnya bisa sangat berbeda, jadi optimum yang jatuh jauh di luar daerah (atau ekstrapolasi) perlu dikonfirmasi dengan percobaan baru."}, {"id": "latihan12-16", "bab": 1, "type": "Interpretasi", "q": "Faktorial memberi rataan 20, titik pusat memberi rataan 22 (selisih −2) dengan SE 1,29; |t| = 1,55 vs t-kritis 3,18 (db = 3). Kesimpulan yang tepat…", "o": ["selisih negatif menunjukkan permukaan cekung ke bawah sehingga sudah berada di puncak", "selisih −2 cukup besar sehingga curvature terbukti signifikan pada taraf nyata 5%", "selisih tidak signifikan, jadi belum ada curvature dan belum di region optimum", "rataan pusat lebih tinggi sehingga titik pusat langsung ditetapkan sebagai titik optimum"], "a": 2, "e": "|t| = 2/1,29 = 1,55 &lt; 3,18 → tidak signifikan. Rataan pusat dan rataan faktorial tidak terbukti berbeda: tidak ada bukti lengkungan, daerah masih lereng. Jadi lanjut steepest ascent (0,5 unit x<sub>2<\/sub> per 1 unit x<sub>1<\/sub>). Tanda negatif bukan dasar kesimpulan; yang dinilai adalah besar selisih relatif terhadap SE."}, {"id": "latihan12-17", "bab": 1, "type": "Interpretasi", "q": "Data pabrik oksigen: rataan faktorial 84,0; rataan pusat 84,2; variansi pusat 0,0667 (4 titik). |t| ≈ 1,10 dengan t-kritis 3,18. Interpretasinya…", "o": ["tidak ada bukti curvature, jadi belum di region optimum; cari jalur steepest ascent", "curvature signifikan, sehingga suhu −220 °C dan rasio tekanan 1,2 sudah optimum", "H<sub>0<\/sub> ditolak karena rataan titik pusat lebih besar daripada rataan titik faktorial", "data tidak dapat diuji karena titik pusat hanya diulang sebanyak empat kali"], "a": 0, "e": "SE = √(0,0667 × (¼ + ¼)) = 0,183; t = −0,2/0,183 = −1,10. Karena |t| &lt; 3,18 (db = 3), H<sub>0<\/sub> (tidak ada curvature) tidak ditolak: selisih 0,2 bisa saja kebetulan akibat galat. Rataan pusat yang sedikit lebih tinggi bukan bukti. Lanjut cari jalur steepest ascent."}, {"id": "latihan12-18", "bab": 1, "type": "Interpretasi", "q": "% konversi pada langkah 0 sampai 4 sepanjang jalur steepest ascent berturut-turut 20, 30, 34, 36, 32. Interpretasi yang paling tepat…", "o": ["respons terbaik ada di langkah 4 karena langkah itu berada paling jauh dari titik awal", "jalur dianggap gagal karena respons tidak naik pada setiap langkah secara berturut-turut", "optimum ada di langkah 1 karena kenaikan responsnya paling besar, yaitu +10", "respons naik lalu turun setelah langkah 3, jadi optimum ada di sekitar langkah itu"], "a": 3, "e": "Jalur steepest ascent dilanjutkan sampai respons mulai turun. Puncak 36 ada di langkah 3 (T = 190, P = 512,5), lalu turun ke 32: kita sudah melewati puncak sepanjang jalur. Kenaikan per langkah yang makin kecil (10, 4, 2) juga tanda mendekati puncak. Berikutnya: faktorial + pusat atau CCD/BB di sekitar titik itu."}, {"id": "latihan12-19", "bab": 1, "type": "Interpretasi", "q": "Pada ŷ = 20 + 8x<sub>1<\/sub> + 4x<sub>2<\/sub> (coded), interpretasi koefisien yang tepat…", "o": ["x<sub>1<\/sub> lebih penting karena levelnya dinyatakan dalam satuan suhu", "respons maksimum tercapai ketika x<sub>1<\/sub> = 8 dan x<sub>2<\/sub> = 4 pada model ini", "tidak ada interaksi sehingga model dipastikan sudah benar secara utuh", "per 1 unit coded, efek x<sub>1<\/sub> dua kali lebih besar daripada x<sub>2<\/sub>"], "a": 3, "e": "Dalam skala coded koefisien sebanding: 8 vs 4 → efek x<sub>1<\/sub> per 1 unit coded dua kali efek x<sub>2<\/sub>. Itulah dasar rasio langkah 0,5. Model linier tidak punya maksimum (terus naik), jadi 8 dan 4 bukan lokasi optimum. Tidak adanya suku interaksi di model hanya asumsi, bukan jaminan model benar."}, {"id": "latihan12-20", "bab": 1, "type": "Interpretasi", "q": "Model ŷ = 169 + 6,747x<sub>1<\/sub> + 26,385x<sub>2<\/sub> − 10,875x<sub>1<\/sub>² − 21,625x<sub>2<\/sub>² − 15,250x<sub>1x<\/sub>_2. Koefisien kedua suku kuadrat yang bertanda negatif menunjukkan…", "o": ["respons pasti turun apabila level kedua faktor dinaikkan dari level pusatnya", "kedua faktor tidak berpengaruh signifikan terhadap respons usia pahat sama sekali", "permukaan melengkung ke bawah pada arah tiap faktor, ciri adanya puncak", "model orde-1 sebenarnya sudah cukup memadai untuk menggambarkan data ini"], "a": 2, "e": "Koefisien x² negatif → parabola terbuka ke bawah: respons naik lalu turun ketika level faktor digeser, ciri adanya puncak. Ini sejalan dengan titik stasioner berupa maksimum pada contoh. Respons tidak \"pasti turun\" karena suku linier positif; pengaruh akhirnya gabungan linier + kuadrat."}, {"id": "latihan12-21", "bab": 1, "type": "Interpretasi", "q": "ANOVA: lack of fit MS = 37 (db 3), pure error MS = 52 (db 5). Maknanya…", "o": ["F ≈ 0,71, lack of fit tidak signifikan, jadi model orde-2 sudah memadai", "pure error lebih besar daripada lack of fit sehingga seluruh percobaan dianggap gagal", "lack of fit ada sehingga model perlu dinaikkan ke orde-3 secepatnya", "regresi tidak signifikan karena nilai MS error tampak sangat kecil"], "a": 0, "e": "F<sub>LOF<\/sub> = MS<sub>LOF<\/sub>/MS<sub>PE<\/sub> = 37/52 = 0,71 (< F kritis 5,41 untuk db 3 dan 5). Tidak ada bukti kelengkungan sisa yang gagal ditangkap model, jadi orde lebih tinggi tidak diperlukan. Pure error yang besar bukan kegagalan; itu hanya ukuran noise antar replikasi."}, {"id": "latihan12-22", "bab": 1, "type": "Interpretasi", "q": "Jika uji lack of fit signifikan pada model orde-2, langkah yang paling masuk akal…", "o": ["menambah suku orde lebih tinggi, mentransformasi respons, atau memperluas desain", "mengabaikannya karena lack of fit hanya merupakan sebagian kecil dari galat total", "mengurangi replikasi titik pusat agar galat murni menjadi jauh lebih kecil lagi", "membuang seluruh titik axial dari analisis supaya model tampak cocok"], "a": 0, "e": "LOF signifikan = model tidak menangkap struktur sistematis data (galat model jauh di atas galat murni). Perbaikan: tambah suku (orde 3), transformasi respons, atau desain tambahan di daerah yang lebih sempit. Mengurangi replikasi atau membuang titik hanya menutupi masalah."}, {"id": "latihan12-23", "bab": 1, "type": "Interpretasi", "q": "Titik optimum coded x<sub>1<\/sub> = −0,156 dengan x<sub>1<\/sub> = (S − 400)/200. Makna x<sub>1<\/sub> = −0,156…", "o": ["kecepatan optimum bernilai −0,156 satuan sehingga tidak dapat direalisasikan", "kecepatan sebaiknya diturunkan sampai level terendah percobaan, yaitu 200", "kecepatan tidak berpengaruh karena nilai codednya mendekati nol", "kecepatan optimum sedikit di bawah level tengah, yaitu sekitar 369"], "a": 3, "e": "Konversi: S = 400 + 200(−0,156) = 368,8. Coded kecil (|x| &lt; 1) berarti titik optimum berada di dalam daerah percobaan (interpolasi, lebih andal). Nilai coded bukan nilai asli, dan \"dekat nol\" berarti dekat pusat, bukan \"tidak berpengaruh\" (pengaruh dilihat dari koefisien dan signifikansinya)."}, {"id": "latihan12-24", "bab": 1, "type": "Interpretasi", "q": "Contour plot berupa elips-elips konsentris yang mengecil menuju satu titik di dalam daerah percobaan. Interpretasinya…", "o": ["permukaan berbentuk bidang miring sehingga cukup ditelusuri dengan steepest ascent", "faktor-faktor tidak berinteraksi dan permukaan tidak melengkung sama sekali", "respons konstan di seluruh daerah sehingga tidak ada kondisi yang lebih baik", "ada titik stasioner di dalam daerah, berupa maksimum atau minimum"], "a": 3, "e": "Kontur tertutup konsentris = permukaan melengkung dengan puncak atau lembah di tengah (nilai kontur naik ke arah dalam → maksimum; turun → minimum). Garis lurus sejajar = bidang miring; hiperbola = titik pelana."}, {"id": "latihan12-25", "bab": 1, "type": "Interpretasi", "q": "Garis kontur berupa garis lurus sejajar dengan jarak antar-garis hampir sama. Interpretasi paling tepat…", "o": ["bidang miring tanpa curvature, jadi telusuri steepest ascent atau descent", "puncak permukaan berada tepat di tengah-tengah garis kontur tersebut", "titik pelana berada di tengah daerah percobaan sehingga gradien bernilai nol", "respons tidak berubah ke arah mana pun di seluruh daerah percobaan ini"], "a": 0, "e": "Kontur lurus, sejajar, berjarak sama = model orde-1 (bidang). Respons berubah paling cepat tegak lurus kontur, jadi bergerak tegak lurus kontur adalah steepest ascent. Tidak ada puncak atau pelana di dalam daerah itu."}, {"id": "latihan12-26", "bab": 1, "type": "Interpretasi", "q": "Koefisien interaksi x<sub>1x<\/sub>_2 = −15,25 pada model contoh. Interpretasi yang tepat…", "o": ["efek x<sub>1<\/sub> pada respons melemah saat x<sub>2<\/sub> berada di level yang lebih tinggi", "x<sub>1<\/sub> dan x<sub>2<\/sub> saling berkorelasi negatif di antara seluruh data percobaan", "interaksi yang bertanda negatif pasti tidak signifikan secara statistik", "respons turun 15,25 tiap kali x<sub>1<\/sub> dan x<sub>2<\/sub> sama-sama naik satu unit coded"], "a": 0, "e": "Turunan ŷ terhadap x<sub>1<\/sub> = 6,747 − 21,75x<sub>1<\/sub> − 15,25x<sub>2<\/sub>: makin tinggi x<sub>2<\/sub>, laju perubahan ŷ terhadap x<sub>1<\/sub> makin kecil. Interaksi menggambarkan ketergantungan efek satu faktor pada level faktor lain; bukan korelasi antar faktor (desain membuat faktor ortogonal) dan tandanya tidak menentukan signifikansi."}, {"id": "latihan12-27", "bab": 1, "type": "Interpretasi", "q": "Pada Latihan 2 (CCD 3 faktor), model kuadrat punya R² ≈ 0,66 padahal lack of fit tidak signifikan (F ≈ 1,17). Interpretasi paling masuk akal…", "o": ["replikasi pusat sangat bervariasi, jadi sisa varians didominasi galat murni", "model salah spesifikasi sehingga suku pangkat tiga perlu segera ditambahkan ke persamaan", "titik axial bermasalah dan harus dikeluarkan dari analisis regresi kuadrat ini", "lack of fit yang tidak signifikan membuktikan bahwa R² pasti mendekati 1"], "a": 0, "e": "Replikasi pusat: 113, 100, 118, 88, 100, 85 (SD ≈ 13), jadi pure error besar (MS ≈ 172). MS lack of fit (≈ 200) tidak jauh lebih besar dari MS pure error: F = 1,17 &lt; F kritis 5,05 (db 5; 5), jadi bentuk model cukup. R² rendah di sini karena noise antar-ulangan, bukan karena kurangnya suku model."}, {"id": "latihan12-28", "bab": 1, "type": "Hitungan", "q": "CCD untuk tiga faktor dengan 3 titik pusat. Jumlah percobaan satu replikasi…", "o": ["11", "14", "17", "20"], "a": 2, "e": "N<sub>f<\/sub> = 2³ = 8, N<sub>a<\/sub> = 2 × 3 = 6, m = 3 → 8 + 6 + 3 = 17. (14 = tanpa titik pusat; 20 = bila pusat 6 kali.)"}, {"id": "latihan12-29", "bab": 1, "type": "Hitungan", "q": "Box-Behnken tiga faktor dengan 3 titik pusat, dibandingkan dengan CCD pada soal sebelumnya (17 percobaan). Selisihnya…", "o": ["BB 12 percobaan, lebih hemat 5 dibanding CCD", "BB 15 percobaan, lebih boros 2 dibanding CCD", "BB 27 percobaan, lebih boros 10 dibanding CCD", "BB 15 percobaan, lebih hemat 2 dibanding CCD"], "a": 3, "e": "Box-Behnken 3 faktor: 3 pasang faktor × 4 titik = 12, ditambah 3 pusat = 15. Dibanding CCD (17) → lebih hemat 2 percobaan, sesuai catatan kuliah."}, {"id": "latihan12-30", "bab": 1, "type": "Hitungan", "q": "Titik optimum coded x<sub>2<\/sub> = 0,665 dengan x<sub>2<\/sub> = (D − 0,075)/0,025. Nilai D (kedalaman) optimum…", "o": ["0,058", "0,092", "0,100", "0,665"], "a": 1, "e": "D = 0,075 + 0,025 × 0,665 = 0,0916 ≈ 0,092, berada di dalam rentang percobaan (0,04 sampai 0,11). 0,058 muncul bila tanda koreksi terbalik."}, {"id": "latihan12-31", "bab": 1, "type": "Hitungan", "q": "ŷ = 20 + 8x<sub>1<\/sub> + 4x<sub>2<\/sub> dengan x<sub>1<\/sub> = (T − 145)/15 dan x<sub>2<\/sub> = (P − 400)/75. Untuk tiap kenaikan 1 unit x<sub>1<\/sub> pada jalur steepest ascent, T dan P berubah…", "o": ["T naik 15 dan P naik 37,5", "T naik 15 dan P naik 75", "T naik 30 dan P naik 37,5", "T naik 7,5 dan P naik 75"], "a": 0, "e": "x<sub>2<\/sub> = 4/8 = 0,5 unit → P: 0,5 × 75 = 37,5. x<sub>1<\/sub> = 1 unit → T: 1 × 15 = 15. Langkah 1: T = 160, P = 437,5 (cocok dengan tabel jalur)."}, {"id": "latihan12-32", "bab": 1, "type": "Hitungan", "q": "Variansi titik pusat s² = 3,33 (4 titik), faktorial 4 titik. Standar error selisih rataan √[s²(1/4 + 1/4)] adalah…", "o": ["0,65", "0,91", "1,29", "1,83"], "a": 2, "e": "√(3,33 × 0,5) = √1,667 = 1,29. (1,83 = √3,33 terjadi bila faktor (1/4 + 1/4) terlupakan.)"}, {"id": "latihan12-33", "bab": 1, "type": "Kasus", "q": "Seorang insinyur memaksimalkan rendemen dengan faktor suhu dan waktu. Faktorial 2² dengan 4 titik pusat menghasilkan ŷ = 50 + 6x<sub>1<\/sub> + 3x<sub>2<\/sub>, dan selisih rataan faktorial vs pusat tidak signifikan. Langkah berikutnya…", "o": ["menelusuri jalur steepest ascent, x<sub>2<\/sub> naik 0,5 per kenaikan x<sub>1<\/sub> sebesar 1", "langsung memasang model kuadrat karena data yang tersedia dianggap sudah cukup", "menghentikan percobaan karena titik pusat dianggap sudah berada di optimum", "menurunkan kedua faktor sampai tercapai respons terendah pada percobaan baru"], "a": 0, "e": "Curvature tidak signifikan → masih di lereng, belum di region optimum. Arah sebanding dengan (6, 3) → x<sub>2<\/sub> = 0,5 per x<sub>1<\/sub> = 1; lanjutkan sampai respons turun, lalu desain response surface di sekitar titik terbaik. Model kuadrat belum bisa ditaksir dari faktorial + pusat (tidak ada titik axial)."}, {"id": "latihan12-34", "bab": 1, "type": "Kasus", "q": "Setelah beberapa langkah steepest ascent, faktorial + titik pusat di sekitar puncak jalur menunjukkan curvature signifikan, dan peneliti ingin model orde-2. Langkah paling efisien…", "o": ["mengulang seluruh rangkaian percobaan sejak tahap penyaringan faktor yang pertama", "menambah titik axial pada faktorial + pusat yang ada sehingga menjadi CCD", "mengganti semua titik dengan desain 3<sup>n<\/sup> penuh dan membuang seluruh data lama", "menambah titik pusat saja sampai bentuk kurvanya terlihat jelas"], "a": 1, "e": "Faktorial + pusat sudah merupakan bagian CCD (sudut + pusat). Cukup tambah 2n titik axial untuk menaksir suku kuadrat; data lama tetap terpakai. Titik pusat tambahan hanya menambah presisi galat murni, tidak memberi level baru."}, {"id": "latihan12-35", "bab": 1, "type": "Kasus", "q": "Tiga faktor kuantitatif akan dioptimasi, tetapi kombinasi ekstrem (semua faktor di level tinggi sekaligus) berbahaya bagi alat. Desain yang paling cocok…", "o": ["CCD dengan α = 1,682, karena titik axial selalu berada di dalam rentang aman", "Box-Behnken, karena tidak memuat titik sudut dan semua titiknya dalam rentang aman", "faktorial 2³ penuh, karena seluruh kombinasi tetap diuji agar tidak ada yang terlewat", "CCD dengan titik pusat yang diperbanyak, karena replikasi pusat mengurangi risiko alat"], "a": 1, "e": "Box-Behnken tidak punya titik sudut; semua titiknya bernilai ±1 atau 0. CCD memuat semua sudut kubus (kombinasi ekstrem) dan, pada α &gt; 1, titik axial di luar rentang ±1 yang bisa lebih ekstrem lagi. Replikasi pusat tidak menghilangkan titik sudut."}, {"id": "latihan12-36", "bab": 1, "type": "Kasus", "q": "Tujuan: meminimumkan persentase cacat. Faktorial menghasilkan ŷ = 12 + 4x<sub>1<\/sub> − 2x<sub>2<\/sub>. Jalur penelusuran yang benar…", "o": ["steepest ascent: x<sub>1<\/sub> dinaikkan 1 unit, x<sub>2<\/sub> diturunkan 0,5 unit per langkah", "steepest descent: x<sub>1<\/sub> dinaikkan 1 unit, x<sub>2<\/sub> diturunkan 0,5 unit per langkah", "steepest descent: x<sub>1<\/sub> diturunkan 1 unit, x<sub>2<\/sub> dinaikkan 0,5 unit per langkah", "steepest ascent: kedua faktor dinaikkan dengan besar langkah yang sama"], "a": 2, "e": "Descent berarti berlawanan dengan gradien (4, −2) → (−4, +2) → per x<sub>1<\/sub> = −1 diperoleh x<sub>2<\/sub> = +0,5. Arah (+1; −0,5) justru steepest ascent yang menaikkan cacat, dan menaikkan kedua faktor sama besar tidak mengikuti rasio koefisien."}];
+
+/* ===== util ===== */
+const $ = s => document.querySelector(s);
+const PTS_OK = 3, PTS_BAD = -1;
+const LETTERS = ["W","A","S","D"];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const fmt = v => (v>0?"+":v<0?"−":"")+Math.abs(v);
+const babOf = id => BAB.find(b=>b.id===id);
+const cfg = { babs:new Set(BAB.map(b=>b.id)), shufQ:true, shufO:true };
+let S = null;
+
+/* ===== layar awal ===== */
+function renderChapters(){
+  const box=$("#chapters"); box.innerHTML="";
+  BAB.forEach(b=>{
+    const n=ITEMS.filter(x=>x.bab===b.id).length;
+    const el=document.createElement("button");
+    el.className="chap"; el.setAttribute("aria-pressed",cfg.babs.has(b.id));
+    el.innerHTML=`<span class="box"></span><span><b>${b.short}: ${b.name}</b><span>${n} soal</span></span>`;
+    el.onclick=()=>{ cfg.babs.has(b.id)?cfg.babs.delete(b.id):cfg.babs.add(b.id); $("#chapSec").classList.toggle("hidden",BAB.length<2);
+renderChapters(); updateSummary(); };
+    box.appendChild(el);
+  });
+}
+function updateSummary(){
+  const n=ITEMS.filter(x=>cfg.babs.has(x.bab)).length;
+  $("#selCount").textContent=`${cfg.babs.size} dari ${BAB.length} bagian dipilih`;
+  $("#summary").innerHTML = n ? `<b>${n} soal</b>, tanpa batas waktu. Poin maksimum <b>+${n*PTS_OK}</b>.` : "Pilih minimal satu bab.";
+  $("#startBtn").disabled = !n;
+}
+$("#tgQ").onclick=e=>{cfg.shufQ=!cfg.shufQ;e.currentTarget.setAttribute("aria-pressed",cfg.shufQ);};
+$("#tgO").onclick=e=>{cfg.shufO=!cfg.shufO;e.currentTarget.setAttribute("aria-pressed",cfg.shufO);};
+
+function buildItems(){
+  let items=ITEMS.filter(x=>cfg.babs.has(x.bab)).map(x=>({...x,o:x.o.slice()}));
+  return cfg.shufQ?shuffle(items):items;
+}
+function permuteOptions(items){
+  return items.map(it=>{ const idx=shuffle([0,1,2,3]); return {...it,o:idx.map(i=>it.o[i]),a:idx.indexOf(it.a)}; });
+}
+function show(id){ ["start","quiz","result"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id)); window.scrollTo(0,0); }
+
+/* ===== sesi ===== */
+function startSession(items){
+  if(cfg.shufO) items=permuteOptions(items);
+  S={items,ans:items.map(()=>null),i:0,done:false};
+  $("#strip").innerHTML=items.map(()=>"<i></i>").join("");
+  show("quiz"); renderQ();
+}
+function counts(){
+  let ok=0,bad=0;
+  S.items.forEach((it,i)=>{ if(S.ans[i]!==null){ S.ans[i]===it.a?ok++:bad++; } });
+  return {ok,bad,pts:ok*PTS_OK+bad*PTS_BAD};
+}
+function paintStrip(){
+  const els=$("#strip").children;
+  S.items.forEach((it,i)=>{
+    const a=S.ans[i]; let c="";
+    if(a!==null) c = a===it.a ? "ok":"bad"; else if(i===S.i) c="cur";
+    els[i].className=c;
+  });
+}
+function renderQ(){
+  const it=S.items[S.i], a=S.ans[S.i], b=babOf(it.bab);
+  $("#hudQ").textContent=`${S.i+1}/${S.items.length}`;
+  $("#qBab").textContent=`${b.short}: ${b.name}`;
+  $("#qType").textContent=it.type;
+  $("#qText").innerHTML=it.q;
+  const box=$("#options"); box.innerHTML=""; box.classList.toggle("locked",a!==null);
+  it.o.forEach((t,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    let mk="";
+    if(a!==null){ if(i===it.a){ el.classList.add("ok"); mk=`<span class="mk">${a===it.a?"Jawabanmu, benar":"Jawaban benar"}</span>`; } else if(i===a){ el.classList.add("bad"); mk=`<span class="mk">Jawabanmu, salah</span>`; } el.disabled=true; }
+    el.innerHTML=`<span class="k">${LETTERS[i]}</span><span class="t">${t}</span>${mk}`;
+    el.onclick=()=>answer(i);
+    box.appendChild(el);
+  });
+  const fb=$("#feedback"); fb.className="feedback";
+  if(a!==null) showFeedback();
+  const last=S.i===S.items.length-1;
+  $("#nextBtn").textContent= a===null ? (last?"Lewati dan lihat hasil":"Lewati") : (last?"Lihat hasil":"Berikutnya");
+  $("#nextBtn").classList.toggle("ghost",a===null);
+  $("#hint").textContent = a===null ? "Tekan W, A, S, atau D untuk menjawab, Enter untuk lewati" : "Tekan Enter untuk lanjut";
+  const c=counts(); $("#hudOk").textContent=c.ok; $("#hudBad").textContent=c.bad; $("#hudPts").textContent=fmt(c.pts);
+  paintStrip();
+}
+function showFeedback(){
+  const it=S.items[S.i], a=S.ans[S.i], fb=$("#feedback"), good=a===it.a;
+  fb.className="feedback show "+(good?"ok":"bad");
+  fb.innerHTML = good
+    ? `<h3>Benar, +3 poin</h3><p>${it.e}</p>`
+    : `<h3>Salah, −1 poin</h3><p class="ans">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</p><p>${it.e}</p>`;
+}
+function answer(i){
+  if(!S||S.done||S.ans[S.i]!==null) return;
+  S.ans[S.i]=i; renderQ();
+}
+function next(){
+  if(S.i===S.items.length-1) finish(); else { S.i++; renderQ(); window.scrollTo({top:0}); }
+}
+$("#nextBtn").onclick=next;
+document.addEventListener("keydown",e=>{
+  const modalOpen=!$("#modal").classList.contains("hidden");
+  if(modalOpen){ if(e.key==="Escape") $("#modal").classList.add("hidden"); return; }
+  if(!S||S.done||$("#quiz").classList.contains("hidden")) return;
+  const k=e.key.toLowerCase(), m={w:0,a:1,s:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if(k in m) answer(m[k]); else if((k==="enter"||k==="arrowright")&&!(e.target&&e.target.id==="finishBtn")){ e.preventDefault(); next(); }
+});
+
+/* modal selesai */
+$("#finishBtn").onclick=()=>{
+  const un=S.ans.filter(a=>a===null).length;
+  $("#mText").textContent = un? `Masih ada ${un} soal belum dijawab. Soal kosong bernilai 0 poin.` : "Semua soal sudah dijawab.";
+  $("#modal").classList.remove("hidden"); $("#mYes").focus();
+};
+$("#mNo").onclick=()=>$("#modal").classList.add("hidden");
+$("#mYes").onclick=()=>{ $("#modal").classList.add("hidden"); finish(); };
+
+/* ===== hasil ===== */
+function recapRows(keyOf, labelOf, subOf){
+  const keys=[...new Set(S.items.map(keyOf))];
+  return keys.map(k=>{
+    const idx=S.items.map((it,i)=>keyOf(it)===k?i:-1).filter(i=>i>=0);
+    const o=idx.filter(i=>S.ans[i]!==null&&S.ans[i]===S.items[i].a).length;
+    const w=idx.filter(i=>S.ans[i]!==null&&S.ans[i]!==S.items[i].a).length;
+    return {k,label:labelOf(k),sub:subOf(k),t:idx.length,o,w,e:idx.length-o-w,p:Math.round(o/idx.length*100)};
+  });
+}
+const rowHtml = r => `
+  <div class="rrow">
+    <div class="nm"><b>${r.label}</b><small>${r.sub}benar ${r.o}, salah ${r.w}${r.e?`, kosong ${r.e}`:""}</small></div>
+    <div class="bar" title="${r.o} benar, ${r.w} salah, ${r.e} kosong"><i class="g" style="width:${r.o/r.t*100}%"></i><i class="r" style="width:${r.w/r.t*100}%"></i></div>
+    <div class="sc num">${r.o}/${r.t}</div>
+  </div>`;
+
+function finish(){
+  if(S.done) return; S.done=true;
+  const n=S.items.length, {ok,bad,pts}=counts(), blank=n-ok-bad;
+  const min=n*PTS_BAD, max=n*PTS_OK;
+  const score=Math.round((pts-min)/(max-min)*100);
+  const grade = score>=85?"Sangat baik": score>=70?"Baik": score>=55?"Cukup":"Perlu latihan lagi";
+  $("#scoreBig").textContent=score;
+  $("#grade").textContent=grade;
+  $("#gradeSub").textContent=`Kamu menjawab benar ${ok} dari ${n} soal.`;
+  $("#stack").innerHTML=`<i class="g" style="width:${ok/n*100}%"></i><i class="r" style="width:${bad/n*100}%"></i><i class="b" style="width:${blank/n*100}%"></i>`;
+  $("#formula").innerHTML=`Poin mentah: ${ok} × 3 + ${bad} × (−1) + ${blank} × 0 = <b class="num">${fmt(pts)}</b>, dari rentang ${fmt(min)} sampai ${fmt(max)}. Skor = (${fmt(pts)} − (${fmt(min)})) ÷ ${max-min} × 100 = <b class="num">${score}</b>.`;
+  const answered=ok+bad, acc=answered?Math.round(ok/answered*100):0;
+  $("#kpis").innerHTML=`
+    <div class="kpi ok"><small>Benar</small><b class="num">${ok}</b></div>
+    <div class="kpi bad"><small>Salah</small><b class="num">${bad}</b></div>
+    <div class="kpi"><small>Tidak dijawab</small><b class="num">${blank}</b></div>
+    <div class="kpi"><small>Poin mentah</small><b class="num">${fmt(pts)}</b></div>
+    <div class="kpi"><small>Akurasi (yang dijawab)</small><b class="num">${acc}%</b></div>`;
+  $("#recapBabCard").classList.toggle("hidden",BAB.length<2);
+  const rows=recapRows(it=>it.bab, k=>babOf(k).name, k=>babOf(k).short+": ").sort((a,b)=>a.k-b.k);
+  $("#recap").innerHTML=rows.map(rowHtml).join("");
+  const ins=$("#insight");
+  if(rows.length>1){
+    const best=rows.reduce((a,b)=>b.p>a.p?b:a), worst=rows.reduce((a,b)=>b.p<a.p?b:a);
+    ins.innerHTML=`<div class="ins good"><b>Paling kuat</b>${babOf(best.k).short}: ${best.label} (${best.p}% benar)</div>
+                   <div class="ins weak"><b>Perlu diulang</b>${babOf(worst.k).short}: ${worst.label} (${worst.p}% benar)</div>`;
+  } else ins.innerHTML="";
+  $("#recapType").innerHTML=recapRows(it=>it.type, k=>k, k=>"").sort((a,b)=>b.t-a.t).map(rowHtml).join("");
+  const wrong=S.items.map((it,i)=>({it,i})).filter(x=>S.ans[x.i]!==null&&S.ans[x.i]!==x.it.a);
+  $("#revSum").textContent=`Tinjau soal yang salah (${wrong.length})`;
+  $("#review").innerHTML = wrong.length ? wrong.map(({it,i})=>`
+    <div class="rv"><div class="q">${babOf(it.bab).short}: ${it.q}</div>
+    <div class="y">Jawabanmu: ${LETTERS[S.ans[i]]}. ${it.o[S.ans[i]]}</div>
+    <div class="c">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</div>
+    <div class="e">${it.e}</div></div>`).join("") : `<p style="margin:0;color:var(--mut)">Tidak ada jawaban salah.</p>`;
+  $("#revBox").open = false;
+  const redo = S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).length;
+  $("#againWrong").disabled = redo===0;
+  $("#againWrong").textContent = `Ulangi soal yang salah dan kosong (${redo})`;
+  show("result");
+}
+$("#againWrong").onclick=()=>{
+  // ambil ulang dari data asli supaya urutan pilihan tidak teracak dua kali
+  const ids=S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).map(it=>it.id);
+  const items=ids.map(id=>{ const x=ITEMS.find(z=>z.id===id); return {...x,o:x.o.slice()}; });
+  startSession(cfg.shufQ?shuffle(items):items);
+};
+$("#againAll").onclick=()=>startSession(buildItems());
+$("#toMenu").onclick=()=>{ S=null; show("start"); };
+$("#startBtn").onclick=()=>startSession(buildItems());
+
+renderChapters(); updateSummary();
+</script>
+</body>
+</html>

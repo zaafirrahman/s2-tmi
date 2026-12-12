@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Sheet Materi 10 | Anstat Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFBF8;--ink:#111;--mut:#4B4B4B;--acc:#E2362A;--p:#12A594;--s:#FF4B3E;--y:#FFE14D;--tint:#CDEFE9;--pink:#FFDAD6;--disp:'Bricolage Grotesque','Arial Black',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--body);padding:34px clamp(16px,4vw,48px) 48px;background-image:linear-gradient(rgba(18,165,148,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(18,165,148,.16) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1240px;margin:0 auto}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:18px;font:800 17px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:16px;color:var(--mut)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--p);font:800 15px/1.1 var(--disp);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.tb:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.tb.pri{background:var(--s)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sheet{column-width:292px;column-gap:22px}
+.box{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--s);margin:0 5px 24px 0}
+.box>h2{margin:0;padding:6px 12px;font:800 18px/1.15 var(--disp);border-bottom:3px solid var(--ink);background:var(--g);color:var(--gi)}
+.box.g1{--g:var(--p);--gi:#111}.box.g2{--g:var(--s);--gi:#111}.box.g3{--g:var(--y);--gi:#111}.box.g4{--g:#111;--gi:#fff}
+.in{padding:8px 12px 10px;font-size:13.2px;line-height:1.42}
+.in p{margin:4px 0}
+.in ul,.in ol{margin:4px 0;padding-left:18px}.in li{margin:2px 0}
+.in b{font-weight:600}
+.hl{background:var(--y);padding:0 3px}
+.f{font:500 12.8px/1.4 var(--mono);background:var(--y);border:2px solid var(--ink);padding:4px 8px;margin:6px 0}
+.f small{font:400 11.5px var(--body);display:block;margin-top:2px}
+.sm{font-size:12px;color:var(--mut)}
+table.t{border-collapse:collapse;width:100%;table-layout:auto;font-size:12px;margin:5px 0}
+.t th,.t td{border:1.5px solid var(--ink);padding:3px 5px;vertical-align:top;text-align:left}
+.t th{background:var(--tint);font-weight:600}
+.t td.c,.t th.c{text-align:center}
+table.fx{table-layout:fixed}.fx td,.fx th{overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.chip{border:2px solid var(--ink);padding:1px 7px;font-size:12px;background:var(--tint)}
+.chip.p{background:var(--pink)}.chip.y{background:var(--y)}
+.fig{width:100%;height:auto;display:block;margin:6px 0}
+.fig text{font-family:var(--body);fill:#111}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two>div{border:2px solid var(--ink);padding:4px 7px;font-size:12.4px;background:#fff}
+.two h3{margin:0 0 3px;font:800 14px var(--disp)}
+.note{border-left:5px solid var(--s);padding:2px 8px;margin:6px 0;font-size:12.6px;background:var(--pink)}
+.ex{border:2px dashed var(--ink);padding:3px 8px;margin:6px 0;font-size:12.4px;background:#fff}
+.ex::before{content:"Contoh ";font:800 12px var(--disp);background:var(--ink);color:#fff;padding:0 5px;margin-right:4px}
+.foot{margin-top:6px;font-size:12px;color:var(--mut);text-align:right}
+@page{size:A4;margin:7mm}
+@media print{
+ body{background:#fff;padding:0;font-size:8pt}
+ .noprint{display:none!important}
+ .head{margin-bottom:6px;align-items:flex-end}
+ h1{font-size:19pt}.sub{font-size:8.5pt;margin:2px 0 0}
+ .sheet{column-count:3;column-width:auto;column-gap:7px;zoom:var(--z,1)}
+ .box{box-shadow:none;border-width:1.3px;margin:0 0 7px 0}
+ .box>h2{font-size:9.5pt;padding:2px 6px;border-bottom-width:1.3px}
+ .in{font-size:7.4pt;line-height:1.28;padding:3px 6px 4px}
+ .in ul,.in ol{padding-left:12px;margin:2px 0}.in li{margin:1px 0}
+ .f{font-size:7pt;border-width:1px;padding:2px 4px;margin:3px 0}.f small{font-size:6.5pt}
+ table.t{font-size:6.8pt;margin:3px 0}.t th,.t td{padding:1px 3px;border-width:1px}
+ .chip{font-size:6.8pt;border-width:1px;padding:0 4px}
+ .two>div{font-size:7pt;padding:2px 4px;border-width:1px}.two h3{font-size:8pt}
+ .note{font-size:7pt;padding:1px 5px;margin:3px 0;border-left-width:3px}
+ .ex{font-size:7pt;padding:1px 4px;margin:3px 0;border-width:1px}.ex::before{font-size:6.5pt}
+ .sm{font-size:6.8pt}.foot{font-size:6.5pt}
+ .fig{margin:3px 0}
+}
+@media (prefers-reduced-motion:reduce){.tb{transition:none}}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body style="--z:1.17">
+<svg class='defs' aria-hidden='true'><defs><marker id='ah' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#111'/></marker></defs></svg>
+<div class="wrap">
+<nav class="crumbs noprint" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="anstat.html">Anstat</a><span aria-hidden="true">/</span><span aria-current="page">Cheat sheet 10</span></nav>
+<header class="head">
+  <div><h1>Cheat Sheet Materi 10</h1><p class="sub">TI5002 / Analisis Data dan Statistika &middot; ANOVA: Kontras dan Randomized Complete Block</p></div>
+  <div class="tools noprint">
+    <a class="tb" href="latihan10.html">Latihan soal</a>
+    <a class="tb pri" href="cheatsheet10.pdf" download>Unduh PDF</a>
+    <button class="tb" onclick="window.print()" type="button">Cetak</button>
+  </div>
+</header>
+<main class="sheet">
+<section class="box g1"><h2>1 &middot; Kapan pakai kontras?</h2><div class="in"><ul><li>ANOVA biasa: H<sub>0</sub> semua rataan sama. Ditolak pun belum tahu <b>yang mana</b> berbeda</li><li>Kontras: ada dugaan <span class='hl'>a priori</span> (sebelum lihat hasil) bahwa perlakuan / kelompok tertentu berbeda</li></ul><div class='f'>H<sub>0</sub>: &mu;<sub>A</sub> + &mu;<sub>B</sub> &minus; &mu;<sub>C</sub> &minus; &mu;<sub>D</sub> = 0<br>H<sub>1</sub>: &ne; 0<small>rerata (A, B) vs rerata (C, D)</small></div></div></section>
+<section class="box g3"><h2>2 &middot; Definisi &amp; menyusun koefisien</h2><div class="in"><div class='f'>&omega; = &Sigma; c<sub>i</sub>&mu;<sub>i</sub> dengan &Sigma; c<sub>i</sub> = 0</div><ol><li>kelompok yang tak ikut &rarr; koefisien <b>0</b></li><li>dua kubu diberi tanda berlawanan</li><li>bobot diatur sampai jumlahnya nol</li></ol><table class='t'><tr><th>Perbandingan</th><th class='c'>(A, B, C, D)</th></tr><tr><td>A vs B</td><td class='c'>(1, &minus;1, 0, 0)</td></tr><tr><td>A,B vs C,D</td><td class='c'>(1, 1, &minus;1, &minus;1)</td></tr><tr><td>A,B vs D</td><td class='c'>(1, 1, 0, &minus;2)</td></tr><tr><td>A,B,D vs C</td><td class='c'>(1, 1, &minus;3, 1)</td></tr></table><p class='sm'>Bukan kontras: (1, 1, 1, &minus;2), jumlahnya 1.</p></div></section>
+<section class="box g2"><h2>3 &middot; Pengujian satu kontras</h2><div class="in"><p>Penduga: <b>w = &Sigma; c<sub>i</sub>&#563;<sub>i&bull;</sub></b>. W normal dengan rataan &Sigma;c<sub>i</sub>&mu;<sub>i</sub> dan variansi &sigma;<sup>2</sup>&Sigma;(c<sub>i</sub><sup>2</sup>/n<sub>i</sub>).</p><p>Di bawah H<sub>0</sub>: W/&sigma;<sub>W</sub> ~ N(0,1) &rarr; <b>W<sup>2</sup>/&sigma;<sub>W</sub><sup>2</sup> ~ &chi;<sup>2</sup>(1)</b> (kuadrat satu normal baku).</p><div class='f'>SS<sub>w</sub> = (&Sigma;c<sub>i</sub>T<sub>i</sub>)<sup>2</sup> / (n &Sigma;c<sub>i</sub><sup>2</sup>)<small>n sama; T<sub>i</sub> = total perlakuan</small></div><div class='f'>SS<sub>w</sub> = [&Sigma;(c<sub>i</sub>T<sub>i</sub>/n<sub>i</sub>)]<sup>2</sup> / &Sigma;(c<sub>i</sub><sup>2</sup>/n<sub>i</sub>)<small>n berbeda</small></div><div class='f'>f = SS<sub>w</sub> / s<sup>2</sup> ~ F(1, N &minus; k)<small>s<sup>2</sup> = JKG/(N&minus;k). Tolak H<sub>0</sub> bila f &gt; F<sub>tabel</sub></small></div></div></section>
+<section class="box g4"><h2>4 &middot; Kontras orthogonal</h2><div class="in"><div class='f'>&Sigma; b<sub>i</sub>c<sub>i</sub> / n<sub>i</sub> = 0<br>n sama: &Sigma; b<sub>i</sub>c<sub>i</sub> = 0</div><ul><li>Maksimal <b>k &minus; 1</b> kontras saling orthogonal, masing-masing <b>df 1</b> dan independen</li><li><span class='hl'>JKA = SS<sub>w1</sub> + SS<sub>w2</sub> + &hellip; + SS<sub>w(k&minus;1)</sub></span></li><li>Berlaku hanya bila semuanya saling orthogonal</li></ul><div class='ex'>(1,1,&minus;3,1)&middot;(1,1,0,&minus;2) = 1+1+0&minus;2 = <b>0</b>. Kontras ketiga: <b>(1,&minus;1,0,0)</b>.</div></div></section>
+<section class="box g1"><h2>5 &middot; Contoh kontras (uji lab)</h2><div class="in"><p class='sm'>n = 5; total A = 369, B = 371, C = 345, D = 359.</p><div class='f'>SS<sub>w1</sub> = 64<sup>2</sup> / (5&times;12) = 68,27<br>SS<sub>w2</sub> = 22<sup>2</sup> / (5&times;6) = 16,13<br>SS<sub>w3</sub> = (&minus;2)<sup>2</sup> / (5&times;2) = 0,40</div><table class='t'><tr><th>Sumber</th><th class='c'>JK</th><th class='c'>df</th><th class='c'>f</th></tr><tr><td>Perlakuan</td><td class='c'>84,8</td><td class='c'>3</td><td class='c'>43,5</td></tr><tr><td>&omega;1: A,B,D vs C</td><td class='c'>68,27</td><td class='c'>1</td><td class='c'>105,0</td></tr><tr><td>&omega;2: A,B vs D</td><td class='c'>16,13</td><td class='c'>1</td><td class='c'>24,8</td></tr><tr><td>&omega;3: A vs B</td><td class='c'>0,40</td><td class='c'>1</td><td class='c'>0,62</td></tr><tr><td>Galat</td><td class='c'>10,4</td><td class='c'>16</td><td class='c'>s<sup>2</sup>=0,65</td></tr><tr><td>Total</td><td class='c'>95,2</td><td class='c'>19</td><td></td></tr></table><p>F<sub>0,05(1,16)</sub> = 4,49 &rarr; &omega;1, &omega;2 signifikan; &omega;3 tidak.</p><div class='note'><b>Koreksi slide:</b> SS<sub>w2</sub> tertulis 8,07 (f 12,41) karena memakai penyebut 60 milik &omega;1. Yang benar 30 &rarr; 16,13. Total D pada rumus tertulis 349, seharusnya 359.</div></div></section>
+<section class="box g2"><h2>6 &middot; Membaca hasil kontras</h2><div class="in"><ul><li><b>Tolak H<sub>0</sub></b>: kombinasi rataan itu &ne; 0. Untuk A,B,D vs C: C beda dari <b>rerata</b> ketiganya, bukan otomatis dari tiap satu</li><li><b>Gagal tolak</b>: belum ada bukti berbeda, bukan bukti sama persis</li><li>SS<sub>w</sub>/JKA = porsi variasi perlakuan yang dijelaskan: 68,27/84,8 &asymp; <b>81%</b></li></ul></div></section>
+<section class="box g3"><h2>7 &middot; RCB: ide dasar</h2><div class="in"><ul><li>Ada sumber variasi lain selain perlakuan (mis. <b>operator</b>, spesimen, pabrik) yang bisa membesarkan <b>JKG</b></li><li>Jadikan <b>blok</b>: tiap blok menerima <span class='hl'>semua</span> perlakuan (<i>complete</i>), urutan diacak <b>di dalam blok</b></li><li>Analog <b>uji t berpasangan</b>; hitungannya mirip dua faktor tanpa replikasi</li></ul><table class='t'><tr><th></th><th>Faktor</th><th>Blok</th></tr><tr><td>efeknya</td><td>belum tahu</td><td>sudah diyakini ada</td></tr><tr><td>sikap</td><td>diuji</td><td>dikendalikan, bukan fokus</td></tr></table></div></section>
+<section class="box g4"><h2>8 &middot; Jumlah kuadrat RCB</h2><div class="in"><p class='sm'>k perlakuan, b blok, satu amatan per sel.</p><div class='f'>JKT = JKA + JKB + JKG</div><div class='f'>JKT = &Sigma;&Sigma;(y<sub>ij</sub> &minus; &#563;<sub>&bull;&bull;</sub>)<sup>2</sup><br>JKA = b &Sigma;(&#563;<sub>i&bull;</sub> &minus; &#563;<sub>&bull;&bull;</sub>)<sup>2</sup><br>JKB = k &Sigma;(&#563;<sub>&bull;j</sub> &minus; &#563;<sub>&bull;&bull;</sub>)<sup>2</sup><br>JKG = &Sigma;&Sigma;(y<sub>ij</sub> &minus; &#563;<sub>i&bull;</sub> &minus; &#563;<sub>&bull;j</sub> + &#563;<sub>&bull;&bull;</sub>)<sup>2</sup><small>praktis: JKG = JKT &minus; JKA &minus; JKB</small></div><div class='note'>Slide menulis <b>&minus;</b>&#563;<sub>&bull;&bull;</sub> di JKG; tandanya seharusnya <b>+</b>.</div></div></section>
+<section class="box g1"><h2>9 &middot; Tabel ANOVA RCB</h2><div class="in"><table class='t'><tr><th>Sumber</th><th class='c'>df</th><th>Rataan kuadrat</th></tr><tr><td>Perlakuan</td><td class='c'>k&minus;1</td><td>s<sub>1</sub><sup>2</sup> = JKA/(k&minus;1)</td></tr><tr><td>Blok</td><td class='c'>b&minus;1</td><td>s<sub>2</sub><sup>2</sup> = JKB/(b&minus;1)</td></tr><tr><td>Galat</td><td class='c'>(b&minus;1)(k&minus;1)</td><td>s<sup>2</sup> = JKG/df</td></tr><tr><td>Total</td><td class='c'>bk&minus;1</td><td></td></tr></table><div class='f'>f<sub>1</sub> = s<sub>1</sub><sup>2</sup>/s<sup>2</sup> ~ F(k&minus;1, (b&minus;1)(k&minus;1))<small>H<sub>0</sub>: semua efek perlakuan = 0</small></div><div class='note'>Kolom df galat di slide tertulis k(n&minus;1) (milik ANOVA satu arah). Untuk RCB pakai (b&minus;1)(k&minus;1).</div></div></section>
+<section class="box g2"><h2>10 &middot; Contoh RCB &amp; efek blok</h2><div class="in"><table class='t'><tr><th></th><th class='c'>b1</th><th class='c'>b2</th><th class='c'>b3</th><th class='c'>b4</th></tr><tr><td>t1</td><td class='c'>10</td><td class='c'>12</td><td class='c'>14</td><td class='c'>16</td></tr><tr><td>t2</td><td class='c'>13</td><td class='c'>14</td><td class='c'>17</td><td class='c'>20</td></tr><tr><td>t3</td><td class='c'>13</td><td class='c'>16</td><td class='c'>17</td><td class='c'>18</td></tr></table><p>JKT 88 = JKA 24 + JKB 60 + JKG 4</p><div class='two'><div><h3>Dengan blok</h3>s<sup>2</sup> = 4/6 = 0,67<br>f = <b>18,0</b> &gt; 5,14<br>signifikan</div><div><h3>Tanpa blok</h3>s<sup>2</sup> = 64/9 = 7,11<br>f = <b>1,69</b> &lt; 4,26<br>tidak signifikan</div></div><p>Variasi blok yang dibiarkan di galat bisa <b>menutupi</b> efek perlakuan. Blok yang JKB-nya kecil hampir tak membantu, malah mengurangi df galat.</p></div></section>
+<section class="box g3"><h2>11 &middot; Interaksi blok&ndash;perlakuan</h2><div class="in"><svg class='fig' viewBox='0 0 280 112' role='img' aria-label='Garis sejajar berarti tanpa interaksi, garis berpotongan berarti ada interaksi'><text x='62' y='12' font-size='9' text-anchor='middle' style='font-weight:600'>tanpa interaksi</text><path d='M10 20V96H122' stroke='#111' stroke-width='1.4' fill='none'/><polyline points='28,32 66,54 104,42' fill='none' stroke='#12A594' stroke-width='2.4'/><circle cx='28' cy='32' r='2.8' fill='#111'/><circle cx='66' cy='54' r='2.8' fill='#111'/><circle cx='104' cy='42' r='2.8' fill='#111'/><text x='118' y='36' font-size='8' text-anchor='end'>blok 1</text><polyline points='28,62 66,84 104,72' fill='none' stroke='#FF4B3E' stroke-width='2.4'/><circle cx='28' cy='62' r='2.8' fill='#111'/><circle cx='66' cy='84' r='2.8' fill='#111'/><circle cx='104' cy='72' r='2.8' fill='#111'/><text x='118' y='85' font-size='8' text-anchor='end'>blok 2</text><text x='28' y='108' font-size='8' text-anchor='middle'>t1</text><text x='66' y='108' font-size='8' text-anchor='middle'>t2</text><text x='104' y='108' font-size='8' text-anchor='middle'>t3</text><text x='207' y='12' font-size='9' text-anchor='middle' style='font-weight:600'>ada interaksi</text><path d='M155 20V96H267' stroke='#111' stroke-width='1.4' fill='none'/><polyline points='173,80 211,62 249,32' fill='none' stroke='#12A594' stroke-width='2.4'/><circle cx='173' cy='80' r='2.8' fill='#111'/><circle cx='211' cy='62' r='2.8' fill='#111'/><circle cx='249' cy='32' r='2.8' fill='#111'/><text x='263' y='26' font-size='8' text-anchor='end'>blok 1</text><polyline points='173,48 211,30 249,70' fill='none' stroke='#FF4B3E' stroke-width='2.4'/><circle cx='173' cy='48' r='2.8' fill='#111'/><circle cx='211' cy='30' r='2.8' fill='#111'/><circle cx='249' cy='70' r='2.8' fill='#111'/><text x='263' y='83' font-size='8' text-anchor='end'>blok 2</text><text x='173' y='108' font-size='8' text-anchor='middle'>t1</text><text x='211' y='108' font-size='8' text-anchor='middle'>t2</text><text x='249' y='108' font-size='8' text-anchor='middle'>t3</text></svg><div class='f'>y<sub>ij</sub> = &mu; + &alpha;<sub>i</sub> + &beta;<sub>j</sub> + (&alpha;&beta;)<sub>ij</sub> + &epsilon;<sub>ij</sub><small>&Sigma;<sub>i</sub>(&alpha;&beta;)<sub>ij</sub> = &Sigma;<sub>j</sub>(&alpha;&beta;)<sub>ij</sub> = 0</small></div><ul><li>Tabel ANOVA RCB berlaku bila <b>tidak ada interaksi</b></li><li>Bila ada: E[JKG/df] = &sigma;<sup>2</sup> + &Sigma;&Sigma;(&alpha;&beta;)<sup>2</sup>/((b&minus;1)(k&minus;1)) &rarr; galat membesar, f mengecil</li></ul></div></section>
+<section class="box g4"><h2>12 &middot; Jika&ndash;maka (cepat)</h2><div class="in"><ul><li>Dugaan spesifik sejak awal &rarr; <b>kontras</b></li><li>&Sigma;c<sub>i</sub> &ne; 0 &rarr; bukan kontras</li><li>&Sigma;b<sub>i</sub>c<sub>i</sub> = 0 (n sama) &rarr; orthogonal</li><li>Kontras: df selalu <b>1</b></li><li>Ada pengganggu yang diketahui &rarr; <b>blok</b></li><li>Garis sejajar &rarr; aditif; berpotongan &rarr; interaksi</li></ul></div></section>
+
+</main>
+<p class="foot">Dirangkum dari slide Analisis Variansi bagian 2 (TI5002) dan catatan kuliah. Contoh RCB berangka dibuat untuk latihan.</p>
+</div>
+</body>
+</html>
