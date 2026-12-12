@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan UAS Paket 3 (Hard) | EZ Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFBF8;--ink:#111;--mut:#4B4B4B;--acc:#E2362A;--red:#FF4B3E;--teal:#12A594;--yel:#FFE14D;--oktint:#CDEFE9;--badtint:#FFDAD6;--okink:#0B6F62;--badink:#B3261B;--line:#D8D8D0;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--hw:800}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);padding:32px clamp(16px,5vw,64px) 56px;overflow-x:hidden;background-image:linear-gradient(rgba(18,165,148,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(18,165,148,.16) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:900px;margin:0 auto}
+.hidden{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--hw);margin:0}
+
+/* top */
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.back{font-family:var(--disp);font-weight:var(--hw);font-size:20px;line-height:1.2;color:var(--acc);text-decoration:none;border-bottom:2px solid transparent}
+.back:hover{border-bottom-color:var(--acc)}
+.tag{font-family:var(--disp);font-weight:var(--hw);font-size:20px}
+
+/* header start */
+header.hd{position:relative;margin-bottom:34px}
+header.hd h1{font-size:clamp(44px,8.5vw,92px);line-height:.95;letter-spacing:-.01em}
+header.hd .sub{margin:12px 0 0;font-size:18px;color:var(--mut)}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:80px;height:80px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+@media(max-width:900px){.stk{display:none}}
+
+/* surfaces */
+.card{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--red);padding:22px}
+.card.flat{box-shadow:6px 6px 0 var(--ink)}
+.sec{font-family:var(--disp);font-weight:var(--hw);font-size:24px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec:first-child{margin-top:0}
+.sec small{font:500 14px var(--body);color:var(--mut)}
+
+/* score rule tiles */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:520px){.rules{grid-template-columns:1fr}}
+.rule{border:3px solid var(--ink);padding:10px 14px;display:flex;align-items:baseline;gap:12px;background:#fff}
+.rule b{font-family:var(--disp);font-weight:var(--hw);font-size:34px;line-height:1}
+.rule span{font-size:15px;color:var(--ink)}
+.rule.p{background:var(--oktint)} .rule.m{background:var(--badtint)} .rule.z{background:#EDEDE6}
+.rulenote{margin:10px 0 0;font-size:14px;color:var(--mut)}
+
+/* chapters */
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.chap{display:flex;gap:12px;align-items:flex-start;text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 14px;transition:transform .12s,box-shadow .12s}
+.chap:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--teal)}
+.chap[aria-pressed="true"]{background:var(--oktint)}
+.chap .box{width:22px;height:22px;border:3px solid var(--ink);background:#fff;flex:none;margin-top:1px;display:grid;place-items:center}
+.chap[aria-pressed="true"] .box{background:var(--ink)}
+.chap[aria-pressed="true"] .box::after{content:"";width:10px;height:5px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.chap b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.chap span span{font-size:13px;color:var(--mut)}
+
+/* toggles */
+.opts-row{display:flex;flex-wrap:wrap;gap:12px}
+.toggle{display:flex;align-items:center;gap:12px;border:3px solid var(--ink);background:#fff;padding:8px 14px 8px 10px;font-size:15px}
+.toggle .sw{width:42px;height:24px;border:3px solid var(--ink);background:#fff;position:relative;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:1px;left:1px;width:14px;height:14px;background:var(--ink);transition:transform .12s}
+.toggle[aria-pressed="true"]{background:var(--oktint)}
+.toggle[aria-pressed="true"] .sw{background:var(--teal)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(18px)}
+
+.startbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:3px dashed var(--ink)}
+.summary{font-size:16px;max-width:46ch}
+
+/* buttons */
+.btn{display:inline-block;border:3px solid var(--ink);background:var(--red);color:var(--ink);font-family:var(--disp);font-weight:var(--hw);font-size:19px;line-height:1.1;padding:12px 22px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.btn:disabled{background:#E6E6DE;color:#77776F;box-shadow:none;cursor:not-allowed;border-color:#77776F}
+
+/* hud */
+.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.stat{display:flex;flex-direction:column;line-height:1.2}
+.stat small{color:var(--mut);font-size:13px}
+.stat .v{font-weight:700;font-size:22px}
+.stat.right{text-align:right;align-items:flex-end}
+.timer{font-size:30px;font-weight:700;border:3px solid var(--ink);background:#fff;padding:6px 16px;min-width:140px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.timer.warn{background:var(--yel)}
+.timer.crit{background:var(--red);animation:pulse 1s steps(2,end) infinite}
+@keyframes pulse{50%{opacity:.65}}
+.strip{display:flex;gap:2px;height:20px;align-items:flex-end;margin:6px 0 18px}
+.strip i{flex:1;min-width:2px;height:35%;background:var(--line)}
+.strip i.ok{background:var(--teal);height:100%}
+.strip i.bad{background:var(--red);height:70%}
+.strip i.cur{background:var(--ink);height:100%}
+
+/* question */
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-size:13px;font-weight:600;border:2px solid var(--ink);padding:2px 10px;background:var(--oktint)}
+.chip.t{background:var(--yel)}
+.qtext{font-family:var(--disp);font-weight:var(--hw);font-size:clamp(21px,3.6vw,28px);line-height:1.2;margin:0 0 20px}
+.options{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;border:3px solid var(--ink);background:#fff;padding:12px 14px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.opt .k{flex:none;width:32px;height:32px;border:3px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:15px;background:#fff}
+.opt .t{padding-top:3px;flex:1}
+.opt .mk{font-size:13px;font-weight:600;padding-top:5px;white-space:nowrap}
+.options:not(.locked) .opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--teal)}
+.opt.ok{background:var(--oktint)} .opt.ok .k{background:var(--teal)} .opt.ok .mk{color:var(--okink)}
+.opt.bad{background:var(--badtint)} .opt.bad .k{background:var(--red)} .opt.bad .mk{color:var(--badink)}
+.options.locked .opt{cursor:default;box-shadow:none}
+.options.locked .opt:not(.ok):not(.bad){opacity:.5}
+.feedback{margin-top:18px;border:3px solid var(--ink);padding:14px 16px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--oktint)} .feedback.bad{background:var(--badtint)}
+.feedback h3{font-size:22px;margin-bottom:4px}
+.feedback p{margin:4px 0 0;font-size:15px}
+.feedback .ans{font-weight:600}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--mut)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(17,17,17,.6);display:grid;place-items:center;padding:20px;z-index:20}
+.modal .box{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--red);padding:22px;max-width:420px;width:100%}
+.modal h3{font-size:26px;margin-bottom:8px}
+.modal p{margin:0 0 18px;color:var(--mut)}
+.modal .row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+
+/* result */
+.res-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media(max-width:620px){.res-head{grid-template-columns:1fr;justify-items:start}}
+.scorebox{border:3px solid var(--ink);background:var(--yel);box-shadow:6px 6px 0 var(--ink);padding:14px 26px 12px;text-align:center;min-width:190px}
+.scorebox .big{font-family:var(--disp);font-weight:var(--hw);font-size:92px;line-height:1;display:block}
+.scorebox small{font-size:14px;font-weight:600}
+.res-head h2{font-size:clamp(30px,5.5vw,46px);line-height:1}
+.res-head p{margin:10px 0 0;color:var(--mut)}
+.stack{display:flex;height:22px;border:3px solid var(--ink);margin-top:22px;background:#fff}
+.stack i{display:block;height:100%}
+.stack .g{background:var(--teal)} .stack .r{background:var(--red)} .stack .b{background:var(--line)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px;background:var(--c)}
+.formula{margin:18px 0 0;border:3px dashed var(--ink);padding:10px 14px;font-size:14.5px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px}
+.kpi{border:3px solid var(--ink);padding:10px 12px;background:#fff}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi b{font-size:22px}
+.kpi.ok{background:var(--oktint)} .kpi.bad{background:var(--badtint)}
+.recap{display:grid;gap:14px}
+.rrow{display:grid;grid-template-columns:minmax(120px,230px) 1fr 64px;gap:14px;align-items:center}
+@media(max-width:560px){.rrow{grid-template-columns:1fr 60px}.rrow .bar{grid-column:1/-1;order:3}}
+.rrow .nm b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.rrow .nm small{color:var(--mut);font-size:13px}
+.bar{height:18px;display:flex;border:3px solid var(--ink);background:#fff}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--teal)} .bar .r{background:var(--red)}
+.rrow .sc{text-align:right;font-weight:700;font-size:15px}
+.insight{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.insight{grid-template-columns:1fr}}
+.ins{border:3px solid var(--ink);padding:12px 14px;font-size:15px}
+.ins b{display:block;margin-bottom:2px}
+.ins.good{background:var(--oktint)} .ins.weak{background:var(--badtint)}
+.review{display:grid;gap:12px;margin-top:14px}
+.rv{border:3px solid var(--ink);border-left-width:10px;border-left-color:var(--red);padding:11px 14px;background:#fff;font-size:15px}
+.rv .q{font-weight:600;margin-bottom:6px}
+.rv .y{color:var(--badink)} .rv .c{color:var(--okink);font-weight:600}
+.rv .e{color:var(--mut);margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+details summary{cursor:pointer;font-family:var(--disp);font-weight:var(--hw);font-size:22px;padding:2px 0}
+.mt{margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;position:relative;z-index:2}.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}.crumbs [aria-current]{opacity:.65}.crumbs{margin-bottom:26px;font:800 18px/1.2 var(--disp)}.crumbs a{color:var(--acc)}.crumbs span[aria-hidden]{color:#111}
+.lvl{display:inline-block;border:2px solid #111;padding:1px 10px;font:800 14px/1.5 var(--disp);letter-spacing:.02em;text-transform:uppercase;vertical-align:middle;color:#111}
+.lvl.l1{background:#12A594}.lvl.l2{background:#FFE14D}.lvl.l3{background:#FF4B3E}.lvl.l4{background:#111;color:#fff}
+.lvlrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:10px 0 0;font-size:15px;color:var(--mut)}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumbs" id="crumbs" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="anstat.html">Anstat</a><span aria-hidden="true">/</span><a href="uas.html">Latihan UAS</a><span aria-hidden="true">/</span><span aria-current="page">Paket 3 · Hard</span></nav>
+
+  <!-- START -->
+  <section id="start">
+    <header class="hd">
+      <h1>Paket 3</h1>
+      <p class="sub">TI5002 / Analisis Data dan Statistik</p>
+      <p class="lvlrow"><span class="lvl l3">Hard</span><span>Hitungan multi-langkah, perbedaan konsep yang mirip, dan kasus yang butuh penilaian.</span></p>
+      <div class="stk" aria-hidden="true"><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M6 82C30 82 36 18 50 18S70 82 94 82Z' fill='#12A594' fill-opacity='.35' stroke='#111' stroke-width='4' stroke-linejoin='round'/><path d='M4 82H96' stroke='#111' stroke-width='4' stroke-linecap='round'/></svg><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M12 78L90 22' stroke='#111' stroke-width='4' stroke-linecap='round'/><circle cx='20' cy='70' r='6' fill='#FF4B3E' stroke='#111' stroke-width='3'/><circle cx='32' cy='54' r='6' fill='#FF4B3E' stroke='#111' stroke-width='3'/><circle cx='46' cy='62' r='6' fill='#FF4B3E' stroke='#111' stroke-width='3'/><circle cx='58' cy='40' r='6' fill='#FF4B3E' stroke='#111' stroke-width='3'/><circle cx='72' cy='46' r='6' fill='#FF4B3E' stroke='#111' stroke-width='3'/><circle cx='84' cy='22' r='6' fill='#FF4B3E' stroke='#111' stroke-width='3'/></svg><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='8' y='68' width='16' height='22' fill='#12A594' stroke='#111' stroke-width='3'/><rect x='26' y='44' width='16' height='46' fill='#12A594' stroke='#111' stroke-width='3'/><rect x='44' y='20' width='16' height='70' fill='#FF4B3E' stroke='#111' stroke-width='3'/><rect x='62' y='46' width='16' height='44' fill='#12A594' stroke='#111' stroke-width='3'/><rect x='80' y='70' width='16' height='20' fill='#12A594' stroke='#111' stroke-width='3'/></svg></div>
+    </header>
+
+    <div class="card">
+      <div class="sec">Aturan skor</div>
+      <div class="rules">
+        <div class="rule p"><b>+3</b><span>jawaban benar</span></div>
+        <div class="rule m"><b>−1</b><span>jawaban salah</span></div>
+        <div class="rule z"><b>0</b><span>tidak dijawab</span></div>
+      </div>
+      <p class="rulenote">Poin dinormalkan ke skala 0 sampai 100. Skor 25 setara tidak menjawab sama sekali atau menebak acak.</p>
+
+      <div class="sec" style="margin-top:30px">Pilih bab <small id="selCount"></small></div>
+      <div class="chapters" id="chapters"></div>
+
+      <div class="sec" style="margin-top:30px">Pengaturan</div>
+      <div class="opts-row">
+        <button class="toggle" id="tgQ" aria-pressed="true"><span class="sw"></span>Acak urutan soal</button>
+        <button class="toggle" id="tgO" aria-pressed="true"><span class="sw"></span>Acak urutan pilihan</button>
+      </div>
+
+      <div class="startbar">
+        <div class="summary" id="summary"></div>
+        <button class="btn" id="startBtn">Mulai kuis</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="topbar"><span class="tag">Latihan UAS Paket 3 · Hard</span></div>
+    <div class="hud">
+      <div class="stat"><small>Soal</small><span class="v num" id="hudQ">1/1</span></div>
+      <div class="timer num" id="timer" role="timer" aria-live="off">30:00</div>
+      <div class="stat right"><small>Poin (<span id="hudOk">0</span> benar, <span id="hudBad">0</span> salah)</small><span class="v num" id="hudPts">0</span></div>
+    </div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="card flat">
+      <div class="qmeta"><span class="chip" id="qBab"></span><span class="chip t" id="qType"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="finishBtn">Selesaikan sekarang</button>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span class="hint" id="hint">Tekan W, A, S, D untuk menjawab</span>
+          <button class="btn" id="nextBtn" disabled>Berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="topbar"><span class="tag">Hasil Paket 3 · Hard</span></div>
+    <div class="card">
+      <div class="res-head">
+        <div class="scorebox"><span class="big num" id="scoreBig">0</span><small>skor dari 100</small></div>
+        <div>
+          <h2 id="grade"></h2>
+          <p id="gradeSub"></p>
+        </div>
+      </div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="legend"><span style="--c:var(--teal)">Benar</span><span style="--c:var(--red)">Salah</span><span style="--c:var(--line)">Tidak dijawab</span></div>
+      <p class="formula" id="formula"></p>
+      <div class="kpis" id="kpis"></div>
+    </div>
+
+    <div class="card mt">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per bab</h2>
+      <div class="recap" id="recap"></div>
+      <div class="insight" id="insight"></div>
+    </div>
+
+    <div class="card mt">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per jenis soal</h2>
+      <div class="recap" id="recapType"></div>
+    </div>
+
+    <div class="card mt">
+      <details id="revBox">
+        <summary id="revSum">Tinjau soal yang salah</summary>
+        <div class="review" id="review"></div>
+      </details>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="againWrong">Ulangi soal yang salah</button>
+      <button class="btn ghost" id="againAll">Ulangi dengan pengaturan sama</button>
+      <button class="btn ghost" id="toMenu">Ubah pengaturan</button>
+      <a class="btn ghost" href="uas.html">Daftar paket</a>
+    </div>
+  </section>
+</div>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h3 id="mTitle">Selesaikan sekarang?</h3>
+    <p id="mText"></p>
+    <div class="row"><button class="btn ghost" id="mNo">Lanjut mengerjakan</button><button class="btn" id="mYes">Selesaikan</button></div>
+  </div>
+</div>
+
+<script>
+/* ===== Data: tiap soal {id, bab, type, q, o:[4 pilihan], a:indeks benar, e:bahasan} ===== */
+const BAB = [{"id": 1, "short": "Bab 1", "name": "Fondasi Perancangan Percobaan"}, {"id": 2, "short": "Bab 2", "name": "RTL, ANOVA, Uji Lanjut, dan Kontras"}, {"id": 3, "short": "Bab 3", "name": "Blocking: RBTL dan Bujursangkar Latin"}, {"id": 4, "short": "Bab 4", "name": "Rancangan Faktorial Umum"}, {"id": 5, "short": "Bab 5", "name": "Faktorial 2ᵏ"}, {"id": 6, "short": "Bab 6", "name": "Faktorial Fraksional"}, {"id": 7, "short": "Bab 7", "name": "Response Surface (RSM)"}, {"id": 8, "short": "Bab 8", "name": "Analisis Kovariansi (ANCOVA)"}];
+const ITEMS = [{"id": "latihan7-29", "bab": 1, "type": "Interpretasi", "q": "Jumlah replikasi pada percobaan ditambah. Efeknya terhadap rataan perlakuan…", "o": ["variansi populasi respons membesar secara proporsional dengan n", "randomisasi dan blocking menjadi tidak diperlukan lagi dalam percobaan", "rataan sebenarnya perlakuan bergeser mendekati nilai target yang dicari", "galat baku rataan mengecil sehingga estimasi rataan lebih presisi"], "a": 3, "e": "σ(x̄) = σ/√n: makin banyak replikasi, galat baku rataan makin kecil. Replikasi tidak mengubah rataan sebenarnya dan tidak menggantikan randomisasi atau blocking."}, {"id": "latihan7-27", "bab": 1, "type": "Interpretasi", "q": "Mengapa selisih rataan yang bermakna praktis perlu ditetapkan sebelum menentukan replikasi?", "o": ["agar replikasi tak terbuang untuk mendeteksi selisih yang tak berarti praktis", "karena makin kecil selisih yang bermakna, makin sedikit replikasi yang diperlukan", "karena selisih praktis menggantikan peran tingkat signifikansi dalam uji", "karena selisih praktis menentukan variabel mana yang dijadikan blok"], "a": 0, "e": "Beda 1 ons mungkin tidak berarti pada percobaan diet. Makin kecil selisih yang ingin dideteksi, makin banyak replikasi yang diperlukan."}, {"id": "latihan7-19", "bab": 1, "type": "Interpretasi", "q": "Seluruh 10 pengamatan memiliki variansi 175, tetapi variansi di dalam blok supplier A dan B hanya 12,5 dan 15,2. Tafsiran paling tepat…", "o": ["blocking menaikkan variansi total sehingga perbedaan perlakuan lebih jelas", "pengukuran di dalam tiap blok tidak akurat sehingga variansinya terlihat kecil", "variasi terbesar berasal dari beda antar-supplier, dan blocking memisahkannya", "variansi 175 menandakan sampel terlalu kecil untuk dianalisis sama sekali"], "a": 2, "e": "Rataan blok berbeda jauh (sekitar 46 vs 70), jadi sebagian besar variasi total berasal dari perbedaan supplier. Setelah dikelompokkan, variasi di dalam blok kecil."}, {"id": "latihan7-33", "bab": 1, "type": "Kasus", "q": "Suhu pabrik otomotif bervariasi alami dan efeknya pada respons kecil. Perlakuan terhadap faktor ini…", "o": ["dijadikan faktor desain dengan dua level suhu tertentu", "dibiarkan bervariasi secara alami (allowed-to-vary)", "ditahan tetap dengan pengondisian ruangan di seluruh run", "dijadikan blok karena termasuk nuisance factor yang besar"], "a": 1, "e": "Allowed-to-vary: efek kecil dan variasinya natural, sehingga tidak perlu dikendalikan."}, {"id": "latihan7-23", "bab": 1, "type": "Kasus", "q": "Pada percobaan diet dengan respons penambahan berat badan, berat badan awal subjek berperan sebagai…", "o": ["respons utama yang dibandingkan antar kelompok perlakuan diet", "faktor held-constant yang disamakan pada seluruh subjek", "faktor desain yang levelnya diatur sesuai tujuan penelitian", "kovariat, variabel yang berhubungan dengan respons dan diukur"], "a": 3, "e": "Kovariat: variabel yang berhubungan dengan respons yang diperhatikan, dan tidak dikontrol tetapi diukur."}, {"id": "U12", "bab": 2, "type": "Interpretasi output", "q": "Kruskal-Wallis dengan tiga perlakuan memberi h = 11,01; nilai kritis χ²(0,05; 2) = 5,99. Kesimpulan yang tepat adalah…", "o": ["terima H₀: rataan ketiga perlakuan sama", "tolak H₀: setiap pasang perlakuan berbeda nyata", "tolak H₀: distribusi respons ketiga perlakuan tidak semuanya identik", "terima H₀ karena h lebih besar daripada nilai α"], "a": 2, "e": "h > 5,99 → tolak H₀. Hasil ini hanya menyatakan ada perbedaan, bukan pasangan mana yang berbeda."}, {"id": "U13", "bab": 2, "type": "Interpretasi output", "q": "Untuk pasangan perlakuan yang sama, uji Tukey memberi p = 0,031 sedangkan Games-Howell memberi p = 0,062. Penjelasan yang paling tepat adalah…", "o": ["Games-Howell tidak mengasumsikan variansi sama sehingga hasilnya dipakai bila variansi berbeda", "salah satu uji pasti keliru karena keduanya seharusnya selalu identik", "Games-Howell hanya sah untuk data seimbang sehingga p-nya diabaikan", "perbedaan ini menandakan pengamatan tidak independen"], "a": 0, "e": "Tukey mengasumsikan variansi sama; Games-Howell tidak. Pilihan uji mengikuti hasil uji homogenitas variansi (Levene/Bartlett)."}, {"id": "U14", "bab": 2, "type": "Konsep", "q": "Perbandingan uji Bartlett dan uji Levene (Brown-Forsythe) yang benar adalah…", "o": ["Bartlett sangat sensitif terhadap penyimpangan normalitas, Levene memakai median sehingga lebih kokoh", "Bartlett lebih kokoh karena memakai simpangan terhadap median perlakuan", "Levene mensyaratkan normalitas ketat sedangkan Bartlett tidak memerlukannya", "keduanya menguji kesamaan rataan antarperlakuan, bukan variansi"], "a": 0, "e": "Bartlett peka terhadap non-normalitas; Levene versi Brown-Forsythe memakai simpangan mutlak terhadap median."}, {"id": "U15", "bab": 2, "type": "Interpretasi", "q": "Dengan effect size f = 0,4, α = 0,05, dan tiga perlakuan, total 36 pengamatan memberi power ≈ 0,53, sedangkan power 0,80 butuh sekitar 64 pengamatan. Implikasi desainnya adalah…", "o": ["power 0,53 sudah cukup karena α = 0,05 sudah dipenuhi", "menambah replikasi tidak mengubah power, hanya mengubah α", "power hanya ditentukan oleh jumlah perlakuan, bukan replikasi", "replikasi perlu ditambah (sekitar 22 per perlakuan) bila ingin power 0,80"], "a": 3, "e": "Replikasi berkaitan dengan presisi dan power; jumlahnya bergantung pada variansi, beda bermakna, α, dan power."}, {"id": "latihan10-10", "bab": 2, "type": "Hitungan", "q": "Total A = 369, B = 371, D = 359, masing-masing n = 5. SS<sub>w</sub> untuk μ<sub>A</sub> + μ<sub>B</sub> − 2μ<sub>D</sub> adalah…", "o": ["8,07", "16,13", "24,20", "80,67"], "a": 1, "e": "22² / [5(1+1+0+4)] = 484/30 = 16,13. Perhatikan: slide menulis penyebut 60 (hasil 8,07), padahal itu penyebut milik kontras pertama."}, {"id": "latihan8-13", "bab": 2, "type": "Interpretasi", "q": "Hasil uji menerima H0 (tidak ditolak). Pernyataan yang paling tepat adalah…", "o": ["terbukti rataan semua perlakuan identik", "perlakuan pasti tidak berpengaruh", "belum cukup bukti bahwa rataan berbeda", "variansi antar perlakuan pasti sama"], "a": 2, "e": "Menerima H0 tidak berarti H0 benar, hanya bahwa bukti belum cukup untuk menyatakan H0 salah."}, {"id": "latihan8-12", "bab": 2, "type": "Interpretasi", "q": "Pada tabel ANOVA katalis, Adj MS galat = 1,521. Nilai ini merupakan…", "o": ["rataan yield dari seluruh katalis yang diuji", "selisih antara rataan katalis terbesar dan terkecil", "taksiran efek perlakuan αi untuk katalis A", "taksiran σ², variansi galat yang sama"], "a": 3, "e": "s² = JKG/k(n−1) = 18,25/12 = 1,521. Akarnya, S = 1,233, adalah simpangan baku galat."}, {"id": "latihan8-11", "bab": 2, "type": "Interpretasi", "q": "Pada output katalis, R-sq = 84,05%. Interpretasinya…", "o": ["84% dari seluruh katalis memberi yield berbeda", "peluang H0 benar adalah sebesar 84% di sini", "sekitar 84% variasi yield dijelaskan katalis", "84% dari data berdistribusi normal sempurna"], "a": 2, "e": "R-sq = JKA/JKT = 96,19/114,44. Sisanya sekitar 16% adalah variasi acak yang tidak terjelaskan oleh faktor katalis."}, {"id": "U06", "bab": 3, "type": "Konsep", "q": "Bujursangkar Graeco-Latin p×p memerlukan p ≥ 4 agar galat dapat ditaksir karena derajat kebebasan galatnya…", "o": ["(p−2)(p−1), yang bernilai 0 bila p = 2", "(p−3)(p−1), yang bernilai 0 bila p = 3", "(p−1)², yang tidak pernah bernilai 0 untuk p ≥ 2", "p²−1, yang bernilai 0 bila p = 1"], "a": 1, "e": "Graeco-Latin memblok tiga arah: (p²−1) − 4(p−1) = (p−3)(p−1), jadi p = 3 tidak menyisakan df galat tanpa replikasi."}, {"id": "U08", "bab": 3, "type": "Konsep", "q": "Mengenai pengujian efek blok pada RBTL, pernyataan yang benar adalah…", "o": ["RKB/RKG hanya petunjuk kasar efektivitas blok, karena randomisasi terbatas pada perlakuan di dalam blok", "RKB/RKG diuji formal terhadap F tabel seperti perlakuan, karena blok juga diacak penuh", "efek blok tidak perlu muncul pada tabel ANOVA karena bukan faktor penelitian", "efek blok diuji dengan uji Tukey antarblok sebelum perlakuan dianalisis"], "a": 0, "e": "Randomisasi hanya berlaku pada perlakuan di dalam blok, sehingga F untuk blok tidak diuji formal; nilai RKB/RKG besar menandakan pemblokan berhasil."}, {"id": "latihan10-29", "bab": 3, "type": "Hitungan", "q": "RCB dengan 3 perlakuan dan 4 blok: JKT = 88, JKA = 24, JKB = 60. Nilai f untuk perlakuan adalah…", "o": ["1,69", "12,0", "18,0", "4,50"], "a": 2, "e": "JKG = 88 − 24 − 60 = 4; s² = 4/6 = 0,667; s<sub>1</sub>² = 24/2 = 12; f = 18."}, {"id": "U05", "bab": 3, "type": "Interpretasi output", "q": "Data ban yang sama dianalisis sebagai bujursangkar Latin (blok mobil dan posisi roda): F posisi roda = 0,47 (p = 0,72), df galat 6, MSE 1,56; RBTL: df galat 9, MSE 1,28. Kesimpulan yang paling tepat adalah…", "o": ["blok posisi roda tidak berguna dan memakan 3 df galat sehingga RBTL lebih efisien pada data ini", "posisi roda berpengaruh besar sehingga Latin wajib dipakai pada data ini", "Latin selalu lebih efisien karena memblok dua faktor pengganggu sekaligus", "karena p posisi roda besar, merek ban juga tidak nyata pada rancangan Latin"], "a": 0, "e": "Posisi roda tidak berpengaruh. Blok yang tidak berguna mengurangi df galat dan menaikkan MSE (1,28 → 1,56). Merek tetap nyata di Latin (p ≈ 0,025)."}, {"id": "U09", "bab": 3, "type": "Hitungan", "q": "RBTL dengan a = 5 perlakuan dan b = 4 blok. Derajat kebebasan galat dan total berturut-turut adalah…", "o": ["16 dan 19", "12 dan 20", "15 dan 19", "12 dan 19"], "a": 3, "e": "df galat = (a−1)(b−1) = 4×3 = 12; df total = ab − 1 = 19."}, {"id": "U10", "bab": 3, "type": "Kasus", "q": "Satu pengamatan RBTL hilang dan diganti dengan estimasi Yates. Dampak pada ANOVA yang benar adalah…", "o": ["df galat tidak berubah karena nilai imputasi dihitung dari data lain", "df galat bertambah 1 karena imputasi menambah satu pengamatan", "ANOVA tidak dapat dihitung sehingga seluruh blok harus dibuang", "df galat dikurangi 1 dan JK perlakuan masih sedikit bias ke atas"], "a": 3, "e": "Nilai imputasi bukan informasi baru, jadi df galat turun 1; JK perlakuan setelah imputasi sedikit bias ke atas."}, {"id": "latihan9-22", "bab": 4, "type": "Konsep", "q": "Setelah interaksi terbukti signifikan, simple effect dibandingkan memakai selang kepercayaan simultan Bonferroni karena…", "o": ["satu kontras saja sudah cukup mengendalikan galat tipe II secara keseluruhan", "banyak kontras diuji bersamaan, sehingga peluang galat tipe I membengkak", "Bonferroni menggantikan kebutuhan akan MSE dalam penghitungan selang", "kontras antar rataan sel tidak dapat diuji dengan statistik t biasa"], "a": 1, "e": "Makin banyak perbandingan, makin besar peluang ada yang signifikan secara kebetulan. Bonferroni membagi α sesuai banyak kontras."}, {"id": "latihan9-26", "bab": 4, "type": "Hitungan", "q": "Untuk rataan sel yang sama (12, 18, 20, 30), efek interaksi (µ22 − µ12) − (µ21 − µ11) bernilai…", "o": ["8", "4", "2", "12"], "a": 1, "e": "(30 − 18) − (20 − 12) = 12 − 8 = 4. Nilai tak nol, sehingga garis pada plot tidak sejajar (walau tidak bersilangan)."}, {"id": "latihan9-32", "bab": 4, "type": "Hitungan", "q": "Diketahui SSA = 1.734, SSB = 16.243,5, SSE = 152, dan SS Total = 19.274,5. Nilai SS(AB) adalah…", "o": ["1.297", "2.879", "1.145", "17.977"], "a": 2, "e": "SS(AB) = 19.274,5 − 1.734 − 16.243,5 − 152 = 1.145. Nilai 1.297 hanya menjumlahkan SS(AB) dengan SSE."}, {"id": "latihan9-25", "bab": 4, "type": "Hitungan", "q": "Rataan sel (A1B1, A1B2, A2B1, A2B2) berturut-turut 12, 18, 20, 30. Main effect B (B2 − B1) adalah…", "o": ["8", "6", "10", "4"], "a": 0, "e": "Rataan marginal B1 = (12 + 20)/2 = 16, B2 = (18 + 30)/2 = 24, selisih 8. Nilai 6 dan 10 adalah simple effect B pada A1 dan A2."}, {"id": "latihan9-23", "bab": 4, "type": "Hitungan", "q": "Tabel rataan kekuatan tarik: silicious (static 68, kneading 60) dan basalt (static 65, kneading 97). Simple effect <i>metode kneading dibanding static</i> pada agregat basalt adalah…", "o": ["32", "−8", "37", "−3"], "a": 0, "e": "µ22 − µ21 = 97 − 65 = 32. Hati-hati: 37 adalah simple effect agregat (basalt − silicious) pada kneading, bukan simple effect metode."}, {"id": "U17", "bab": 4, "type": "Kasus", "q": "Faktorial 3×3 dengan n = 4: Material F = 7,91 (p = 0,002), Suhu F = 28,97 (p < 0,001), Suhu×Material F = 3,56 (p = 0,019). Derajat kebebasan galat dan tafsirnya adalah…", "o": ["27; efek suhu bergantung pada material sehingga suhu dibandingkan per material", "33; efek suhu dan material dapat dibaca terpisah", "27; interaksi tidak nyata sehingga efek utama dibaca langsung", "9; hanya suhu yang berpengaruh terhadap respons"], "a": 0, "e": "df galat = ab(n−1) = 9×3 = 27. Interaksi nyata, jadi efek suhu tidak dibaca lepas dari material."}, {"id": "latihan9-37", "bab": 4, "type": "Interpretasi output", "q": "Rataan sel (reaksi, %), basa 1: alkohol 1 = 91,08; alkohol 2 = 89,80; alkohol 3 = 88,93. Basa 2: 89,13; 92,28; 91,28. Pada alkohol manakah basa 2 justru menghasilkan reaksi <i>lebih rendah</i> daripada basa 1?", "o": ["hanya pada alkohol 2", "hanya pada alkohol 3", "hanya pada alkohol 1", "pada alkohol 2 dan 3"], "a": 2, "e": "Simple effect (basa 2 − basa 1): alkohol 1 = −1,95; alkohol 2 = +2,48; alkohol 3 = +2,35. Tandanya berbalik, ini yang membentuk interaksi."}, {"id": "U18", "bab": 5, "type": "Konsep", "q": "Titik pusat pada faktorial 2ᵏ berguna untuk…", "o": ["menguji kelengkungan dan memberi galat murni lewat replikasi pusat", "menaksir interaksi tiga faktor tanpa replikasi apa pun", "menggantikan replikasi pada seluruh titik sudut", "menaikkan resolusi rancangan fraksional"], "a": 0, "e": "Pusat dibandingkan dengan rerata sudut untuk menguji kelengkungan; replikasi di pusat memberi galat murni."}, {"id": "U19", "bab": 5, "type": "Interpretasi output", "q": "Pada 2³ dengan titik pusat, rataan pusat 6,573 dan rataan sudut 9,222 (selisih −2,649; F(1,19) = 373,83; p < 0,001). Tafsir yang tepat adalah…", "o": ["tidak ada kelengkungan karena pusat terletak di antara nilai-nilai sudut", "interaksi ABC signifikan sehingga seluruh run perlu direplikasi", "efek utama tidak nyata karena pusat lebih kecil daripada sudut", "ada kelengkungan sehingga model linear tidak memadai dan perlu titik aksial atau level tambahan"], "a": 3, "e": "Pusat berbeda nyata dari rerata sudut → ada kelengkungan; butuh titik aksial untuk memisahkan koefisien kuadrat."}, {"id": "U20", "bab": 5, "type": "Konsep", "q": "Rancangan 2³ dijalankan dalam dua blok berisi 4 run, dengan ABC dicampur (confounded) dengan blok. Akibatnya…", "o": ["efek utama beralias dengan blok sehingga tidak dapat ditaksir", "efek utama dan interaksi dua faktor tetap bersih, tetapi ABC tak terpisahkan dari efek blok", "semua interaksi dua faktor tidak dapat ditaksir", "df galat bertambah 1 tanpa mengorbankan efek apa pun"], "a": 1, "e": "Blok dicampur dengan interaksi tertinggi (ABC), yang paling jarang penting, sehingga efek lain tetap dapat ditaksir."}, {"id": "latihan11-21", "bab": 5, "type": "Interpretasi output", "q": "Pada normal plot, sebagian besar efek berjajar pada satu garis. Titik-titik itu sebaiknya dibaca sebagai…", "o": ["efek positif berukuran sedang", "efek nyata yang saling beralias", "variasi acak di sekitar nol", "data ekstrem yang harus dibuang"], "a": 2, "e": "Efek tanpa pengaruh sistematis berperilaku seperti sampel normal, sehingga membentuk garis lurus. Yang menyimpang jauh diduga signifikan."}, {"id": "latihan11-23", "bab": 5, "type": "Interpretasi output", "q": "Plot interaksi: saat S rendah garis A datar; saat S tinggi garis A turun tajam. Kesimpulan yang tepat…", "o": ["pengaruh A terutama muncul saat S rendah", "pengaruh A kurang lebih sama di kedua level S", "pengaruh A terutama muncul saat S tinggi", "pengaruh S muncul hanya saat A rendah"], "a": 2, "e": "Garis tidak sejajar = interaksi. Main effect A tidak boleh ditafsirkan sendiri tanpa menyebut level S."}, {"id": "latihan11-24", "bab": 5, "type": "Interpretasi output", "q": "Efek suatu faktor terhitung 0,3 dan bukan nol, pada desain tanpa replikasi. Penilaian yang tepat…", "o": ["pasti signifikan karena nilainya bukan nol", "pasti tidak signifikan karena di bawah satu", "perlu dibandingkan dengan sebaran efek lain", "bisa diuji memakai MSE dari ulangan tiap run"], "a": 2, "e": "Tanpa replikasi tidak ada pure error. Besar kecilnya efek dinilai relatif: normal plot atau pooling efek kecil."}, {"id": "latihan11-20", "bab": 6, "type": "Hitungan", "q": "Desain 2<sup>5−1</sup> tanpa replikasi memiliki kontras l = 77,7 untuk faktor M. Efeknya kira-kira…", "o": ["4,86", "19,43", "2,43", "9,71"], "a": 3, "e": "Efek = 2l/N = 2 × 77,7 / 16 = 9,71."}, {"id": "U22", "bab": 6, "type": "Konsep", "q": "Tujuan foldover pada rancangan fraksional adalah…", "o": ["menggandakan replikasi tiap run agar galat dapat ditaksir", "menurunkan resolusi agar jumlah run lebih sedikit", "mengacak ulang urutan run untuk menjamin independensi", "menambah fraksi pelengkap untuk memisahkan efek yang saling beralias"], "a": 3, "e": "Fraksi pelengkap menaksir selisih alias (AB − CD) sehingga dua efek yang beralias dapat dipisahkan."}, {"id": "U24", "bab": 6, "type": "Hitungan", "q": "Pada rancangan 2⁶⁻² dengan generator E = ABC dan F = BCD, relasi penentu lengkapnya adalah…", "o": ["I = ABCE = BCDF = ABCDEF", "I = ABCE = BCDF = ADEF", "I = ABC = BCD = AD", "I = ABCE = BCDF = AEF"], "a": 1, "e": "Kata ketiga adalah hasil kali kedua generator: ABCE × BCDF = ADEF. Kata terpendek 4 huruf → resolusi IV."}, {"id": "U27", "bab": 6, "type": "Interpretasi", "q": "Pada desain 2⁵⁻¹ (16 run) kolom E selalu sama dengan A·B·C·D. Relasi penentu dan alias efek utama A adalah…", "o": ["I = ABCDE; A beralias dengan BCDE", "I = ABCD; A beralias dengan BCD", "I = ABCDE; A beralias dengan BC", "I = ABCE; A beralias dengan BCE"], "a": 0, "e": "E = ABCD → I = ABCDE (resolusi V); A = A·ABCDE = BCDE."}, {"id": "U30", "bab": 7, "type": "Hitungan", "q": "Temperatur: −1 = 200 °C dan +1 = 250 °C. Nilai kode x = 0,42 setara dengan…", "o": ["210,5 °C", "242,0 °C", "225,4 °C", "235,5 °C"], "a": 3, "e": "Pusat 225 °C, langkah 25 °C: 225 + 25 × 0,42 = 235,5 °C."}, {"id": "latihan12-32", "bab": 7, "type": "Hitungan", "q": "Variansi titik pusat s² = 3,33 (4 titik), faktorial 4 titik. Standar error selisih rataan √[s²(1/4 + 1/4)] adalah…", "o": ["0,65", "1,29", "0,91", "1,83"], "a": 1, "e": "√(3,33 × 0,5) = √1,667 = 1,29. (1,83 = √3,33 terjadi bila faktor (1/4 + 1/4) terlupakan.)"}, {"id": "latihan12-29", "bab": 7, "type": "Hitungan", "q": "Box-Behnken tiga faktor dengan 3 titik pusat, dibandingkan dengan CCD pada soal sebelumnya (17 percobaan). Selisihnya…", "o": ["BB 15 percobaan, lebih hemat 2 dibanding CCD", "BB 12 percobaan, lebih hemat 5 dibanding CCD", "BB 15 percobaan, lebih boros 2 dibanding CCD", "BB 27 percobaan, lebih boros 10 dibanding CCD"], "a": 0, "e": "Box-Behnken 3 faktor: 3 pasang faktor × 4 titik = 12, ditambah 3 pusat = 15. Dibanding CCD (17) → lebih hemat 2 percobaan, sesuai catatan kuliah."}, {"id": "latihan12-31", "bab": 7, "type": "Hitungan", "q": "ŷ = 20 + 8x<sub>1</sub> + 4x<sub>2</sub> dengan x<sub>1</sub> = (T − 145)/15 dan x<sub>2</sub> = (P − 400)/75. Untuk tiap kenaikan 1 unit x<sub>1</sub> pada jalur steepest ascent, T dan P berubah…", "o": ["T naik 15 dan P naik 75", "T naik 30 dan P naik 37,5", "T naik 7,5 dan P naik 75", "T naik 15 dan P naik 37,5"], "a": 3, "e": "x<sub>2</sub> = 4/8 = 0,5 unit → P: 0,5 × 75 = 37,5. x<sub>1</sub> = 1 unit → T: 1 × 15 = 15. Langkah 1: T = 160, P = 437,5 (cocok dengan tabel jalur)."}, {"id": "U29", "bab": 7, "type": "Interpretasi output", "q": "Pada RSM, titik stasioner memiliki eigenvalue Hessian 1,153 dan 3,947 (keduanya positif) dengan ŷₛ = 4,937%. Jenis titik tersebut adalah…", "o": ["maksimum, karena nilai eigenvalue lebih dari nol", "titik pelana, sehingga tidak ada optimum lokal", "optimum pasti berada di sudut wilayah desain", "minimum, kandidat optimum bila berada di dalam wilayah desain"], "a": 3, "e": "Semua eigenvalue positif → minimum; semua negatif → maksimum; tanda campuran → pelana."}, {"id": "latihan12-25", "bab": 7, "type": "Interpretasi", "q": "Garis kontur berupa garis lurus sejajar dengan jarak antar-garis hampir sama. Interpretasi paling tepat…", "o": ["puncak permukaan berada tepat di tengah-tengah garis kontur tersebut", "titik pelana berada di tengah daerah percobaan sehingga gradien bernilai nol", "respons tidak berubah ke arah mana pun di seluruh daerah percobaan ini", "bidang miring tanpa curvature, jadi telusuri steepest ascent atau descent"], "a": 3, "e": "Kontur lurus, sejajar, berjarak sama = model orde-1 (bidang). Respons berubah paling cepat tegak lurus kontur, jadi bergerak tegak lurus kontur adalah steepest ascent. Tidak ada puncak atau pelana di dalam daerah itu."}, {"id": "latihan12-24", "bab": 7, "type": "Interpretasi", "q": "Contour plot berupa elips-elips konsentris yang mengecil menuju satu titik di dalam daerah percobaan. Interpretasinya…", "o": ["permukaan berbentuk bidang miring sehingga cukup ditelusuri dengan steepest ascent", "ada titik stasioner di dalam daerah, berupa maksimum atau minimum", "faktor-faktor tidak berinteraksi dan permukaan tidak melengkung sama sekali", "respons konstan di seluruh daerah sehingga tidak ada kondisi yang lebih baik"], "a": 1, "e": "Kontur tertutup konsentris = permukaan melengkung dengan puncak atau lembah di tengah (nilai kontur naik ke arah dalam → maksimum; turun → minimum). Garis lurus sejajar = bidang miring; hiperbola = titik pelana."}, {"id": "latihan12-22", "bab": 7, "type": "Interpretasi", "q": "Jika uji lack of fit signifikan pada model orde-2, langkah yang paling masuk akal…", "o": ["mengabaikannya karena lack of fit hanya merupakan sebagian kecil dari galat total", "menambah suku orde lebih tinggi, mentransformasi respons, atau memperluas desain", "mengurangi replikasi titik pusat agar galat murni menjadi jauh lebih kecil lagi", "membuang seluruh titik axial dari analisis supaya model tampak cocok"], "a": 1, "e": "LOF signifikan = model tidak menangkap struktur sistematis data (galat model jauh di atas galat murni). Perbaikan: tambah suku (orde 3), transformasi respons, atau desain tambahan di daerah yang lebih sempit. Mengurangi replikasi atau membuang titik hanya menutupi masalah."}, {"id": "latihan13-15", "bab": 8, "type": "Hitungan", "q": "Diketahui E<sub>xy</sub> = 186,60 dan E<sub>xx</sub> = 195,60. Nilai β̂ adalah…", "o": ["1,080", "0,509", "0,954", "1,048"], "a": 2, "e": "β̂ = E<sub>xy</sub>/E<sub>xx</sub> = 186,60/195,60 = 0,954. Pakai komponen galat (E), bukan total (S)."}, {"id": "latihan13-18", "bab": 8, "type": "Hitungan", "q": "SS′<sub>E</sub> = 41,27 dan SS<sub>E</sub> = 27,99. Jumlah kuadrat perlakuan terkoreksi?", "o": ["69,26", "13,28", "140,40", "14,74"], "a": 1, "e": "SS′<sub>E</sub> − SS<sub>E</sub> = 13,28. Angka 140,40 adalah SS perlakuan yang belum dikoreksi."}, {"id": "latihan13-25", "bab": 8, "type": "Interpretasi output", "q": "Pada tabel ANCOVA, baris <i>Regression</i> mengacu ke variasi yang dijelaskan oleh…", "o": ["blok", "kovariat", "galat", "perlakuan"], "a": 1, "e": "Di slide, Regression berarti bagian kovariat: (S<sub>xy</sub>)²/S<sub>xx</sub>."}, {"id": "latihan13-10", "bab": 8, "type": "Interpretasi output", "q": "Garis grup A naik tajam, sedangkan grup B menurun terhadap x. Apa implikasinya?", "o": ["Kovariat boleh dibuang karena saling hapus", "ANCOVA biasa makin tepat untuk kasus ini", "Selisih antargrup bergantung pada nilai x", "Selisih antargrup tetap pada semua nilai x"], "a": 2, "e": "Slope heterogen berarti ada interaksi faktor dan kovariat. Satu angka adjusted difference menjadi menyesatkan."}, {"id": "latihan13-09", "bab": 8, "type": "Interpretasi output", "q": "Plot y lawan x: tiga garis grup sejajar dengan ketinggian berbeda. Bacaan yang tepat?", "o": ["Slope homogen; jarak garis terkait efek grup", "Kovariat tak berpengaruh pada ketiga grup", "Ada interaksi kuat antara grup dan kovariat", "Slope heterogen; jarak garis menandakan efek x"], "a": 0, "e": "Sejajar berarti tidak ada interaksi grup dengan x. Jarak vertikal menggambarkan beda adjusted mean."}, {"id": "latihan13-24", "bab": 8, "type": "Interpretasi output", "q": "Selisih terbesar rata-rata mesin turun dari 7,20 menjadi 2,62 sesudah disesuaikan. Artinya?", "o": ["Sebagian besar selisih terkait galat alat uji", "Sebagian besar selisih terkait beda diameter", "Efek mesin menjadi lebih jelas dari semula", "Diameter tidak berperan pada selisih mentah"], "a": 1, "e": "Selisih menyusut karena perbedaan diameter antarmesin sudah diperhitungkan."}];
+
+/* ===== util ===== */
+const $ = s => document.querySelector(s);
+const TOTAL_SECONDS = 30*60, PTS_OK = 3, PTS_BAD = -1;
+const LETTERS = ["W","A","S","D"];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const mmss = s => { s=Math.max(0,s); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+const fmt = v => (v>0?"+":v<0?"−":"")+Math.abs(v);
+const babOf = id => BAB.find(b=>b.id===id);
+const cfg = { babs:new Set(BAB.map(b=>b.id)), shufQ:true, shufO:true };
+let S = null, tick = null;
+
+/* ===== layar awal ===== */
+function renderChapters(){
+  const box=$("#chapters"); box.innerHTML="";
+  BAB.forEach(b=>{
+    const n=ITEMS.filter(x=>x.bab===b.id).length;
+    const el=document.createElement("button");
+    el.className="chap"; el.setAttribute("aria-pressed",cfg.babs.has(b.id));
+    el.innerHTML=`<span class="box"></span><span><b>${b.short}: ${b.name}</b><span>${n} soal</span></span>`;
+    el.onclick=()=>{ cfg.babs.has(b.id)?cfg.babs.delete(b.id):cfg.babs.add(b.id); renderChapters(); updateSummary(); };
+    box.appendChild(el);
+  });
+}
+function updateSummary(){
+  const n=ITEMS.filter(x=>cfg.babs.has(x.bab)).length;
+  $("#selCount").textContent=`${cfg.babs.size} dari ${BAB.length} bab dipilih`;
+  $("#summary").innerHTML = n ? `<b>${n} soal</b> dalam 30 menit, rata-rata <b>${Math.round(TOTAL_SECONDS/n)} detik</b> per soal. Poin maksimum <b>+${n*PTS_OK}</b>.` : "Pilih minimal satu bab.";
+  $("#startBtn").disabled = !n;
+}
+$("#tgQ").onclick=e=>{cfg.shufQ=!cfg.shufQ;e.currentTarget.setAttribute("aria-pressed",cfg.shufQ);};
+$("#tgO").onclick=e=>{cfg.shufO=!cfg.shufO;e.currentTarget.setAttribute("aria-pressed",cfg.shufO);};
+
+function buildItems(){
+  let items=ITEMS.filter(x=>cfg.babs.has(x.bab)).map(x=>({...x,o:x.o.slice()}));
+  return cfg.shufQ?shuffle(items):items;
+}
+function permuteOptions(items){
+  return items.map(it=>{ const idx=shuffle([0,1,2,3]); return {...it,o:idx.map(i=>it.o[i]),a:idx.indexOf(it.a)}; });
+}
+function show(id){ $("#crumbs").classList.toggle("hidden",id==="quiz"); ["start","quiz","result"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id)); window.scrollTo(0,0); }
+
+/* ===== sesi ===== */
+function startSession(items){
+  if(cfg.shufO) items=permuteOptions(items);
+  S={items,ans:items.map(()=>null),i:0,start:Date.now(),end:Date.now()+TOTAL_SECONDS*1000,done:false};
+  $("#strip").innerHTML=items.map(()=>"<i></i>").join("");
+  show("quiz"); renderQ(); clearInterval(tick); tick=setInterval(onTick,250); onTick();
+}
+function onTick(){
+  if(!S||S.done) return;
+  const left=Math.ceil((S.end-Date.now())/1000), t=$("#timer");
+  t.textContent=mmss(left);
+  t.classList.toggle("warn",left<=300&&left>60); t.classList.toggle("crit",left<=60);
+  if(left<=0) finish(true);
+}
+function counts(){
+  let ok=0,bad=0;
+  S.items.forEach((it,i)=>{ if(S.ans[i]!==null){ S.ans[i]===it.a?ok++:bad++; } });
+  return {ok,bad,pts:ok*PTS_OK+bad*PTS_BAD};
+}
+function paintStrip(){
+  const els=$("#strip").children;
+  S.items.forEach((it,i)=>{
+    const a=S.ans[i]; let c="";
+    if(a!==null) c = a===it.a ? "ok":"bad"; else if(i===S.i) c="cur";
+    els[i].className=c;
+  });
+}
+function renderQ(){
+  const it=S.items[S.i], a=S.ans[S.i], b=babOf(it.bab);
+  $("#hudQ").textContent=`${S.i+1}/${S.items.length}`;
+  $("#qBab").textContent=`${b.short}: ${b.name}`;
+  $("#qType").textContent=it.type;
+  $("#qText").innerHTML=it.q;
+  const box=$("#options"); box.innerHTML=""; box.classList.toggle("locked",a!==null);
+  it.o.forEach((t,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    let mk="";
+    if(a!==null){ if(i===it.a){ el.classList.add("ok"); mk=`<span class="mk">${a===it.a?"Jawabanmu, benar":"Jawaban benar"}</span>`; } else if(i===a){ el.classList.add("bad"); mk=`<span class="mk">Jawabanmu, salah</span>`; } el.disabled=true; }
+    el.innerHTML=`<span class="k">${LETTERS[i]}</span><span class="t">${t}</span>${mk}`;
+    el.onclick=()=>answer(i);
+    box.appendChild(el);
+  });
+  const fb=$("#feedback"); fb.className="feedback";
+  if(a!==null) showFeedback();
+  const last=S.i===S.items.length-1;
+  $("#nextBtn").textContent= last?"Lihat hasil":(a===null?"Lewati":"Berikutnya");
+  $("#nextBtn").disabled = false;
+  $("#nextBtn").classList.toggle("ghost", a===null && !last);
+  $("#hint").textContent = a===null ? "Tekan W, A, S, D untuk menjawab, Enter untuk lewati" : "Tekan Enter untuk lanjut";
+  const c=counts(); $("#hudOk").textContent=c.ok; $("#hudBad").textContent=c.bad; $("#hudPts").textContent=fmt(c.pts);
+  paintStrip();
+}
+function showFeedback(){
+  const it=S.items[S.i], a=S.ans[S.i], fb=$("#feedback"), good=a===it.a;
+  fb.className="feedback show "+(good?"ok":"bad");
+  fb.innerHTML = good
+    ? `<h3>Benar, +3 poin</h3><p>${it.e}</p>`
+    : `<h3>Salah, −1 poin</h3><p class="ans">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</p><p>${it.e}</p>`;
+}
+function answer(i){
+  if(!S||S.done||S.ans[S.i]!==null) return;
+  S.ans[S.i]=i; renderQ();
+}
+function next(){
+  if(S.i===S.items.length-1) finish(false); else { S.i++; renderQ(); window.scrollTo({top:0}); }
+}
+$("#nextBtn").onclick=next;
+document.addEventListener("keydown",e=>{
+  const modalOpen=!$("#modal").classList.contains("hidden");
+  if(modalOpen){ if(e.key==="Escape") $("#modal").classList.add("hidden"); return; }
+  if(!S||S.done||$("#quiz").classList.contains("hidden")) return;
+  const k=e.key.toLowerCase(), m={w:0,a:1,s:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if(k in m) answer(m[k]); else if((k==="enter"||k==="arrowright")){ e.preventDefault(); next(); }
+});
+
+/* modal selesai */
+$("#finishBtn").onclick=()=>{
+  const un=S.ans.filter(a=>a===null).length;
+  $("#mText").textContent = un? `Masih ada ${un} soal belum dijawab. Soal kosong bernilai 0 poin.` : "Semua soal sudah dijawab.";
+  $("#modal").classList.remove("hidden"); $("#mYes").focus();
+};
+$("#mNo").onclick=()=>$("#modal").classList.add("hidden");
+$("#mYes").onclick=()=>{ $("#modal").classList.add("hidden"); finish(false); };
+
+/* ===== hasil ===== */
+function recapRows(keyOf, labelOf, subOf){
+  const keys=[...new Set(S.items.map(keyOf))];
+  return keys.map(k=>{
+    const idx=S.items.map((it,i)=>keyOf(it)===k?i:-1).filter(i=>i>=0);
+    const o=idx.filter(i=>S.ans[i]!==null&&S.ans[i]===S.items[i].a).length;
+    const w=idx.filter(i=>S.ans[i]!==null&&S.ans[i]!==S.items[i].a).length;
+    return {k,label:labelOf(k),sub:subOf(k),t:idx.length,o,w,e:idx.length-o-w,p:Math.round(o/idx.length*100)};
+  });
+}
+const rowHtml = r => `
+  <div class="rrow">
+    <div class="nm"><b>${r.label}</b><small>${r.sub}benar ${r.o}, salah ${r.w}${r.e?`, kosong ${r.e}`:""}</small></div>
+    <div class="bar" title="${r.o} benar, ${r.w} salah, ${r.e} kosong"><i class="g" style="width:${r.o/r.t*100}%"></i><i class="r" style="width:${r.w/r.t*100}%"></i></div>
+    <div class="sc num">${r.o}/${r.t}</div>
+  </div>`;
+
+function finish(timeUp){
+  if(S.done) return; S.done=true; clearInterval(tick);
+  const used=Math.min(TOTAL_SECONDS,Math.round((Date.now()-S.start)/1000));
+  const n=S.items.length, {ok,bad,pts}=counts(), blank=n-ok-bad;
+  const min=n*PTS_BAD, max=n*PTS_OK;
+  const score=Math.round((pts-min)/(max-min)*100);
+  const grade = score>=85?"Sangat baik": score>=70?"Baik": score>=55?"Cukup":"Perlu latihan lagi";
+  $("#scoreBig").textContent=score;
+  $("#grade").textContent=grade;
+  $("#gradeSub").textContent=(timeUp?"Waktu habis. ":"")+`Kamu menjawab benar ${ok} dari ${n} soal.`;
+  $("#stack").innerHTML=`<i class="g" style="width:${ok/n*100}%"></i><i class="r" style="width:${bad/n*100}%"></i><i class="b" style="width:${blank/n*100}%"></i>`;
+  $("#formula").innerHTML=`Poin mentah: ${ok} × 3 + ${bad} × (−1) + ${blank} × 0 = <b class="num">${fmt(pts)}</b>, dari rentang ${fmt(min)} sampai ${fmt(max)}. Skor = (${fmt(pts)} − (${fmt(min)})) ÷ ${max-min} × 100 = <b class="num">${score}</b>.`;
+  const answered=ok+bad, acc=answered?Math.round(ok/answered*100):0, avg=answered?Math.round(used/answered):null;
+  $("#kpis").innerHTML=`
+    <div class="kpi ok"><small>Benar</small><b class="num">${ok}</b></div>
+    <div class="kpi bad"><small>Salah</small><b class="num">${bad}</b></div>
+    <div class="kpi"><small>Tidak dijawab</small><b class="num">${blank}</b></div>
+    <div class="kpi"><small>Poin mentah</small><b class="num">${fmt(pts)}</b></div>
+    <div class="kpi"><small>Akurasi (yang dijawab)</small><b class="num">${acc}%</b></div>
+    <div class="kpi"><small>Waktu terpakai</small><b class="num">${mmss(used)}</b></div>
+    <div class="kpi"><small>Rata-rata per soal</small><b class="num">${avg===null?"-":avg+" dtk"}</b></div>`;
+  const rows=recapRows(it=>it.bab, k=>babOf(k).name, k=>babOf(k).short+": ").sort((a,b)=>a.k-b.k);
+  $("#recap").innerHTML=rows.map(rowHtml).join("");
+  const ins=$("#insight");
+  if(rows.length>1){
+    const best=rows.reduce((a,b)=>b.p>a.p?b:a), worst=rows.reduce((a,b)=>b.p<a.p?b:a);
+    ins.innerHTML=`<div class="ins good"><b>Paling kuat</b>${babOf(best.k).short}: ${best.label} (${best.p}% benar)</div>
+                   <div class="ins weak"><b>Perlu diulang</b>${babOf(worst.k).short}: ${worst.label} (${worst.p}% benar)</div>`;
+  } else ins.innerHTML="";
+  $("#recapType").innerHTML=recapRows(it=>it.type, k=>k, k=>"").sort((a,b)=>b.t-a.t).map(rowHtml).join("");
+  const wrong=S.items.map((it,i)=>({it,i})).filter(x=>S.ans[x.i]!==null&&S.ans[x.i]!==x.it.a);
+  $("#revSum").textContent=`Tinjau soal yang salah (${wrong.length})`;
+  $("#review").innerHTML = wrong.length ? wrong.map(({it,i})=>`
+    <div class="rv"><div class="q">${babOf(it.bab).short}: ${it.q}</div>
+    <div class="y">Jawabanmu: ${LETTERS[S.ans[i]]}. ${it.o[S.ans[i]]}</div>
+    <div class="c">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</div>
+    <div class="e">${it.e}</div></div>`).join("") : `<p style="margin:0;color:var(--mut)">Tidak ada jawaban salah.</p>`;
+  $("#revBox").open = false;
+  const redo = S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).length;
+  $("#againWrong").disabled = redo===0;
+  $("#againWrong").textContent = `Ulangi soal yang salah dan kosong (${redo})`;
+  show("result");
+}
+$("#againWrong").onclick=()=>{
+  // ambil ulang dari data asli supaya urutan pilihan tidak teracak dua kali
+  const ids=S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).map(it=>it.id);
+  const items=ids.map(id=>{ const x=ITEMS.find(z=>z.id===id); return {...x,o:x.o.slice()}; });
+  startSession(cfg.shufQ?shuffle(items):items);
+};
+$("#againAll").onclick=()=>startSession(buildItems());
+$("#toMenu").onclick=()=>{ S=null; show("start"); };
+$("#startBtn").onclick=()=>startSession(buildItems());
+
+renderChapters(); updateSummary();
+</script>
+</body>
+</html>
