@@ -24,6 +24,13 @@ h1{margin:0;font-family:var(--disp);font-weight:var(--hw);font-size:clamp(44px,8
 .card h2{margin:0 0 6px;font-family:var(--disp);font-weight:var(--hw);font-size:32px;line-height:1.05}
 .card p{margin:0;font-size:15px;line-height:1.4}
 .card::after{content:"";position:absolute;top:-24px;right:-12px;width:58px;height:58px;background-size:contain;background-repeat:no-repeat;pointer-events:none}
+.card.sum{background:#12A594;color:#fff;box-shadow:6px 6px 0 #111;padding-bottom:64px}.card.sum:hover{box-shadow:9px 9px 0 #111}
+.card.sum .cl{color:inherit;text-decoration:none}.card.sum .cl::after{content:"";position:absolute;inset:0;z-index:1}
+.card .meta{margin-top:8px;font-size:13px;color:var(--mut)}.card.sum .meta{color:#fff;opacity:.92}
+.card .lvl{display:inline-block;margin-bottom:10px;border:2px solid #111;padding:1px 10px;font:800 14px/1.5 var(--disp);letter-spacing:.02em;text-transform:uppercase;vertical-align:middle;color:#111;background:#FFE14D}
+.card.sum .by{position:absolute;right:14px;bottom:14px;z-index:2;background:#FFE14D;color:#111;border:3px solid #111;padding:1px 12px;font:800 15px/1.5 var(--disp);text-decoration:none;transform:rotate(-3deg);transition:transform .15s}.card.sum .by:hover{transform:rotate(-3deg) translate(-2px,-2px)}.card.sum .by:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.card.sum .by{transition:none}}
+.card .ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px;pointer-events:none}
 footer{margin-top:48px;text-align:right}
 .back{font-family:var(--disp);font-weight:var(--hw);font-size:22px;line-height:1.2;color:var(--acc);text-decoration:none;border-bottom:1px solid transparent}
 .back:hover{border-bottom-color:var(--acc)}
@@ -75,6 +82,7 @@ body{background-image:linear-gradient(rgba(18,165,148,.16) 1px,transparent 1px),
   <a class="card" href="latihan11.html"><h2>Materi 11</h2><p>Desain Faktorial Sebagian</p></a>
   <a class="card" href="latihan12.html"><h2>Materi 12</h2><p>Response Surface Design</p></a>
   <a class="card" href="latihan13.html"><h2>Materi 13</h2><p>Analisis Kovariansi (ANCOVA)</p></a>
+  <div class="card sum"><span class="ico" aria-hidden='true' style='display:block'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='#111' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><path d='M14 8H52L68 24V88H14Z' fill='#fff'/><path d='M52 8V24H68' stroke-width='3'/><rect x='6' y='50' width='52' height='26' fill='#FF4B3E' stroke-width='3'/><text x='32' y='69' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='700' fill='#fff' stroke='none'>PDF</text></svg></span><span class="lvl">PDF</span><h2><a class="cl" href="rangkuman.pdf" target="_blank" rel="noopener">Rangkuman</a></h2><p>Rangkuman materi 7 sampai 13</p><p class="meta">Bahan baca sebelum mengerjakan latihan</p></div>
 </main>
 <footer><a class="back" href="../">Exercise Hub</a></footer>
 </div>
