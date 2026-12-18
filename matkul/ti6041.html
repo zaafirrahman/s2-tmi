@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6041 Sistem Manajemen Inovasi</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6041 Sistem Manajemen Inovasi (Innovation Management System), Teknik dan Manajemen Industri, FTI, kelompok keahlian MR (konsentrasi KK di kurikulum lama). Palet abu-abu slate, amber, dan kuning dengan latar grid. Berisi cerita kasus ide inovasi yang tenggelam, 6 topik dengan ilustrasi SVG, penerapan, alur pengelolaan inovasi, dan 4 CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F8;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,95,103,.13);--p:#5A5F67;--pd:#3B3F46;--t:#B45309;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(36px,7.4vw,80px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eceef0;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#fdf0dc}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E3E6EA;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="40" r="26" fill="#FFB300"/><path d="M38 72H62M40 82H60M50 4V10M16 18L20 22M84 18L80 22"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="38" cy="56" r="18" fill="#5A5F67" fill-opacity=".5"/><circle cx="38" cy="56" r="26" stroke-dasharray="6 6"/><circle cx="70" cy="30" r="12" fill="#D97706" fill-opacity=".7"/><circle cx="70" cy="30" r="18" stroke-dasharray="5 5"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50L20 20M50 50L80 20M50 50L20 80M50 50L80 80"/><circle cx="50" cy="50" r="14" fill="#FFB300"/><circle cx="20" cy="20" r="9" fill="#5A5F67" fill-opacity=".5"/><circle cx="80" cy="20" r="9" fill="#D97706" fill-opacity=".7"/><circle cx="20" cy="80" r="9" fill="#D97706" fill-opacity=".7"/><circle cx="80" cy="80" r="9" fill="#5A5F67" fill-opacity=".5"/></svg>
+</div>
+<span class="pill">TI6041 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Sistem<br>Manajemen<br>Inovasi</h1>
+<p class="hen">Innovation Management System</p>
+<p class="sub">Dari “kenapa perusahaan yang penuh ide bagus tetap sulit berinovasi?” sampai “bagaimana inovasi dikelola sebagai sistem, di perusahaan, industri, dan negara?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>MR*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: ide bagus yang tenggelam</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak organisasi.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><g fill="#FFB300"><circle cx="40" cy="36" r="12"/><circle cx="100" cy="60" r="12"/><circle cx="50" cy="100" r="12"/><circle cx="120" cy="116" r="12"/><circle cx="160" cy="34" r="12"/></g><path d="M34 52H46M44 118H56M94 76H106M114 132H126M154 50H166" stroke-width="2.5"/><path d="M176 70L214 70M176 100L214 90" stroke-dasharray="5 5"/><rect x="218" y="56" width="64" height="62" fill="#5A5F67" fill-opacity=".55"/><path d="M224 82H276M236 66V74M258 94V102"/></g></svg>
+<h3>Ide banyak, tidak ada jalurnya</h3><p>Karyawan sebuah perusahaan makanan rajin menyumbang ide. Tanpa cara memilih dan mengembangkan, ide menumpuk di kotak saran dan tidak pernah dijalankan.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><path d="M40 12H260L184 70V118H116V70Z" fill="#fff"/><g fill="#FFB300" stroke-width="2.5"><circle cx="80" cy="30" r="7"/><circle cx="120" cy="26" r="7"/><circle cx="160" cy="32" r="7"/><circle cx="200" cy="26" r="7"/><circle cx="232" cy="32" r="7"/><circle cx="136" cy="52" r="7"/><circle cx="168" cy="50" r="7"/></g><circle cx="150" cy="96" r="12" fill="#FFB300"/><path d="M150 120V140M142 132L150 142L158 132"/></g></svg>
+<h3>Rancang sistem pengelolaan ide</h3><p>Perusahaan menyusun strategi, struktur, dan alur kerja: ide dikumpulkan, dikembangkan, lalu disaring dengan kriteria jelas hingga yang terbaik maju ke tahap berikutnya.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M150 75L60 35M150 75L60 115M150 75L240 35M150 75L240 115" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><circle cx="150" cy="75" r="20" fill="#FFB300"/><circle cx="60" cy="35" r="13" fill="#5A5F67" fill-opacity=".55"/><circle cx="60" cy="115" r="13" fill="#D97706" fill-opacity=".7"/><circle cx="240" cy="35" r="13" fill="#D97706" fill-opacity=".7"/><circle cx="240" cy="115" r="13" fill="#5A5F67" fill-opacity=".55"/><circle cx="150" cy="75" r="62" fill="none" stroke-dasharray="4 6"/></g></svg>
+<h3>Inovasi tidak berdiri sendiri</h3><p>Kemampuan perusahaan dipengaruhi pemasok, perguruan tinggi, dan kebijakan pemerintah. Inisiatif dipantau dan dievaluasi, dan lingkungan yang mendukung ikut dirancang.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua tingkat yang dipelajari bersamaan: inovasi sebagai sistem di dalam perusahaan, dan inovasi sebagai sistem yang lebih luas di tingkat industri dan negara.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–4</span><h3 style="font-size:28px">Sisi 1: inovasi di perusahaan</h3><p style="margin-top:6px">Bagaimana perusahaan merancang dan menjalankan sistem untuk menghasilkan inovasi secara berkelanjutan.</p><ul><li>Konsep dan perancangan sistem manajemen inovasi</li><li>Strategi dan struktur organisasi</li><li>Tools ide serta pemantauan inisiatif</li></ul></div>
+<div class="card ht"><span class="tag">Topik 5–6</span><h3 style="font-size:28px">Sisi 2: inovasi industri dan negara</h3><p style="margin-top:6px">Melihat inovasi sebagai sistem yang melibatkan banyak aktor dan diarahkan lewat kebijakan.</p><ul><li>Konsep sistem inovasi industri dan negara</li><li>Perancangan kebijakan inovasi</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>6 topik, 6 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun organisasi perlu terus memperbarui produk, layanan, dan cara kerjanya.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M16 4H28M18 4V18L8 38H36L26 18V4" fill="#FFB300"/></svg><h3>Pengembangan produk perusahaan</h3><p>Mengelola riset dan pengembangan agar ide menjadi produk yang laku.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M22 4C30 10 32 22 28 32H16C12 22 14 10 22 4Z" fill="#FFB300"/><path d="M16 28L8 36H16M28 28L36 36H28"/><circle cx="22" cy="16" r="3" fill="#fff"/></svg><h3>Startup dan perusahaan teknologi</h3><p>Menyaring banyak ide cepat dan menumbuhkan yang paling menjanjikan.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="6" width="26" height="18" fill="#FFB300"/><path d="M10 24V32L18 24"/><rect x="20" y="20" width="20" height="14" fill="#5A5F67" fill-opacity=".6"/></svg><h3>Layanan dan jasa</h3><p>Membuat inovasi layanan menjadi kebiasaan, bukan proyek sesekali.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M4 16L22 6L40 16Z" fill="#FFB300"/><rect x="8" y="16" width="28" height="20" fill="#fff"/><path d="M15 20V32M22 20V32M29 20V32M4 40H40"/></svg><h3>Kebijakan industri dan daerah</h3><p>Pemerintah merancang insentif dan program agar industri berinovasi.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M2 16L22 6L42 16L22 26Z" fill="#FFB300"/><path d="M10 20V30C16 36 28 36 34 30V20" fill="#5A5F67" fill-opacity=".6"/></svg><h3>Riset dan kolaborasi kampus-industri</h3><p>Menghubungkan lembaga riset, perguruan tinggi, dan dunia usaha.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari ide ke hasil</h2>
+<p class="sub">Contoh alur pengelolaan inovasi di perusahaan. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Tetapkan arah</b>Rumuskan strategi inovasi dan struktur organisasi yang mendukungnya.</div>
+<div class="card t"><span class="tag">2</span><b>Bangkitkan ide</b>Kumpulkan ide dari karyawan, pelanggan, dan mitra dengan metode yang terarah.</div>
+<div class="card"><span class="tag">3</span><b>Kembangkan dan pilih</b>Matangkan ide, lalu saring dengan kriteria yang jelas.</div>
+<div class="card"><span class="tag">4</span><b>Jalankan inisiatif</b>Alokasikan sumber daya dan kelola inisiatif terpilih sebagai proyek.</div>
+<div class="card hp"><span class="tag">5</span><b>Pantau dan evaluasi</b>Ukur hasilnya, ambil pelajaran, dan perbaiki sistemnya.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar sistem manajemen inovasi.</p>
+<div class="notes">
+<div class="card s"><h3>Inovasi bukan hanya penemuan</h3><p>Inovasi mencakup produk, proses, layanan, dan model bisnis. Yang menentukan adalah apakah ide benar-benar memberi nilai.</p></div>
+<div class="card s"><h3>Inovasi bisa dikelola</h3><p>Inovasi sering dianggap soal kreativitas semata, padahal strategi, struktur, dan proses sangat memengaruhi hasilnya.</p></div>
+<div class="card s"><h3>Ide banyak, sumber daya terbatas</h3><p>Memilih ide mana yang dilanjutkan sama pentingnya dengan menghasilkan ide.</p></div>
+<div class="card s"><h3>Latih dengan satu perusahaan</h3><p>Pilih satu perusahaan yang dikenal, lalu telusuri bagaimana ia mengelola ide dan menilai inisiatifnya.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Empat capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham konsep dan komponen sistem</h3><p>Mahasiswa memiliki pemahaman mengenai konsep dan komponen sistem manajemen inovasi pada level korporasi, industri, dan negara.</p><p class="en">Students have an understanding of the concepts and components of innovation management systems at the corporate, industrial and national levels.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu menganalisa strategi dan struktur</h3><p>Mahasiswa mampu menganalisa dan mengevaluasi strategi inovasi dan struktur organisasi perusahaan.</p><p class="en">Students are able to analyze and evaluate innovation strategies and company organizational structures.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Mampu mendesain tools inovasi</h3><p>Mahasiswa mampu mendesain dan mengaplikasikan tools untuk pengelolaan inovasi di level perusahaan.</p><p class="en">Students are able to design and apply tools for innovation management at the company level.</p></div>
+<div class="card"><span class="tag">CPMK 4</span><h3>Mampu mengevaluasi kebijakan dan sistem</h3><p>Mahasiswa mampu menganalisa dan mengevaluasi kebijakan dan sistem inovasi di level industri dan negara.</p><p class="en">Students are able to analyze and evaluate innovation policies and systems at the industrial and national levels.</p></div>
+</div>
+</section>
+<footer>TI6041 · Sistem Manajemen Inovasi</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A5F67" fill-opacity=".55',T:'#D97706" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Konsep manajemen inovasi dan perancangan sistemnya","Innovation management concepts and system design","Apa itu manajemen inovasi, dan apa saja komponen sistem yang membuat perusahaan bisa berinovasi terus-menerus?","Perusahaan alat rumah tangga tidak menunggu ide datang sendiri. Ia membangun sistem lengkap dengan peran, proses, dan ukuran keberhasilan.",'<circle cx="30" cy="24" r="16" fill="A"/><path d="M24 44H36M25 50H35M24 26L30 20L36 26"/>',["inovasi","sistem manajemen inovasi","komponen sistem"]],
+["Strategi dan struktur organisasi untuk inovasi","Strategy and organizational structure for innovation","Strategi dan struktur seperti apa yang mendukung inovasi?","Perusahaan memilih antara membentuk unit inovasi tersendiri atau menanamkan inovasi di setiap divisi.",'<rect x="20" y="6" width="20" height="12" fill="A"/><rect x="4" y="38" width="16" height="12" fill="P"/><rect x="22" y="38" width="16" height="12" fill="P"/><rect x="40" y="38" width="16" height="12" fill="T"/><path d="M30 18V28M12 38V28H48V38M30 28V38"/>',["strategi inovasi","struktur organisasi","budaya inovasi"]],
+["Tools pengelolaan ide","Tools for idea generation, development, and selection","Bagaimana ide dibangkitkan, dikembangkan, dan dipilih secara terstruktur?","Tim mengadakan sesi curah gagasan, mematangkan beberapa ide menjadi konsep, lalu menyaringnya dengan kriteria skor.",'<path d="M6 10H54L36 32V50H24V32Z" fill="W"/><circle cx="18" cy="17" r="3" fill="A"/><circle cx="30" cy="15" r="3" fill="A"/><circle cx="42" cy="17" r="3" fill="A"/><circle cx="30" cy="40" r="3" fill="T"/>',["idea generation","idea development","idea selection"]],
+["Pengelolaan, monitoring, dan evaluasi inisiatif inovasi","Management, monitoring and evaluation of innovation initiatives","Bagaimana mengetahui inisiatif inovasi berjalan baik, dan kapan harus lanjut atau berhenti?","Perusahaan meninjau portofolio inisiatif tiap kuartal. Yang tidak menunjukkan kemajuan dihentikan agar sumber daya dialihkan.",'<rect x="6" y="14" width="48" height="10" fill="W"/><rect x="6" y="14" width="34" height="10" fill="P"/><rect x="6" y="30" width="48" height="10" fill="W"/><rect x="6" y="30" width="20" height="10" fill="T"/><rect x="6" y="46" width="48" height="10" fill="W"/><rect x="6" y="46" width="44" height="10" fill="A"/>',["portofolio inisiatif","indikator kinerja inovasi","evaluasi"]],
+["Sistem inovasi pada industri dan negara","Innovation systems in industries and countries","Siapa saja aktor yang membentuk kemampuan inovasi sebuah industri atau negara?","Kemampuan inovasi industri otomotif dipengaruhi perusahaan, pemasok, universitas, lembaga riset, dan kebijakan pemerintah.",'<path d="M30 30L10 10M30 30L50 10M30 30L10 50M30 30L50 50"/><circle cx="30" cy="30" r="9" fill="A"/><circle cx="10" cy="10" r="6" fill="P"/><circle cx="50" cy="10" r="6" fill="T"/><circle cx="10" cy="50" r="6" fill="T"/><circle cx="50" cy="50" r="6" fill="P"/>',["aktor inovasi","interaksi dan jejaring","sistem inovasi nasional"]],
+["Perancangan kebijakan inovasi","Designing innovation policies at the industry or country level","Instrumen kebijakan apa yang mendorong inovasi di tingkat industri atau negara?","Pemerintah memberi insentif riset dan membangun kemitraan kampus-industri untuk memperkuat sektor unggulan.",'<path d="M4 24L30 8L56 24Z" fill="A"/><rect x="8" y="24" width="44" height="26" fill="W"/><path d="M18 28V46M30 28V46M42 28V46M4 54H56"/>',["instrumen kebijakan","insentif","evaluasi kebijakan"]]];
+const S2=[4,5];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

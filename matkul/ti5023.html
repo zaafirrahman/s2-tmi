@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5023 Sistem Perencanaan Desain dan Proses</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI5023 Sistem Perencanaan Desain dan Proses (Design and Process Planning Systems), Teknik dan Manajemen Industri, FTI, kelompok keahlian SM (konsentrasi KK di kurikulum lama). Palet oranye, biru, dan kuning dengan latar grid. Berisi cerita desain CAD yang tidak dipahami bengkel, 4 topik (pemodelan geometri dan fitur, pertukaran data dan pemetaan fitur, perencanaan proses manufaktur, tren CAD CAPP CAM) dengan ilustrasi SVG, penerapan industri, alur dari desain ke rencana proses, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F1;--fg:#111;--mut:#4B4B4B;--grid:rgba(194,84,10,.12);--p:#C2540A;--pd:#963F05;--t:#2F5BFF;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(34px,6.5vw,64px);line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#ffefdf;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e6ecff}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFE6CC;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 40L40 18H86L60 40Z" fill="#FFD21F"/><path d="M14 40V84H60V40M60 84L86 62V18" fill="#FF8A1F" fill-opacity=".7"/><circle cx="37" cy="62" r="10" fill="#fff"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="30" height="24" fill="#2F5BFF" fill-opacity=".6"/><rect x="64" y="62" width="30" height="24" fill="#FFD21F"/><path d="M42 26H74V50M66 42L74 50L82 42"/><path d="M58 74H26V50M18 58L26 50L34 58"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="22" fill="#FF8A1F" fill-opacity=".7"/><circle cx="50" cy="50" r="8" fill="#fff"/><path d="M50 12v14M50 74v14M12 50h14M74 50h14M23 23l10 10M67 67l10 10M77 23l-10 10M33 67l-10 10" stroke-width="9"/></svg>
+</div>
+<span class="pill">TI5023 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Sistem Perencanaan<br>Desain dan Proses</h1>
+<p class="hen">Design and Process Planning Systems</p>
+<p class="sub">Dari “bagaimana sebuah desain bisa dipahami oleh bagian produksi?” sampai “bagaimana rencana proses dibuat dari fitur-fitur desain itu?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>SM*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: desain jadi, tetapi bengkel bingung</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak perusahaan yang mendesain dan memproduksi komponen.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M30 58L58 34H140L112 58Z" fill="#FFD21F"/><path d="M30 58H112V118H30Z" fill="#FF8A1F" fill-opacity=".7"/><path d="M112 58L140 34V94L112 118Z" fill="#FF8A1F" fill-opacity=".7"/><rect x="196" y="76" width="84" height="46" fill="#2F5BFF" fill-opacity=".6"/><circle cx="238" cy="34" r="18" fill="#fff"/></g><path d="M232 30Q238 22 244 30Q244 35 238 37V41" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><circle cx="238" cy="47" r="2" fill="#111"/><path d="M152 76H186" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="3 4" stroke-linecap="round"/></svg>
+<h3>Hanya bentuk, tanpa makna</h3><p>Model desain hanya berisi bentuk dan permukaan. Bagian produksi sulit tahu mana lubang, alur, atau kantong, dan bagaimana membuatnya.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M24 58L50 36H124L98 58Z" fill="#FFD21F"/><path d="M24 58H98V116H24Z" fill="#fff"/><path d="M98 58L124 36V94L98 116Z" fill="#fff"/><circle cx="61" cy="87" r="13" fill="#2F5BFF" fill-opacity=".6"/><path d="M50 48H82L92 52L60 52Z" fill="#FF8A1F" fill-opacity=".7"/><rect x="182" y="26" width="94" height="28" fill="#2F5BFF" fill-opacity=".6"/><rect x="182" y="62" width="94" height="28" fill="#FF8A1F" fill-opacity=".7"/><rect x="182" y="98" width="94" height="28" fill="#fff"/></g><path d="M130 66H168M160 58L168 66L160 74" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M194 40H236M194 76H252M194 112H224" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>
+<h3>Kenali fitur dan petakan</h3><p>Desain dibuat dengan fitur seperti lubang dan alur. Fitur itu lalu dipetakan menjadi operasi yang dikenal bagian produksi, misalnya mengebor dan memfrais.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="16" y="46" width="70" height="58" fill="#FFD21F"/><rect x="116" y="46" width="70" height="58" fill="#FF8A1F" fill-opacity=".7"/><rect x="216" y="46" width="70" height="58" fill="#2F5BFF" fill-opacity=".6"/><circle cx="51" cy="75" r="14" fill="#fff"/><rect x="136" y="62" width="30" height="26" fill="#fff"/></g><path d="M89 75H113M105 67L113 75L105 83M189 75H213M205 67L213 75L205 83" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M236 76L248 88L268 62" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Susun rencana prosesnya</h3><p>Dari fitur-fitur itu sistem menyusun urutan operasi, memilih mesin dan perkakas, lalu menyiapkan rencana yang bisa langsung dijalankan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua kemampuan yang saling melengkapi: menggunakan desain berbasis fitur, lalu menggunakan perencanaan proses berbasis fitur.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–2</span><h3 style="font-size:28px">Sisi 1: desain berbasis fitur</h3><p style="margin-top:6px">Memodelkan benda dengan fitur, lalu mempertukarkan datanya dan memetakannya ke fitur manufaktur.</p><ul><li>Pemodelan geometri dan fitur</li><li>Pertukaran data dan pemetaan fitur</li></ul></div>
+<div class="card ht"><span class="tag">Topik 3–4</span><h3 style="font-size:28px">Sisi 2: perencanaan proses</h3><p style="margin-top:6px">Menyusun rencana proses dari fitur, dan mengenali arah perkembangan teknologi pendukungnya.</p><ul><li>Perencanaan proses manufaktur</li><li>Tren teknologi CAD/CAPP/CAM</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>4 topik, 4 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun komponen didesain dan dibuat dengan proses pemesinan yang harus direncanakan.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="10" fill="#FFD21F"/><circle cx="22" cy="22" r="4" fill="#fff"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6M9 9l4 4M31 31l4 4M35 9l-4 4M13 31l-4 4" stroke-width="3"/></svg><h3>Permesinan dan bengkel</h3><p>Merencanakan urutan operasi dan perkakas untuk komponen yang berbeda-beda.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M4 24L40 8L28 40L22 28Z" fill="#2F5BFF" fill-opacity=".6"/><path d="M22 28L40 8"/></svg><h3>Otomotif dan dirgantara</h3><p>Komponen presisi dengan desain kompleks dan tuntutan toleransi yang ketat.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="32" height="14" fill="#FF8A1F" fill-opacity=".7"/><rect x="6" y="24" width="32" height="14" fill="#FFD21F"/><path d="M14 20V24M30 20V24" stroke-width="3"/></svg><h3>Cetakan dan perkakas</h3><p>Pembuatan cetakan dan die yang berisi banyak fitur dan memerlukan rencana proses cermat.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M22 6L38 14V30L22 38L6 30V14Z" fill="#FF8A1F" fill-opacity=".7"/><path d="M6 14L22 22L38 14M22 22V38"/></svg><h3>Produk kustom dan prototipe</h3><p>Desain yang sering berubah, sehingga rencana proses perlu cepat dibuat ulang.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari gambar desain ke rencana proses</h2>
+<p class="sub">Contoh alur. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Desain dengan fitur</b>Modelkan komponen memakai fitur yang punya makna, bukan sekadar permukaan.</div>
+<div class="card t"><span class="tag">2</span><b>Tukar data</b>Kirim model ke sistem perencanaan proses lewat format data yang disepakati.</div>
+<div class="card"><span class="tag">3</span><b>Petakan fitur</b>Terjemahkan fitur desain menjadi fitur dan operasi manufaktur.</div>
+<div class="card"><span class="tag">4</span><b>Susun rencana proses</b>Tentukan urutan operasi, mesin, perkakas, dan parameter pemotongan.</div>
+<div class="card hp"><span class="tag">5</span><b>Tinjau dan jalankan</b>Periksa rencana, lanjutkan ke pemrograman mesin, lalu perbarui bila desain berubah.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar perencanaan desain dan proses.</p>
+<div class="notes">
+<div class="card s"><h3>Fitur bukan sekadar bentuk</h3><p>Fitur membawa makna, misalnya fungsi dan cara membuatnya, sehingga lebih berguna daripada model permukaan saja.</p></div>
+<div class="card s"><h3>Format data berbeda</h3><p>Sistem yang berbeda sering memakai format berbeda. Pertukaran data bisa menghilangkan informasi bila tidak hati-hati.</p></div>
+<div class="card s"><h3>Satu desain, banyak rencana</h3><p>Komponen yang sama bisa dibuat lewat beberapa urutan proses. Pilihannya bergantung pada mesin, biaya, dan mutu.</p></div>
+<div class="card s"><h3>Teknologi terus berkembang</h3><p>Perangkat CAD, CAPP, dan CAM terus berubah, sehingga memahami prinsipnya lebih awet daripada hafal aplikasinya.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Dua capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Mampu menggunakan desain berbasis fitur</h3><p>Memahami dan mampu menggunakan desain berbasis fitur.</p><p class="en">Understand and be able to use feature-based design.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu menggunakan perencanaan proses berbasis fitur</h3><p>Memahami dan mampu menggunakan perencanaan proses berbasis fitur.</p><p class="en">Understand and be able to use feature-based process planning.</p></div>
+</div>
+</section>
+<footer>TI5023 · Sistem Perencanaan Desain dan Proses</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFD21F",P:'#FF8A1F" fill-opacity=".7',T:'#2F5BFF" fill-opacity=".6',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Pemodelan geometri dan fitur dalam manufaktur","Geometry and feature modelling in manufacturing","Bagaimana bentuk benda digambarkan agar komputer memahami fungsi dan cara membuatnya?","Sebuah lubang dimodelkan sebagai fitur “lubang” dengan diameter dan kedalaman, bukan sekadar kumpulan permukaan.",'<path d="M8 22L22 10H52L38 22Z" fill="A"/><path d="M8 22V50H38V22M38 50L52 38V10" fill="P"/><circle cx="23" cy="36" r="6" fill="W"/>',["model geometri","fitur","desain berbasis fitur"]],
+["Pertukaran data dan pemetaan fitur","Data exchanging and feature mapping","Bagaimana data desain berpindah antar sistem, dan fitur desain diterjemahkan ke fitur manufaktur?","Fitur “alur” pada model desain dikenali sebagai operasi frais di bagian produksi.",'<rect x="4" y="8" width="22" height="16" fill="T"/><rect x="34" y="36" width="22" height="16" fill="A"/><path d="M28 16H44V32M38 26L44 32L50 26" fill="none"/><path d="M32 44H16V30M10 36L16 30L22 36" fill="none"/>',["format pertukaran data","pemetaan fitur","pengenalan fitur"]],
+["Perencanaan proses manufaktur","Manufacturing process planning","Operasi, mesin, dan urutan apa yang dibutuhkan untuk membuat sebuah komponen?","Menentukan urutan bubut, frais, dan bor, beserta mesin, perkakas, dan parameter pemotongannya.",'<rect x="4" y="20" width="14" height="20" fill="A"/><rect x="23" y="20" width="14" height="20" fill="P"/><rect x="42" y="20" width="14" height="20" fill="T"/><path d="M18 30H23M37 30H42" fill="none"/>',["urutan operasi","pemilihan mesin","CAPP"]],
+["Tren teknologi CAD/CAPP/CAM","CAD/CAPP/CAM technology trends","Ke mana teknologi desain, perencanaan proses, dan pemesinan terpadu ini berkembang?","Desain, rencana proses, dan program mesin kini bisa tersambung dalam satu aliran data digital.",'<circle cx="12" cy="30" r="7" fill="P"/><circle cx="30" cy="30" r="7" fill="A"/><circle cx="48" cy="30" r="7" fill="T"/><path d="M19 30H23M37 30H41M48 23V10M42 16L48 10L54 16" fill="none"/>',["integrasi","otomasi","aliran data digital"]]];
+const S2=[2,3];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

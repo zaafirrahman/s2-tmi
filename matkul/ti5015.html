@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5015 Simulasi Sistem</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI5015 Simulasi Sistem (Teknik dan Manajemen Industri, FTI), wajib jalur kelompok keahlian SIRN. Palet merah, teal, dan kuning dengan latar grid. Berisi cerita kasus antrean kapal di pelabuhan, 10 topik dengan ilustrasi SVG, komponen model kejadian diskrit, penerapan industri, alur proyek, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF7F6;--fg:#111;--mut:#4B4B4B;--grid:rgba(204,42,33,.12);--p:#CC2A21;--pd:#A01E17;--t:#0B7F70;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#fdebe9;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e0f5f2}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFE1DD;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+.sup{margin-top:44px}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="60" height="60" rx="12" fill="#FFB300"/><circle cx="30" cy="30" r="5" fill="#111"/><circle cx="54" cy="30" r="5" fill="#111"/><circle cx="42" cy="42" r="5" fill="#111"/><circle cx="30" cy="54" r="5" fill="#111"/><circle cx="54" cy="54" r="5" fill="#111"/><rect x="58" y="62" width="30" height="26" rx="6" fill="#12A594" fill-opacity=".6"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="30" r="8" fill="#CC2A21" fill-opacity=".5"/><circle cx="36" cy="30" r="8" fill="#FFB300"/><circle cx="56" cy="30" r="8" fill="#12A594" fill-opacity=".6"/><rect x="68" y="18" width="24" height="24" fill="#fff"/><path d="M8 52H92"/><path d="M10 70H40M10 82H70" stroke-dasharray="3 6"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 80C26 80 32 18 50 18S74 80 92 80Z" fill="#CC2A21" fill-opacity=".5"/><path d="M8 80H92M50 18V80" /><circle cx="50" cy="18" r="6" fill="#FFB300"/></svg>
+</div>
+<span class="pill">TI5015 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Simulasi<br>Sistem</h1>
+<p class="hen">System Simulation</p>
+<p class="sub">Dari “apa yang terjadi jika kita ubah ini?” sampai “seberapa yakin kita pada hasilnya?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>SIRN</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: kapal antre di dermaga</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi pelabuhan, terminal peti kemas, dan banyak sistem lain yang investasinya mahal.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M10 124Q30 116 50 124T90 124T130 124T170 124T210 124" fill="none" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M14 98H62L54 116H22Z" fill="#CC2A21" fill-opacity=".6"/><rect x="22" y="84" width="14" height="14" fill="#FFB300"/><rect x="38" y="84" width="14" height="14" fill="#fff"/><path d="M80 98H128L120 116H88Z" fill="#FFB300"/><rect x="88" y="84" width="14" height="14" fill="#CC2A21" fill-opacity=".6"/><rect x="104" y="84" width="14" height="14" fill="#fff"/><path d="M146 98H194L186 116H154Z" fill="#CC2A21" fill-opacity=".6"/><rect x="154" y="84" width="14" height="14" fill="#fff"/><rect x="170" y="84" width="14" height="14" fill="#FFB300"/><rect x="226" y="90" width="64" height="40" fill="#12A594" fill-opacity=".6"/></g><path d="M246 90V28H290M280 28V62" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="272" y="62" width="16" height="10" fill="#FFB300" stroke="#111" stroke-width="3"/><path d="M204 64H226" stroke="#111" stroke-width="2" stroke-dasharray="2 5"/></svg>
+<h3>Kapal menunggu, biaya terus jalan</h3><p>Kapal tiba tak teratur dan lama bongkar muatnya berbeda-beda. Setiap jam menunggu di luar dermaga berarti biaya tambahan. Menambah satu berth atau crane butuh investasi besar, dan tidak bisa dicoba dulu.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="20" y="30" width="62" height="62" rx="12" fill="#FFB300"/><path d="M108 78H178L166 100H120Z" fill="#CC2A21" fill-opacity=".6"/><rect x="120" y="58" width="20" height="20" fill="#fff"/><rect x="144" y="58" width="20" height="20" fill="#12A594" fill-opacity=".6"/><path d="M206 92C220 92 224 30 240 30S260 92 276 92Z" fill="#12A594" fill-opacity=".6"/></g><g fill="#111"><circle cx="38" cy="48" r="5"/><circle cx="64" cy="48" r="5"/><circle cx="51" cy="61" r="5"/><circle cx="38" cy="74" r="5"/><circle cx="64" cy="74" r="5"/></g><path d="M206 92H278" stroke="#111" stroke-width="3"/><rect x="24" y="108" width="250" height="16" fill="#fff" stroke="#111" stroke-width="3"/></svg>
+<h3>Bangun model terminalnya</h3><p>Kedatangan kapal dan lama bongkar muat diacak mengikuti data nyata. Model dijalankan berulang kali untuk melihat ragam waktu tunggu kapal.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M10 130H290" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="40" y="48" width="50" height="82" fill="#CC2A21" fill-opacity=".5"/><rect x="130" y="96" width="50" height="34" fill="#12A594" fill-opacity=".6"/><rect x="130" y="62" width="50" height="34" fill="#FFB300"/></g><path d="M65 32V48M55 32H75M155 46V62M145 46H165" stroke="#111" stroke-width="3"/><circle cx="250" cy="52" r="14" fill="#FFB300" stroke="#111" stroke-width="3"/><path d="M243 52L249 58L258 46" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Timbang biaya tunggu dan investasi</h3><p>Skenario dua berth dan tiga berth dibandingkan: waktu tunggu yang turun lawan biaya tambahan. Manajemen memutuskan dengan dasar angka beserta tingkat keyakinannya.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari pasti ke acak, dari model ke keputusan</h2>
+<p class="sub">Topik 1–2 menjadi fondasi: simulasi tanpa unsur acak. Setelah itu ada dua tahap yang saling melengkapi.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 3–5</span><h3 style="font-size:28px">Membangkitkan keacakan</h3><p style="margin-top:6px">Bagaimana komputer meniru ketidakpastian. Fokusnya pada bilangan acak dan sebaran yang dipakai untuk menggerakkan model.</p><ul><li>Pembangkitan bilangan acak</li><li>Pembangkitan variat acak</li><li>Simulasi probabilistik-statis</li></ul></div>
+<div class="card ht"><span class="tag">Topik 6–10</span><h3 style="font-size:28px">Membangun dan menilai model</h3><p style="margin-top:6px">Model kejadian diskrit dibangun, diberi data, lalu diuji. Hasilnya dianalisis untuk membandingkan alternatif perbaikan.</p><ul><li>Simulasi kejadian diskrit</li><li>Analisis data input dan output</li><li>Verifikasi, validasi, dan perbandingan sistem</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>10 topik, 10 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Komponen model kejadian diskrit</h2>
+<p class="sub">Model kejadian diskrit tersusun dari beberapa komponen. Ia butuh data sebagai masukan dan menghasilkan ukuran kinerja sebagai keluaran.</p>
+<div class="steps">
+<div class="card"><span class="tag">Komponen 1</span><b>Entitas</b>Objek yang bergerak dalam sistem, misalnya kapal, peti kemas, atau truk.</div>
+<div class="card"><span class="tag">Komponen 2</span><b>Sumber daya</b>Yang melayani entitas, misalnya dermaga, crane, atau petugas.</div>
+<div class="card"><span class="tag">Komponen 3</span><b>Antrean</b>Tempat entitas menunggu ketika sumber daya sedang sibuk.</div>
+<div class="card"><span class="tag">Komponen 4</span><b>Kejadian</b>Saat yang mengubah keadaan sistem, seperti kapal tiba atau selesainya bongkar muat.</div>
+<div class="card"><span class="tag">Komponen 5</span><b>Jam simulasi</b>Penunjuk waktu yang melompat dari satu kejadian ke kejadian berikutnya.</div>
+</div>
+<div class="two sup">
+<div class="card s"><span class="tag">Masukan</span><h3>Data input</h3><p>Pola waktu antar kedatangan, lama layanan atau bongkar muat, dan jumlah sumber daya. Semuanya diambil dari data nyata.</p></div>
+<div class="card s"><span class="tag">Keluaran</span><h3>Data output</h3><p>Waktu tunggu, panjang antrean, dan tingkat pemakaian sumber daya, yang dilaporkan dari banyak kali jalan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun sistem terlalu rumit untuk dihitung dengan rumus dan terlalu mahal untuk dicoba langsung.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Manufaktur</h3><p>Menguji tata letak lini produksi dan mencari stasiun yang menjadi penyempit aliran.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M16 6H28V16H38V28H28V38H16V28H6V16H16Z" fill="#CC2A21" fill-opacity=".5"/></svg><h3>Layanan kesehatan</h3><p>Mengatur jumlah petugas dan tempat tidur agar waktu tunggu pasien tetap wajar.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="26" width="16" height="10" fill="#FFB300"/><rect x="22" y="26" width="16" height="10" fill="#12A594" fill-opacity=".6"/><rect x="13" y="14" width="16" height="10" fill="#CC2A21" fill-opacity=".5"/><path d="M4 40H40"/></svg><h3>Logistik dan pelabuhan</h3><p>Menilai kapasitas dermaga, gudang, dan armada sebelum investasi dilakukan.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><circle cx="13" cy="12" r="5" fill="#FFB300"/><path d="M5 34V24Q5 19 13 19T21 24V34Z" fill="#12A594" fill-opacity=".6"/><circle cx="32" cy="14" r="4" fill="#CC2A21" fill-opacity=".5"/><path d="M26 34V26Q26 22 32 22T38 26V34Z" fill="#FFB300"/></svg><h3>Layanan publik</h3><p>Merancang loket dan jam layanan agar antrean tidak menumpuk saat jam sibuk.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="16" fill="#FFB300"/><path d="M22 11V33M27 16H19Q16 16 16 19T19 22H25Q28 22 28 25T25 28H16"/></svg><h3>Keuangan dan risiko</h3><p>Mengacak banyak kemungkinan untuk melihat sebaran untung rugi sebuah proyek.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari masalah ke rekomendasi</h2>
+<p class="sub">Contoh alur studi simulasi. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Rumuskan masalah</b>Tetapkan pertanyaan, batas sistem, dan ukuran kinerja yang dicari.</div>
+<div class="card t"><span class="tag">2</span><b>Siapkan data</b>Kumpulkan data nyata, lalu cocokkan dengan sebaran yang sesuai.</div>
+<div class="card"><span class="tag">3</span><b>Bangun model</b>Susun model, lalu periksa logikanya dan kesesuaiannya dengan sistem nyata.</div>
+<div class="card"><span class="tag">4</span><b>Jalankan eksperimen</b>Tentukan skenario, panjang jalan, dan jumlah replikasi, lalu jalankan.</div>
+<div class="card hp"><span class="tag">5</span><b>Rekomendasikan</b>Bandingkan alternatif, sampaikan temuan beserta tingkat keyakinannya.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar simulasi sistem.</p>
+<div class="notes">
+<div class="card s"><h3>Simulasi bukan optimasi</h3><p>Simulasi mengevaluasi skenario yang kita ajukan. Ia tidak otomatis menemukan yang terbaik, jadi pilihan skenario ikut menentukan.</p></div>
+<div class="card s"><h3>Satu kali jalan tidak cukup</h3><p>Karena ada unsur acak, satu hasil bisa kebetulan. Karena itu simulasi dijalankan berulang dan hasilnya dilaporkan dengan interval keyakinan.</p></div>
+<div class="card s"><h3>Data masukan menentukan mutu</h3><p>Model yang rapi tetap menyesatkan bila datanya keliru. Analisis data input adalah bagian penting, bukan pelengkap.</p></div>
+<div class="card s"><h3>Verifikasi tidak sama dengan validasi</h3><p>Verifikasi bertanya apakah model dibangun dengan benar. Validasi bertanya apakah model cukup mewakili sistem nyata.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Dua capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Mampu memahami</h3><p>Mahasiswa mampu memahami konsep dasar dan metodologi dalam simulasi.</p><p class="en">Students are able to understand basic concepts and methodologies in simulations.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu mengembangkan</h3><p>Mahasiswa mampu mengembangkan model simulasi dan mengusulkan rekomendasi untuk perbaikan sistem menggunakan model simulasi.</p><p class="en">Students are able to develop simulation models and propose recommendations for system improvements using simulation models.</p></div>
+</div>
+</section>
+<footer>TI5015 · Simulasi Sistem</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#CC2A21" fill-opacity=".6',T:'#12A594" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Simulasi deterministik-statis","Deterministic-static simulation","Bagaimana menghitung hasil sistem pada satu titik waktu bila semua masukannya pasti?","Menghitung laba sebulan dari harga, volume, dan biaya tetap dalam sebuah lembar kerja.",'<rect x="6" y="8" width="48" height="44" fill="W"/><path d="M6 22H54M6 36H54M22 8V52M38 8V52"/><rect x="22" y="22" width="16" height="14" fill="A"/>',["model lembar kerja","parameter tetap","analisis sensitivitas"]],
+["Simulasi deterministik-dinamis","Deterministic-dynamic simulation","Bagaimana keadaan sistem berubah menurut waktu bila aturannya pasti?","Menelusuri stok gudang hari demi hari dari permintaan dan jadwal pengisian ulang yang sudah ditetapkan.",'<path d="M6 8V52H54"/><path d="M10 44L22 34L32 38L44 20L54 12"/><circle cx="22" cy="34" r="4" fill="A"/><circle cx="44" cy="20" r="4" fill="T"/>',["keadaan sistem","langkah waktu","persamaan perubahan"]],
+["Pembangkitan bilangan acak","Random number generation","Bagaimana komputer menghasilkan deretan bilangan yang tampak acak dan seragam?","Pembangkit kongruensial linear menghasilkan angka antara 0 dan 1 untuk menggerakkan simulasi.",'<rect x="8" y="8" width="44" height="44" rx="8" fill="A"/><circle cx="20" cy="20" r="3.5" fill="#111"/><circle cx="40" cy="20" r="3.5" fill="#111"/><circle cx="30" cy="30" r="3.5" fill="#111"/><circle cx="20" cy="40" r="3.5" fill="#111"/><circle cx="40" cy="40" r="3.5" fill="#111"/>',["pembangkit kongruensial","keseragaman","uji independensi"]],
+["Pembangkitan variat acak","Random variate generation","Bagaimana mengubah bilangan acak seragam menjadi nilai dari sebaran tertentu?","Mengubah angka acak menjadi lama layanan berdistribusi eksponensial dengan rata-rata 4 menit.",'<path d="M4 50C16 50 20 10 30 10S44 50 56 50Z" fill="T"/><path d="M4 50H56M30 10V50"/>',["transformasi balikan","penerimaan-penolakan","sebaran probabilitas"]],
+["Simulasi probabilistik-statis","Probabilistic-static simulation","Bagaimana memperkirakan hasil yang tidak pasti tanpa memodelkan perjalanan waktu?","Metode Monte Carlo mengacak permintaan dan biaya ribuan kali untuk melihat sebaran laba proyek.",'<rect x="6" y="6" width="48" height="48" fill="W"/><path d="M6 54A48 48 0 0 1 54 6" fill="none"/><circle cx="16" cy="40" r="3" fill="P"/><circle cx="28" cy="30" r="3" fill="P"/><circle cx="38" cy="18" r="3" fill="P"/><circle cx="44" cy="44" r="3" fill="A"/><circle cx="30" cy="46" r="3" fill="A"/><circle cx="46" cy="30" r="3" fill="A"/>',["Monte Carlo","interval keyakinan","analisis risiko"]],
+["Simulasi kejadian diskrit","Discrete-event simulation","Bagaimana sistem yang berubah hanya saat kejadian tertentu dimodelkan dan dijalankan?","Kapal tiba dan selesai bongkar muat menjadi kejadian yang menggerakkan jam simulasi terminal.",'<path d="M4 34H56"/><circle cx="12" cy="34" r="6" fill="P"/><circle cx="26" cy="34" r="6" fill="T"/><circle cx="38" cy="34" r="6" fill="A"/><circle cx="50" cy="34" r="6" fill="P"/><path d="M12 24V10M26 24V16M38 24V10M50 24V16"/>',["daftar kejadian","jam simulasi","antrean dan sumber daya"]],
+["Analisis data input","Input data analysis","Bagaimana memilih sebaran yang cocok dari data nyata untuk menggerakkan model?","Mengukur lama layanan kasir, lalu mencocokkannya dengan sebaran dan menguji kecocokannya.",'<rect x="6" y="30" width="9" height="22" fill="P"/><rect x="17" y="18" width="9" height="34" fill="T"/><rect x="28" y="24" width="9" height="28" fill="A"/><path d="M4 54H40"/><circle cx="42" cy="22" r="10" fill="W"/><path d="M49 29L56 36" stroke-width="5"/>',["pencocokan sebaran","uji kecocokan","histogram"]],
+["Analisis data output","Output data analysis","Seberapa yakin kita pada angka hasil simulasi yang bersifat acak?","Menjalankan 30 replikasi untuk melaporkan rata-rata waktu tunggu beserta interval keyakinannya.",'<path d="M6 54H54"/><path d="M14 16V46M8 16H20M8 46H20"/><path d="M30 24V50M24 24H36M24 50H36"/><path d="M46 10V38M40 10H52M40 38H52"/><circle cx="14" cy="31" r="4" fill="P"/><circle cx="30" cy="37" r="4" fill="T"/><circle cx="46" cy="24" r="4" fill="A"/>',["replikasi","interval keyakinan","masa pemanasan"]],
+["Verifikasi dan validasi model","Model verification and validation","Apakah model dibangun dengan benar, dan apakah model cukup mewakili sistem nyata?","Memeriksa logika model, lalu membandingkan waktu tunggu model dengan data kondisi nyata.",'<path d="M30 6L52 14V30C52 42 42 50 30 56C18 50 8 42 8 30V14Z" fill="T"/><path d="M19 30L27 38L42 22" stroke-width="5"/>',["verifikasi","validasi","kredibilitas model"]],
+["Analisis perbandingan sistem","System comparison analysis","Alternatif mana yang lebih baik, dan apakah selisihnya benar-benar nyata?","Membandingkan dua tata letak gudang lewat selisih rata-rata waktu angkut beserta interval keyakinannya.",'<rect x="8" y="28" width="18" height="24" fill="P"/><rect x="34" y="12" width="18" height="40" fill="T"/><path d="M4 54H56"/><path d="M17 16V28M13 16H21" /><circle cx="43" cy="6" r="0" fill="A"/>',["skenario alternatif","selisih rata-rata","pemilihan terbaik"]]];
+const S2=[5,6,7,8,9];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

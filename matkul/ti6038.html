@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6038 Dinamika Sistem</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6038 Dinamika Sistem (System Dynamics), Teknik dan Manajemen Industri, FTI, kelompok keahlian SIRN (konsentrasi KK di kurikulum lama). Palet merah, teal, dan kuning dengan latar grid. Berisi cerita kasus stok gudang yang berayun, 11 topik dengan ilustrasi SVG, blok bangunan dan lingkaran umpan balik, penerapan, alur pemodelan, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF7F6;--fg:#111;--mut:#4B4B4B;--grid:rgba(204,42,33,.12);--p:#CC2A21;--pd:#A01E17;--t:#0B7F70;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#fdebe9;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e0f5f2}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFE1DD;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+.sup{margin-top:44px}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="20" width="40" height="52" fill="#fff"/><rect x="30" y="46" width="40" height="26" fill="#12A594" fill-opacity=".6"/><path d="M6 50H30M70 50H94M86 42L94 50L86 58"/><circle cx="50" cy="86" r="0"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 34A32 32 0 0 1 74 26"/><path d="M76 12V27H61"/><path d="M78 66A32 32 0 0 1 26 74"/><path d="M24 88V73H39"/><circle cx="50" cy="50" r="14" fill="#FFB300"/><path d="M44 50H56M50 44V56" stroke-width="3"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10V88H92"/><path d="M16 50C26 8 40 8 50 50S74 92 90 50" stroke="#CC2A21" stroke-width="5"/><circle cx="50" cy="50" r="6" fill="#FFB300"/></svg>
+</div>
+<span class="pill">TI6038 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Dinamika<br>Sistem</h1>
+<p class="hen">System Dynamics</p>
+<p class="sub">Dari “kenapa masalah yang sama terus berulang?” sampai “aturan mana yang membuat sistem berperilaku lebih tenang?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>SIRN*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: stok gudang yang berayun</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola ayunannya mirip yang dialami rantai pasok, pasar komoditas, dan banyak sistem lain.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M12 14V132H220" stroke="#111" stroke-width="3" fill="none"/><path d="M12 84H220" stroke="#111" stroke-width="2" stroke-dasharray="2 5"/><path d="M20 84C36 26 54 26 72 84S108 142 126 84S152 38 170 84S196 118 212 84" fill="none" stroke="#CC2A21" stroke-width="5" stroke-linecap="round"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="236" y="58" width="48" height="56" fill="#FFB300"/><path d="M230 58L260 36L290 58Z" fill="#fff"/><rect x="250" y="84" width="20" height="30" fill="#fff"/></g></svg>
+<h3>Kadang kelebihan, kadang kosong</h3><p>Stok di gudang naik turun terus. Saat stok menipis, manajer memesan banyak, tetapi barang tiba berminggu-minggu kemudian dan stok malah berlebih.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><circle cx="24" cy="94" r="10" fill="#fff"/><circle cx="36" cy="88" r="11" fill="#fff"/><circle cx="278" cy="94" r="10" fill="#fff"/><circle cx="266" cy="88" r="11" fill="#fff"/><rect x="116" y="56" width="68" height="62" fill="#fff"/><rect x="116" y="84" width="68" height="34" fill="#12A594" fill-opacity=".6"/><path d="M62 88L74 80V96ZM86 88L74 80V96Z" fill="#FFB300"/><path d="M216 88L228 80V96ZM240 88L228 80V96Z" fill="#FFB300"/></g><path d="M48 90H60M88 90H116M184 90H214M242 90H254" stroke="#111" stroke-width="3" fill="none"/><path d="M150 56C150 14 74 14 74 72" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M68 64L74 74L80 64" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="112" cy="26" r="12" fill="#FFB300" stroke="#111" stroke-width="3"/></svg>
+<h3>Gambar stok, arus, dan lingkarannya</h3><p>Persediaan dimodelkan sebagai stok, pesanan masuk dan penjualan sebagai arus, dengan lingkaran umpan balik dan penundaan pengiriman di antaranya.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M12 14V132H284" stroke="#111" stroke-width="3" fill="none"/><path d="M12 78H284" stroke="#111" stroke-width="2" stroke-dasharray="2 5"/><path d="M20 78C40 24 64 24 84 78S128 132 148 78S192 24 212 78S256 132 276 78" fill="none" stroke="#CC2A21" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/><path d="M20 78C40 42 64 42 84 78S114 104 144 78S172 66 202 78S236 86 276 78" fill="none" stroke="#12A594" stroke-width="5" stroke-linecap="round"/><circle cx="252" cy="34" r="14" fill="#FFB300" stroke="#111" stroke-width="3"/><path d="M245 34L251 40L260 28" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Ubah aturan, jalankan skenario</h3><p>Aturan pemesanan diubah agar memperhitungkan barang yang masih dalam perjalanan. Dalam simulasi, ayunan stok mengecil dan lebih mudah dikendalikan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua tahap dalam satu semester</h2>
+<p class="sub">Topik 1–2 menjadi fondasi: cara berpikir umpan balik dan unsur dasar model. Setelah itu ada dua tahap yang saling melengkapi.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 3–7</span><h3 style="font-size:28px">Membangun dan memahami model</h3><p style="margin-top:6px">Bagaimana model disusun dan mengapa sistem berperilaku seperti itu. Fokusnya pada struktur: stok, arus, penundaan, dan lingkaran.</p><ul><li>Metodologi dinamika sistem</li><li>Penundaan dan nonlinieritas</li><li>Stok, arus, dan lingkaran umpan balik</li></ul></div>
+<div class="card ht"><span class="tag">Topik 8–11</span><h3 style="font-size:28px">Menguji dan memakai model</h3><p style="margin-top:6px">Model dipercaya lewat pengujian, lalu dipakai untuk merancang kebijakan di bisnis, ekonomi, dan lingkungan.</p><ul><li>Validasi dan pengujian</li><li>Kebijakan dan analisis skenario</li><li>Aplikasi bisnis, ekonomi, dan lingkungan</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>11 topik, 11 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Blok bangunan dan dua jenis lingkaran</h2>
+<p class="sub">Semua model dinamika sistem disusun dari beberapa unsur dasar. Dari susunannya muncul pola perilaku seperti tumbuh, menuju target, atau berayun.</p>
+<div class="steps">
+<div class="card"><span class="tag">Unsur 1</span><b>Stok</b>Jumlah yang menumpuk dan bisa diukur kapan saja, seperti persediaan atau populasi.</div>
+<div class="card"><span class="tag">Unsur 2</span><b>Arus</b>Laju yang menambah atau mengurangi stok, seperti pesanan masuk dan penjualan.</div>
+<div class="card"><span class="tag">Unsur 3</span><b>Variabel bantu</b>Besaran yang dihitung dari yang lain, misalnya target stok atau tarif.</div>
+<div class="card"><span class="tag">Unsur 4</span><b>Umpan balik</b>Lingkaran sebab-akibat yang kembali memengaruhi keadaan awalnya.</div>
+<div class="card"><span class="tag">Unsur 5</span><b>Penundaan</b>Jeda antara tindakan dan efeknya, yang sering membuat sistem berayun.</div>
+</div>
+<div class="two sup">
+<div class="card s"><span class="tag">Jenis lingkaran</span><h3>Lingkaran penguat</h3><p>Perubahan memperkuat dirinya sendiri sehingga tumbuh atau turun makin cepat, seperti bunga berbunga atau kepanikan pasar.</p></div>
+<div class="card s"><span class="tag">Jenis lingkaran</span><h3>Lingkaran penyeimbang</h3><p>Perubahan dilawan supaya sistem menuju target, seperti termostat atau aturan pemesanan stok.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun akibat sebuah tindakan berputar kembali dan baru terasa belakangan.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="12" width="22" height="18" fill="#CC2A21" fill-opacity=".5"/><path d="M26 18h8l6 6v6H26z" fill="#FFB300"/><circle cx="12" cy="34" r="4" fill="#fff"/><circle cx="32" cy="34" r="4" fill="#fff"/></svg><h3>Bisnis dan rantai suplai</h3><p>Memahami ayunan persediaan dan pesanan yang membesar ke arah hulu rantai pasok.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="22" width="8" height="18" fill="#CC2A21" fill-opacity=".5"/><rect x="16" y="14" width="8" height="26" fill="#12A594" fill-opacity=".6"/><rect x="28" y="26" width="8" height="14" fill="#FFB300"/><path d="M4 40H40"/></svg><h3>Ekonomi dan pasar</h3><p>Menelusuri siklus harga komoditas dan pertumbuhan atau penyusutan pangsa pasar.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M22 40V20M22 24C22 14 12 12 8 12C8 22 14 26 22 24M22 20C22 10 32 8 38 8C38 18 30 22 22 20" fill="#12A594" fill-opacity=".6"/></svg><h3>Lingkungan dan sumber daya</h3><p>Menimbang laju pemakaian air, hutan, atau perikanan terhadap kemampuan pulihnya.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M16 6H28V16H38V28H28V38H16V28H6V16H16Z" fill="#CC2A21" fill-opacity=".5"/></svg><h3>Kesehatan masyarakat</h3><p>Memodelkan penyebaran penyakit dan kapasitas layanan yang terbebani.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="16" width="14" height="24" fill="#FFB300"/><rect x="20" y="6" width="14" height="34" fill="#12A594" fill-opacity=".6"/><rect x="34" y="22" width="8" height="18" fill="#CC2A21" fill-opacity=".5"/><path d="M2 40H42"/></svg><h3>Kota dan infrastruktur</h3><p>Menelaah pertumbuhan penduduk, kemacetan, dan kapasitas jalan yang saling memengaruhi.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari masalah ke kebijakan</h2>
+<p class="sub">Contoh alur pemodelan. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Rumuskan masalah</b>Gambar pola perilaku dari waktu ke waktu, dan tetapkan batas model.</div>
+<div class="card t"><span class="tag">2</span><b>Susun hipotesis</b>Gambarkan lingkaran sebab-akibat yang diduga menimbulkan pola itu.</div>
+<div class="card"><span class="tag">3</span><b>Bangun model</b>Terjemahkan ke stok dan arus, lalu isi persamaan dan parameternya.</div>
+<div class="card"><span class="tag">4</span><b>Uji dan validasi</b>Periksa kewajaran perilaku, kondisi ekstrem, dan kecocokan dengan data.</div>
+<div class="card hp"><span class="tag">5</span><b>Rancang kebijakan</b>Jalankan skenario, bandingkan hasilnya, lalu rekomendasikan perubahan aturan.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar dinamika sistem.</p>
+<div class="notes">
+<div class="card s"><h3>Struktur menentukan perilaku</h3><p>Pola yang berulang biasanya berasal dari susunan sistemnya, bukan dari kesalahan satu orang. Mengganti orangnya sering tidak mengubah polanya.</p></div>
+<div class="card s"><h3>Penundaan membuat sistem berayun</h3><p>Tindakan yang efeknya terlambat mudah berlebihan. Mengenali penundaan adalah kunci membaca perilaku.</p></div>
+<div class="card s"><h3>Intuisi sering meleset</h3><p>Pada sistem dengan banyak umpan balik, tebakan kita soal hasilnya kerap salah. Simulasi membantu mengujinya.</p></div>
+<div class="card s"><h3>Model dinilai dari tujuannya</h3><p>Model tidak perlu meniru semua detail. Yang penting ia cukup tepat untuk menjawab pertanyaan yang diajukan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Empat capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Memahami</h3><p>Mahasiswa memahami prinsip dan konsep dasar dinamika sistem.</p><p class="en">Students understand the basic principles and concepts of system dynamics.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Memodelkan</h3><p>Mahasiswa memiliki kemampuan dalam pemodelan dan simulasi sistem yang kompleks.</p><p class="en">Students have the ability to model and simulate complex systems.</p></div>
+<div class="card"><span class="tag">CPMK 3</span><h3>Menerapkan</h3><p>Mahasiswa mampu menerapkan pemodelan dinamika sistem pada masalah dunia nyata.</p><p class="en">Students are able to apply system dynamics modeling to real-world problems.</p></div>
+<div class="card t"><span class="tag">CPMK 4</span><h3>Mengevaluasi</h3><p>Mahasiswa mampu melakukan evaluasi secara kritis perilaku dan kinerja model sistem.</p><p class="en">Students are able to critically evaluate the behavior and performance of system models.</p></div>
+</div>
+</section>
+<footer>TI6038 · Dinamika Sistem</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#CC2A21" fill-opacity=".6',T:'#12A594" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Pemikiran sistem umpan balik","Feedback systems thinking","Bagaimana melihat masalah sebagai lingkaran sebab-akibat, bukan garis lurus?","Menambah pesanan saat stok menipis bisa memicu kelebihan stok beberapa minggu kemudian.",'<path d="M10 30A20 20 0 0 1 44 16"/><path d="M44 8V17H35"/><path d="M50 30A20 20 0 0 1 16 44"/><path d="M16 52V43H25"/><circle cx="30" cy="30" r="6" fill="A"/>',["sebab-akibat melingkar","umpan balik","pemikiran sistem"]],
+["Blok bangunan dasar dinamika sistem","Basic building blocks of system dynamics","Apa saja unsur dasar yang dipakai untuk menyusun model?","Stok persediaan, arus pesanan masuk dan penjualan keluar, serta variabel yang menetapkan jumlah pesanan.",'<rect x="16" y="18" width="28" height="30" fill="W"/><rect x="16" y="32" width="28" height="16" fill="T"/><path d="M2 32H16M44 32H58M52 26L58 32L52 38"/>',["stok","arus","variabel bantu"]],
+["Metodologi dinamika sistem","System dynamics methodology","Apa langkah membangun studi dinamika sistem dari awal sampai akhir?","Dari menggambar pola stok yang berayun, menyusun hipotesis, membangun model, sampai menguji kebijakan.",'<rect x="4" y="40" width="14" height="14" fill="P"/><rect x="20" y="30" width="14" height="24" fill="T"/><rect x="36" y="20" width="14" height="34" fill="A"/><path d="M8 28L48 8M40 8h8v8"/>',["pola acuan","hipotesis dinamis","diagram lingkar kausal"]],
+["Penundaan dan nonlinieritas","Delays and nonlinearities","Mengapa efek sebuah tindakan baru terasa belakangan, dan mengapa sebab-akibat tidak selalu sebanding?","Pesanan baru tiba empat minggu kemudian, dan kapasitas gudang membatasi stok yang bisa disimpan.",'<path d="M14 6H46L30 30L46 54H14L30 30Z" fill="W"/><path d="M20 12H40L30 26Z" fill="A"/><path d="M22 50H38L30 38Z" fill="A"/>',["penundaan","nonlinieritas","ambang batas"]],
+["Dinamika stok dan arus","Dynamics of stocks and flows","Bagaimana stok menumpuk atau menyusut dari selisih arus masuk dan keluar?","Stok gudang naik setiap kali pesanan yang masuk lebih besar daripada penjualan.",'<path d="M6 6V54H54"/><path d="M10 48L24 40L36 24L50 12V54H10Z" fill="T"/>',["akumulasi","laju arus","kondisi awal"]],
+["Lingkaran umpan balik dan perilaku sistem","Feedback loops and system behavior","Pola perilaku apa yang muncul dari lingkaran penguat dan penyeimbang?","Lingkaran penyeimbang menjaga stok mendekati target, sedangkan lingkaran penguat membuat pertumbuhan makin cepat.",'<path d="M6 6V54H54"/><path d="M8 30C14 6 22 6 28 30S42 54 50 30" fill="none"/><circle cx="28" cy="30" r="4" fill="A"/>',["lingkaran penguat","lingkaran penyeimbang","pola perilaku"]],
+["Teknik pemodelan tingkat lanjut","Advanced modeling techniques","Bagaimana model yang lebih rumit dibangun dan dikelola agar tetap bisa dipahami?","Model rantai suplai dipecah menjadi subsistem pemasok, pabrik, dan distributor yang saling terhubung.",'<rect x="6" y="6" width="22" height="22" fill="P"/><rect x="32" y="6" width="22" height="22" fill="T"/><rect x="19" y="34" width="22" height="22" fill="A"/><path d="M28 17H32M17 28L25 34M43 28L35 34"/>',["subsistem","model hibrida","penyetelan parameter"]],
+["Validasi dan pengujian model","Model validation and testing","Seberapa pantas model dipercaya untuk menjawab pertanyaan kita?","Model dijalankan dengan nilai ekstrem untuk melihat apakah perilakunya masuk akal, lalu dicocokkan dengan data historis.",'<path d="M30 6L52 14V30C52 42 42 50 30 56C18 50 8 42 8 30V14Z" fill="T"/><path d="M19 30L27 38L42 22" stroke-width="5"/>',["uji kondisi ekstrem","kecocokan dengan data","analisis sensitivitas"]],
+["Perancangan kebijakan dan analisis skenario","Policy design and scenario analysis","Perubahan aturan apa yang mengubah perilaku sistem ke arah yang diinginkan?","Mengubah aturan pemesanan dan mensimulasikan lonjakan permintaan untuk melihat ayunan stok yang mengecil.",'<path d="M8 30L52 8M8 30L52 30M8 30L52 52"/><circle cx="8" cy="30" r="5" fill="A"/><circle cx="52" cy="8" r="4" fill="T"/><circle cx="52" cy="30" r="4" fill="A"/><circle cx="52" cy="52" r="4" fill="P"/>',["skenario","titik pengungkit","uji kebijakan"]],
+["Dinamika sistem dalam bisnis dan ekonomi","System dynamics in business and economics","Bagaimana pertumbuhan, siklus, dan persaingan dalam bisnis dan ekonomi dimodelkan?","Petani menanam banyak setelah harga naik, panen berlimpah menjatuhkan harga, lalu penanaman turun lagi.",'<rect x="6" y="30" width="10" height="24" fill="P"/><rect x="20" y="22" width="10" height="32" fill="T"/><rect x="34" y="34" width="10" height="20" fill="A"/><path d="M8 14C20 6 36 24 52 8"/>',["siklus bisnis","pertumbuhan pasar","pangsa pasar"]],
+["Aplikasi lingkungan dan keberlanjutan","Environmental and sustainability applications","Bagaimana sumber daya, penduduk, dan tekanan lingkungan saling memengaruhi dalam jangka panjang?","Memodelkan stok ikan, laju penangkapan, dan jumlah kapal yang bertambah saat hasil tangkapan melimpah.",'<path d="M30 54V28M30 36C30 22 18 18 10 18C10 32 18 38 30 36M30 28C30 16 40 12 50 12C50 26 40 32 30 28" fill="T"/>',["sumber daya terbarukan","daya dukung","keberlanjutan"]]];
+const S2=[7,8,9,10];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

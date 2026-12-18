@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5010 Manajemen Produktivitas</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI5010 Manajemen Produktivitas (Teknik dan Manajemen Industri, FTI), wajib jalur kelompok keahlian MI. Palet biru, oranye, dan kuning dengan latar grid. Berisi cerita kasus pabrik sepatu, 6 topik dengan ilustrasi SVG, penerapan dari tingkat nasional sampai individu, alur proyek, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F8FF;--fg:#111;--mut:#4B4B4B;--grid:rgba(36,72,216,.12);--p:#2448D8;--pd:#1A34A8;--t:#C2410C;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#e8eeff;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#ffeadb}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#DCE6FF;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 72A40 40 0 0 1 90 72Z" fill="#2448D8" fill-opacity=".3"/><path d="M50 72L74 40" stroke-width="5"/><circle cx="50" cy="72" r="7" fill="#FFB300"/><path d="M20 52l5 4M50 36V43M80 52l-5 4"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="62" width="18" height="26" fill="#2448D8" fill-opacity=".5"/><rect x="34" y="46" width="18" height="42" fill="#FF8A1F" fill-opacity=".7"/><rect x="58" y="30" width="18" height="58" fill="#FFB300"/><path d="M12 40L40 22L60 12M48 10H62V24"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="56" r="20" fill="#FFB300"/><circle cx="42" cy="56" r="7" fill="#fff"/><path d="M42 30v8M42 74v8M16 56h8M60 56h8M24 38l6 6M60 74l-6-6M60 38l-6 6M24 74l6-6" stroke-width="5"/><path d="M80 46V14M70 24L80 12L90 24" stroke-width="5"/></svg>
+</div>
+<span class="pill">TI5010 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Manajemen<br>Produktivitas</h1>
+<p class="hen">Productivity Management</p>
+<p class="sub">Dari “kenapa pabrik sibuk tetapi tidak makin untung?” sampai “bagaimana sebuah negara bersaing lewat produktivitas?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>MI</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: pabrik sepatu yang selalu lembur</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak perusahaan manufaktur dan jasa.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="26" y="30" width="30" height="100" fill="#2448D8" fill-opacity=".5"/><rect x="66" y="45" width="30" height="85" fill="#FF8A1F" fill-opacity=".7"/><rect x="106" y="25" width="30" height="105" fill="#FFB300"/><rect x="226" y="102" width="40" height="28" fill="#FF8A1F" fill-opacity=".7"/></g><path d="M150 78H196M184 66L198 78L184 90" fill="none" stroke="#111" stroke-width="4"/></svg>
+<h3>Sibuk, tetapi hasilnya kecil</h3><p>Pabrik lembur setiap minggu. Masukannya besar, yaitu jam kerja, bahan, dan listrik, tetapi sepatu yang jadi hanya naik sedikit.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="70" y="26" width="160" height="32" fill="#FF8A1F" fill-opacity=".7"/><rect x="70" y="94" width="160" height="32" fill="#2448D8" fill-opacity=".5"/></g><path d="M56 76H244" stroke="#111" stroke-width="5"/><path d="M250 38V16M242 24L250 14L258 24" fill="none" stroke="#111" stroke-width="4"/></svg>
+<h3>Ukur dulu rasionya</h3><p>Manajer menghitung keluaran dibagi masukan, per pekerja dan per bahan. Angkanya dibandingkan dengan bulan lalu dan dengan pabrik sejenis.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="26" y="70" width="30" height="60" fill="#2448D8" fill-opacity=".5"/><rect x="66" y="80" width="30" height="50" fill="#FF8A1F" fill-opacity=".7"/><rect x="106" y="66" width="30" height="64" fill="#FFB300"/><rect x="226" y="24" width="40" height="106" fill="#FF8A1F" fill-opacity=".7"/></g><path d="M150 78H196M184 66L198 78L184 90" fill="none" stroke="#111" stroke-width="4"/><path d="M276 30L284 40L296 22" fill="none" stroke="#2448D8" stroke-width="6" transform="translate(-14 0)"/></svg>
+<h3>Tingkatkan dari sumber masalah</h3><p>Pemborosan bahan dan waktu tunggu dikurangi, alur kerja dirapikan, dan tim dilatih. Dengan masukan yang sama, keluaran naik.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Satu rasio, banyak cara menaikkannya</h2>
+<p class="sub">Rumusnya sederhana. Tantangannya memilih ukuran yang tepat untuk tiap tingkat.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Rumus</span><h3 style="font-size:28px">Produktivitas = keluaran ÷ masukan</h3><p style="margin-top:6px">Keluaran bisa berupa unit produk, nilai penjualan, atau nilai tambah. Masukan bisa berupa jam kerja, bahan, energi, atau modal.</p><ul><li>Parsial: satu jenis masukan</li><li>Total faktor: semua masukan digabung</li><li>Ukuran dipilih sesuai tingkat analisis</li></ul></div>
+<div class="card ht"><span class="tag">Cara naik</span><h3 style="font-size:28px">Tiga arah perbaikan</h3><p style="margin-top:6px">Rasio naik bila pembilang naik, penyebut turun, atau keduanya bergerak ke arah yang menguntungkan.</p><ul><li>Keluaran naik, masukan tetap</li><li>Masukan turun, keluaran tetap</li><li>Keluaran naik lebih cepat dari masukan</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>6 topik, 6 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah dan contoh adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dari negara sampai individu</h2>
+<p class="sub">Tiap tingkat punya ukuran dan cara perbaikan yang berbeda.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="16" fill="#2448D8" fill-opacity=".5"/><path d="M6 22H38M22 6C14 14 14 30 22 38M22 6C30 14 30 30 22 38" stroke-width="3"/></svg><h3>Nasional</h3><p>Pemerintah memantau PDB per pekerja untuk menilai arah perekonomian.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Sektor industri</h3><p>Membandingkan nilai tambah antar-subsektor untuk menentukan prioritas pengembangan.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="10" y="6" width="24" height="34" fill="#2448D8" fill-opacity=".5"/><path d="M16 14h4M24 14h4M16 22h4M24 22h4M16 30h4M24 30h4" stroke-width="3"/></svg><h3>Perusahaan</h3><p>Menghitung keluaran per jam kerja, per bahan, dan per biaya untuk mencari pemborosan.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><circle cx="14" cy="14" r="6" fill="#FFB300"/><circle cx="30" cy="16" r="5" fill="#FF8A1F" fill-opacity=".7"/><path d="M4 38C4 26 24 26 24 38Z" fill="#2448D8" fill-opacity=".5"/><path d="M26 38C26 30 38 30 40 38Z" fill="#FF8A1F" fill-opacity=".7"/></svg><h3>Tim dan individu</h3><p>Merapikan alur kerja dan pembagian tugas agar waktu tunggu dan pengerjaan ulang berkurang.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M12 6H32V18C32 26 12 26 12 18Z" fill="#FFB300"/><path d="M22 26V34M14 38H30"/><path d="M12 10H6C6 18 10 20 12 20M32 10H38C38 18 34 20 32 20" stroke-width="3"/></svg><h3>Daya saing</h3><p>Produktivitas yang naik menurunkan biaya per unit dan memperkuat posisi di pasar.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Ukur, analisis, tingkatkan</h2>
+<p class="sub">Contoh alur proyek di salah satu tingkat analisis. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Tentukan</b>Pilih tingkat analisis, batas sistem, dan tujuan perbaikan.</div>
+<div class="card t"><span class="tag">2</span><b>Ukur</b>Kumpulkan data keluaran dan masukan, lalu hitung rasionya.</div>
+<div class="card"><span class="tag">3</span><b>Analisis</b>Bandingkan dengan tren dan tolok ukur, lalu cari penyebab selisihnya.</div>
+<div class="card"><span class="tag">4</span><b>Rekomendasikan</b>Susun usulan peningkatan beserta perkiraan dampaknya.</div>
+<div class="card hp"><span class="tag">5</span><b>Pantau</b>Ukur ulang secara berkala dan terapkan praktik terbaik.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar manajemen produktivitas.</p>
+<div class="notes">
+<div class="card s"><h3>Sibuk belum tentu produktif</h3><p>Lembur dan mesin yang menyala terus tidak otomatis menaikkan rasio. Yang dilihat adalah hasil dibandingkan sumber daya yang dipakai.</p></div>
+<div class="card s"><h3>Bukan sekadar produksi naik</h3><p>Produksi yang naik karena masukan ikut naik belum berarti produktivitas membaik. Selalu bandingkan keluaran dengan masukannya.</p></div>
+<div class="card s"><h3>Ukurannya harus sebanding</h3><p>Satuan, periode, dan harga perlu konsisten, misalnya memakai harga konstan, agar angka antartahun atau antarperusahaan bisa dibandingkan.</p></div>
+<div class="card s"><h3>Pilih tingkat analisis dulu</h3><p>Ukuran di tingkat nasional berbeda dengan di tingkat tim. Pahami tingkatnya sebelum memilih metode.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Empat capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham teori dan metodenya</h3><p>Mahasiswa memiliki pengetahuan dan pemahaman teoritis metode pengukuran, analisa dan peningkatan produktivitas baik pada tingkat nasional, sektoral, organisasi perusahaan, maupun kerja tim dan individu.</p><p class="en">Students have theoretical knowledge and understanding of methods for measuring, analyzing and improving productivity at the national, sectoral, corporate organizational, and team and individual levels.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu mengukur dan merekomendasikan</h3><p>Mahasiswa memiliki kemampuan untuk melakukan pengukuran, membuat analisa dan merekomendasikan peningkatan produktivitas baik pada tingkat nasional, sektoral, organisasi perusahaan, maupun kerja tim dan individu.</p><p class="en">Students have the ability to measure, analyze and recommend productivity improvements at the national, sectoral, corporate organizational, and team and individual levels.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Tahu perkembangan terkini</h3><p>Mahasiswa mengetahui perkembangan teori hasil penelitian dan best practices manajemen produktivitas.</p><p class="en">Students learn about the development of research results theory and best practices in productivity management.</p></div>
+<div class="card"><span class="tag">CPMK 4</span><h3>Mampu mendemonstrasikan</h3><p>Mahasiswa mampu mendemonstrasikan kemampuan konseptual untuk meningkatkan produktivitas pada salah satu level analisa secara kelompok maupun mandiri.</p><p class="en">Students are able to demonstrate conceptual skills to increase productivity at one level of analysis, both in groups and independently.</p></div>
+</div>
+</section>
+<footer>TI5010 · Manajemen Produktivitas</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#2448D8" fill-opacity=".6',T:'#FF8A1F" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Konsep Produktivitas dan Manajemen Produktivitas","The Concept of Productivity and Productivity Management","Apa itu produktivitas, dan mengapa perlu dikelola?","Dua bengkel sama-sama menghasilkan 100 unit sehari, tetapi satu memakai separuh tenaga kerja dan bahan baku bengkel lainnya.",'<path d="M10 30H50" stroke-width="4"/><circle cx="30" cy="16" r="8" fill="T"/><rect x="21" y="38" width="18" height="14" fill="P"/>',["rasio keluaran dan masukan","efisiensi dan efektivitas","siklus produktivitas"]],
+["Produktivitas Tingkat Nasional","National Level Productivity","Bagaimana mengukur produktivitas sebuah negara?","Membandingkan produk domestik bruto per jam kerja antartahun atau antarnegara.",'<circle cx="30" cy="30" r="22" fill="P"/><path d="M8 30H52M30 8C20 18 20 42 30 52M30 8C40 18 40 42 30 52" fill="none"/>',["PDB per pekerja","produktivitas tenaga kerja","pertumbuhan ekonomi"]],
+["Produktivitas Sektor Industri","Industrial Sector Productivity","Sektor mana yang naik, dan mana yang tertinggal?","Membandingkan nilai tambah per pekerja di industri makanan, tekstil, dan otomotif.",'<path d="M6 52V26l14 9V26l14 9V12h14v40z" fill="A"/><path d="M14 52V44M26 52V44M38 52V44"/>',["nilai tambah","tolok ukur antar-sektor","pergeseran struktur"]],
+["Produktivitas Organisasi Perusahaan","Productivity of Company Organization","Bagaimana mengukur dan menaikkan produktivitas satu perusahaan?","Menghitung keluaran per jam kerja dan per rupiah bahan, lalu mencari sumber pemborosan.",'<rect x="14" y="8" width="32" height="44" fill="P"/><path d="M22 18h5M33 18h5M22 28h5M33 28h5M22 38h5M33 38h5"/><rect x="26" y="44" width="8" height="8" fill="A"/>',["produktivitas parsial","produktivitas total faktor","pemborosan"]],
+["Produktivitas Kerja Tim dan Individu","Team and Individual Work Productivity","Apa yang membuat tim dan individu bekerja lebih produktif?","Memperbaiki pembagian tugas dan alur kerja tim agar waktu tunggu dan pengerjaan ulang berkurang.",'<circle cx="20" cy="16" r="8" fill="A"/><circle cx="42" cy="20" r="7" fill="T"/><path d="M6 52C6 32 36 32 36 52Z" fill="P"/><path d="M38 52C38 40 54 40 56 52Z" fill="T"/>',["motivasi","kerja tim","beban kerja"]],
+["Pengembangan Produktivitas dan Daya Saing","Development of Productivity and Competitiveness","Bagaimana produktivitas yang naik membuat bersaing lebih kuat?","Perusahaan yang biaya per unitnya makin rendah bisa menawarkan harga lebih bersaing tanpa mengorbankan margin.",'<path d="M6 52L22 34L32 42L52 16" fill="none"/><path d="M40 16H52V28"/><circle cx="22" cy="34" r="4" fill="A"/><circle cx="32" cy="42" r="4" fill="T"/>',["daya saing","inovasi","perbaikan berkelanjutan"]]];
+const S2=[0,5];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

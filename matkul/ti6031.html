@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6031 Manajemen Proyek Sistem Informasi</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6031 Manajemen Proyek Sistem Informasi (Information Systems Project Management), Teknik dan Manajemen Industri FTI, kelompok keahlian SIK (konsentrasi KK di kurikulum lama). Palet ungu, cyan, dan kuning dengan latar grid. Bahan kajian dan CPMK resmi tidak tersedia; topik yang ditampilkan bukan dari kurikulum. Berisi cerita proyek sistem yang molor, 4 topik ilustratif dengan SVG, penerapan industri, dan alur proyek.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F6FF;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,59,224,.12);--p:#5A3BE0;--pd:#3F26B5;--t:#0E7490;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eee9ff;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e0f6fa}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.cps.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E6DFFF;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+.warn{margin-top:22px;max-width:62ch;background:#fff;color:#B00016;border:3px solid #111;border-left:10px solid #D6001C;box-shadow:5px 5px 0 #D6001C;padding:10px 16px;font-size:14px;line-height:1.45;font-weight:600}
+.warn b{font-family:var(--disp);font-weight:800}
+section>.warn{margin:-22px 0 40px}
+.empty{background:#fff;color:#B00016;border:3px dashed #D6001C;padding:28px 22px;text-align:center;font-weight:600;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="16" width="84" height="68" fill="#fff"/><rect x="18" y="28" width="30" height="10" fill="#5A3BE0" fill-opacity=".6"/><rect x="32" y="46" width="34" height="10" fill="#22B8CF" fill-opacity=".7"/><rect x="52" y="64" width="32" height="10" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="20" width="80" height="68" fill="#fff"/><rect x="10" y="20" width="80" height="20" fill="#5A3BE0" fill-opacity=".6"/><path d="M28 10V28M72 10V28"/><path d="M26 52H38M46 52H58M66 52H78M26 66H38M46 66H58"/><circle cx="72" cy="68" r="6" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 10V90"/><path d="M26 14H82L70 32L82 50H26Z" fill="#FFB300"/><ellipse cx="26" cy="90" rx="14" ry="5" fill="#22B8CF" fill-opacity=".7"/></svg>
+</div>
+<span class="pill">TI6031 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Manajemen<br>Proyek Sistem<br>Informasi</h1>
+<p class="hen">Information Systems Project Management</p>
+<p class="sub">Dari “kenapa proyek sistem baru hampir selalu molor?” sampai “bagaimana merencanakan, menjalankan, dan mengendalikan proyek sistem informasi sampai selesai?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>SIK*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+<div class="warn"><b>Perhatian:</b> data bahan kajian dan CPMK resmi untuk mata kuliah ini tidak tersedia. Topik di halaman ini bukan dari kurikulum resmi, melainkan gambaran umum manajemen proyek sistem informasi.</div>
+</header>
+
+<section class="band">
+<h2>Cerita: proyek yang molor</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak proyek sistem informasi.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="22" y="28" width="120" height="94" fill="#fff"/><rect x="22" y="28" width="120" height="22" fill="#5A3BE0" fill-opacity=".6"/><rect x="162" y="56" width="50" height="22" fill="#FFB300"/><rect x="190" y="88" width="50" height="22" fill="#22B8CF" fill-opacity=".7"/><rect x="220" y="28" width="50" height="22" fill="#5A3BE0" fill-opacity=".5"/></g><path d="M36 68H128M36 84H110M36 100H120" stroke="#111" stroke-width="3"/><path d="M142 75L158 67" stroke="#111" stroke-width="3" stroke-dasharray="3 5"/></svg>
+<h3>Permintaan terus bertambah</h3><p>Sistem dijanjikan selesai enam bulan. Di tengah jalan, pengguna meminta fitur baru, tanpa ada yang menghitung dampaknya pada jadwal dan biaya.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M62 38V50M28 50H96M28 50V62M96 50V62M62 50V62" stroke="#111" stroke-width="3" fill="none"/><g stroke="#111" stroke-width="3"><rect x="34" y="14" width="56" height="24" fill="#5A3BE0" fill-opacity=".5"/><rect x="8" y="62" width="40" height="24" fill="#22B8CF" fill-opacity=".7"/><rect x="42" y="62" width="40" height="24" fill="#FFB300"/><rect x="76" y="62" width="40" height="24" fill="#22B8CF" fill-opacity=".7"/><rect x="140" y="30" width="70" height="16" fill="#5A3BE0" fill-opacity=".5"/><rect x="170" y="56" width="70" height="16" fill="#22B8CF" fill-opacity=".7"/><rect x="200" y="82" width="70" height="16" fill="#FFB300"/><rect x="230" y="108" width="50" height="16" fill="#5A3BE0" fill-opacity=".5"/></g></svg>
+<h3>Pekerjaan dipecah dan dijadwalkan</h3><p>Proyek diuraikan menjadi tugas-tugas kecil, masing-masing diberi penanggung jawab, durasi, dan urutan. Jadwalnya terlihat jelas bagi seluruh tim.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M24 126H276M24 126V20" stroke="#111" stroke-width="3"/><path d="M24 126L276 28" stroke="#111" stroke-width="3" stroke-dasharray="4 6"/><path d="M24 126L90 104L150 96L210 78" stroke="#111" stroke-width="4" fill="none" stroke-linejoin="round"/><g stroke="#111" stroke-width="3"><circle cx="90" cy="104" r="6" fill="#22B8CF" fill-opacity=".7"/><circle cx="150" cy="96" r="6" fill="#22B8CF" fill-opacity=".7"/><circle cx="210" cy="78" r="6" fill="#FFB300"/></g><path d="M236 40V70M236 40H264L258 50L264 60H236" stroke="#111" stroke-width="3" fill="#FFB300"/></svg>
+<h3>Kemajuan dipantau, risiko ditangani</h3><p>Tim membandingkan kemajuan nyata dengan rencana setiap minggu. Penyimpangan dan risiko yang muncul dibahas sebelum menjadi masalah besar.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi proyek</h2>
+<p class="sub">Proyek yang baik punya rencana yang jelas, lalu dijalankan dan dikendalikan dengan disiplin.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Merencanakan</span><h3 style="font-size:28px">Apa, kapan, dan berapa</h3><p style="margin-top:6px">Menentukan hasil yang dijanjikan, urutan kerjanya, dan sumber daya yang dibutuhkan.</p><ul><li>Lingkup dan tujuan proyek</li><li>Jadwal dan anggaran</li><li>Pemangku kepentingan</li></ul></div>
+<div class="card ht"><span class="tag">Menjalankan</span><h3 style="font-size:28px">Cara kerja dan kendali</h3><p style="margin-top:6px">Memilih cara membangun sistem, lalu memantau kemajuan, risiko, dan perubahan.</p><ul><li>Pendekatan pengembangan</li><li>Pengendalian risiko dan mutu</li><li>Pelaporan kemajuan</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>4 topik, 4 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah dan contoh adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="warn"><b>Bukan topik resmi kurikulum.</b> Data bahan kajian TI6031 tidak tersedia, sehingga keempat topik di bawah adalah usulan penulis halaman ini dan bisa berbeda dengan materi yang diajarkan di kelas.</div>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun sistem informasi dibangun atau diganti lewat proyek dengan batas waktu dan anggaran.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="8" width="36" height="28" fill="#fff"/><path d="M16 17L10 22L16 27M28 17L34 22L28 27" stroke-width="3"/><path d="M14 40H30" stroke-width="3"/></svg><h3>Perangkat lunak</h3><p>Pengembangan aplikasi dan produk digital dengan rilis yang terjadwal.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M4 16L22 6L40 16Z" fill="#FFB300"/><path d="M10 20V34M18 20V34M26 20V34M34 20V34" stroke-width="3"/><rect x="4" y="36" width="36" height="5" fill="#22B8CF" fill-opacity=".6"/></svg><h3>Perbankan</h3><p>Migrasi sistem inti dan peluncuran layanan digital yang berisiko tinggi.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Manufaktur</h3><p>Penerapan ERP yang melibatkan banyak departemen sekaligus.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="8" y="8" width="28" height="28" fill="#5A3BE0" fill-opacity=".5"/><path d="M22 14V30M14 22H30" stroke-width="5"/></svg><h3>Rumah sakit</h3><p>Penerapan sistem rekam medis tanpa mengganggu pelayanan pasien.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="10" y="4" width="24" height="34" fill="#22B8CF" fill-opacity=".6"/><path d="M16 14H28M16 22H28M16 30H24" stroke-width="3"/></svg><h3>Layanan publik</h3><p>Pembangunan aplikasi layanan warga dengan banyak pihak yang terlibat.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari ide ke sistem yang berjalan</h2>
+<p class="sub">Contoh alur proyek. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Mulai proyek</b>Tetapkan tujuan, manfaat, dan pihak-pihak yang berkepentingan.</div>
+<div class="card t"><span class="tag">2</span><b>Rencanakan</b>Tentukan lingkup, jadwal, anggaran, dan susunan tim.</div>
+<div class="card"><span class="tag">3</span><b>Jalankan</b>Bangun atau pasang sistem sesuai pendekatan yang dipilih.</div>
+<div class="card"><span class="tag">4</span><b>Pantau dan kendalikan</b>Bandingkan dengan rencana, tangani risiko, dan kelola perubahan.</div>
+<div class="card hp"><span class="tag">5</span><b>Tutup dan evaluasi</b>Serahkan hasil, lalu catat pelajaran untuk proyek berikutnya.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar manajemen proyek sistem informasi.</p>
+<div class="notes">
+<div class="card s"><h3>Lingkup perlu dijaga</h3><p>Tambahan permintaan yang tidak dikelola adalah penyebab umum proyek molor dan membengkak biayanya.</p></div>
+<div class="card s"><h3>Masalahnya sering soal orang</h3><p>Komunikasi, harapan pengguna, dan penolakan terhadap perubahan sering lebih menentukan daripada teknologinya.</p></div>
+<div class="card s"><h3>Estimasi adalah perkiraan</h3><p>Angka di awal proyek pasti meleset sebagian. Yang penting adalah memperbaruinya seiring informasi bertambah.</p></div>
+<div class="card s"><h3>Tidak ada metode paling benar</h3><p>Pendekatan terstruktur dan gesit sama-sama punya tempat. Pilihannya bergantung pada sifat proyek dan organisasinya.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="empty">Data CPMK untuk mata kuliah TI6031 tidak tersedia, sehingga bagian ini sengaja dikosongkan.</div>
+</section>
+<footer>TI6031 · Manajemen Proyek Sistem Informasi</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A3BE0" fill-opacity=".6',T:'#22B8CF" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Dasar Manajemen Proyek Sistem Informasi","Fundamentals of Information Systems Project Management","Apa yang membedakan proyek dari pekerjaan rutin, dan apa saja unsur yang dikelola?","Proyek penggantian sistem kasir punya tujuan, batas waktu, dan anggaran tertentu, serta melibatkan kasir, manajer toko, dan tim IT.",'<rect x="8" y="12" width="44" height="38" fill="W"/><path d="M8 24H52"/><rect x="8" y="12" width="44" height="12" fill="P"/><circle cx="30" cy="38" r="6" fill="A"/>',["lingkup","jadwal","biaya","pemangku kepentingan"]],
+["Perencanaan dan Penjadwalan Proyek","Project Planning and Scheduling","Bagaimana pekerjaan proyek diuraikan, diurutkan, dan diperkirakan waktunya?","Menguraikan proyek menjadi tugas kecil, menentukan urutannya, lalu mencari rangkaian tugas yang paling menentukan waktu selesai.",'<rect x="6" y="10" width="26" height="9" fill="P"/><rect x="18" y="26" width="28" height="9" fill="T"/><rect x="30" y="42" width="24" height="9" fill="A"/>',["WBS","Gantt chart","jalur kritis","estimasi usaha"]],
+["Pendekatan Pengembangan Sistem","System Development Approaches","Bagaimana memilih cara membangun sistem yang cocok untuk proyeknya?","Sistem akuntansi yang aturannya baku cocok dikerjakan bertahap berurutan, sedangkan aplikasi baru yang kebutuhannya belum pasti cocok dikerjakan iteratif.",'<path d="M10 30A20 20 0 0 1 48 20M50 30A20 20 0 0 1 12 40"/><path d="M44 8l4 12-12 2M16 52l-4-12 12-2"/><circle cx="30" cy="30" r="7" fill="A"/>',["waterfall","agile","Scrum","hybrid"]],
+["Risiko, Mutu, dan Pengendalian Proyek","Project Risk, Quality, and Control","Bagaimana menjaga proyek tetap sesuai rencana ketika kondisi berubah?","Mencatat risiko seperti vendor terlambat, menyiapkan tindakan pencegahan, dan memantau kemajuan serta biaya setiap minggu.",'<path d="M30 6L54 50H6Z" fill="A"/><path d="M30 22V36M30 43V44" stroke-width="4"/>',["manajemen risiko","earned value","kontrol perubahan","pelaporan"]]];
+const S2=[2,3];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

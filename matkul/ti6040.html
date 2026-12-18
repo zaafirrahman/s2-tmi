@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6040 Sistem Ekonomi Sirkular</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6040 Sistem Ekonomi Sirkular (Circular Economic Systems), Teknik dan Manajemen Industri, FTI, kelompok keahlian SIRN (konsentrasi KK di kurikulum lama). Palet merah, teal, dan kuning dengan latar grid. Berisi cerita kasus pabrik kursi kantor, 11 topik dengan ilustrasi SVG, tangga strategi sirkular, penerapan, alur perancangan, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF7F6;--fg:#111;--mut:#4B4B4B;--grid:rgba(204,42,33,.12);--p:#CC2A21;--pd:#A01E17;--t:#0B7F70;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#fdebe9;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e0f5f2}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFE1DD;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+.sup{margin-top:44px}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 34A32 32 0 0 1 74 26"/><path d="M76 12V27H61"/><path d="M78 66A32 32 0 0 1 26 74"/><path d="M24 88V73H39"/><path d="M50 62V40M50 50C50 42 44 40 38 40C38 48 42 52 50 50M50 46C50 40 56 36 62 36C62 44 58 48 50 46" fill="#12A594" fill-opacity=".6"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 14L84 72H16Z" fill="#fff"/><circle cx="50" cy="14" r="9" fill="#CC2A21" fill-opacity=".6"/><circle cx="84" cy="72" r="9" fill="#12A594" fill-opacity=".6"/><circle cx="16" cy="72" r="9" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="48" width="38" height="36" fill="#FFB300"/><rect x="52" y="28" width="34" height="56" fill="#12A594" fill-opacity=".6"/><path d="M14 66H52M52 56H86"/><path d="M30 38V14H70M62 6L70 14L62 22"/></svg>
+</div>
+<span class="pill">TI6040 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Sistem<br>Ekonomi<br>Sirkular</h1>
+<p class="hen">Circular Economic Systems</p>
+<p class="sub">Dari “kenapa barang yang masih bagus berakhir jadi sampah?” sampai “bagaimana mengubah cara industri bekerja agar bahan terus berputar?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>SIRN*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: kursi kantor yang tidak dibuang</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola peralihannya mirip yang dihadapi banyak industri yang ingin menahan bahan agar tetap terpakai.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="14" y="40" width="56" height="56" fill="#CC2A21" fill-opacity=".6"/><rect x="84" y="40" width="56" height="56" fill="#FFB300"/><rect x="154" y="40" width="56" height="56" fill="#12A594" fill-opacity=".6"/><rect x="224" y="40" width="56" height="56" fill="#fff"/></g><path d="M70 68H84M140 68H154M210 68H224" stroke="#111" stroke-width="3"/><path d="M236 52L268 84M268 52L236 84" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M14 124H282M274 118L282 124L274 130" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Ambil, buat, pakai, buang</h3><p>Pabrik kursi menjual, lalu kursi rusak dibuang ke tempat pembuangan. Padahal rangka logam dan komponennya masih bagus, dan bahan baru terus dibeli.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M150 29A46 46 0 0 1 196 75"/><path d="M196 75A46 46 0 0 1 150 121"/><path d="M150 121A46 46 0 0 1 104 75"/><path d="M104 75A46 46 0 0 1 150 29"/><path d="M189 68L196 75L203 68"/><path d="M157 114L150 121L157 128"/><path d="M97 82L104 75L111 82"/><path d="M143 22L150 29L143 36"/></g><g stroke="#111" stroke-width="3"><circle cx="150" cy="29" r="12" fill="#CC2A21" fill-opacity=".6"/><circle cx="196" cy="75" r="12" fill="#12A594" fill-opacity=".6"/><circle cx="150" cy="121" r="12" fill="#FFB300"/><circle cx="104" cy="75" r="12" fill="#fff"/><circle cx="150" cy="75" r="14" fill="#FFB300"/></g></svg>
+<h3>Putar kembali bahannya</h3><p>Kursi dirancang mudah dibongkar, disewakan, diambil kembali, diperbaiki, dan komponennya dipakai lagi. Bahan terus berputar di dalam sistem.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M12 128H288" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="34" y="78" width="44" height="50" fill="#CC2A21" fill-opacity=".6"/><rect x="94" y="58" width="44" height="70" fill="#12A594" fill-opacity=".6"/><rect x="154" y="38" width="44" height="90" fill="#FFB300"/></g><path d="M246 112V34M234 46L246 34L258 46" stroke="#111" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Ukur manfaat, rancang peralihan</h3><p>Penghematan bahan, emisi, dan lapangan kerja dihitung. Perusahaan lalu menyusun tahapan peralihan dan mencari pembiayaan untuk model barunya.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua tahap dalam satu semester</h2>
+<p class="sub">Topik 1–3 menjadi fondasi: konsep, prinsip, dan kaitannya dengan keberlanjutan. Setelah itu ada dua tahap yang saling melengkapi.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 4–7</span><h3 style="font-size:28px">Merancang dan menjalankan</h3><p style="margin-top:6px">Bagaimana perusahaan membuat sistem sirkular bekerja: bisnisnya, produknya, praktiknya, dan cara mengukurnya.</p><ul><li>Model bisnis sirkular</li><li>Desain untuk sirkularitas</li><li>Praktik, metrik, dan pengukuran</li></ul></div>
+<div class="card ht"><span class="tag">Topik 8–11</span><h3 style="font-size:28px">Mendorong peralihan</h3><p style="margin-top:6px">Apa yang dibutuhkan agar peralihan terjadi di level yang lebih luas: teknologi, kota, uang, dan tahapannya.</p><ul><li>Inovasi teknologi</li><li>Ekonomi sirkular di kota</li><li>Pembiayaan dan transisi</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>11 topik, 11 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Tangga strategi sirkular</h2>
+<p class="sub">Strategi yang lebih awal umumnya menahan lebih banyak nilai bahan dan energi daripada yang di belakang. Karena itu urutannya penting.</p>
+<div class="steps">
+<div class="card"><span class="tag">Strategi 1</span><b>Kurangi</b>Memakai lebih sedikit bahan, atau menghindari produk yang tidak diperlukan.</div>
+<div class="card"><span class="tag">Strategi 2</span><b>Pakai ulang</b>Produk yang masih layak dipakai kembali oleh pengguna lain.</div>
+<div class="card"><span class="tag">Strategi 3</span><b>Perbaiki</b>Memperbaiki atau memperbarui produk agar umurnya lebih panjang.</div>
+<div class="card"><span class="tag">Strategi 4</span><b>Remanufaktur</b>Membongkar produk bekas dan merakit ulang komponennya menjadi produk setara baru.</div>
+<div class="card"><span class="tag">Strategi 5</span><b>Daur ulang</b>Mengolah bahan menjadi bahan baku baru bila cara lain sudah tidak mungkin.</div>
+</div>
+<div class="two sup">
+<div class="card s"><span class="tag">Dua siklus</span><h3>Siklus biologis</h3><p>Bahan yang bisa kembali ke alam, seperti sisa makanan dan serat alami, dikembalikan lewat pengomposan atau pengolahan lain.</p></div>
+<div class="card s"><span class="tag">Dua siklus</span><h3>Siklus teknis</h3><p>Bahan seperti logam dan plastik dijaga tetap bernilai lewat pakai ulang, perbaikan, remanufaktur, dan daur ulang.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun bahan, energi, dan nilai bisa ditahan lebih lama di dalam sistem.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Manufaktur</h3><p>Merancang produk dan jalur pengembalian agar komponen bisa dipakai lagi.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="12" width="32" height="20" fill="#fff"/><rect x="36" y="18" width="5" height="8" fill="#FFB300"/><rect x="8" y="16" width="7" height="12" fill="#12A594" fill-opacity=".6"/><rect x="18" y="16" width="7" height="12" fill="#12A594" fill-opacity=".6"/></svg><h3>Elektronik dan baterai</h3><p>Mengumpulkan, memperbaiki, dan memulihkan bahan berharga dari perangkat bekas.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M18 4H26V10L30 16V40H14V16L18 10Z" fill="#12A594" fill-opacity=".6"/></svg><h3>Plastik dan kemasan</h3><p>Mengurangi kemasan sekali pakai dan menyiapkan sistem isi ulang serta daur ulang.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M14 6L4 14L10 22L14 18V40H30V18L34 22L40 14L30 6Q22 12 14 6Z" fill="#FFB300"/></svg><h3>Tekstil dan fesyen</h3><p>Memperpanjang umur pakaian lewat sewa, perbaikan, dan daur ulang serat.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M10 12H34L32 40H12Z" fill="#CC2A21" fill-opacity=".5"/><path d="M6 12H38M16 8H28"/></svg><h3>Kota dan limbah</h3><p>Mengelola sampah sebagai sumber bahan, mulai dari pemilahan sampai pengolahan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari aliran bahan ke rancangan</h2>
+<p class="sub">Contoh alur perancangan sistem sirkular. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Petakan aliran bahan</b>Gambarkan dari mana bahan datang, ke mana pergi, dan kapan menjadi limbah.</div>
+<div class="card t"><span class="tag">2</span><b>Temukan kebocoran</b>Cari tahap yang paling banyak membuang bahan atau nilai.</div>
+<div class="card"><span class="tag">3</span><b>Rancang opsi</b>Susun pilihan desain, model bisnis, dan rantai pengembalian.</div>
+<div class="card"><span class="tag">4</span><b>Ukur manfaat</b>Bandingkan dampaknya secara ekonomi, lingkungan, dan sosial.</div>
+<div class="card hp"><span class="tag">5</span><b>Rancang peralihan</b>Tetapkan tahapan, pembiayaan, dan kebijakan pendukungnya.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar sistem ekonomi sirkular.</p>
+<div class="notes">
+<div class="card s"><h3>Daur ulang bukan langkah pertama</h3><p>Mengurangi, memakai ulang, dan memperbaiki biasanya menahan lebih banyak nilai. Daur ulang menjadi pilihan setelahnya.</p></div>
+<div class="card s"><h3>Sirkular belum tentu lebih hijau</h3><p>Pengangkutan balik dan pengolahan ulang juga memakai energi. Manfaatnya perlu diukur, bukan diasumsikan.</p></div>
+<div class="card s"><h3>Keputusan desain mengunci banyak hal</h3><p>Cara produk dirancang sangat menentukan peluang dipakai ulang, diperbaiki, dan didaur ulang nanti.</p></div>
+<div class="card s"><h3>Butuh banyak pihak</h3><p>Perusahaan, pengguna, pemerintah, dan pemberi dana saling bergantung. Satu pihak saja jarang cukup.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Lima capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Memahami</h3><p>Mahasiswa memahami konsep dan prinsip dasar ekonomi sirkular.</p><p class="en">Students understand the basic concepts and principles of a circular economy.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Menganalisis manfaat</h3><p>Mahasiswa mampu melakukan analisis manfaat ekonomi, lingkungan, dan sosial dari model ekonomi sirkular.</p><p class="en">Students are able to analyze the economic, environmental, and social benefits of the circular economy model.</p></div>
+<div class="card"><span class="tag">CPMK 3</span><h3>Mengevaluasi kebijakan</h3><p>Mahasiswa mampu mengevaluasi secara kritis kebijakan dan strategi untuk mendorong ekonomi sirkular.</p><p class="en">Students are able to critically evaluate policies and strategies to promote a circular economy.</p></div>
+<div class="card t"><span class="tag">CPMK 4</span><h3>Merancang sistem</h3><p>Mahasiswa mampu menerapkan prinsip-prinsip ekonomi sirkular untuk merancang sistem ekonomi sirkular.</p><p class="en">Students are able to apply the principles of circular economics to design circular economic systems.</p></div>
+<div class="card"><span class="tag">CPMK 5</span><h3>Menerapkan pada kasus</h3><p>Mahasiswa mampu menerapkan prinsip ekonomi sirkular pada studi kasus dunia nyata.</p><p class="en">Students are able to apply circular economy principles to real-world case studies.</p></div>
+</div>
+</section>
+<footer>TI6040 · Sistem Ekonomi Sirkular</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#CC2A21" fill-opacity=".6',T:'#12A594" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Pengantar ekonomi sirkular","Introduction to the circular economy","Apa bedanya ekonomi sirkular dengan ekonomi linier “ambil-buat-buang”?","Rangka logam kursi kantor yang masih bagus dipakai kembali, bukan dibuang bersama kursinya.",'<path d="M10 30A20 20 0 0 1 44 16"/><path d="M44 8V17H35"/><path d="M50 30A20 20 0 0 1 16 44"/><path d="M16 52V43H25"/><circle cx="30" cy="30" r="6" fill="A"/>',["ekonomi linier","ekonomi sirkular","nilai bahan"]],
+["Prinsip dan kerangka ekonomi sirkular","Principles and frameworks of circular economy","Prinsip dan kerangka apa yang memandu perancangan sistem sirkular?","Kerangka yang menjaga produk dan bahan tetap terpakai selama mungkin dan menghilangkan limbah sejak desain.",'<rect x="4" y="40" width="14" height="14" fill="P"/><rect x="20" y="30" width="14" height="24" fill="T"/><rect x="36" y="20" width="14" height="34" fill="A"/><path d="M4 12H56"/>',["tangga strategi","siklus teknis dan biologis","menghilangkan limbah"]],
+["Ekonomi sirkular dan keberlanjutan","Circular economy and sustainability","Bagaimana sirkularitas berkaitan dengan lingkungan, ekonomi, dan sosial?","Mengambil kembali kursi bekas mengurangi bahan baru dan emisi, sekaligus membuka pekerjaan perbaikan.",'<circle cx="30" cy="30" r="22" fill="T"/><path d="M8 30H52M30 8C20 18 20 42 30 52C40 42 40 18 30 8Z"/>',["tiga pilar","dampak lingkungan","manfaat sosial"]],
+["Model bisnis sirkular","Circular business models","Bagaimana perusahaan tetap untung ketika produk dipakai lebih lama?","Pabrik menyewakan kursi per bulan lalu mengambilnya kembali, bukan hanya menjualnya sekali.",'<circle cx="30" cy="30" r="14" fill="A"/><path d="M12 22A20 20 0 0 1 42 10"/><path d="M42 4V11H35"/><path d="M48 38A20 20 0 0 1 18 50"/><path d="M18 56V49H25"/>',["produk sebagai layanan","ambil kembali","berbagi"]],
+["Desain untuk sirkularitas","Design for circularity","Bagaimana produk dirancang agar mudah dibongkar, diperbaiki, dan didaur ulang?","Kursi dirancang dengan sambungan baut dan bahan tunggal sehingga komponennya mudah dilepas.",'<rect x="6" y="6" width="22" height="22" fill="P"/><rect x="32" y="6" width="22" height="22" fill="T"/><rect x="6" y="32" width="22" height="22" fill="A"/><rect x="32" y="32" width="22" height="22" fill="W"/>',["desain modular","mudah dibongkar","bahan tunggal"]],
+["Ekonomi sirkular dalam praktik","Circular economy in practice","Seperti apa penerapan nyata di perusahaan, dan apa hambatannya?","Menelaah pabrik yang menerima kembali produk lama tetapi terkendala biaya pengumpulan dan mutu bahan bekas.",'<path d="M4 54V28l14 9V28l14 9V16h14v38z" fill="A"/><path d="M46 54V34h10v20" fill="P"/>',["studi kasus","hambatan","praktik baik"]],
+["Metrik dan pengukuran","Metrics and measurement","Bagaimana mengukur seberapa sirkular dan seberapa bermanfaat sebuah sistem?","Menghitung porsi bahan daur ulang dalam produk dan seberapa banyak bahan yang kembali ke produksi.",'<path d="M8 46A22 22 0 0 1 52 46Z" fill="W"/><path d="M30 46L42 28"/><circle cx="30" cy="46" r="4" fill="A"/><path d="M10 52H50"/>',["indikator sirkularitas","analisis aliran bahan","penilaian daur hidup"]],
+["Inovasi teknologi","Technological innovations","Teknologi apa yang memungkinkan pelacakan, pemilahan, dan pengolahan ulang bahan?","Penanda digital pada produk memudahkan pelacakan komponen dan keputusan perbaikan atau daur ulang.",'<rect x="14" y="14" width="32" height="32" fill="T"/><rect x="24" y="24" width="12" height="12" fill="A"/><path d="M20 6V14M30 6V14M40 6V14M20 46V54M30 46V54M40 46V54M6 20H14M6 30H14M6 40H14M46 20H54M46 30H54M46 40H54"/>',["pelacakan digital","pemilahan otomatis","daur ulang canggih"]],
+["Ekonomi sirkular di kota-kota","Circular economy in cities","Bagaimana kota mengelola bahan, sampah, dan sumber daya sebagai satu sistem?","Kota memilah sampah dari sumbernya, mengolah sisa makanan jadi kompos, dan bahan bekas jadi bahan baku.",'<rect x="4" y="22" width="14" height="32" fill="A"/><rect x="20" y="8" width="16" height="46" fill="T"/><rect x="38" y="28" width="16" height="26" fill="P"/><path d="M2 54H58"/>',["pengelolaan limbah","simbiosis industri","infrastruktur kota"]],
+["Pembiayaan ekonomi sirkular","Financing the circular economy","Siapa yang membiayai peralihan, dan bagaimana risikonya dinilai?","Bank menilai pinjaman untuk model sewa yang pendapatannya datang bertahap, bukan sekali bayar.",'<ellipse cx="30" cy="42" rx="18" ry="7" fill="A"/><ellipse cx="30" cy="32" rx="18" ry="7" fill="A"/><ellipse cx="30" cy="22" rx="18" ry="7" fill="A"/>',["pembiayaan","nilai sisa","risiko investasi"]],
+["Transisi menuju ekonomi sirkular","Transitioning to a circular economy","Bagaimana perusahaan, industri, dan pemerintah berpindah dari model linier secara bertahap?","Perusahaan memulai dari satu lini produk, lalu memperluas setelah model sewa terbukti menguntungkan.",'<path d="M6 50L24 34L36 42L54 12"/><path d="M46 12H54V20"/><circle cx="6" cy="50" r="4" fill="P"/><circle cx="24" cy="34" r="4" fill="A"/><circle cx="36" cy="42" r="4" fill="T"/>',["peta jalan","pemangku kepentingan","perubahan bertahap"]]];
+const S2=[7,8,9,10];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

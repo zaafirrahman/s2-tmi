@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6046 Analisis Data Statistik Lanjut</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6046 Analisis Data Statistik Lanjut (Advanced Statistical Data Analysis), Teknik dan Manajemen Industri, FTI, kelompok keahlian MR (konsentrasi KK di kurikulum lama). Palet abu-abu slate, amber, dan kuning dengan latar grid. Berisi cerita kasus pelatihan dan kinerja karyawan, 7 topik dengan ilustrasi SVG, penerapan, alur analisis data, dan 4 CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F8;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,95,103,.13);--p:#5A5F67;--pd:#3B3F46;--t:#B45309;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(36px,7.4vw,80px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eceef0;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#fdf0dc}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E3E6EA;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 90H90M10 10V90"/><circle cx="26" cy="68" r="5" fill="#5A5F67" fill-opacity=".6"/><circle cx="40" cy="60" r="5" fill="#FFB300"/><circle cx="52" cy="62" r="5" fill="#D97706" fill-opacity=".7"/><circle cx="66" cy="44" r="5" fill="#FFB300"/><circle cx="80" cy="34" r="5" fill="#5A5F67" fill-opacity=".6"/><path d="M16 74L86 26"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 86C24 86 30 12 50 12C70 12 76 86 94 86Z" fill="#FFB300"/><path d="M50 12V86M6 86H94"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 76L48 36M70 76L52 36M34 84H66"/><ellipse cx="50" cy="24" rx="20" ry="13" fill="#FFB300"/><rect x="10" y="72" width="22" height="18" fill="#5A5F67" fill-opacity=".5"/><rect x="68" y="72" width="22" height="18" fill="#D97706" fill-opacity=".7"/></svg>
+</div>
+<span class="pill">TI6046 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Analisis<br>Data Statistik<br>Lanjut</h1>
+<p class="hen">Advanced Statistical Data Analysis</p>
+<p class="sub">Dari “apakah variabel ini benar-benar memengaruhi hasil itu?” sampai “bagaimana memodelkan hubungan rumit, variabel yang tak terukur langsung, dan data bertingkat?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>MR*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: pelatihan yang tak selalu berhasil</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola pertanyaannya mirip yang dihadapi banyak penelitian di bidang industri.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><path d="M24 12V132H284" fill="none"/><g fill="#FFB300"><circle cx="60" cy="104" r="6"/><circle cx="88" cy="112" r="6"/><circle cx="112" cy="90" r="6"/><circle cx="140" cy="96" r="6"/><circle cx="160" cy="70" r="6"/><circle cx="192" cy="78" r="6"/><circle cx="220" cy="48" r="6"/><circle cx="248" cy="56" r="6"/></g><path d="M44 116L266 34" fill="none" stroke="#B45309" stroke-width="5"/></g></svg>
+<h3>Pelatihan dan kinerja</h3><p>Perusahaan ingin tahu apakah jam pelatihan memengaruhi kinerja karyawan. Analisis regresi memberi gambaran awal tentang arah dan kekuatan hubungannya.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="20" y="104" width="52" height="30" fill="#5A5F67" fill-opacity=".55"/><rect x="124" y="12" width="52" height="30" fill="#FFB300"/><rect x="228" y="104" width="52" height="30" fill="#D97706" fill-opacity=".7"/><circle cx="150" cy="84" r="14" fill="#fff"/><path d="M60 102L126 44M116 46L126 44L122 54M174 44L240 102M230 94L240 102L230 102M72 120H226M216 114L226 120L216 126M150 98V118M144 110L150 118L156 110" fill="none"/></g></svg>
+<h3>Lewat apa dan kapan berpengaruh?</h3><p>Pelatihan mungkin meningkatkan motivasi dulu, baru kinerja (mediasi). Efeknya juga bisa lebih kuat untuk karyawan tertentu (moderasi). Model yang lebih kaya diperlukan.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><ellipse cx="70" cy="40" rx="42" ry="24" fill="#FFB300"/><ellipse cx="70" cy="112" rx="42" ry="24" fill="#5A5F67" fill-opacity=".55"/><path d="M70 64V88M64 80L70 88L76 80M112 34L190 24M112 46L190 54M112 106L190 98M112 118L190 128" fill="none"/><rect x="190" y="14" width="80" height="20" fill="#fff"/><rect x="190" y="44" width="80" height="20" fill="#fff"/><rect x="190" y="88" width="80" height="20" fill="#fff"/><rect x="190" y="118" width="80" height="20" fill="#fff"/></g></svg>
+<h3>Konsep yang tak terukur langsung</h3><p>Motivasi dan kepuasan tidak bisa diukur satu angka. Keduanya disusun dari beberapa butir kuesioner dan dibandingkan antar kelompok atau antar pabrik.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua hal yang dipelajari bersamaan: model regresi dan perluasannya untuk variabel yang terukur, lalu model dengan variabel laten dan struktur yang lebih kompleks.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–4</span><h3 style="font-size:28px">Sisi 1: keluarga model regresi</h3><p style="margin-top:6px">Dari regresi klasik sampai pemodelan efek lanjutan dan data bertingkat.</p><ul><li>Regresi linear majemuk, logit, dan multinomial</li><li>Efek moderasi, interaksi, dan mediasi</li><li>Regresi multilevel</li></ul></div>
+<div class="card ht"><span class="tag">Topik 5–7</span><h3 style="font-size:28px">Sisi 2: variabel laten dan SEM</h3><p style="margin-top:6px">Memodelkan konsep yang tidak terukur langsung dan hubungan antar konsep.</p><ul><li>Latent class analysis</li><li>Confirmatory factor analysis dan pengantar SEM</li><li>SEM multigrup, multilevel, dan PLS</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>7 topik, 7 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun peneliti dan praktisi perlu membuktikan hubungan antar variabel dari data.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M10 14H38L34 28H14Z" fill="#FFB300"/><path d="M4 8H8L10 14M14 28L12 34H36"/><circle cx="16" cy="38" r="3" fill="#fff"/><circle cx="32" cy="38" r="3" fill="#fff"/></svg><h3>Perilaku konsumen dan pemasaran</h3><p>Memodelkan pilihan produk dan faktor yang memengaruhi kepuasan dan loyalitas.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><circle cx="12" cy="12" r="6" fill="#FFB300"/><circle cx="32" cy="12" r="6" fill="#5A5F67" fill-opacity=".6"/><path d="M2 36C2 24 22 24 22 36ZM22 36C22 24 42 24 42 36Z" fill="#D97706" fill-opacity=".7"/></svg><h3>SDM dan perilaku organisasi</h3><p>Menguji pengaruh kepemimpinan, motivasi, dan budaya terhadap kinerja tim.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Mutu dan operasi manufaktur</h3><p>Menganalisis faktor yang memengaruhi cacat, produktivitas, dan kinerja pabrik.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M22 4L38 10V22C38 32 30 38 22 42C14 38 6 32 6 22V10Z" fill="#FFB300"/><path d="M14 22L20 28L30 16"/></svg><h3>Keselamatan dan ergonomi</h3><p>Mengaitkan kondisi kerja dengan kecelakaan, keluhan, dan perilaku aman.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="8" y="4" width="28" height="36" fill="#fff"/><rect x="13" y="24" width="6" height="12" fill="#5A5F67" fill-opacity=".6"/><rect x="21" y="16" width="6" height="20" fill="#FFB300"/><rect x="29" y="10" width="4" height="26" fill="#D97706" fill-opacity=".7"/></svg><h3>Penelitian survei dan tesis</h3><p>Menerjemahkan pertanyaan riset menjadi model dan menguji hipotesis dengan data lapangan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari pertanyaan ke kesimpulan</h2>
+<p class="sub">Contoh alur analisis data. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Rumuskan masalah</b>Tentukan pertanyaan riset dan hubungan yang ingin diuji.</div>
+<div class="card t"><span class="tag">2</span><b>Pilih model</b>Cocokkan model dengan jenis variabel dan struktur datanya.</div>
+<div class="card"><span class="tag">3</span><b>Siapkan data</b>Periksa data, tangani nilai hilang, dan cek asumsi model.</div>
+<div class="card"><span class="tag">4</span><b>Estimasi dan uji</b>Jalankan model di perangkat lunak dan nilai kecocokannya.</div>
+<div class="card hp"><span class="tag">5</span><b>Interpretasi</b>Terjemahkan hasil menjadi kesimpulan dan rekomendasi yang jelas.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar analisis data statistik lanjut.</p>
+<div class="notes">
+<div class="card s"><h3>Model mengikuti pertanyaan</h3><p>Pilih model karena cocok dengan masalah dan datanya, bukan karena sedang populer.</p></div>
+<div class="card s"><h3>Asumsi perlu diperiksa</h3><p>Hasil yang tampak meyakinkan bisa menyesatkan bila asumsi model dilanggar.</p></div>
+<div class="card s"><h3>Perangkat lunak bukan pengganti</h3><p>Perangkat lunak menghitung dengan cepat, tetapi menafsirkan keluarannya tetap butuh pemahaman konsep.</p></div>
+<div class="card s"><h3>Latih dengan data kecil</h3><p>Coba ulangi analisis dari sebuah artikel dengan data sederhana agar terbiasa membaca keluaran model.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Empat capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham konsep dasar model</h3><p>Mahasiswa memahami konsep dasar model-model regresi linear, logit, multinomial logit, latent class analysis, dan structural equation model baik untuk single level dan single group sampai dengan multigroup dan multilevel.</p><p class="en">Students understand the basic concepts of linear regression models, logit, multinomial logit, latent class analysis, and structural equation models for both single level and single group up to multigroup and multilevel.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu mengolah dan menginterpretasikan data</h3><p>Mahasiswa mampu menerapkan, mengolah, menginterpretasikan, dan menganalisis data menggunakan model-model regresi linear, logit, multinomial logit, latent class analysis, dan structural equation model baik untuk single level dan single group sampai dengan multigroup dan multilevel.</p><p class="en">Students are able to apply processing, interpreting, and analyzing data using linear regression models, logit, multinomial logit, latent class analysis, and structural equation models for both single level and single group up to multigroup and multilevel.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Mahir memakai perangkat lunak statistik</h3><p>Mahasiswa mahir dalam menggunakan perangkat lunak statistik untuk pemodelan dan analisis data menggunakan model-model regresi linear, logit, multinomial logit, latent class analysis, dan structural equation model baik untuk single level dan single group sampai dengan multigroup dan multilevel.</p><p class="en">Students are proficient in using statistical software for data modeling and analysis using linear regression models, logit, multinomial logit, latent class analysis, and structural equation models for both single level and single group up to multigroup and multilevel.</p></div>
+<div class="card"><span class="tag">CPMK 4</span><h3>Mampu menerjemahkan masalah riset ke model</h3><p>Mahasiswa mampu menerjemahkan permasalahan riset empiris terkini ke dalam model-model statistika kontemporer yang tepat untuk menyelesaikan permasalahan empiris dalam bidang teknik dan manajemen industri.</p><p class="en">Students are able to translate current empirical research problems into appropriate contemporary statistical models to solve empirical problems in the fields of industrial engineering and management.</p></div>
+</div>
+</section>
+<footer>TI6046 · Analisis Data Statistik Lanjut</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A5F67" fill-opacity=".55',T:'#D97706" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Regresi linear majemuk klasik dan logit","Classical and logit multiple linear regression","Bagaimana beberapa variabel secara bersama memengaruhi hasil, baik yang berupa angka maupun kategori?","Kinerja karyawan diprediksi dari jam pelatihan dan pengalaman kerja. Untuk hasil lulus atau tidak lulus, dipakai model logit.",'<path d="M6 6V52H54"/><circle cx="16" cy="42" r="3" fill="P"/><circle cx="26" cy="34" r="3" fill="A"/><circle cx="34" cy="38" r="3" fill="T"/><circle cx="44" cy="22" r="3" fill="A"/><circle cx="50" cy="16" r="3" fill="P"/><path d="M10 46L54 12"/>',["koefisien regresi","odds ratio","asumsi model"]],
+["Model multinomial dan conditional logit","Multinomial and conditional logit models","Bagaimana memodelkan pilihan di antara beberapa alternatif?","Konsumen memilih satu dari tiga merek. Model menunjukkan bagaimana harga dan atribut tiap merek memengaruhi pilihannya.",'<rect x="4" y="26" width="10" height="10" fill="A"/><path d="M14 31L30 12M14 31H30M14 31L30 50"/><circle cx="36" cy="12" r="6" fill="P"/><circle cx="36" cy="31" r="6" fill="T"/><circle cx="36" cy="50" r="6" fill="W"/>',["pilihan diskret","atribut alternatif","probabilitas pilihan"]],
+["Efek moderasi, interaksi, dan mediasi","Moderation, interaction, and mediation effects","Kapan dan lewat jalur apa sebuah variabel memengaruhi variabel lain?","Pelatihan meningkatkan kinerja lewat motivasi (mediasi), dan efeknya lebih besar pada karyawan baru (moderasi).",'<rect x="4" y="38" width="14" height="12" fill="P"/><rect x="23" y="8" width="14" height="12" fill="A"/><rect x="42" y="38" width="14" height="12" fill="T"/><path d="M11 38L23 20M37 20L49 38M18 44H42"/>',["efek moderasi","efek mediasi","efek interaksi"]],
+["Regresi multilevel","Multilevel regression analysis","Bagaimana menganalisis data yang bersarang dalam kelompok?","Karyawan bekerja di beberapa pabrik, sehingga kinerja dipengaruhi faktor individu sekaligus faktor pabrik.",'<rect x="4" y="4" width="52" height="52" fill="W"/><rect x="12" y="14" width="36" height="36" fill="P"/><rect x="20" y="24" width="20" height="20" fill="A"/>',["data bersarang","efek acak","intraclass correlation"]],
+["Latent class analysis","Latent class analysis","Bagaimana menemukan kelompok tersembunyi dalam data?","Pelanggan ternyata terbagi menjadi tiga kelompok dengan pola perilaku berbeda, padahal kelompok itu tidak diketahui sebelumnya.",'<ellipse cx="18" cy="18" rx="13" ry="11" stroke-dasharray="4 3"/><circle cx="13" cy="15" r="3" fill="P"/><circle cx="22" cy="20" r="3" fill="P"/><circle cx="15" cy="24" r="3" fill="P"/><ellipse cx="42" cy="40" rx="14" ry="12" stroke-dasharray="4 3"/><circle cx="37" cy="36" r="3" fill="A"/><circle cx="46" cy="40" r="3" fill="A"/><circle cx="39" cy="46" r="3" fill="A"/>',["kelas laten","probabilitas keanggotaan","jumlah kelas"]],
+["Pengantar SEM dan confirmatory factor analysis","Introduction to SEM and confirmatory factor analysis","Bagaimana konsep yang tak terukur langsung diukur dan dihubungkan satu sama lain?","Kepuasan kerja diukur dari beberapa butir kuesioner. Model memeriksa apakah butir itu memang mengukur konsep yang sama.",'<ellipse cx="30" cy="14" rx="18" ry="9" fill="A"/><rect x="6" y="40" width="12" height="12" fill="W"/><rect x="24" y="40" width="12" height="12" fill="W"/><rect x="42" y="40" width="12" height="12" fill="W"/><path d="M22 22L12 40M30 23V40M38 22L48 40"/>',["variabel laten","indikator","kecocokan model"]],
+["SEM multigrup, multilevel, dan PLS","Multigroup SEM, multilevel SEM, and PLS-SEM","Bagaimana SEM diperluas untuk membandingkan kelompok, data bertingkat, dan data terbatas?","Model yang sama dibandingkan antara pabrik besar dan kecil, atau diestimasi dengan PLS saat sampel kecil.",'<rect x="6" y="6" width="30" height="24" fill="P"/><rect x="24" y="20" width="30" height="24" fill="T"/><rect x="14" y="34" width="30" height="20" fill="A"/>',["invariansi pengukuran","SEM multilevel","partial least squares"]]];
+const S2=[4,5,6];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

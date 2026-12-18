@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5019 Sistem Manajemen Kualitas</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI5019 Sistem Manajemen Kualitas (Quality Management System), Teknik dan Manajemen Industri, FTI, kelompok keahlian SM (konsentrasi KK di kurikulum lama). Palet oranye, biru, dan kuning dengan latar grid. Berisi cerita produk cacat yang dikembalikan pelanggan, 4 topik (konsep dan prinsip, peningkatan berkelanjutan, people empowerment, customer satisfaction) dengan ilustrasi SVG, penerapan industri, alur merancang sistem kualitas, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F1;--fg:#111;--mut:#4B4B4B;--grid:rgba(194,84,10,.12);--p:#C2540A;--pd:#963F05;--t:#2F5BFF;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(34px,6.5vw,64px);line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#ffefdf;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e6ecff}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFE6CC;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="42" r="28" fill="#FFD21F"/><path d="M36 42L46 52L66 30" stroke-width="7"/><path d="M36 66L28 92L50 82L72 92L64 66" fill="#FF8A1F" fill-opacity=".7"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 50A30 30 0 0 1 72 28" /><path d="M80 50A30 30 0 0 1 28 72"/><path d="M76 14V32H58M24 86V68H42"/><circle cx="50" cy="50" r="10" fill="#2F5BFF" fill-opacity=".6"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 10L61 38L90 38L67 56L76 86L50 68L24 86L33 56L10 38L39 38Z" fill="#FFD21F"/><circle cx="50" cy="52" r="8" fill="#FF8A1F" fill-opacity=".7"/></svg>
+</div>
+<span class="pill">TI5019 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Sistem Manajemen<br>Kualitas</h1>
+<p class="hen">Quality Management System</p>
+<p class="sub">Dari “bagaimana memastikan produk dan layanan memenuhi harapan pelanggan?” sampai “bagaimana kualitas dijaga dan ditingkatkan oleh seluruh organisasi?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>SM*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: barang cacat kembali dari pelanggan</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak perusahaan manufaktur maupun jasa.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M10 112H290" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="18" y="82" width="30" height="30" fill="#FF8A1F" fill-opacity=".7"/><rect x="58" y="82" width="30" height="30" fill="#FF8A1F" fill-opacity=".7"/><rect x="98" y="82" width="30" height="30" fill="#FFD21F"/><rect x="138" y="82" width="30" height="30" fill="#FF8A1F" fill-opacity=".7"/><rect x="206" y="62" width="76" height="50" fill="#fff"/></g><path d="M106 90L120 104M120 90L106 104" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M174 97H200M192 89L200 97L192 105" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 90Q244 74 266 90" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><circle cx="228" cy="80" r="2.5" fill="#111"/><circle cx="260" cy="80" r="2.5" fill="#111"/><path d="M142 24L162 54H122Z" fill="#FF8A1F" fill-opacity=".7" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M142 34V44" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="142" cy="49" r="2" fill="#111"/></svg>
+<h3>Cacat lolos, pelanggan kecewa</h3><p>Kualitas hanya dicek di ujung lini. Satu barang cacat lolos, pelanggan mengeluh dan mengembalikannya, dan tim sibuk memadamkan masalah yang sama berulang kali.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M100 54A50 50 0 0 1 200 54"/><path d="M200 54L194 40M200 54L186 54"/><path d="M200 96A50 50 0 0 1 100 96"/><path d="M100 96L106 110M100 96L114 96"/></g><g stroke="#111" stroke-width="3"><rect x="40" y="62" width="60" height="26" fill="#FF8A1F" fill-opacity=".7"/><rect x="200" y="62" width="60" height="26" fill="#2F5BFF" fill-opacity=".6"/><circle cx="150" cy="75" r="14" fill="#FFD21F"/></g><path d="M144 75L149 80L158 69" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Perbaiki terus-menerus</h3><p>Tim menelusuri penyebab, mencoba perbaikan, memeriksa hasilnya, lalu membakukan yang berhasil. Siklus itu diulang agar cacat turun sedikit demi sedikit.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><circle cx="60" cy="52" r="12" fill="#FFD21F"/><path d="M40 108V84A20 20 0 0 1 80 84V108Z" fill="#FF8A1F" fill-opacity=".7"/><circle cx="140" cy="52" r="12" fill="#FFD21F"/><path d="M120 108V84A20 20 0 0 1 160 84V108Z" fill="#2F5BFF" fill-opacity=".6"/><path d="M236 20L246 42L270 44L252 60L258 84L236 72L214 84L220 60L202 44L226 42Z" fill="#FFD21F" stroke-linejoin="round"/></g><path d="M170 66H196M188 58L196 66L188 74" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 108H266" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>
+<h3>Libatkan orang, dengarkan pelanggan</h3><p>Operator diberi wewenang dan pelatihan untuk menjaga mutu di tempat kerjanya, sementara keluhan dan masukan pelanggan menjadi arah perbaikan berikutnya.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua kemampuan yang saling melengkapi: memahami kualitas dan prinsip pengelolaannya, lalu merancang sistem yang melibatkan manusia dan berorientasi pelanggan.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–2</span><h3 style="font-size:28px">Sisi 1: prinsip dan perbaikan</h3><p style="margin-top:6px">Memahami apa itu kualitas pada produk, proses, dan organisasi, serta bagaimana kualitas ditingkatkan secara berkelanjutan.</p><ul><li>Konsep dan prinsip manajemen kualitas</li><li>Peningkatan berkelanjutan</li></ul></div>
+<div class="card ht"><span class="tag">Topik 3–4</span><h3 style="font-size:28px">Sisi 2: manusia dan pelanggan</h3><p style="margin-top:6px">Merancang sistem yang memberdayakan orang di organisasi dan menjaga kepuasan pelanggan.</p><ul><li>People empowerment</li><li>Customer satisfaction</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>4 topik, 4 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun produk atau layanan harus konsisten memenuhi harapan pelanggan.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18L14 24V18L24 24V18L34 24V8H40V40Z" fill="#FFD21F"/><path d="M10 32H14M20 32H24M30 32H34" stroke-width="3"/></svg><h3>Manufaktur</h3><p>Standar mutu, inspeksi, dan perbaikan proses agar produk seragam dan bebas cacat.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M22 6C22 6 10 20 10 28A12 12 0 0 0 34 28C34 20 22 6 22 6Z" fill="#2F5BFF" fill-opacity=".6"/><path d="M16 30A6 6 0 0 0 22 36" stroke-width="3"/></svg><h3>Makanan dan farmasi</h3><p>Menjaga keamanan dan konsistensi produk dengan sistem mutu yang ketat.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="12" width="36" height="24" fill="#FF8A1F" fill-opacity=".7"/><path d="M4 20H40" stroke-width="3"/><path d="M10 29H18" stroke-width="3"/></svg><h3>Jasa dan perbankan</h3><p>Menjaga mutu layanan dan kecepatan penanganan keluhan pelanggan.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="32" height="32" fill="#fff"/><path d="M22 12V32M12 22H32" stroke-width="6" stroke="#FF8A1F"/></svg><h3>Kesehatan</h3><p>Meningkatkan keselamatan pasien dan mutu layanan lewat proses yang terstandar.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari kebutuhan ke sistem kualitas</h2>
+<p class="sub">Contoh alur perancangan. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Kenali kebutuhan</b>Nilai kualitas produk, proses, dan organisasi untuk melihat apa yang perlu dibenahi.</div>
+<div class="card t"><span class="tag">2</span><b>Tetapkan prinsip</b>Rumuskan kebijakan dan arah mutu yang jadi pegangan seluruh organisasi.</div>
+<div class="card"><span class="tag">3</span><b>Rancang perbaikan</b>Siapkan mekanisme peningkatan berkelanjutan, dari pengumpulan data sampai tindak lanjut.</div>
+<div class="card"><span class="tag">4</span><b>Libatkan orang dan pelanggan</b>Beri wewenang dan pelatihan, serta tangkap suara pelanggan.</div>
+<div class="card hp"><span class="tag">5</span><b>Terapkan dan tinjau</b>Jalankan, ukur hasilnya, lalu perbarui sistem secara berkala.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar sistem manajemen kualitas.</p>
+<div class="notes">
+<div class="card s"><h3>Kualitas urusan semua orang</h3><p>Mutu tidak hanya tanggung jawab bagian pengendalian kualitas. Seluruh bagian ikut menentukan hasilnya.</p></div>
+<div class="card s"><h3>Bukan sekadar dokumen</h3><p>Prosedur dan sertifikat penting, tetapi sistem baru berguna bila benar-benar dijalankan dan dievaluasi.</p></div>
+<div class="card s"><h3>Perbaikan kecil yang konsisten</h3><p>Peningkatan berkelanjutan mengandalkan langkah kecil yang terus diulang, bukan satu proyek besar.</p></div>
+<div class="card s"><h3>Pelanggan yang menilai</h3><p>Kualitas diukur dari kesesuaiannya dengan kebutuhan pelanggan, bukan hanya dari standar internal.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Dua capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham dasar kebutuhan sistem kualitas</h3><p>Memahami kualitas produk, proses, dan organisasi sebagai dasar untuk melakukan identifikasi kebutuhan dalam pengembangan dan implementasi sistem manajemen kualitas.</p><p class="en">Understand the quality of products, processes and organizations as a basis for identifying needs in the development and implementation of quality management systems.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu merancang sistem kualitas</h3><p>Memahami dan mampu merancang sistem manajemen kualitas dalam aspek peningkatan berkelanjutan, pemberdayaan manusia dan kepuasan pelanggan.</p><p class="en">Understand and be able to design a quality management system in the aspects of continuous improvement, human empowerment and customer satisfaction.</p></div>
+</div>
+</section>
+<footer>TI5019 · Sistem Manajemen Kualitas</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFD21F",P:'#FF8A1F" fill-opacity=".7',T:'#2F5BFF" fill-opacity=".6',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Konsep dan prinsip manajemen kualitas","Concepts and principles of quality management","Apa arti kualitas, dan prinsip apa yang menjadi dasar mengelolanya?","Kualitas bukan hanya produk bebas cacat, tetapi juga proses yang stabil dan organisasi yang mendukungnya.",'<circle cx="30" cy="24" r="18" fill="A"/><path d="M21 24L28 31L40 17" stroke-width="5" fill="none"/><path d="M20 40L14 56L30 50L46 56L40 40" fill="P"/>',["kualitas produk","kualitas proses","kualitas organisasi"]],
+["Peningkatan berkelanjutan","Continuous improvement","Bagaimana perbaikan dilakukan terus-menerus, bukan sekali jadi?","Tim menjalankan siklus rencanakan, jalankan, periksa, dan tindak lanjuti (PDCA) untuk menekan cacat sedikit demi sedikit.",'<path d="M12 30A18 18 0 0 1 44 18" fill="none"/><path d="M48 30A18 18 0 0 1 16 42" fill="none"/><path d="M46 8v12H34M14 52V40h12" fill="none"/><circle cx="30" cy="30" r="6" fill="A"/>',["PDCA","kaizen","siklus perbaikan"]],
+["People empowerment","People empowerment","Bagaimana orang di semua level dilibatkan menjaga kualitas?","Operator berwenang menghentikan lini saat menemukan cacat, dan ikut dalam kelompok perbaikan mutu.",'<circle cx="30" cy="14" r="8" fill="A"/><circle cx="10" cy="26" r="6" fill="P"/><circle cx="50" cy="26" r="6" fill="T"/><path d="M16 54V38A14 14 0 0 1 44 38V54Z" fill="P"/><path d="M2 46V38A8 8 0 0 1 8 32M58 46V38A8 8 0 0 0 52 32" fill="none"/>',["keterlibatan","pelatihan","kerja tim"]],
+["Customer satisfaction","Customer satisfaction","Bagaimana kebutuhan dan kepuasan pelanggan diukur dan diterjemahkan ke sistem?","Keluhan dan survei pelanggan diolah menjadi prioritas perbaikan produk dan layanan.",'<circle cx="30" cy="30" r="24" fill="A"/><circle cx="21" cy="24" r="3" fill="W"/><circle cx="39" cy="24" r="3" fill="W"/><path d="M18 36Q30 50 42 36" fill="none" stroke-width="4"/>',["suara pelanggan","survei","keluhan"]]];
+const S2=[2,3];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

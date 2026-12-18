@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6037 Analisis Regulasi dan Kebijakan</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6037 Analisis Regulasi dan Kebijakan (Regulation and Policy Analysis), Teknik dan Manajemen Industri, FTI, kelompok keahlian SIRN (konsentrasi KK di kurikulum lama). Palet merah, teal, dan kuning dengan latar grid. Berisi cerita kasus aturan baku mutu emisi pabrik, 11 topik dengan ilustrasi SVG, siklus kebijakan, penerapan, alur analisis, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF7F6;--fg:#111;--mut:#4B4B4B;--grid:rgba(204,42,33,.12);--p:#CC2A21;--pd:#A01E17;--t:#0B7F70;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#fdebe9;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e0f5f2}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFE1DD;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+.sup{margin-top:44px}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8H62L78 24V92H18Z" fill="#fff"/><path d="M62 8V24H78"/><path d="M30 40H66M30 52H66M30 64H50"/><circle cx="68" cy="76" r="14" fill="#FFB300"/><path d="M61 76L66 81L76 69"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 34A32 32 0 0 1 74 26"/><path d="M76 12V27H61"/><path d="M78 66A32 32 0 0 1 26 74"/><path d="M24 88V73H39"/><circle cx="50" cy="50" r="14" fill="#12A594" fill-opacity=".6"/><path d="M44 50L48 54L57 44"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34L50 10L92 34Z" fill="#FFB300"/><path d="M20 42V72M38 42V72M56 42V72M74 42V72" stroke-width="5"/><rect x="8" y="76" width="84" height="12" fill="#CC2A21" fill-opacity=".5"/></svg>
+</div>
+<span class="pill">TI6037 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Analisis<br>Regulasi dan<br>Kebijakan</h1>
+<p class="hen">Regulation and Policy Analysis</p>
+<p class="sub">Dari “apakah masalah ini perlu diatur?” sampai “apakah aturan itu benar-benar berhasil dan sepadan biayanya?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>SIRN*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: aturan emisi untuk kawasan industri</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola keputusannya mirip yang dihadapi pembuat kebijakan di banyak sektor.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M10 132H290" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="20" y="86" width="80" height="46" fill="#CC2A21" fill-opacity=".6"/><rect x="30" y="58" width="12" height="28" fill="#fff"/><rect x="60" y="58" width="12" height="28" fill="#fff"/><circle cx="38" cy="44" r="9" fill="#fff"/><circle cx="56" cy="30" r="11" fill="#fff"/><circle cx="80" cy="22" r="12" fill="#fff"/><path d="M168 132V108H192V132" fill="#FFB300"/><path d="M164 108L180 94L196 108Z" fill="#fff"/><path d="M214 132V108H238V132" fill="#12A594" fill-opacity=".6"/><path d="M210 108L226 94L242 108Z" fill="#fff"/><path d="M260 132V108H284V132" fill="#FFB300"/><path d="M256 108L272 94L288 108Z" fill="#fff"/></g><path d="M100 50H156" stroke="#111" stroke-width="2" stroke-dasharray="2 5"/></svg>
+<h3>Masalah ada, tapi apa persisnya?</h3><p>Udara di sekitar kawasan industri memburuk dan warga mengeluh. Pemerintah daerah perlu menentukan dulu apa persoalannya, siapa yang terdampak, dan apakah perlu aturan baru.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="20" y="16" width="78" height="112" fill="#fff"/><rect x="111" y="16" width="78" height="112" fill="#FFB300"/><rect x="202" y="16" width="78" height="112" fill="#fff"/><rect x="34" y="70" width="18" height="46" fill="#CC2A21" fill-opacity=".6"/><rect x="60" y="40" width="18" height="76" fill="#12A594" fill-opacity=".6"/><rect x="125" y="86" width="18" height="30" fill="#CC2A21" fill-opacity=".6"/><rect x="151" y="52" width="18" height="64" fill="#12A594" fill-opacity=".6"/><rect x="216" y="50" width="18" height="66" fill="#CC2A21" fill-opacity=".6"/><rect x="242" y="78" width="18" height="38" fill="#12A594" fill-opacity=".6"/></g><path d="M141 28L148 36L162 22" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Bandingkan opsi dan nilai dampaknya</h3><p>Tersedia beberapa pilihan: baku mutu ketat, berjenjang, atau pajak emisi. Biaya bagi industri dan manfaat bagi warga dihitung untuk tiap opsi.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="30" y="24" width="72" height="30" fill="#CC2A21" fill-opacity=".5"/><rect x="198" y="24" width="72" height="30" fill="#FFB300"/><rect x="198" y="96" width="72" height="30" fill="#12A594" fill-opacity=".6"/><rect x="30" y="96" width="72" height="30" fill="#fff"/></g><path d="M102 39H196M234 56V94M196 111H104M66 94V58" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M190 34L196 39L190 44M229 88L234 94L239 88M110 106L104 111L110 116M61 64L66 58L71 64" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="75" r="16" fill="#FFB300" stroke="#111" stroke-width="3"/><path d="M143 75L148 80L158 68" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Pantau, evaluasi, lalu perbaiki</h3><p>Setelah aturan berlaku, kualitas udara dan biaya kepatuhan terus dipantau. Hasilnya dipakai untuk merevisi aturan bila tujuannya belum tercapai.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sudut pandang dalam satu semester</h2>
+<p class="sub">Topik 1–2 menjadi fondasi, dan topik 11 menyatukan semuanya dalam praktik. Di antaranya ada dua sudut pandang yang saling melengkapi.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 3–5</span><h3 style="font-size:28px">Siklus kebijakan</h3><p style="margin-top:6px">Kebijakan bergerak dari masalah sampai evaluasi. Tugasnya memahami tiap tahap dan keputusan yang diambil di dalamnya.</p><ul><li>Definisi masalah dan perumusan</li><li>Desain dan rekomendasi</li><li>Pemantauan dan evaluasi</li></ul></div>
+<div class="card ht"><span class="tag">Topik 6–10</span><h3 style="font-size:28px">Alat menilai peraturan</h3><p style="margin-top:6px">Peraturan perlu diuji dengan alat yang jelas: dampaknya, biayanya, hasilnya, perbandingannya, dan sisi etisnya.</p><ul><li>Penilaian dampak regulasi (RIA)</li><li>Analisis ekonomi dan evaluasi peraturan</li><li>Analisis komparatif serta etika</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>11 topik, 11 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Siklus kebijakan</h2>
+<p class="sub">Kebijakan jarang berjalan lurus. Hasil evaluasi sering mengembalikan pembuatnya ke tahap awal.</p>
+<div class="steps">
+<div class="card"><span class="tag">Tahap 1</span><b>Definisi masalah</b>Menentukan persoalannya, siapa yang terdampak, dan seberapa besar.</div>
+<div class="card"><span class="tag">Tahap 2</span><b>Perumusan</b>Menyusun tujuan dan daftar opsi kebijakan yang mungkin ditempuh.</div>
+<div class="card"><span class="tag">Tahap 3</span><b>Pemilihan dan desain</b>Menimbang opsi, memilih, lalu merancang isi kebijakannya.</div>
+<div class="card"><span class="tag">Tahap 4</span><b>Implementasi</b>Menjalankan kebijakan lewat lembaga, aturan, dan sumber daya yang tersedia.</div>
+<div class="card"><span class="tag">Tahap 5</span><b>Pemantauan dan evaluasi</b>Mengukur hasil dan dampaknya, lalu memutuskan melanjutkan atau merevisi.</div>
+</div>
+<div class="two sup">
+<div class="card s"><span class="tag">Istilah</span><h3>Kebijakan</h3><p>Arah dan tujuan yang dipilih pemerintah untuk menangani suatu masalah. Bentuknya bisa program, anggaran, atau imbauan.</p></div>
+<div class="card s"><span class="tag">Istilah</span><h3>Regulasi</h3><p>Aturan yang mengikat dan bisa ditegakkan. Regulasi adalah salah satu alat untuk menjalankan kebijakan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun pemerintah atau lembaga perlu memutuskan aturan yang mengubah perilaku industri dan masyarakat.</p>
+<div class="chips">
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M22 40V20M22 24C22 14 12 12 8 12C8 22 14 26 22 24M22 20C22 10 32 8 38 8C38 18 30 22 22 20" fill="#12A594" fill-opacity=".6"/></svg><h3>Lingkungan dan industri</h3><p>Menetapkan baku mutu emisi dan limbah serta menimbang biaya kepatuhannya.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M24 4L10 24H20L16 40L34 18H24Z" fill="#FFB300"/></svg><h3>Energi dan transportasi</h3><p>Merancang tarif, standar, dan insentif yang memengaruhi pilihan pelaku usaha dan pengguna.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M16 6H28V16H38V28H28V38H16V28H6V16H16Z" fill="#CC2A21" fill-opacity=".5"/></svg><h3>Kesehatan dan pangan</h3><p>Menilai aturan keamanan pangan, obat, dan layanan kesehatan terhadap manfaat dan bebannya.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="26" width="16" height="10" fill="#FFB300"/><rect x="22" y="26" width="16" height="10" fill="#12A594" fill-opacity=".6"/><rect x="13" y="14" width="16" height="10" fill="#CC2A21" fill-opacity=".5"/><path d="M4 40H40"/></svg><h3>Perdagangan dan investasi</h3><p>Mengkaji aturan impor, perizinan, dan penanaman modal terhadap daya saing industri.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="8" width="36" height="24" fill="#12A594" fill-opacity=".6"/><path d="M12 38H32M22 32V38"/><path d="M10 24L16 16L22 22L32 12" stroke-width="3"/></svg><h3>Teknologi digital</h3><p>Mengatur data pribadi dan platform tanpa menghambat inovasi yang bermanfaat.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari masalah ke rekomendasi</h2>
+<p class="sub">Contoh alur analisis kebijakan. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Definisikan masalah</b>Kumpulkan data, tentukan persoalan dan pihak yang terdampak.</div>
+<div class="card t"><span class="tag">2</span><b>Susun opsi</b>Rumuskan alternatif kebijakan, termasuk tidak membuat aturan baru.</div>
+<div class="card"><span class="tag">3</span><b>Nilai dampak</b>Hitung biaya, manfaat, dan efeknya pada kelompok yang berbeda.</div>
+<div class="card"><span class="tag">4</span><b>Rekomendasikan</b>Pilih opsi terbaik dan susun rencana implementasinya.</div>
+<div class="card hp"><span class="tag">5</span><b>Pantau dan evaluasi</b>Tetapkan ukuran keberhasilan, lalu periksa efektivitas dan efisiensinya.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar analisis regulasi dan kebijakan.</p>
+<div class="notes">
+<div class="card s"><h3>Masalah dirumuskan, bukan ditemukan</h3><p>Cara menyatakan masalah menentukan opsi yang terpikirkan. Dua perumusan berbeda bisa mengarah ke kebijakan yang berbeda.</p></div>
+<div class="card s"><h3>Tidak semua masalah perlu aturan baru</h3><p>Membiarkan keadaan apa adanya, mengubah penegakan, atau memberi insentif juga bisa menjadi opsi. Aturan baru punya biaya.</p></div>
+<div class="card s"><h3>Efektif belum tentu efisien</h3><p>Aturan bisa mencapai tujuannya dengan biaya yang terlalu besar. Karena itu keduanya dinilai terpisah.</p></div>
+<div class="card s"><h3>Ada nilai, bukan hanya angka</h3><p>Siapa yang diuntungkan dan siapa yang menanggung beban adalah soal keadilan. Analisis perlu menyatakannya dengan jelas.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Lima capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Memahami landasan</h3><p>Mahasiswa memahami landasan teoritis analisis dan regulasi kebijakan.</p><p class="en">Students understand the theoretical basis of policy analysis and regulation.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Merumuskan dan mengevaluasi</h3><p>Mahasiswa mampu merumuskan, menyusun rencana implementasi dan mengevaluasi kebijakan publik.</p><p class="en">Students are able to formulate, prepare implementation plans and evaluate public policies.</p></div>
+<div class="card"><span class="tag">CPMK 3</span><h3>Menggunakan alat analisis</h3><p>Mahasiswa mahir dalam menggunakan alat analisis untuk analisis kebijakan dan penilaian dampak peraturan.</p><p class="en">Students are proficient in using analytical tools for policy analysis and regulatory impact assessment.</p></div>
+<div class="card t"><span class="tag">CPMK 4</span><h3>Mengevaluasi secara kritis</h3><p>Mahasiswa mampu mengevaluasi secara kritis efektivitas dan efisiensi berbagai kebijakan dan peraturan.</p><p class="en">Students are able to critically evaluate the effectiveness and efficiency of various policies and regulations.</p></div>
+<div class="card"><span class="tag">CPMK 5</span><h3>Menerapkan pada isu nyata</h3><p>Mahasiswa mampu menerapkan teknik analisis kebijakan pada isu-isu dunia nyata.</p><p class="en">Students are able to apply policy analysis techniques to real-world issues.</p></div>
+</div>
+</section>
+<footer>TI6037 · Analisis Regulasi dan Kebijakan</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#CC2A21" fill-opacity=".6',T:'#12A594" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Landasan teoretis analisis kebijakan","Theoretical foundations of policy analysis","Teori apa yang menjelaskan mengapa pemerintah perlu campur tangan, dan bagaimana kebijakan dibuat?","Kegagalan pasar, seperti pencemaran yang tidak ditanggung pabrik, menjadi alasan pemerintah membuat aturan.",'<path d="M30 14C22 8 12 8 4 10V48C12 46 22 46 30 52C38 46 48 46 56 48V10C48 8 38 8 30 14Z" fill="W"/><path d="M30 14V52"/><path d="M10 20H24M10 28H24M36 20H50M36 28H50"/>',["kegagalan pasar","barang publik","eksternalitas"]],
+["Kerangka kerja dan lembaga regulasi","Regulatory frameworks and institutions","Siapa yang membuat, menjalankan, dan mengawasi aturan, dengan kewenangan apa?","Kementerian menetapkan baku mutu, dinas daerah memeriksa pabrik, dan pengadilan menangani sengketa.",'<path d="M4 20L30 6L56 20Z" fill="A"/><path d="M12 26V44M22 26V44M32 26V44M42 26V44M50 26V44" stroke-width="3"/><rect x="4" y="46" width="52" height="8" fill="T"/>',["lembaga regulator","kewenangan","hierarki peraturan"]],
+["Definisi masalah dan perumusan kebijakan","Problem definition and policy formulation","Apa persoalan yang sebenarnya, dan tujuan apa yang ingin dicapai kebijakan?","Keluhan udara kotor diuraikan: sumbernya, jumlah warga terdampak, dan target penurunan emisi.",'<circle cx="26" cy="26" r="16" fill="A"/><path d="M38 38L54 54" stroke-width="5"/><path d="M26 18V28" stroke-width="4"/><circle cx="26" cy="34" r="2" fill="#111"/>',["akar masalah","pemangku kepentingan","tujuan kebijakan"]],
+["Desain dan rekomendasi kebijakan","Policy design and recommendation","Bagaimana opsi dibandingkan dan satu opsi dipilih untuk direkomendasikan?","Membandingkan baku mutu ketat, berjenjang, dan pajak emisi, lalu merekomendasikan yang paling sepadan.",'<rect x="4" y="12" width="16" height="36" fill="W"/><rect x="22" y="12" width="16" height="36" fill="A"/><rect x="40" y="12" width="16" height="36" fill="W"/><path d="M25 30L30 35L36 25" stroke-width="4"/>',["opsi kebijakan","kriteria","instrumen kebijakan"]],
+["Pemantauan dan evaluasi kebijakan","Policy monitoring and evaluation","Bagaimana kebijakan dipantau selama dijalankan, dan apa yang dicatat?","Dinas mencatat kepatuhan pabrik dan kualitas udara setiap bulan sejak aturan berlaku.",'<rect x="10" y="8" width="40" height="46" fill="W"/><rect x="20" y="4" width="20" height="8" fill="A"/><path d="M18 26L22 30L28 22M18 42L22 46L28 38M34 26H44M34 42H44"/>',["indikator","pemantauan","pelaporan"]],
+["Penilaian dampak regulasi (RIA)","Regulatory impact assessment (RIA)","Apa dampak sebuah aturan sebelum diberlakukan, bagi siapa, dan berapa besarnya?","Menyusun kajian dampak yang membandingkan biaya kepatuhan industri dengan manfaat kesehatan warga.",'<path d="M8 6H34L42 14V50H8Z" fill="W"/><path d="M14 20H30M14 28H30M14 36H24"/><circle cx="40" cy="38" r="10" fill="T"/><path d="M47 45L56 54" stroke-width="5"/>',["biaya dan manfaat","konsultasi publik","opsi alternatif"]],
+["Analisis ekonomi regulasi","Economic analysis of regulation","Apakah manfaat aturan sebanding dengan biayanya, dan bagaimana mengukurnya?","Menghitung nilai kesehatan yang terselamatkan dibanding biaya pemasangan alat pengendali emisi.",'<path d="M6 54H54"/><rect x="8" y="30" width="12" height="24" fill="P"/><rect x="24" y="18" width="12" height="36" fill="T"/><rect x="40" y="8" width="12" height="46" fill="A"/>',["analisis biaya-manfaat","efektivitas biaya","nilai ekonomi"]],
+["Evaluasi kebijakan dan peraturan","Evaluation of policies and regulations","Setelah berjalan, apakah kebijakan efektif dan efisien mencapai tujuannya?","Membandingkan kualitas udara sebelum dan sesudah aturan, sambil menghitung ulang biaya sebenarnya.",'<circle cx="30" cy="32" r="22" fill="W"/><circle cx="30" cy="32" r="14" fill="T"/><circle cx="30" cy="32" r="6" fill="A"/><path d="M30 32L52 8M44 8h8v8"/>',["efektivitas","efisiensi","evaluasi dampak"]],
+["Analisis kebijakan komparatif","Comparative policy analysis","Apa yang bisa dipelajari dari cara negara atau daerah lain menangani masalah serupa?","Membandingkan aturan emisi di beberapa negara, lalu menimbang mana yang cocok dengan kondisi di sini.",'<rect x="4" y="12" width="22" height="36" fill="P"/><rect x="34" y="12" width="22" height="36" fill="T"/><path d="M26 30H34M29 26L25 30L29 34M31 26L35 30L31 34"/>',["pembelajaran kebijakan","konteks","perbandingan"]],
+["Etika dan kebijakan publik","Ethics and public policy","Siapa yang diuntungkan dan dirugikan, dan apa yang adil?","Aturan emisi ketat menguntungkan warga sekitar tetapi bisa membuat usaha kecil kesulitan membiayai kepatuhan.",'<path d="M30 52L8 30C2 22 8 10 18 10C24 10 28 14 30 18C32 14 36 10 42 10C52 10 58 22 52 30Z" fill="P"/>',["keadilan","akuntabilitas","kepentingan umum"]],
+["Analisis kebijakan dalam praktik","Policy analysis in practice","Bagaimana semua teknik dipakai untuk menjawab isu nyata dan menyampaikannya ke pembuat keputusan?","Menyusun naskah kebijakan singkat untuk pemerintah daerah tentang aturan emisi kawasan industri.",'<rect x="6" y="20" width="48" height="32" fill="A"/><path d="M22 20V12H38V20"/><path d="M6 34H54"/><rect x="26" y="30" width="8" height="8" fill="W"/>',["naskah kebijakan","komunikasi","studi kasus"]]];
+const S2=[5,6,7,8,9];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

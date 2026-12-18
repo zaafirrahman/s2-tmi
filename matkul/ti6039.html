@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6039 Analisis Sistem Sosio-Teknoekonomi</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI6039 Analisis Sistem Sosio-Teknoekonomi (Teknik dan Manajemen Industri, FTI), wajib jalur kelompok keahlian SIRN. Palet merah, teal, dan kuning dengan latar grid. Berisi cerita kasus bus listrik kota, 11 topik dengan ilustrasi SVG, unsur dan sifat sistem, penerapan, alur proyek, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF7F6;--fg:#111;--mut:#4B4B4B;--grid:rgba(204,42,33,.12);--p:#CC2A21;--pd:#A01E17;--t:#0B7F70;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#fdebe9;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e0f5f2}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFE1DD;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+.sup{margin-top:44px}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="36" cy="38" r="26" fill="#CC2A21" fill-opacity=".45"/><circle cx="64" cy="38" r="26" fill="#12A594" fill-opacity=".5"/><circle cx="50" cy="64" r="26" fill="#FFB300" fill-opacity=".8"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 30A32 32 0 0 1 72 24"/><path d="M72 12V25H59"/><path d="M78 70A32 32 0 0 1 28 76"/><path d="M28 88V75H41"/><circle cx="50" cy="50" r="12" fill="#FFB300"/><circle cx="16" cy="50" r="7" fill="#CC2A21" fill-opacity=".5"/><circle cx="84" cy="50" r="7" fill="#12A594" fill-opacity=".6"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 14V82M24 82H76"/><path d="M14 30H86"/><path d="M14 30L4 56H24Z" fill="#CC2A21" fill-opacity=".5"/><path d="M86 30L76 56H96Z" fill="#12A594" fill-opacity=".6"/><circle cx="50" cy="14" r="7" fill="#FFB300"/></svg>
+</div>
+<span class="pill">TI6039 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px;font-size:clamp(32px,6.4vw,68px)">Analisis Sistem<br>Sosio-<br>Teknoekonomi</h1>
+<p class="hen">Socio-Technoeconomics System Analysis</p>
+<p class="sub">Dari “apa saja yang saling memengaruhi?” sampai “keputusan mana yang tetap kokoh saat keadaan tak pasti?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>SIRN</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: bus listrik untuk sebuah kota</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak program publik yang melibatkan teknologi, orang, dan uang sekaligus.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M10 132H290" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="26" y="74" width="160" height="46" fill="#FFB300"/><rect x="38" y="82" width="24" height="18" fill="#fff"/><rect x="70" y="82" width="24" height="18" fill="#fff"/><rect x="102" y="82" width="24" height="18" fill="#fff"/><rect x="134" y="82" width="24" height="18" fill="#fff"/><circle cx="62" cy="122" r="10" fill="#fff"/><circle cx="150" cy="122" r="10" fill="#fff"/><rect x="226" y="62" width="44" height="70" fill="#12A594" fill-opacity=".6"/><rect x="40" y="12" width="40" height="28" fill="#CC2A21" fill-opacity=".5"/><rect x="130" y="12" width="40" height="28" fill="#12A594" fill-opacity=".6"/><rect x="220" y="12" width="40" height="28" fill="#FFB300"/></g><path d="M248 74L240 98H252L244 122" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 40V70M150 40V70M240 40V58" stroke="#111" stroke-width="2" stroke-dasharray="2 5"/></svg>
+<h3>Satu keputusan, tiga sisi</h3><p>Pemerintah kota ingin mengganti angkutan umum dengan bus listrik. Secara teknis bisa. Namun sopir angkot khawatir kehilangan pekerjaan, dan beban subsidi ke anggaran kota belum jelas.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M82 52L136 34M164 34L218 52M70 64L134 100M230 64L166 100M150 46V86" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/><g stroke="#111" stroke-width="3"><circle cx="60" cy="52" r="18" fill="#CC2A21" fill-opacity=".6"/><circle cx="150" cy="30" r="18" fill="#12A594" fill-opacity=".6"/><circle cx="240" cy="52" r="18" fill="#FFB300"/><circle cx="150" cy="104" r="18" fill="#fff"/></g><path d="M132 122A30 30 0 0 0 168 122" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M164 114L168 122L158 124" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Bangun model yang menyatukannya</h3><p>Tarif, minat penumpang, kapasitas pengisian daya, dan beban subsidi dihubungkan dalam satu model. Perubahan di satu sisi terlihat efeknya di sisi lain.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M30 76L252 34M30 76L252 78M30 76L252 122" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/><g stroke="#111" stroke-width="3"><circle cx="30" cy="76" r="12" fill="#FFB300"/><circle cx="262" cy="32" r="12" fill="#12A594" fill-opacity=".6"/><circle cx="262" cy="78" r="12" fill="#FFB300"/><circle cx="262" cy="124" r="12" fill="#CC2A21" fill-opacity=".6"/></g><path d="M256 78L261 83L269 72" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M110 76V20M150 76V20" stroke="#111" stroke-width="2" stroke-dasharray="2 5"/></svg>
+<h3>Uji skenario, nilai risikonya</h3><p>Skenario harga energi, kebijakan insentif, dan penerimaan masyarakat dijalankan. Kota memilih langkah yang tetap layak di banyak kemungkinan, bukan hanya di satu perkiraan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari tiga lensa ke satu keputusan</h2>
+<p class="sub">Topik 1–2 menjadi fondasi, dan topik 3–4 membekali alat pemodelan. Setelah itu ada dua tahap yang saling melengkapi.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 5–7</span><h3 style="font-size:28px">Tiga lensa faktor</h3><p style="margin-top:6px">Satu sistem dilihat dari tiga sisi: orang, teknologi, dan uang. Tiap sisi punya cara analisis dan pertanyaannya sendiri.</p><ul><li>Faktor sosial</li><li>Faktor teknis</li><li>Faktor ekonomi</li></ul></div>
+<div class="card ht"><span class="tag">Topik 8–11</span><h3 style="font-size:28px">Menyatukan dan menguji</h3><p style="margin-top:6px">Tiga sisi digabung dalam satu analisis, lalu diuji terhadap kebijakan, jangka panjang, dan ketidakpastian.</p><ul><li>Analisis sistem terpadu</li><li>Kebijakan dan regulasi</li><li>Keberlanjutan, ketahanan, dan risiko</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>11 topik, 11 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Unsur dan sifat sistem</h2>
+<p class="sub">Sistem sosio-teknoekonomi tersusun dari unsur yang saling terhubung. Dari hubungan itulah muncul sifat yang tidak terlihat bila unsurnya dilihat satu per satu.</p>
+<div class="steps">
+<div class="card"><span class="tag">Unsur 1</span><b>Aktor</b>Orang dan organisasi yang punya kepentingan dan bertindak dalam sistem.</div>
+<div class="card"><span class="tag">Unsur 2</span><b>Teknologi</b>Peralatan, infrastruktur, dan proses yang menentukan apa yang mungkin dilakukan.</div>
+<div class="card"><span class="tag">Unsur 3</span><b>Institusi</b>Aturan, norma, dan kebijakan yang membentuk perilaku aktor.</div>
+<div class="card"><span class="tag">Unsur 4</span><b>Sumber daya</b>Dana, energi, bahan, dan waktu yang mengalir dan dibiayai dalam sistem.</div>
+<div class="card"><span class="tag">Unsur 5</span><b>Umpan balik</b>Pengaruh yang berputar kembali, memperkuat atau meredam perubahan.</div>
+</div>
+<div class="two sup">
+<div class="card s"><span class="tag">Sifat</span><h3>Perilaku yang muncul dari hubungan</h3><p>Hasil sistem bukan sekadar jumlah bagian-bagiannya. Kemacetan, penolakan, atau lonjakan biaya sering muncul dari interaksi antarunsur.</p></div>
+<div class="card s"><span class="tag">Sifat</span><h3>Pertukaran antar tujuan</h3><p>Menaikkan satu tujuan sering menurunkan yang lain, misalnya biaya lawan jangkauan layanan. Karena itu analisisnya menimbang, bukan mencari satu angka terbaik.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun keputusan teknologi bergantung pada perilaku manusia dan perhitungan ekonomi sekaligus.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M24 4L10 24H20L16 40L34 18H24Z" fill="#FFB300"/></svg><h3>Energi dan kelistrikan</h3><p>Menilai transisi energi: kesiapan jaringan, penerimaan pengguna, dan biaya yang ditanggung.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="10" width="36" height="24" fill="#CC2A21" fill-opacity=".5"/><path d="M4 22H40"/><circle cx="13" cy="36" r="4" fill="#fff"/><circle cx="31" cy="36" r="4" fill="#fff"/></svg><h3>Transportasi kota</h3><p>Merancang angkutan umum yang layak teknis, terjangkau, dan diterima pengguna maupun operator.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Manufaktur</h3><p>Menimbang otomasi baru terhadap dampaknya pada tenaga kerja, biaya, dan ketahanan pasokan.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M4 16L22 6L40 16Z" fill="#FFB300"/><path d="M10 20V34M18 20V34M26 20V34M34 20V34" stroke-width="3"/><rect x="4" y="36" width="36" height="5" fill="#12A594" fill-opacity=".6"/></svg><h3>Kebijakan publik</h3><p>Menguji dampak insentif dan regulasi sebelum diberlakukan ke seluruh masyarakat.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M22 40V20M22 24C22 14 12 12 8 12C8 22 14 26 22 24M22 20C22 10 32 8 38 8C38 18 30 22 22 20" fill="#12A594" fill-opacity=".6"/></svg><h3>Pertanian dan pangan</h3><p>Menganalisis sistem pangan yang dipengaruhi iklim, kebiasaan petani, dan harga pasar.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari masalah ke rekomendasi</h2>
+<p class="sub">Contoh alur proyek. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Tetapkan batas</b>Tentukan sistem yang ditinjau, pemangku kepentingan, dan tujuan analisis.</div>
+<div class="card t"><span class="tag">2</span><b>Petakan faktor</b>Identifikasi faktor sosial, teknis, ekonomi, dan hubungan di antaranya.</div>
+<div class="card"><span class="tag">3</span><b>Bangun model</b>Pilih teknik pemodelan, lalu uji apakah model cukup mewakili sistem nyata.</div>
+<div class="card"><span class="tag">4</span><b>Uji skenario</b>Jalankan alternatif kebijakan, ketidakpastian, dan gangguan pada model.</div>
+<div class="card hp"><span class="tag">5</span><b>Rekomendasikan</b>Sampaikan pilihan beserta untung ruginya dan risiko yang tersisa.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar analisis sistem sosio-teknoekonomi.</p>
+<div class="notes">
+<div class="card s"><h3>Teknis benar belum tentu berhasil</h3><p>Teknologi yang andal bisa gagal bila ditolak pengguna atau tidak terbiayai. Ketiga sisi perlu dilihat bersama.</p></div>
+<div class="card s"><h3>Batas sistem adalah pilihan</h3><p>Apa yang dimasukkan ke dalam model menentukan apa yang bisa ditemukan. Batas itu perlu dinyatakan dan dipertanggungjawabkan.</p></div>
+<div class="card s"><h3>Model alat bantu, bukan ramalan</h3><p>Model membantu menelusuri “bagaimana jika”. Nilainya ada pada pemahaman yang dihasilkan, bukan pada satu angka prediksi.</p></div>
+<div class="card s"><h3>Tidak ada satu jawaban tunggal</h3><p>Pemangku kepentingan menilai hasil dengan prioritas berbeda. Analisis yang baik memperlihatkan pertukarannya dengan jelas.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Empat capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Memahami</h3><p>Mahasiswa memahami prinsip-prinsip dasar sistem sosio-teknis-ekonomi.</p><p class="en">Students understand the basic principles of socio-technical-economic systems.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Memodelkan</h3><p>Mahasiswa melakukan pemodelan dan analisis sistem yang kompleks.</p><p class="en">Students perform modeling and analysis of complex systems.</p></div>
+<div class="card"><span class="tag">CPMK 3</span><h3>Menerapkan</h3><p>Mahasiswa mahir dalam menerapkan teknik analisis dan komputasi untuk menganalisis sistem riil yang kompleks.</p><p class="en">Students are proficient in applying analytical and computational techniques to analyze complex real systems.</p></div>
+<div class="card t"><span class="tag">CPMK 4</span><h3>Mengevaluasi</h3><p>Mahasiswa mampu mengevaluasi secara kritis dampak faktor sosial, teknis, dan ekonomi terhadap kinerja sistem.</p><p class="en">Students are able to critically evaluate the impact of social, technical, and economic factors on system performance.</p></div>
+</div>
+</section>
+<footer>TI6039 · Analisis Sistem Sosio-Teknoekonomi</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#CC2A21" fill-opacity=".6',T:'#12A594" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Pengantar sistem sosio-teknis-ekonomi","Introduction to socio-technical-economic systems","Apa yang membuat sebuah sistem disebut sosio-teknis-ekonomi, dan mengapa tak cukup dilihat dari satu sisi?","Jaringan listrik bukan hanya kabel dan pembangkit: ada pengguna, regulator, dan harga yang saling memengaruhi.",'<circle cx="22" cy="24" r="16" fill="P"/><circle cx="38" cy="24" r="16" fill="T"/><circle cx="30" cy="40" r="16" fill="A"/>',["sistem kompleks","pemangku kepentingan","batas sistem"]],
+["Landasan teoretis","Theoretical foundations","Teori apa yang membantu memahami interaksi antara manusia, teknologi, dan ekonomi?","Teori sistem dan umpan balik menjelaskan mengapa subsidi murah bisa memicu permintaan yang membebani jaringan.",'<path d="M10 30A20 20 0 0 1 44 16"/><path d="M44 8V17H35"/><path d="M50 30A20 20 0 0 1 16 44"/><path d="M16 52V43H25"/><circle cx="30" cy="30" r="6" fill="A"/>',["teori sistem","umpan balik","perilaku emergen"]],
+["Teknik pemodelan dan simulasi","Modelling and simulation techniques","Bagaimana sistem yang rumit disederhanakan menjadi model yang bisa dijalankan?","Model dinamika sistem dan model berbasis agen dipakai untuk menjajal adopsi kendaraan listrik di sebuah kota.",'<rect x="10" y="6" width="24" height="20" fill="T"/><path d="M22 26V38"/><rect x="10" y="38" width="24" height="16" fill="P"/><path d="M34 46H52M46 40L52 46L46 52"/>',["dinamika sistem","model berbasis agen","simulasi"]],
+["Perangkat analisis sistem","Tools for system analysis","Perangkat apa yang dipakai untuk menganalisis sistem dengan data dan komputasi?","Peranti lunak simulasi, lembar kerja, dan skrip analisis dipakai untuk menjalankan dan membandingkan skenario.",'<rect x="8" y="10" width="44" height="30" fill="W"/><path d="M2 48H58L52 40H8Z" fill="A"/><path d="M16 32L24 24L32 28L44 16"/>',["peranti lunak","analisis data","komputasi"]],
+["Faktor sosial dalam analisis sistem","Social factors in system analysis","Bagaimana perilaku, penerimaan, dan nilai masyarakat memengaruhi kinerja sistem?","Sopir angkot yang menolak bus listrik bisa menggagalkan program meski teknologinya sudah siap.",'<circle cx="20" cy="18" r="8" fill="A"/><path d="M6 50V40Q6 30 20 30T34 40V50Z" fill="P"/><circle cx="42" cy="22" r="7" fill="T"/><path d="M34 50V42Q34 33 42 33T54 42V50Z" fill="A"/>',["penerimaan","perilaku","pemangku kepentingan"]],
+["Faktor teknis dalam analisis sistem","Technical factors in system analysis","Batas kemampuan teknologi apa yang menentukan apa yang mungkin dilakukan?","Daya tahan baterai dan kapasitas pengisian menentukan rute dan jumlah bus yang bisa dilayani.",'<rect x="4" y="16" width="46" height="28" fill="W"/><rect x="50" y="24" width="6" height="12" fill="A"/><rect x="9" y="21" width="9" height="18" fill="T"/><rect x="21" y="21" width="9" height="18" fill="T"/><rect x="33" y="21" width="9" height="18" fill="A"/>',["kapasitas","keandalan","infrastruktur"]],
+["Faktor ekonomi dalam analisis sistem","Economic factors in system analysis","Berapa biaya dan manfaatnya, dan siapa yang menanggungnya?","Membandingkan biaya sepanjang umur bus listrik dengan bus diesel, termasuk subsidi dan tarif.",'<circle cx="30" cy="30" r="22" fill="A"/><path d="M30 16V44M37 22H27Q22 22 22 26T27 30H33Q38 30 38 34T33 38H22"/>',["biaya siklus hidup","insentif","kelayakan ekonomi"]],
+["Analisis sistem terpadu","Integrated system analysis","Bagaimana tiga faktor digabung dalam satu model agar saling memengaruhi?","Model yang menghubungkan tarif, minat penumpang, kapasitas pengisian, dan beban subsidi dalam satu kerangka.",'<circle cx="14" cy="14" r="8" fill="P"/><circle cx="46" cy="14" r="8" fill="T"/><circle cx="30" cy="48" r="8" fill="A"/><circle cx="30" cy="26" r="6" fill="W"/><path d="M20 18L26 22M40 18L34 22M30 32V40"/>',["saling ketergantungan","umpan balik","pertukaran antar tujuan"]],
+["Analisis kebijakan dan regulasi","Policy and regulatory analysis","Bagaimana aturan dan kebijakan mengubah perilaku dan kinerja sistem?","Menguji dampak insentif pajak atau kewajiban kuota armada ramah lingkungan sebelum diberlakukan.",'<path d="M12 6H40L48 14V54H12Z" fill="W"/><path d="M40 6V14H48"/><path d="M20 24H40M20 32H40M20 40H32"/><circle cx="42" cy="46" r="8" fill="P"/>',["insentif","regulasi","evaluasi kebijakan"]],
+["Keberlanjutan dan ketahanan","Sustainability and resilience","Apakah sistem tetap berfungsi dalam jangka panjang dan mampu pulih saat terganggu?","Menilai apakah layanan bus tetap berjalan saat pasokan listrik terganggu atau harga baterai melonjak.",'<path d="M30 6L52 14V30C52 42 42 50 30 56C18 50 8 42 8 30V14Z" fill="T"/><path d="M30 44V24M30 34C30 26 24 22 18 22C18 30 22 34 30 34M30 30C30 22 36 18 42 18C42 26 38 30 30 30" fill="A"/>',["ketahanan","daya pulih","jangka panjang"]],
+["Analisis risiko dan ketidakpastian","Risk and uncertainty analysis","Apa yang bisa salah, seberapa mungkin, dan seberapa besar dampaknya?","Skenario harga energi dan tingkat adopsi pengguna dijalankan untuk melihat sebaran hasil, bukan satu angka.",'<path d="M30 6L56 52H4Z" fill="A"/><path d="M30 22V36" stroke-width="5"/><circle cx="30" cy="44" r="2.5" fill="#111"/>',["skenario","analisis sensitivitas","sebaran hasil"]]];
+const S2=[7,8,9,10];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

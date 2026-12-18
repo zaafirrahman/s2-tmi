@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5022 Strategi Manufaktur</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI5022 Strategi Manufaktur (Manufacturing Strategies), Teknik dan Manajemen Industri, FTI, kelompok keahlian SM (konsentrasi KK di kurikulum lama). Palet oranye, biru, dan kuning dengan latar grid. Berisi cerita pabrik yang bersaing tanpa arah, 4 topik (kerangka pengelolaan dan daya saing, konsep strategi, pengembangan strategi, komponen strategi manufaktur) dengan ilustrasi SVG, penerapan industri, alur merancang strategi, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F1;--fg:#111;--mut:#4B4B4B;--grid:rgba(194,84,10,.12);--p:#C2540A;--pd:#963F05;--t:#2F5BFF;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(34px,6.5vw,64px);line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#ffefdf;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e6ecff}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFE6CC;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38" fill="#fff"/><circle cx="50" cy="50" r="26" fill="#FF8A1F" fill-opacity=".7"/><circle cx="50" cy="50" r="12" fill="#FFD21F"/><path d="M50 50L84 16M72 14H86V28"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 88V44L32 58V44L54 58V30H78V88Z" fill="#2F5BFF" fill-opacity=".6"/><path d="M16 74H26M38 74H48M60 74H70" stroke-width="3"/><path d="M62 30V12H78L70 20L78 28H62"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 14H72V40A22 22 0 0 1 28 40Z" fill="#FFD21F"/><path d="M28 22H16A12 12 0 0 0 30 44M72 22H84A12 12 0 0 1 70 44"/><path d="M50 62V76M34 88H66M40 76H60V88H40Z" fill="#FF8A1F" fill-opacity=".7"/></svg>
+</div>
+<span class="pill">TI5022 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Strategi<br>Manufaktur</h1>
+<p class="hen">Manufacturing Strategies</p>
+<p class="sub">Dari “apa yang membuat pabrik kita unggul dibanding pesaing?” sampai “keputusan pabrik apa yang perlu diambil agar keunggulan itu nyata?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>SM*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: pabrik yang bersaing tanpa arah</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak perusahaan manufaktur.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M110 112V72L130 84V72L150 84V58H190V112Z" fill="#FF8A1F" fill-opacity=".7"/></g><g fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M100 60L56 24M56 40V24H72"/><path d="M200 60L244 24M228 24H244V40"/><path d="M96 100H36M48 92L36 100L48 108"/><path d="M204 100H264M252 92L264 100L252 108"/></g><circle cx="150" cy="30" r="14" fill="#FFD21F" stroke="#111" stroke-width="3"/><path d="M145 26Q150 20 155 26Q155 30 150 32V36" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="41" r="1.8" fill="#111"/></svg>
+<h3>Semua ingin dikejar sekaligus</h3><p>Pabrik berusaha lebih murah, lebih bermutu, lebih cepat, dan lebih fleksibel dalam waktu yang sama. Sumber dayanya tersebar dan tidak ada yang benar-benar unggul.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M50 14V132H284" fill="none" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="50" y="24" width="200" height="20" fill="#FFD21F"/><rect x="50" y="54" width="110" height="20" fill="#FF8A1F" fill-opacity=".7"/><rect x="50" y="84" width="150" height="20" fill="#2F5BFF" fill-opacity=".6"/><rect x="50" y="114" width="80" height="14" fill="#fff"/></g><circle cx="268" cy="34" r="10" fill="#FFD21F" stroke="#111" stroke-width="3"/><path d="M263 34L267 38L274 29" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 34H40M20 64H40M20 94H40M20 121H40" stroke="#111" stroke-width="4" stroke-linecap="round"/></svg>
+<h3>Pilih prioritas bersaing</h3><p>Manajemen menimbang apa yang paling dihargai pelanggan, misalnya biaya, mutu, pengiriman, atau fleksibilitas. Satu atau dua dipilih sebagai andalan dan diberi indeks ukur.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="24" y="22" width="60" height="34" fill="#2F5BFF" fill-opacity=".6"/><rect x="96" y="22" width="60" height="34" fill="#2F5BFF" fill-opacity=".6"/><circle cx="54" cy="104" r="22" fill="#FF8A1F" fill-opacity=".7"/><circle cx="126" cy="104" r="22" fill="#FF8A1F" fill-opacity=".7"/></g><path d="M54 56V82M126 56V82" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="3 4" stroke-linecap="round"/><path d="M164 39H224M164 104H224M224 39V104" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M240 124V34L276 46L240 58" fill="#FFD21F" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Selaraskan keputusan pabrik</h3><p>Keputusan seperti kapasitas dan teknologi, serta perencanaan produksi, mutu, dan organisasi kerja, diarahkan ke prioritas yang sama.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua kemampuan yang saling melengkapi: memahami strategi dan perannya bagi daya saing, lalu merancang strategi manufaktur itu sendiri.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–2</span><h3 style="font-size:28px">Sisi 1: daya saing dan strategi</h3><p style="margin-top:6px">Memahami bagaimana sistem manufaktur menciptakan daya saing, dan apa itu strategi manufaktur.</p><ul><li>Kerangka pengelolaan sistem manufaktur</li><li>Konsep dasar strategi dan strategi manufaktur</li></ul></div>
+<div class="card ht"><span class="tag">Topik 3–4</span><h3 style="font-size:28px">Sisi 2: merancang strategi</h3><p style="margin-top:6px">Mengembangkan strategi manufaktur dan menentukan komponen keputusan yang membentuknya.</p><ul><li>Pengembangan strategi manufaktur</li><li>Komponen strategi manufaktur</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>4 topik, 4 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun pabrik harus bersaing dengan cara yang tepat bagi pasarnya.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18L14 24V18L24 24V18L34 24V8H40V40Z" fill="#FFD21F"/><path d="M10 32H14M20 32H24M30 32H34" stroke-width="3"/></svg><h3>Produksi massal berbiaya rendah</h3><p>Pabrik yang bersaing lewat efisiensi dan volume, dengan keputusan kapasitas yang besar.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M6 34L26 14L32 20L12 40Z" fill="#FF8A1F" fill-opacity=".7"/><path d="M26 14L32 8L38 14L32 20" fill="#FFD21F"/></svg><h3>Produk kustom dan beragam</h3><p>Pabrik yang bersaing lewat fleksibilitas dan kecepatan menyesuaikan pesanan.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="18" r="12" fill="#FFD21F"/><path d="M16 18L21 23L29 13" stroke-width="3"/><path d="M14 28L10 42L22 36L34 42L30 28" fill="#2F5BFF" fill-opacity=".6"/></svg><h3>Industri presisi dan farmasi</h3><p>Pabrik yang bersaing lewat mutu dan keandalan, dengan pengendalian proses yang ketat.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="14" width="26" height="18" fill="#FF8A1F" fill-opacity=".7"/><path d="M30 20h8l4 6v6H30z" fill="#FFD21F"/><circle cx="12" cy="35" r="4" fill="#fff"/><circle cx="34" cy="35" r="4" fill="#fff"/></svg><h3>Pemasok dan logistik</h3><p>Pemasok komponen yang bersaing lewat ketepatan dan kecepatan pengiriman.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari strategi bisnis ke keputusan pabrik</h2>
+<p class="sub">Contoh alur merancang strategi manufaktur. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Tinjau bisnis dan pasar</b>Pahami strategi bisnis, pelanggan, dan posisi pesaing.</div>
+<div class="card t"><span class="tag">2</span><b>Tetapkan prioritas</b>Pilih prioritas bersaing, lalu tentukan indeks performansi yang diukur.</div>
+<div class="card"><span class="tag">3</span><b>Nilai kemampuan</b>Bandingkan kinerja pabrik saat ini dengan yang dibutuhkan untuk bersaing.</div>
+<div class="card"><span class="tag">4</span><b>Rancang keputusan</b>Susun keputusan struktural dan infrastruktural yang mendukung prioritas.</div>
+<div class="card hp"><span class="tag">5</span><b>Terapkan dan ukur</b>Jalankan, pantau indeks performansi, lalu sesuaikan strategi.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar strategi manufaktur.</p>
+<div class="notes">
+<div class="card s"><h3>Tidak bisa unggul di semua hal</h3><p>Biaya, mutu, kecepatan, dan fleksibilitas sering saling menuntut pengorbanan. Karena itu perlu memilih.</p></div>
+<div class="card s"><h3>Keselarasan kuncinya</h3><p>Strategi manufaktur harus sejalan dengan strategi bisnis, dan keputusan pabrik harus sejalan satu sama lain.</p></div>
+<div class="card s"><h3>Keputusan struktural sulit dibalik</h3><p>Kapasitas, lokasi, dan teknologi memerlukan investasi besar, sehingga salah pilih mahal akibatnya.</p></div>
+<div class="card s"><h3>Strategi bukan sekali jadi</h3><p>Pasar dan pesaing berubah, jadi strategi perlu ditinjau dan disesuaikan secara berkala.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Satu capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps" style="grid-template-columns:minmax(0,640px)">
+<div class="card"><span class="tag">CPMK 1</span><h3>Mampu merancang strategi manufaktur</h3><p>Kemampuan merancang strategi manufaktur dalam konteks pengambilan keputusan struktural dan infrastruktur sistem manufaktur yang didasarkan pada indeks performansi persaingan tertentu.</p><p class="en">The ability to design manufacturing strategies in the context of structural and infrastructural decision-making of manufacturing systems based on specific competitive performance indices.</p></div>
+</div>
+</section>
+<footer>TI5022 · Strategi Manufaktur</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFD21F",P:'#FF8A1F" fill-opacity=".7',T:'#2F5BFF" fill-opacity=".6',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Kerangka dasar pengelolaan sistem manufaktur dan perannya dalam menciptakan daya saing","The basic framework for managing manufacturing systems and its role in creating competitiveness","Bagaimana sistem manufaktur dikelola, dan bagaimana ia membuat perusahaan unggul?","Pabrik yang andal dan cepat mengirim memberi keunggulan yang sulit ditiru, sehingga produksi menjadi senjata bersaing, bukan sekadar pusat biaya.",'<circle cx="22" cy="36" r="12" fill="P"/><circle cx="22" cy="36" r="4" fill="W"/><path d="M22 18v6M22 48v6M4 36h6M34 36h6" fill="none"/><path d="M38 6H56V16A9 9 0 0 1 38 16Z" fill="A"/><path d="M47 25V32M42 32H52" fill="none"/>',["sistem manufaktur","daya saing","keunggulan bersaing"]],
+["Konsep dasar strategi dan strategi manufaktur","Basic concepts of strategy and manufacturing strategy","Apa itu strategi, dan bagaimana strategi manufaktur menopang strategi bisnis?","Bila bisnis ingin dikenal lewat pengiriman cepat, strategi manufaktur menentukan persediaan, kapasitas, dan jadwal yang mendukungnya.",'<circle cx="30" cy="30" r="22" fill="W"/><circle cx="30" cy="30" r="14" fill="P"/><circle cx="30" cy="30" r="6" fill="A"/><path d="M30 30L54 6M46 6h8v8" fill="none"/>',["strategi bisnis","keselarasan","prioritas bersaing"]],
+["Pengembangan strategi manufaktur","Development of manufacturing strategy","Bagaimana strategi manufaktur dirumuskan secara bertahap?","Menilai posisi pesaing, memilih prioritas seperti biaya atau mutu, menerjemahkannya ke keputusan pabrik, lalu memantau hasilnya.",'<path d="M6 54H20V40H34V26H48V12H56" fill="none"/><circle cx="13" cy="47" r="4" fill="P"/><circle cx="27" cy="33" r="4" fill="T"/><circle cx="41" cy="19" r="4" fill="A"/>',["indeks performansi","analisis pesaing","kesenjangan kinerja"]],
+["Komponen strategi manufaktur","Components of manufacturing strategy","Keputusan apa saja yang membentuk sebuah strategi manufaktur?","Keputusan struktural seperti kapasitas dan teknologi, serta infrastruktural seperti perencanaan produksi, mutu, dan organisasi kerja.",'<rect x="6" y="6" width="22" height="16" fill="T"/><rect x="32" y="6" width="22" height="16" fill="T"/><circle cx="17" cy="42" r="11" fill="P"/><circle cx="43" cy="42" r="11" fill="P"/><path d="M17 22V31M43 22V31" fill="none"/>',["keputusan struktural","keputusan infrastruktural","kapasitas"]]];
+const S2=[2,3];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

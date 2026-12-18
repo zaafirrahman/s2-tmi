@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6032 Data Mining dan Manajemen Pengetahuan</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6032 Data Mining dan Manajemen Pengetahuan (Data Mining and Knowledge Management), Teknik dan Manajemen Industri FTI, kelompok keahlian SIK (konsentrasi KK di kurikulum lama). Palet ungu, cyan, dan kuning dengan latar grid. Berisi cerita teknisi senior yang pensiun membawa ilmunya, 4 topik dengan ilustrasi SVG (manajemen pengetahuan, tahapan, model, data mining), penerapan industri, alur pengelolaan pengetahuan, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F6FF;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,59,224,.12);--p:#5A3BE0;--pd:#3F26B5;--t:#0E7490;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eee9ff;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e0f6fa}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.cps.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E6DFFF;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="40" r="26" fill="#FFB300"/><path d="M38 66H62V80H38Z" fill="#fff"/><path d="M42 88H58"/><path d="M42 40C42 30 58 30 58 40C58 48 50 48 50 56" fill="none"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="38" cy="38" r="26" fill="#fff"/><circle cx="30" cy="32" r="4" fill="#5A3BE0" fill-opacity=".6"/><circle cx="44" cy="42" r="4" fill="#22B8CF" fill-opacity=".8"/><circle cx="34" cy="48" r="3" fill="#FFB300"/><path d="M57 57L84 84" stroke-width="7"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22H46V84H14Z" fill="#5A3BE0" fill-opacity=".5"/><path d="M54 22H86V84H54Z" fill="#22B8CF" fill-opacity=".7"/><path d="M46 22C50 14 50 14 54 22M46 84C50 76 50 76 54 84"/><path d="M22 38H38M22 50H38M62 38H78M62 50H78M62 62H72"/></svg>
+</div>
+<span class="pill">TI6032 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Data Mining<br>dan Manajemen<br>Pengetahuan</h1>
+<p class="hen">Data Mining and Knowledge Management</p>
+<p class="sub">Dari “kenapa ilmu orang yang pensiun ikut hilang?” sampai “bagaimana pengalaman dan data diubah menjadi pengetahuan yang dipakai bersama?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>SIK*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: ilmunya ikut pulang bersama orangnya</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak perusahaan yang mengandalkan pengalaman karyawan senior.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><circle cx="64" cy="94" r="14" fill="#5A3BE0" fill-opacity=".5"/><path d="M36 138C36 114 92 114 92 138Z" fill="#5A3BE0" fill-opacity=".5"/><circle cx="236" cy="94" r="14" fill="#22B8CF" fill-opacity=".7"/><path d="M208 138C208 114 264 114 264 138Z" fill="#22B8CF" fill-opacity=".7"/><circle cx="64" cy="36" r="24" fill="#FFB300"/><circle cx="236" cy="36" r="24" fill="#fff"/></g><path d="M64 80V60" stroke="#111" stroke-width="3"/><path d="M228 30C228 22 244 22 244 30C244 36 236 36 236 42M236 48V49" fill="none" stroke="#111" stroke-width="3"/><path d="M104 36H196" stroke="#111" stroke-width="3" stroke-dasharray="3 6"/></svg>
+<h3>Ilmunya hanya ada di kepala</h3><p>Teknisi senior tahu cara memperbaiki mesin tua dari pengalaman puluhan tahun. Saat ia pensiun, teknisi baru harus menebak-nebak dari awal.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M72 36L120 66M72 75H120M72 114L120 84M184 66L226 40M184 84L226 110" stroke="#111" stroke-width="3"/><path d="M122 50V100C122 116 178 116 178 100V50" fill="#5A3BE0" fill-opacity=".5" stroke="#111" stroke-width="3"/><ellipse cx="150" cy="50" rx="28" ry="11" fill="#22B8CF" fill-opacity=".7" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="26" y="20" width="46" height="32" fill="#fff"/><rect x="26" y="59" width="46" height="32" fill="#fff"/><rect x="26" y="98" width="46" height="32" fill="#fff"/><circle cx="244" cy="34" r="12" fill="#FFB300"/><circle cx="244" cy="116" r="12" fill="#FFB300"/></g><path d="M34 32H62M34 71H62M34 110H62" stroke="#111" stroke-width="3"/></svg>
+<h3>Pengalaman ditangkap dan dibagikan</h3><p>Solusi dari lapangan dicatat, disimpan di basis pengetahuan, lalu dibagikan. Tim lain tinggal mencarinya saat masalah serupa muncul.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><circle cx="40" cy="44" r="7" fill="#5A3BE0" fill-opacity=".6"/><circle cx="62" cy="58" r="7" fill="#5A3BE0" fill-opacity=".6"/><circle cx="46" cy="70" r="7" fill="#5A3BE0" fill-opacity=".6"/><circle cx="110" cy="100" r="7" fill="#22B8CF" fill-opacity=".7"/><circle cx="128" cy="114" r="7" fill="#22B8CF" fill-opacity=".7"/><circle cx="96" cy="118" r="7" fill="#22B8CF" fill-opacity=".7"/><circle cx="120" cy="40" r="7" fill="#FFB300"/><circle cx="138" cy="54" r="7" fill="#FFB300"/><circle cx="108" cy="58" r="7" fill="#FFB300"/></g><g fill="none" stroke="#111" stroke-width="2" stroke-dasharray="3 5"><ellipse cx="50" cy="58" rx="34" ry="30"/><ellipse cx="111" cy="109" rx="34" ry="24"/><ellipse cx="121" cy="52" rx="32" ry="24"/></g><g stroke="#111" stroke-width="3"><circle cx="226" cy="62" r="34" fill="#fff"/><circle cx="214" cy="54" r="5" fill="#FFB300"/><circle cx="234" cy="70" r="5" fill="#22B8CF" fill-opacity=".7"/><circle cx="224" cy="80" r="4" fill="#5A3BE0" fill-opacity=".6"/><path d="M251 87L280 126" stroke-width="7"/></g></svg>
+<h3>Data juga menyimpan ilmu</h3><p>Riwayat perbaikan bertahun-tahun ikut digali dengan data mining. Pola kerusakan yang tidak disadari siapa pun mulai terlihat.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sumber pengetahuan</h2>
+<p class="sub">Pengetahuan organisasi datang dari dua arah: pengalaman orang yang perlu dikelola, dan pola dalam data yang perlu digali.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–3</span><h3 style="font-size:28px">Manajemen pengetahuan: dari orang</h3><p style="margin-top:6px">Mengelola pengalaman dan keahlian agar tidak hilang, dan bisa dipakai bersama oleh seluruh organisasi.</p><ul><li>Apa itu pengetahuan organisasi</li><li>Tahapan mengelolanya</li><li>Model-model pengelolaan</li></ul></div>
+<div class="card ht"><span class="tag">Topik 4</span><h3 style="font-size:28px">Data mining: dari data</h3><p style="margin-top:6px">Menemukan pola berguna dalam data sebagai sumber pengetahuan baru yang belum disadari orang.</p><ul><li>Mengelompokkan data</li><li>Memprediksi dan mengklasifikasi</li><li>Menemukan keterkaitan</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>4 topik, 4 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah dan contoh adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun keahlian bertumpuk pada orang dan data, dan perlu diwariskan atau dimanfaatkan.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Manufaktur</h3><p>Pengalaman perawatan mesin didokumentasikan, dan data sensor digali untuk memprediksi kerusakan.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="8" y="8" width="28" height="28" fill="#5A3BE0" fill-opacity=".5"/><path d="M22 14V30M14 22H30" stroke-width="5"/></svg><h3>Rumah sakit</h3><p>Pengalaman klinis dibagikan antartenaga medis, dan data pasien digali untuk menemukan pola penyakit.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="5" y="14" width="34" height="24" fill="#22B8CF" fill-opacity=".6"/><path d="M15 14V8H29V14M5 26H39" stroke-width="3"/><rect x="19" y="23" width="6" height="6" fill="#FFB300"/></svg><h3>Konsultan</h3><p>Pengetahuan dari proyek lama disimpan agar proyek baru tidak mulai dari nol.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="8" y="20" width="28" height="20" fill="#fff"/><path d="M4 20L8 6H36L40 20Z" fill="#5A3BE0" fill-opacity=".6"/><rect x="18" y="28" width="8" height="12" fill="#FFB300"/></svg><h3>Ritel</h3><p>Data transaksi digali untuk memahami kebiasaan belanja, dan hasilnya dibagikan ke tim pemasaran.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 16L22 6L40 16Z" fill="#FFB300"/><path d="M10 20V34M18 20V34M26 20V34M34 20V34" stroke-width="3"/><rect x="4" y="36" width="36" height="5" fill="#22B8CF" fill-opacity=".6"/></svg><h3>Perbankan</h3><p>Praktik terbaik penanganan nasabah dibagikan, dan pola transaksi digali untuk mendeteksi kecurangan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari pengalaman dan data ke tindakan</h2>
+<p class="sub">Contoh alur pengelolaan pengetahuan. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Tentukan kebutuhan</b>Cari tahu pengetahuan apa yang penting dan di mana letaknya.</div>
+<div class="card t"><span class="tag">2</span><b>Tangkap pengetahuan</b>Ambil dari pengalaman orang, dokumen, dan data yang ada.</div>
+<div class="card"><span class="tag">3</span><b>Gali dari data</b>Terapkan data mining untuk menemukan pola baru.</div>
+<div class="card"><span class="tag">4</span><b>Simpan dan bagikan</b>Susun dalam bentuk yang mudah dicari dan dipahami.</div>
+<div class="card hp"><span class="tag">5</span><b>Pakai dan perbarui</b>Terapkan untuk memecahkan masalah, lalu evaluasi dan perbaiki.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar data mining dan manajemen pengetahuan.</p>
+<div class="notes">
+<div class="card s"><h3>Pengetahuan bukan sekadar data</h3><p>Data menjadi informasi setelah diolah, dan menjadi pengetahuan setelah dipahami dan bisa dipakai bertindak.</p></div>
+<div class="card s"><h3>Budaya berbagi menentukan</h3><p>Sistem penyimpanan sebagus apa pun sepi jika orang enggan berbagi. Aspek manusianya sama penting dengan teknologinya.</p></div>
+<div class="card s"><h3>Pengetahuan perlu diperbarui</h3><p>Praktik yang benar kemarin bisa usang hari ini. Isi basis pengetahuan perlu ditinjau secara berkala.</p></div>
+<div class="card s"><h3>Pola perlu dimaknai</h3><p>Data mining menemukan pola, tetapi orang yang paham konteks yang menilai apakah pola itu masuk akal dan berguna.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Tiga capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps five">
+<div class="card"><span class="tag">CPMK 1</span><h3>Mampu menjelaskan peran KM</h3><p>Mampu menjelaskan peran manajemen pengetahuan dalam organisasi.</p><p class="en">Able to explain the role of knowledge management in an organization.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu menganalisis kasus</h3><p>Mampu menganalisis dan menyajikan kasus-kasus yang melibatkan manajemen pengetahuan dalam memecahkan masalah praktis.</p><p class="en">Able to analyze and present cases involving knowledge management in solving practical problems.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Mampu menerapkan data mining</h3><p>Mampu menerapkan teknik data mining untuk memecahkan masalah dunia nyata.</p><p class="en">Able to apply data mining techniques to solve real-world problems.</p></div>
+</div>
+</section>
+<footer>TI6032 · Data Mining dan Manajemen Pengetahuan</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A3BE0" fill-opacity=".6',T:'#22B8CF" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Pengantar Manajemen Pengetahuan","Introduction to Knowledge Management","Apa itu pengetahuan dalam organisasi, dan mengapa perlu dikelola?","Teknisi senior pensiun membawa pengalaman memperbaiki mesin. Tanpa dokumentasi, perusahaan kehilangan pengetahuan itu bersamanya.",'<circle cx="30" cy="24" r="17" fill="A"/><path d="M22 44H38V52H22Z" fill="W"/><path d="M26 56H34"/><path d="M25 24C25 17 35 17 35 24C35 29 30 29 30 34"/>',["data, informasi, pengetahuan","tacit","eksplisit"]],
+["Tahapan Manajemen Pengetahuan","Stages of Knowledge Management","Bagaimana pengetahuan diciptakan, disimpan, dibagikan, dan dipakai?","Solusi dari lapangan dicatat, disimpan di basis pengetahuan, dibagikan ke tim lain, lalu dipakai saat masalah serupa muncul.",'<path d="M10 30A20 20 0 0 1 48 20M50 30A20 20 0 0 1 12 40"/><path d="M44 8l4 12-12 2M16 52l-4-12 12-2"/><circle cx="30" cy="30" r="7" fill="A"/>',["penciptaan","penyimpanan","berbagi","pemanfaatan"]],
+["Model-model Pengelolaan Pengetahuan","Knowledge Management Models","Kerangka apa yang menjelaskan bagaimana pengetahuan berpindah dan tumbuh dalam organisasi?","Model yang memandang pengetahuan berubah antara bentuk tacit dan eksplisit lewat berbagi pengalaman, pendokumentasian, dan penggabungan.",'<rect x="6" y="6" width="22" height="22" fill="P"/><rect x="32" y="6" width="22" height="22" fill="T"/><rect x="6" y="32" width="22" height="22" fill="A"/><rect x="32" y="32" width="22" height="22" fill="W"/><path d="M28 17H32M43 28V32M32 43H28M17 32V28"/>',["SECI","tacit ke eksplisit","komunitas praktik"]],
+["Teknik Data Mining","Data Mining Techniques","Teknik apa yang dipakai untuk menemukan pola berguna dari data sebagai pengetahuan baru?","Menganalisis riwayat keluhan pelanggan untuk menemukan kombinasi masalah yang sering muncul, lalu menjadikannya panduan penanganan.",'<circle cx="25" cy="25" r="16" fill="W"/><circle cx="20" cy="22" r="3" fill="A"/><circle cx="30" cy="28" r="3" fill="T"/><circle cx="24" cy="32" r="2" fill="P"/><path d="M37 37L54 54"/>',["klasifikasi","klastering","aturan asosiasi","prediksi"]]];
+const S2=[3];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

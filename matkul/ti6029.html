@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6029 Manajemen Industri Kontemporer</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI6029 Manajemen Industri Kontemporer (Teknik dan Manajemen Industri, FTI), wajib jalur kelompok keahlian MI. Palet biru, oranye, dan kuning dengan latar grid. Berisi cerita kasus pabrik motor menghadapi transisi kendaraan listrik, 5 topik dengan ilustrasi SVG, perspektif multi-level transisi, alur analisis, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F8FF;--fg:#111;--mut:#4B4B4B;--grid:rgba(36,72,216,.12);--p:#2448D8;--pd:#1A34A8;--t:#C2410C;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#e8eeff;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#ffeadb}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#DCE6FF;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 80C14 40 36 16 86 12C86 58 62 80 14 80Z" fill="#FFB300"/><path d="M14 80L58 36"/><path d="M40 54H56M52 42V30" stroke-width="3"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="36" cy="58" r="18" fill="#2448D8" fill-opacity=".4"/><circle cx="36" cy="58" r="6" fill="#fff"/><path d="M36 30V38M36 78V86M8 58H16M56 58H64M16 38L22 44M50 72L56 78M56 38L50 44M16 78L22 72" stroke-width="5"/><circle cx="72" cy="30" r="12" fill="#FFB300"/><circle cx="72" cy="30" r="4" fill="#fff"/><path d="M72 12V16M72 44V48M54 30H58M86 30H90" stroke-width="4"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12L90 32L50 52L10 32Z" fill="#FFB300"/><path d="M10 50L50 70L90 50" fill="none"/><path d="M10 66L50 86L90 66" fill="none"/><path d="M10 32V66M90 32V66" stroke-width="3" stroke-dasharray="1 8"/></svg>
+</div>
+<span class="pill">TI6029 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Manajemen<br>Industri<br>Kontemporer</h1>
+<p class="hen">Contemporary Industrial Management</p>
+<p class="sub">Dari “kenapa pabrik yang sehat hari ini bisa tertinggal besok?” sampai “bagaimana teknologi baru mengubah cara industri bekerja?”. Gambaran cerita, lensa analisis, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>MI</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: pabrik motor di tengah transisi listrik</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak industri saat teknologi dan aturan berubah bersamaan.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><rect x="112" y="48" width="76" height="54" fill="#FFB300" stroke="#111" stroke-width="3"/><g fill="none" stroke="#111" stroke-width="4"><path d="M20 75H96M84 63L98 75L84 87"/><path d="M150 10V36M138 26L150 38L162 26"/><path d="M280 75H204M216 63L202 75L216 87"/></g><g stroke="#111" stroke-width="3"><rect x="10" y="100" width="46" height="26" fill="#2448D8" fill-opacity=".5"/><rect x="244" y="100" width="46" height="26" fill="#FF8A1F" fill-opacity=".7"/></g></svg>
+<h3>Aturan dan harapan ikut berubah</h3><p>Pemerintah menekan emisi, investor menilai jejak karbon, dan pelanggan mulai bertanya soal motor listrik. Pabrik merasa harus berubah, tetapi cara kerja lama sudah mapan.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="30" y="26" width="200" height="34" fill="#2448D8" fill-opacity=".5"/><rect x="30" y="90" width="90" height="34" fill="#FFB300" stroke-dasharray="8 6"/></g><path d="M246 108L258 96L270 108L258 120Z" fill="#FF8A1F" fill-opacity=".7" stroke="#111" stroke-width="3"/><path d="M130 107H236" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="2 8"/></svg>
+<h3>Dua kaki sekaligus</h3><p>Lini motor bensin tetap dijaga agar kas terus masuk, sementara tim kecil menjajaki motor listrik. Tantangannya, dua cara kerja itu tidak boleh saling mematikan.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="4" fill="none"><path d="M150 75L70 34M150 75L230 34M150 75L70 116M150 75L230 116"/></g><g stroke="#111" stroke-width="3"><circle cx="150" cy="75" r="20" fill="#FFB300"/><circle cx="70" cy="34" r="14" fill="#2448D8" fill-opacity=".5"/><circle cx="230" cy="34" r="14" fill="#FF8A1F" fill-opacity=".7"/><circle cx="70" cy="116" r="14" fill="#FF8A1F" fill-opacity=".7"/><circle cx="230" cy="116" r="14" fill="#2448D8" fill-opacity=".5"/></g></svg>
+<h3>Gandeng mitra, jual dengan tanggung jawab</h3><p>Pabrik bekerja sama dengan pemasok baterai, penyedia stasiun pengisian, dan bengkel. Pemasarannya jujur soal manfaat dan dampak lingkungan, bukan sekadar klaim hijau.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua lensa untuk satu isu</h2>
+<p class="sub">Isu industri terkini bisa dibaca dari dalam organisasi dan dari sistem yang lebih luas. Keduanya saling melengkapi.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Lensa organisasi</span><h3 style="font-size:28px">Bagaimana perusahaan menyikapi?</h3><p style="margin-top:6px">Fokus pada cara perusahaan merespons tekanan luar dan mengelola inovasi di dalam.</p><ul><li>Teori institusional: aturan, norma, dan legitimasi</li><li>Ambidekstri: menjaga yang lama sambil menjajaki yang baru</li><li>Pemasaran berkelanjutan: nilai bagi pelanggan dan lingkungan</li></ul></div>
+<div class="card ht"><span class="tag">Lensa sistem</span><h3 style="font-size:28px">Bagaimana industri berubah?</h3><p style="margin-top:6px">Fokus pada perubahan yang melibatkan banyak pihak, teknologi, regulasi, dan kebiasaan pengguna.</p><ul><li>Perspektif multi-level transisi sosio-teknis</li><li>Ekosistem bisnis dan peran tiap pelaku</li><li>Inovasi yang dibangun bersama mitra</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>5 bahan kajian, 5 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah dan contoh adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dari lanskap sampai niche</h2>
+<p class="sub">Perspektif multi-level membaca transisi lewat tiga tingkat yang saling menekan, ditambah pelaku yang membangunnya.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="16" fill="#2448D8" fill-opacity=".5"/><path d="M6 22H38M22 6C14 14 14 30 22 38M22 6C30 14 30 30 22 38" stroke-width="3"/></svg><h3>Lanskap</h3><p>Tekanan besar yang lambat berubah, seperti isu iklim, kebijakan energi, dan tren demografi.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="10" y="6" width="24" height="34" fill="#FFB300"/><path d="M16 14h4M24 14h4M16 22h4M24 22h4M16 30h4M24 30h4" stroke-width="3"/></svg><h3>Rezim</h3><p>Aturan, teknologi, dan kebiasaan mapan yang membuat industri berjalan seperti biasa.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M22 6L38 14L22 22L6 14Z" fill="#FFB300"/><path d="M6 24L22 32L38 24M6 32L22 40L38 32" stroke-width="3"/></svg><h3>Niche</h3><p>Ruang percobaan kecil tempat inovasi radikal tumbuh sebelum siap bersaing dengan yang lama.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="7" fill="#FFB300"/><circle cx="8" cy="8" r="4" fill="#2448D8" fill-opacity=".5"/><circle cx="36" cy="8" r="4" fill="#FF8A1F" fill-opacity=".7"/><circle cx="8" cy="36" r="4" fill="#FF8A1F" fill-opacity=".7"/><circle cx="36" cy="36" r="4" fill="#2448D8" fill-opacity=".5"/><path d="M11 11L17 17M33 11L27 17M11 33L17 27M33 33L27 27" stroke-width="3"/></svg><h3>Ekosistem</h3><p>Pemasok, mitra, regulator, dan pengguna yang bersama-sama menciptakan nilai.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Petakan, seimbangkan, bangun</h2>
+<p class="sub">Contoh alur membaca satu isu industri terkini. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Petakan tekanan</b>Identifikasi perubahan teknologi, regulasi, dan pasar yang memengaruhi industri.</div>
+<div class="card t"><span class="tag">2</span><b>Baca institusi</b>Pahami aturan dan norma yang membentuk ruang gerak perusahaan.</div>
+<div class="card"><span class="tag">3</span><b>Seimbangkan inovasi</b>Tentukan porsi antara menyempurnakan bisnis inti dan menjajaki hal baru.</div>
+<div class="card"><span class="tag">4</span><b>Bangun ekosistem</b>Pilih mitra dan peran perusahaan dalam jaringan penciptaan nilai.</div>
+<div class="card hp"><span class="tag">5</span><b>Pasarkan berkelanjutan</b>Komunikasikan manfaat dan dampaknya secara jujur kepada pelanggan.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar manajemen industri kontemporer.</p>
+<div class="notes">
+<div class="card s"><h3>Isu berubah, kerangkanya bertahan</h3><p>Contoh kasus cepat usang, tetapi teori dan cara menganalisisnya tetap bisa dipakai pada isu baru.</p></div>
+<div class="card s"><h3>Inovasi bukan hanya teknologi</h3><p>Model bisnis, cara kerja sama, dan aturan juga berinovasi. Teknologi baru tanpa dukungan ketiganya sering sulit berkembang.</p></div>
+<div class="card s"><h3>Transisi butuh waktu dan banyak pihak</h3><p>Perubahan industri jarang digerakkan satu perusahaan. Yang lama dan yang baru biasanya berdampingan lebih lama dari perkiraan.</p></div>
+<div class="card s"><h3>Berkelanjutan bukan sekadar citra</h3><p>Klaim hijau perlu bukti. Pemasaran yang tidak sejalan dengan praktik di dalam perusahaan justru merusak kepercayaan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Dua capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Kuasai isu terkini dan arahnya</h3><p>Mahasiswa mampu menguasai prinsip dan topik isu-isu terkini dan arah perkembangan ke depan terkait keilmuan Manajemen Industri untuk membantu proses pengambilan keputusan terintegrasi dalam menyelesaikan isu-isu aktual terkini.</p><p class="en">Students are able to master the principles and topics of current issues and future development directions related to Industrial Management science to assist the integrated decision-making process in resolving current actual issues.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Kuasai perkembangan teknologi terbaru</h3><p>Mahasiswa menguasai pengetahuan tentang perkembangan teknologi terbaru yang terkait bidang keilmuan Manajemen Industri.</p><p class="en">Students master knowledge about the latest technological developments related to the field of Industrial Management.</p></div>
+</div>
+</section>
+<footer>TI6029 · Manajemen Industri Kontemporer</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#2448D8" fill-opacity=".6',T:'#FF8A1F" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Institutional Theory","Institutional Theory","Mengapa organisasi dalam satu industri cenderung mirip satu sama lain?","Banyak pabrik mengurus sertifikasi lingkungan yang sama karena diwajibkan regulator dan karena pelanggan menganggapnya standar yang pantas.",'<path d="M8 22L30 8L52 22Z" fill="A"/><rect x="12" y="24" width="6" height="22" fill="W"/><rect x="27" y="24" width="6" height="22" fill="W"/><rect x="42" y="24" width="6" height="22" fill="W"/><path d="M6 52H54"/>',["legitimasi","isomorfisme","tekanan regulatif dan normatif"]],
+["Innovation & Organizational Ambidexterity","Innovation & Organizational Ambidexterity","Bagaimana organisasi menjaga bisnis inti sambil menjajaki hal baru?","Pabrik motor bensin membentuk tim terpisah untuk motor listrik, tanpa mengganggu produksi lini utama.",'<circle cx="20" cy="30" r="13" fill="P"/><circle cx="40" cy="30" r="13" fill="T"/><path d="M30 20C34 24 34 36 30 40"/>',["eksploitasi dan eksplorasi","inovasi inkremental dan radikal","kapabilitas dinamis"]],
+["Multi-layer Perspective of Socio-technical Transitions","Multi-layer Perspective of Socio-technical Transitions","Bagaimana sebuah sistem teknologi bergeser menjadi sistem yang baru?","Tekanan iklim di tingkat lanskap membuka celah bagi kendaraan listrik yang tumbuh dari niche kecil sampai masuk ke rezim transportasi.",'<path d="M30 6L54 18L30 30L6 18Z" fill="A"/><path d="M6 28L30 40L54 28"/><path d="M6 38L30 50L54 38"/>',["lanskap, rezim, niche","jalur transisi","lock-in"]],
+["Innovation & Business Ecosystem","Innovation & Business Ecosystem","Bagaimana nilai diciptakan bersama banyak pelaku?","Motor listrik baru berguna bila ada pemasok baterai, jaringan pengisian, dan bengkel yang siap, sehingga pabrik perlu mengatur kerja sama dengan mereka.",'<circle cx="30" cy="30" r="8" fill="A"/><circle cx="12" cy="14" r="6" fill="P"/><circle cx="48" cy="14" r="6" fill="T"/><circle cx="12" cy="48" r="6" fill="T"/><circle cx="48" cy="48" r="6" fill="P"/><path d="M17 18L24 25M43 18L36 25M17 44L24 35M43 44L36 35"/>',["platform","kolaborasi mitra","penciptaan nilai bersama"]],
+["Sustainable Marketing","Sustainable Marketing","Bagaimana memasarkan produk tanpa mengorbankan lingkungan dan masyarakat?","Perusahaan menjelaskan daur ulang baterai dan umur pakai produk secara terbuka, bukan hanya memasang label ramah lingkungan.",'<path d="M10 50C10 24 26 10 52 8C52 34 38 50 10 50Z" fill="A"/><path d="M10 50L36 24"/>',["nilai pelanggan","greenwashing","konsumsi berkelanjutan"]]];
+const S2=[1,3];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+const en=t[0]===t[1]?"":`<div class="en">${t[1]}</div>`;
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3>${en}<div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

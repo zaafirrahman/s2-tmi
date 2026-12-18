@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5012 Sistem Informasi Enterprise</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI5012 Sistem Informasi Enterprise (Teknik dan Manajemen Industri, FTI), wajib jalur kelompok keahlian SIK. Palet ungu, cyan, dan kuning dengan latar grid. Berisi cerita kasus data pelanggan tiga divisi, 4 topik dengan ilustrasi SVG, penerapan industri, alur proyek, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F6FF;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,59,224,.12);--p:#5A3BE0;--pd:#3F26B5;--t:#0E7490;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eee9ff;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e0f6fa}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.cps.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E6DFFF;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 24V74C16 90 84 90 84 74V24" fill="#5A3BE0" fill-opacity=".35"/><path d="M16 49C16 65 84 65 84 49"/><ellipse cx="50" cy="24" rx="34" ry="13" fill="#22B8CF" fill-opacity=".7"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50L16 20M50 50L84 20M50 50L16 80M50 50L84 80"/><circle cx="16" cy="20" r="9" fill="#5A3BE0" fill-opacity=".5"/><circle cx="84" cy="20" r="9" fill="#22B8CF" fill-opacity=".7"/><circle cx="16" cy="80" r="9" fill="#22B8CF" fill-opacity=".7"/><circle cx="84" cy="80" r="9" fill="#5A3BE0" fill-opacity=".5"/><circle cx="50" cy="50" r="14" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="16" width="84" height="68" fill="#fff"/><rect x="8" y="16" width="84" height="16" fill="#5A3BE0" fill-opacity=".6"/><circle cx="18" cy="24" r="2.5" fill="#111"/><circle cx="27" cy="24" r="2.5" fill="#111"/><rect x="18" y="52" width="12" height="24" fill="#22B8CF" fill-opacity=".7"/><rect x="38" y="42" width="12" height="34" fill="#FFB300"/><rect x="58" y="60" width="12" height="16" fill="#5A3BE0" fill-opacity=".5"/></svg>
+</div>
+<span class="pill">TI5012 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Sistem<br>Informasi<br>Enterprise</h1>
+<p class="hen">Enterprise Information System</p>
+<p class="sub">Dari “kenapa data pelanggan di tiap divisi tidak sama?” sampai “bagaimana satu sistem menyambungkan seluruh perusahaan?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>SIK</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: tiga divisi, tiga versi data</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak perusahaan yang tumbuh cepat.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="14" y="28" width="88" height="96" fill="#fff"/><rect x="106" y="28" width="88" height="96" fill="#fff"/><rect x="198" y="28" width="88" height="96" fill="#fff"/><rect x="14" y="28" width="88" height="20" fill="#5A3BE0" fill-opacity=".6"/><rect x="106" y="28" width="88" height="20" fill="#22B8CF" fill-opacity=".7"/><rect x="198" y="28" width="88" height="20" fill="#FFB300"/></g><path d="M24 64H88M24 82H70M24 100H80M116 64H170M116 82H182M116 100H150M208 64H260M208 82H240M208 100H272" stroke="#111" stroke-width="3"/></svg>
+<h3>Setiap divisi punya spreadsheet sendiri</h3><p>Penjualan, gudang, dan keuangan mencatat pesanan masing-masing. Angka stok dan tagihan tidak pernah sama, dan rapat habis untuk mencocokkannya.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M62 38L120 66M62 112L120 90M240 75L184 75" stroke="#111" stroke-width="3"/><path d="M122 50V100C122 116 178 116 178 100V50" fill="#5A3BE0" fill-opacity=".5" stroke="#111" stroke-width="3"/><ellipse cx="150" cy="50" rx="28" ry="11" fill="#22B8CF" fill-opacity=".7" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="22" y="22" width="48" height="32" fill="#5A3BE0" fill-opacity=".5"/><rect x="22" y="96" width="48" height="32" fill="#22B8CF" fill-opacity=".7"/><rect x="232" y="58" width="48" height="32" fill="#FFB300"/></g></svg>
+<h3>Satu sistem, satu sumber data</h3><p>Sistem enterprise menyambungkan semua divisi ke data yang sama. Pesanan yang dicatat sekali langsung terlihat oleh gudang dan keuangan.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="20" y="14" width="56" height="24" fill="#5A3BE0" fill-opacity=".5"/><path d="M48 38V50"/><path d="M48 50L72 70L48 90L24 70Z" fill="#FFB300"/><path d="M48 90V102"/><rect x="20" y="102" width="56" height="24" fill="#22B8CF" fill-opacity=".7"/><rect x="184" y="22" width="84" height="30" fill="#22B8CF" fill-opacity=".7"/><rect x="184" y="98" width="84" height="30" fill="#5A3BE0" fill-opacity=".5"/><path d="M226 52V98M226 82L218 98M226 82L234 98"/></g><path d="M130 14V136" stroke="#111" stroke-width="2" stroke-dasharray="3 5"/></svg>
+<h3>Rancang proses dan datanya dulu</h3><p>Sebelum membangun, tim menggambar alur proses bisnis dan struktur datanya. Setelah itu proyek penerapan direncanakan bertahap.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua model yang dirancang</h2>
+<p class="sub">Topik 1–2 menjadi fondasi: memahami sistem enterprise dan cara mengembangkannya. Topik 3–4 adalah dua model utama yang dirancang.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 3</span><h3 style="font-size:28px">Model proses: apa yang dikerjakan</h3><p style="margin-top:6px">Menggambarkan aktivitas bisnis dan alur kerja yang akan didukung sistem, dari awal sampai akhir.</p><ul><li>Alur dan keputusan bisnis</li><li>Diagram proses</li><li>Siapa mengerjakan apa</li></ul></div>
+<div class="card ht"><span class="tag">Topik 4</span><h3 style="font-size:28px">Model data: apa yang disimpan</h3><p style="margin-top:6px">Menentukan data apa yang perlu dicatat dan bagaimana data itu saling terhubung dalam basis data.</p><ul><li>Entitas dan atribut</li><li>Hubungan antar entitas</li><li>Struktur basis data</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>4 topik, 4 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah dan contoh adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun banyak bagian organisasi perlu bekerja dengan data yang sama.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Manufaktur</h3><p>Menghubungkan perencanaan produksi, persediaan, dan pembelian dalam satu sistem.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="8" y="20" width="28" height="20" fill="#fff"/><path d="M4 20L8 6H36L40 20Z" fill="#5A3BE0" fill-opacity=".6"/><rect x="18" y="28" width="8" height="12" fill="#FFB300"/></svg><h3>Ritel</h3><p>Kasir, stok gudang, dan pemasok terhubung sehingga rak jarang kosong.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="8" y="8" width="28" height="28" fill="#5A3BE0" fill-opacity=".5"/><path d="M22 14V30M14 22H30" stroke-width="5"/></svg><h3>Rumah sakit</h3><p>Data pasien, jadwal, dan tagihan berada di satu sistem yang bisa diakses banyak unit.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M4 16L22 6L40 16Z" fill="#FFB300"/><path d="M10 20V34M18 20V34M26 20V34M34 20V34" stroke-width="3"/><rect x="4" y="36" width="36" height="5" fill="#22B8CF" fill-opacity=".6"/></svg><h3>Perbankan</h3><p>Data nasabah, transaksi, dan pelaporan dikelola terpadu dan dapat dilacak.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="10" y="4" width="24" height="34" fill="#22B8CF" fill-opacity=".6"/><path d="M16 14H28M16 22H28M16 30H24" stroke-width="3"/></svg><h3>Layanan publik</h3><p>Perizinan dan administrasi lintas instansi memakai data yang sama.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari kebutuhan ke implementasi</h2>
+<p class="sub">Contoh alur proyek. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Analisis kebutuhan</b>Cari tahu apa yang perlu didukung sistem, dan siapa penggunanya.</div>
+<div class="card t"><span class="tag">2</span><b>Rancang proses</b>Gambarkan alur bisnis dan titik keputusannya.</div>
+<div class="card"><span class="tag">3</span><b>Rancang data</b>Tentukan entitas, atribut, dan hubungan antar data.</div>
+<div class="card"><span class="tag">4</span><b>Rencanakan proyek</b>Susun jadwal, sumber daya, dan risiko penerapan.</div>
+<div class="card hp"><span class="tag">5</span><b>Terapkan</b>Bangun atau pasang sistem, uji, lalu evaluasi hasilnya.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar sistem informasi enterprise.</p>
+<div class="notes">
+<div class="card s"><h3>Sistem bukan sekadar aplikasi</h3><p>Sistem enterprise mencakup proses, data, orang, dan teknologi. Aplikasinya hanya satu bagian.</p></div>
+<div class="card s"><h3>Proses dulu, perangkat lunak kemudian</h3><p>Menggambar proses dan data lebih awal membantu mencegah sistem yang tidak sesuai kebutuhan.</p></div>
+<div class="card s"><h3>Diagram adalah alat bicara</h3><p>Model proses dan data juga alat berkomunikasi dengan pengguna bisnis. Rancangan yang jelas lebih mudah diperiksa bersama.</p></div>
+<div class="card s"><h3>Teknologi cepat berubah</h3><p>Internet, cloud, dan API terus mengubah cara sistem dibangun. Konsep proses dan data lebih awet daripada nama produknya.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Lima capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps five">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham peran SI dan Internet</h3><p>Memahami peran sistem informasi dan pemanfaatan Internet dalam mendukung kinerja enterprise.</p><p class="en">Understanding the role of information systems and the use of the Internet in supporting enterprise performance.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Paham teknologi pendukung</h3><p>Memahami perkembangan teknologi pendukung sistem informasi enterprise.</p><p class="en">Understanding the development of technology supporting enterprise information systems.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Paham pendekatan pengembangan</h3><p>Memahami pendekatan-pendekatan dalam pengembangan dan implementasi sistem informasi enterprise.</p><p class="en">Understand the approaches in developing and implementing enterprise information systems.</p></div>
+<div class="card"><span class="tag">CPMK 4</span><h3>Mampu menganalisis kebutuhan</h3><p>Mampu menganalisis kebutuhan sistem informasi sebuah enterprise.</p><p class="en">Able to analyze the information system needs of an enterprise.</p></div>
+<div class="card t"><span class="tag">CPMK 5</span><h3>Mampu merencanakan proyek</h3><p>Mampu merencanakan proyek implementasi SI enterprise.</p><p class="en">Able to plan enterprise IS implementation projects.</p></div>
+</div>
+</section>
+<footer>TI5012 · Sistem Informasi Enterprise</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A3BE0" fill-opacity=".6',T:'#22B8CF" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Konsep Sistem Informasi dan Sistem Enterprise","Concept of Information Systems and Enterprise Systems","Apa itu sistem informasi, dan apa yang membuatnya “enterprise”?","Satu sistem terpadu yang dipakai penjualan, gudang, dan keuangan sekaligus, bukan tiga aplikasi yang terpisah.",'<path d="M10 14V42C10 50 50 50 50 42V14" fill="P"/><path d="M10 28C10 36 50 36 50 28" fill="none"/><ellipse cx="30" cy="14" rx="20" ry="8" fill="T"/>',["sistem informasi","ERP","integrasi"]],
+["Pengembangan Sistem Informasi","Information Systems Development","Bagaimana sebuah sistem dibangun dari kebutuhan sampai dipakai?","Memilih antara membangun sendiri, membeli paket, atau menyewa layanan cloud, lalu merencanakan penerapannya.",'<path d="M10 30A20 20 0 0 1 48 20M50 30A20 20 0 0 1 12 40" fill="none"/><path d="M44 8l4 12-12 2M16 52l-4-12 12-2" fill="none"/><circle cx="30" cy="30" r="7" fill="A"/>',["siklus pengembangan","analisis kebutuhan","implementasi"]],
+["Perancangan Model Proses","Process Model Design","Bagaimana menggambarkan alur kerja bisnis yang akan didukung sistem?","Menggambar alur pesanan pelanggan: diterima, dicek stoknya, dikirim, lalu ditagih.",'<rect x="4" y="22" width="14" height="16" fill="P"/><path d="M18 30H24"/><path d="M32 18L40 30L32 42L24 30Z" fill="A"/><path d="M40 30H46"/><rect x="46" y="22" width="10" height="16" fill="T"/>',["diagram alir data","BPMN","proses bisnis"]],
+["Perancangan Model Data","Data Model Design","Data apa yang perlu disimpan, dan bagaimana keterkaitannya?","Menentukan bahwa satu pelanggan bisa punya banyak pesanan, dan tiap pesanan memuat banyak produk.",'<rect x="4" y="8" width="20" height="16" fill="P"/><rect x="36" y="36" width="20" height="16" fill="T"/><path d="M24 16H30V44H36"/><path d="M30 44l6-4M30 44l6 4"/>',["ERD","entitas dan relasi","normalisasi"]]];
+const S2=[2,3];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

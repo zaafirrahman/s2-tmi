@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6045 Desain Berbasis Pengguna</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI6045 Desain Berbasis Pengguna (Teknik dan Manajemen Industri, FTI), wajib jalur kelompok keahlian MR. Palet abu-abu slate, amber, dan kuning dengan latar grid. Berisi cerita kasus mesin antrean yang membingungkan, 8 topik dengan ilustrasi SVG, penerapan, alur desain, dan 2 CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F8;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,95,103,.13);--p:#5A5F67;--pd:#3B3F46;--t:#B45309;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(36px,7.4vw,80px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eceef0;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#fdf0dc}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E3E6EA;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="30" r="16" fill="#FFB300"/><path d="M18 90C18 64 82 64 82 90Z" fill="#5A5F67" fill-opacity=".5"/><circle cx="50" cy="50" r="44" stroke-dasharray="5 6"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38" fill="#FFB300"/><circle cx="37" cy="42" r="4" fill="#111"/><circle cx="63" cy="42" r="4" fill="#111"/><path d="M30 60C40 78 60 78 70 60"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32H92V68H66L58 56H42L34 68H8Z" fill="#5A5F67" fill-opacity=".5"/><circle cx="28" cy="50" r="9" fill="#fff"/><circle cx="72" cy="50" r="9" fill="#FFB300"/><path d="M8 44H2M92 44H98"/></svg>
+</div>
+<span class="pill">TI6045 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Desain<br>Berbasis<br>Pengguna</h1>
+<p class="hen">User-Centric Design</p>
+<p class="sub">Dari “kenapa produk sebagus ini tidak ada yang bisa memakainya?” sampai “bagaimana merancang bersama pengguna, termasuk yang paling beragam kebutuhannya?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>MR</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: mesin antrean yang membingungkan</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang sering terjadi pada produk dan sistem kerja.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="40" y="12" width="110" height="126" fill="#fff"/><rect x="52" y="24" width="86" height="30" fill="#5A5F67" fill-opacity=".55"/><g fill="#FFB300" stroke-width="2"><rect x="52" y="64" width="18" height="12"/><rect x="74" y="64" width="18" height="12"/><rect x="96" y="64" width="18" height="12"/><rect x="118" y="64" width="18" height="12"/><rect x="52" y="82" width="18" height="12"/><rect x="74" y="82" width="18" height="12"/><rect x="96" y="82" width="18" height="12"/><rect x="118" y="82" width="18" height="12"/><rect x="52" y="100" width="18" height="12"/><rect x="74" y="100" width="18" height="12"/><rect x="96" y="100" width="18" height="12"/><rect x="118" y="100" width="18" height="12"/></g><circle cx="230" cy="70" r="14" fill="#fff"/><path d="M230 84V118M230 96L212 108M230 96L248 108M230 118L218 138M230 118L242 138"/><path d="M214 28C214 14 238 14 238 28C238 36 226 36 226 44M226 52V54" stroke-width="4" fill="none"/></g></svg>
+<h3>Canggih, tapi tidak terpakai</h3><p>Sebuah rumah sakit memasang mesin antrean dengan belasan tombol dan istilah teknis. Banyak pasien lansia justru bingung dan memilih antre manual.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><path d="M30 75C70 30 150 30 190 75C150 120 70 120 30 75Z" fill="#fff"/><circle cx="110" cy="75" r="22" fill="#FFB300"/><circle cx="110" cy="75" r="8" fill="#111"/><rect x="220" y="26" width="58" height="98" fill="#fff"/><path d="M230 46H268M230 62H268M230 78H258M230 94H266M230 110H252" stroke-width="2.5"/></g></svg>
+<h3>Amati dan dengarkan pengguna</h3><p>Tim desain mengamati langsung bagaimana pasien memakai mesin, lalu mencatat hambatan, kebiasaan, dan harapan mereka sebelum mengubah apa pun.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="30" y="12" width="120" height="126" fill="#fff"/><rect x="42" y="24" width="96" height="24" fill="#5A5F67" fill-opacity=".55"/><rect x="42" y="58" width="96" height="22" fill="#FFB300"/><rect x="42" y="86" width="96" height="22" fill="#D97706" fill-opacity=".7"/><rect x="42" y="114" width="96" height="16" fill="#5A5F67" fill-opacity=".55"/><path d="M190 40C240 20 270 50 262 84M262 84L252 72M262 84L274 74" fill="none" stroke="#B45309" stroke-width="5"/><path d="M196 104L212 120L246 90" fill="none" stroke="#111" stroke-width="7"/></g></svg>
+<h3>Rancang, uji, ulangi</h3><p>Versi baru dengan tombol besar dan bahasa sehari-hari diuji bersama pasien, diperbaiki, lalu diuji lagi sampai pengguna bisa memakainya tanpa dibantu.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua hal yang dipelajari bersamaan: kerangka dan antarmuka desain berbasis pengguna, serta pemahaman yang lebih dalam tentang manusia yang dilayani desain itu.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–4</span><h3 style="font-size:28px">Sisi 1: kerangka dan antarmuka</h3><p style="margin-top:6px">Dasar-dasar yang membingkai seluruh proses desain, dari standar sampai rancangan interaksi.</p><ul><li>Lingkup dan standar desain berbasis pengguna</li><li>Evolusi konsep desain ergonomis</li><li>UI, UX, dan interaction design</li></ul></div>
+<div class="card ht"><span class="tag">Topik 5–8</span><h3 style="font-size:28px">Sisi 2: memahami manusia</h3><p style="margin-top:6px">Memperdalam pemahaman tentang emosi, konteks, kebutuhan beragam, dan teknologi baru untuk pengalaman pengguna.</p><ul><li>Emotional design dan Kansei engineering</li><li>Empati, etnografi, dan populasi khusus</li><li>Universal design serta VR/AR</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>8 topik, 8 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun ada manusia yang memakai produk, sistem, atau layanan.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="12" y="4" width="20" height="36" fill="#fff"/><rect x="16" y="10" width="12" height="20" fill="#FFB300"/><circle cx="22" cy="35" r="2"/></svg><h3>Aplikasi dan produk digital</h3><p>Antarmuka dan alur penggunaan yang mudah dipelajari dan menyenangkan dipakai.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M16 6H28V16H38V28H28V38H16V28H6V16H16Z" fill="#FFB300"/></svg><h3>Layanan kesehatan dan publik</h3><p>Alat dan layanan yang dapat dipakai pasien, lansia, dan penyandang disabilitas.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="6" width="26" height="18" fill="#5A5F67" fill-opacity=".6"/><path d="M17 24V30M9 30H25M4 38H40"/><circle cx="36" cy="18" r="5" fill="#FFB300"/></svg><h3>Stasiun kerja dan perkakas</h3><p>Merancang tempat kerja dan alat agar nyaman, aman, dan produktif.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M4 30V22L10 14H30L38 22V30Z" fill="#FFB300"/><circle cx="12" cy="32" r="4" fill="#fff"/><circle cx="31" cy="32" r="4" fill="#fff"/></svg><h3>Kendaraan dan transportasi</h3><p>Kabin, kontrol, dan tampilan informasi yang tidak membebani pengemudi.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 14H40V30H28L24 24H20L16 30H4Z" fill="#5A5F67" fill-opacity=".6"/><circle cx="13" cy="21" r="3" fill="#fff"/><circle cx="31" cy="21" r="3" fill="#FFB300"/></svg><h3>Pelatihan dan simulasi</h3><p>Lingkungan VR dan AR untuk berlatih keterampilan atau mencoba desain sebelum dibuat.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari memahami ke menyempurnakan</h2>
+<p class="sub">Contoh alur desain berbasis pengguna. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Pahami konteks</b>Kenali siapa penggunanya, tugasnya, dan lingkungan tempat produk dipakai.</div>
+<div class="card t"><span class="tag">2</span><b>Tetapkan kebutuhan</b>Rumuskan kebutuhan pengguna dan kriteria keberhasilan desain.</div>
+<div class="card"><span class="tag">3</span><b>Rancang solusi</b>Buat konsep dan prototipe, dari sketsa kasar sampai versi yang bisa dicoba.</div>
+<div class="card"><span class="tag">4</span><b>Uji bersama pengguna</b>Amati penggunaan nyata dan ukur kemudahan, kenyamanan, serta kepuasan.</div>
+<div class="card hp"><span class="tag">5</span><b>Iterasi</b>Perbaiki desain berdasarkan temuan, lalu ulangi sampai kebutuhan terpenuhi.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar desain berbasis pengguna.</p>
+<div class="notes">
+<div class="card s"><h3>Anda bukan penggunanya</h3><p>Apa yang tampak jelas bagi perancang belum tentu jelas bagi pengguna. Data dari pengguna sungguhan lebih bisa diandalkan daripada asumsi.</p></div>
+<div class="card s"><h3>Desain itu berulang</h3><p>Versi pertama hampir pasti punya masalah. Menguji dan memperbaiki adalah bagian normal dari proses.</p></div>
+<div class="card s"><h3>Fungsi saja tidak cukup</h3><p>Pengalaman, emosi, dan rasa nyaman ikut menentukan apakah sebuah produk disukai dan terus dipakai.</p></div>
+<div class="card s"><h3>Latih dengan benda sehari-hari</h3><p>Coba amati cara orang memakai pintu, aplikasi, atau alat dapur, lalu catat bagian yang membingungkan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Dua capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Mampu menganalisis dengan tahapan UCD</h3><p>Mahasiswa mampu melakukan analisis produk/sistem kerja dengan menggunakan tahapan-tahapan desain berbasis pengguna.</p><p class="en">Students are able to analyze products/work systems using user-based design stages.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu memakai metode perancangan dan perbaikan</h3><p>Mahasiswa mampu menggunakan metode yang relevan dalam melakukan perancangan dan perbaikan produk/sistem kerja.</p><p class="en">Students are able to use relevant methods in designing and improving products/work systems.</p></div>
+</div>
+</section>
+<footer>TI6045 · Desain Berbasis Pengguna</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A5F67" fill-opacity=".55',T:'#D97706" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Pengantar dan standar desain berbasis pengguna","Introduction and UCD standards","Apa itu desain berbasis pengguna, dan standar apa yang menjadi acuannya?","Sebelum merancang kursi kantor baru, tim memetakan siapa yang akan duduk, berapa lama, dan untuk tugas apa, mengikuti tahapan standar yang berlaku.",'<circle cx="30" cy="30" r="22" fill="W"/><circle cx="30" cy="30" r="14"/><circle cx="30" cy="30" r="6" fill="A"/>',["lingkup UCD","standar UCD","pengguna sebagai pusat"]],
+["Evolusi konsep desain ergonomis","Evolution of ergonomic design concepts","Bagaimana pandangan tentang desain yang cocok untuk manusia berkembang?","Dulu pekerja diminta menyesuaikan diri dengan mesin. Kini mesin dan stasiun kerja yang disesuaikan dengan manusia.",'<path d="M6 52H54"/><path d="M12 40L30 28L48 14" stroke-dasharray="4 3"/><circle cx="12" cy="40" r="5" fill="P"/><circle cx="30" cy="28" r="5" fill="T"/><circle cx="48" cy="14" r="5" fill="A"/>',["ergonomi","fit the task to the human","perkembangan pendekatan"]],
+["UI dan UX","UI and UX","Apa beda tampilan antarmuka dengan pengalaman pengguna secara keseluruhan?","Aplikasi pemesanan bisa tampak rapi (UI), tetapi pengalaman tetap buruk bila pemesanan butuh banyak langkah (UX).",'<rect x="6" y="8" width="48" height="32" fill="W"/><rect x="6" y="8" width="48" height="8" fill="P"/><rect x="12" y="22" width="14" height="12" fill="A"/><path d="M32 24H46M32 30H42M22 52H38M30 40V52"/>',["antarmuka pengguna","pengalaman pengguna","usability"]],
+["Interaction design","Interaction design","Bagaimana pengguna dan produk saling berkomunikasi lewat aksi dan respons?","Tombol yang memberi umpan balik jelas saat ditekan membuat pengguna yakin perintahnya diterima.",'<circle cx="16" cy="30" r="8" fill="A"/><rect x="36" y="18" width="18" height="24" fill="W"/><path d="M26 26H36M32 22L36 26L32 30M36 34H26M30 30L26 34L30 38"/>',["umpan balik","alur interaksi","prototipe"]],
+["Emotional design dan Kansei engineering","Emotional design and Kansei engineering","Bagaimana perasaan pengguna diterjemahkan menjadi keputusan desain?","Pabrik jam tangan meneliti kesan “elegan” pelanggan, lalu menerjemahkannya ke bentuk, bahan, dan warna.",'<path d="M30 52C8 36 8 14 20 12C26 11 30 16 30 20C30 16 34 11 40 12C52 14 52 36 30 52Z" fill="A"/>',["emosi pengguna","kansei","kesan dan perasaan"]],
+["Empati dan etnografi","Empathize and ethnography","Bagaimana memahami pengguna dengan mengamati kehidupan dan konteks mereka?","Peneliti ikut menemani perawat satu shift penuh untuk melihat kendala yang tidak muncul di wawancara.",'<path d="M4 30C16 12 44 12 56 30C44 48 16 48 4 30Z" fill="W"/><circle cx="30" cy="30" r="9" fill="A"/><circle cx="30" cy="30" r="3" fill="#111"/>',["observasi","wawancara","persona dan konteks"]],
+["Desain untuk populasi khusus dan universal design","Design for special populations and universal design","Bagaimana merancang agar dapat dipakai oleh orang dengan kebutuhan yang berbeda-beda?","Pintu otomatis dan jalur landai berguna bagi pengguna kursi roda, orang tua dengan kereta bayi, dan siapa pun yang membawa barang berat.",'<circle cx="14" cy="14" r="6" fill="P"/><circle cx="30" cy="14" r="6" fill="T"/><circle cx="46" cy="14" r="6" fill="A"/><rect x="8" y="24" width="12" height="26" fill="P"/><rect x="24" y="24" width="12" height="20" fill="T"/><rect x="40" y="24" width="12" height="30" fill="A"/>',["lansia dan anak","disabilitas","prinsip universal design"]],
+["Virtual dan augmented reality","Virtual and augmented reality","Bagaimana teknologi imersif mengubah cara pengguna berinteraksi dan cara desain diuji?","Pekerja berlatih prosedur berbahaya di simulasi VR, dan perancang mencoba tata letak pabrik sebelum dibangun.",'<path d="M4 20H56V42H40L34 34H26L20 42H4Z" fill="P"/><circle cx="17" cy="30" r="5" fill="W"/><circle cx="43" cy="30" r="5" fill="W"/><circle cx="48" cy="9" r="4" fill="A"/>',["VR dan AR","imersif","simulasi dan pengujian"]]];
+const S2=[4,5,6,7];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

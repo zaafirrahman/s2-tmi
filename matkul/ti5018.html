@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5018 Sistem Manufaktur Cerdas</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI5018 Sistem Manufaktur Cerdas (Intelligent Manufacturing System), Teknik dan Manajemen Industri, FTI, wajib jalur kelompok keahlian SM. Palet oranye, biru, dan kuning dengan latar grid. Berisi cerita pabrik yang punya banyak data tapi belum terpakai, 4 topik (smart factory dan industry 4.0, big data IoT sensor MES additive manufacturing, AI dan machine learning, cloud dan cyber-physical system) dengan ilustrasi SVG, penerapan industri, alur menuju pabrik cerdas, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F1;--fg:#111;--mut:#4B4B4B;--grid:rgba(194,84,10,.12);--p:#C2540A;--pd:#963F05;--t:#2F5BFF;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(34px,6.5vw,64px);line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#ffefdf;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e6ecff}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFE6CC;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="26" width="48" height="48" fill="#FF8A1F" fill-opacity=".7"/><rect x="40" y="40" width="20" height="20" fill="#fff"/><path d="M38 12V26M50 12V26M62 12V26M38 74V88M50 74V88M62 74V88M12 38H26M12 50H26M12 62H26M74 38H88M74 50H88M74 62H88"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 70A16 16 0 0 1 28 38A22 22 0 0 1 70 34A18 18 0 0 1 74 70Z" fill="#2F5BFF" fill-opacity=".6"/><path d="M40 82V70M50 82V70M60 82V70" stroke-width="5"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 28L50 50L22 72M50 50H82M22 28L82 28M22 72L82 72" stroke-width="3"/><circle cx="22" cy="28" r="9" fill="#FFD21F"/><circle cx="22" cy="72" r="9" fill="#FFD21F"/><circle cx="50" cy="50" r="10" fill="#FF8A1F" fill-opacity=".7"/><circle cx="82" cy="28" r="9" fill="#fff"/><circle cx="82" cy="50" r="9" fill="#fff"/><circle cx="82" cy="72" r="9" fill="#fff"/></svg>
+</div>
+<span class="pill">TI5018 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Sistem Manufaktur<br>Cerdas</h1>
+<p class="hen">Intelligent Manufacturing System</p>
+<p class="sub">Dari “bagaimana pabrik tahu sendiri mesin mana yang bermasalah?” sampai “bagaimana data dan kecerdasan buatan membantu keputusan produksi?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>SM</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: banyak data, sedikit yang terpakai</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak pabrik yang mulai mendigitalkan produksinya.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M10 124H290" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="20" y="70" width="70" height="54" fill="#FF8A1F" fill-opacity=".7"/><rect x="115" y="70" width="70" height="54" fill="#FF8A1F" fill-opacity=".7"/><rect x="210" y="70" width="70" height="54" fill="#FF8A1F" fill-opacity=".7"/><rect x="38" y="24" width="34" height="28" fill="#FFD21F"/><rect x="226" y="24" width="34" height="28" fill="#FFD21F"/></g><path d="M44 34H66M44 42H60M232 34H254M232 42H248" stroke="#111" stroke-width="2.5" stroke-linecap="round"/><path d="M96 97H110M190 97H204" stroke="#111" stroke-width="3" stroke-dasharray="3 4" stroke-linecap="round"/><path d="M146 24L166 54H126Z" fill="#FF8A1F" fill-opacity=".7" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M146 34V44" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="146" cy="49" r="2" fill="#111"/></svg>
+<h3>Data terpencar</h3><p>Mesin berjalan sendiri-sendiri, dan catatan produksi masih di kertas atau lembar kerja terpisah. Masalah baru diketahui setelah barang cacat atau mesin berhenti.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="14" y="84" width="60" height="44" fill="#FF8A1F" fill-opacity=".7"/><circle cx="44" cy="56" r="10" fill="#FFD21F"/><path d="M104 40A14 14 0 0 1 108 20A18 18 0 0 1 142 18A14 14 0 0 1 146 48H110Z" fill="#2F5BFF" fill-opacity=".6" stroke-linejoin="round"/><rect x="214" y="48" width="74" height="56" fill="#fff"/></g><path d="M44 66V84M54 50Q62 40 54 30M60 54Q74 40 60 26" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M74 54L104 40M144 40L214 70" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/><path d="M224 92V74M238 92V62M252 92V80M266 92V68" stroke="#2F5BFF" stroke-width="6" stroke-linecap="round"/></svg>
+<h3>Sambungkan dan kumpulkan</h3><p>Sensor dipasang di mesin kunci, dan datanya mengalir ke platform bersama. Kini progres pesanan dan kondisi mesin terlihat dalam satu layar.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M20 14V126H284" fill="none" stroke="#111" stroke-width="3"/><path d="M30 90C60 80 80 98 110 84C140 70 160 90 190 80" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M190 80C220 66 244 50 274 28" fill="none" stroke="#2F5BFF" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/><path d="M190 20V126" stroke="#111" stroke-width="2" stroke-dasharray="3 5"/><path d="M30 40H274" stroke="#FF8A1F" stroke-width="3" stroke-dasharray="6 5"/><circle cx="190" cy="80" r="8" fill="#FFD21F" stroke="#111" stroke-width="3"/><circle cx="256" cy="40" r="8" fill="#FF8A1F" fill-opacity=".7" stroke="#111" stroke-width="3"/></svg>
+<h3>Biarkan model membaca pola</h3><p>Model belajar dari data lampau untuk memperkirakan kondisi mesin dan mutu. Tim bisa merawat atau menyetel sebelum masalah muncul.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua kemampuan yang saling melengkapi: membangun fondasi data di lantai produksi, lalu memanfaatkannya dengan kecerdasan dan platform digital.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–2</span><h3 style="font-size:28px">Sisi 1: fondasi dan data</h3><p style="margin-top:6px">Memahami konsep pabrik cerdas, dan teknologi yang mengumpulkan serta memakai data di lantai produksi.</p><ul><li>Smart factory dan industry 4.0</li><li>Big data, IoT, dan sensor</li><li>MES dan additive manufacturing</li></ul></div>
+<div class="card ht"><span class="tag">Topik 3–4</span><h3 style="font-size:28px">Sisi 2: kecerdasan dan platform</h3><p style="margin-top:6px">Mengembangkan model cerdas, serta memahami platform yang menyatukan dunia fisik dan digital.</p><ul><li>Kecerdasan buatan dan machine learning</li><li>Komputasi awan dan cyber-physical system</li><li>Indikator penilaian dan kebutuhan teknologi</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>4 topik, 4 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun produksi perlu lebih cepat, lebih tepat, dan lebih tanggap terhadap perubahan.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="10" y="10" width="24" height="24" fill="#FFD21F"/><rect x="17" y="17" width="10" height="10" fill="#fff"/><path d="M16 4V10M22 4V10M28 4V10M16 34V40M22 34V40M28 34V40M4 16H10M4 22H10M4 28H10M34 16H40M34 22H40M34 28H40" stroke-width="3"/></svg><h3>Otomotif dan elektronik</h3><p>Inspeksi mutu otomatis dan lini perakitan yang terhubung dan terpantau.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="6" y="18" width="14" height="22" fill="#2F5BFF" fill-opacity=".5"/><rect x="24" y="8" width="14" height="32" fill="#FF8A1F" fill-opacity=".7"/><path d="M4 40H40" stroke-width="3"/></svg><h3>Pergudangan dan logistik</h3><p>Pelacakan barang dan pergerakan otomatis yang diatur berdasarkan data waktu nyata.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M22 6L38 14V30L22 38L6 30V14Z" fill="#FF8A1F" fill-opacity=".7"/><path d="M6 14L22 22L38 14M22 22V38"/></svg><h3>Suku cadang dan produk kustom</h3><p>Additive manufacturing membuat komponen langsung dari desain digital dalam jumlah kecil.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M24 4L8 24h12l-4 16 20-22H24z" fill="#FFD21F"/></svg><h3>Energi dan industri proses</h3><p>Pemantauan kondisi peralatan dan prediksi gangguan agar operasi tetap stabil.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari data ke pabrik cerdas</h2>
+<p class="sub">Contoh alur pengembangan. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Tentukan tujuan</b>Pilih masalah bisnis yang ingin dipecahkan, misalnya cacat produk atau mesin sering berhenti.</div>
+<div class="card t"><span class="tag">2</span><b>Hubungkan</b>Pasang sensor dan konektivitas agar kondisi mesin dan proses terekam.</div>
+<div class="card"><span class="tag">3</span><b>Kelola data</b>Kumpulkan dan rapikan data lewat MES dan penyimpanan di awan.</div>
+<div class="card"><span class="tag">4</span><b>Bangun model</b>Latih model AI untuk memprediksi, mendeteksi, atau mengoptimalkan.</div>
+<div class="card hp"><span class="tag">5</span><b>Nilai dan kembangkan</b>Ukur manfaat dan kesiapan teknologi, lalu tentukan langkah berikutnya.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar sistem manufaktur cerdas.</p>
+<div class="notes">
+<div class="card s"><h3>Teknologi bukan tujuan</h3><p>Pilih teknologi setelah masalah bisnisnya jelas. Alat tercanggih belum tentu memberi manfaat terbesar.</p></div>
+<div class="card s"><h3>Kualitas data menentukan</h3><p>Model secerdas apa pun tidak berguna bila datanya salah, terputus, atau tidak lengkap.</p></div>
+<div class="card s"><h3>Banyak istilah baru</h3><p>IoT, MES, CPS, dan machine learning saling terkait. Peta istilah akan membantu melihat hubungannya.</p></div>
+<div class="card s"><h3>Cepat berubah</h3><p>Teknologi terus berkembang, jadi yang lebih awet adalah memahami prinsip dan cara menilai kebutuhannya.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Satu capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps" style="grid-template-columns:minmax(0,560px)">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham dan mampu menerapkan teknologi pendukung</h3><p>Mampu memahami dan mengaplikasikan teknologi pendukung pada sistem manufaktur cerdas.</p><p class="en">Able to understand and apply supporting technology to intelligent manufacturing systems.</p></div>
+</div>
+</section>
+<footer>TI5018 · Sistem Manufaktur Cerdas</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFD21F",P:'#FF8A1F" fill-opacity=".7',T:'#2F5BFF" fill-opacity=".6',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Konsep smart factory dan industry 4.0","The concept of smart factory and industry 4.0","Seperti apa pabrik yang terhubung dan mengambil keputusan berbasis data?","Mesin bertukar informasi dengan sistem perencanaan, sehingga jadwal produksi menyesuaikan kondisi lapangan yang sebenarnya.",'<path d="M6 52V26L20 34V26L34 34V14H46V52Z" fill="A"/><path d="M42 6A10 10 0 0 1 56 6M45 10A5 5 0 0 1 53 10" fill="none"/>',["smart factory","industry 4.0","digitalisasi"]],
+["Analisis big data, IoT, sensor, MES, dan additive manufacturing","Analysis of big data, IoT, sensors, MES, and additive manufacturing","Bagaimana data lantai produksi dikumpulkan, dianalisis, dan dipakai langsung?","Sensor getaran mengirim data mesin, MES mencatat progres pesanan, dan printer 3D membuat komponen dari desain digital.",'<circle cx="30" cy="22" r="8" fill="A"/><path d="M14 22A16 16 0 0 1 22 8M46 22A16 16 0 0 0 38 8" fill="none"/><path d="M12 36L30 28L48 36L30 44Z" fill="P"/><path d="M12 36V46L30 54L48 46V36M30 44V54" fill="none"/>',["IoT","MES","pencetakan 3D"]],
+["Pengembangan kecerdasan buatan dan machine learning","Development of artificial intelligence and machine learning","Bagaimana mesin belajar dari data untuk memprediksi dan memutuskan?","Model mempelajari data sensor untuk memprediksi mesin akan rusak, atau mendeteksi produk cacat dari gambar kamera.",'<path d="M10 30L30 12L50 30M10 30L30 48L50 30M30 12V48" fill="none"/><circle cx="30" cy="12" r="6" fill="A"/><circle cx="10" cy="30" r="6" fill="P"/><circle cx="50" cy="30" r="6" fill="T"/><circle cx="30" cy="48" r="6" fill="W"/>',["pelatihan model","prediksi","deteksi anomali"]],
+["Komputasi awan, cyber-physical system, indikator penilaian, dan ekspektasi kebutuhan teknologi terkini","Cloud computing, cyber-physical systems, assessment indicators, and expectations of current technology needs","Bagaimana dunia fisik dan digital disatukan, dan bagaimana kesiapan pabrik diukur?","Kembaran digital sebuah mesin berjalan di awan, dan perusahaan menilai kesiapan industri 4.0-nya untuk menentukan teknologi yang dibutuhkan lebih dulu.",'<path d="M16 40A10 10 0 0 1 17 20A14 14 0 0 1 43 18A11 11 0 0 1 46 40Z" fill="T"/><path d="M22 52V44M30 52V44M38 52V44" fill="none"/>',["komputasi awan","cyber-physical system","tingkat kesiapan"]]];
+const S2=[2,3];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

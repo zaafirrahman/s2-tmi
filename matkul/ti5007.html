@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5007 Sistem Perencanaan dan Pengendalian Produksi</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI5007 Sistem Perencanaan dan Pengendalian Produksi (SP3), Teknik dan Manajemen Industri, FTI, wajib jalur kelompok keahlian SM. Palet oranye, biru, dan kuning dengan latar grid. Berisi cerita kasus pesanan menumpuk di pabrik, 6 topik (MRP II, TOC dan JIT, FMS dan MTO, batch dan kontinu, proyek, ERP dan SCM) dengan ilustrasi SVG, penerapan industri, alur perancangan, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F1;--fg:#111;--mut:#4B4B4B;--grid:rgba(194,84,10,.12);--p:#C2540A;--pd:#963F05;--t:#2F5BFF;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(34px,6.5vw,64px);line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#ffefdf;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e6ecff}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFE6CC;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 34L50 18L86 34V70L50 86L14 70Z" fill="#FF8A1F" fill-opacity=".7"/><path d="M14 34L50 50L86 34M50 50V86"/><path d="M32 26L68 42" stroke-width="7" stroke="#FFD21F"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="8" width="24" height="20" fill="#FFD21F"/><rect x="8" y="64" width="24" height="20" fill="#FF8A1F" fill-opacity=".7"/><rect x="68" y="64" width="24" height="20" fill="#2F5BFF" fill-opacity=".6"/><path d="M50 28V46M20 46H80M20 46V64M80 46V64"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" fill="#fff"/><path d="M8 32H92"/><rect x="16" y="42" width="34" height="9" fill="#FF8A1F" fill-opacity=".7"/><rect x="34" y="56" width="30" height="9" fill="#2F5BFF" fill-opacity=".6"/><rect x="54" y="70" width="30" height="9" fill="#FFD21F"/></svg>
+</div>
+<span class="pill">TI5007 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Sistem Perencanaan<br>dan Pengendalian<br>Produksi</h1>
+<p class="hen">Production Planning and Control System</p>
+<p class="sub">Dari “bahan apa, berapa banyak, dan kapan harus dikerjakan?” sampai “bagaimana memastikan rencana itu benar-benar berjalan di lantai produksi?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>SM</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: pesanan menumpuk, barang tak kunjung jadi</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak pabrik manufaktur.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M10 118H290" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="18" y="88" width="30" height="30" fill="#FF8A1F" fill-opacity=".7"/><rect x="50" y="88" width="30" height="30" fill="#FF8A1F" fill-opacity=".7"/><rect x="34" y="58" width="30" height="30" fill="#FF8A1F" fill-opacity=".7"/><rect x="18" y="58" width="14" height="30" fill="#FFD21F"/><rect x="108" y="60" width="84" height="58" fill="#FFD21F"/><rect x="226" y="88" width="30" height="30" fill="#fff" stroke-dasharray="5 4"/></g><path d="M84 103H104M196 103H222" stroke="#111" stroke-width="3" fill="none"/><path d="M150 24L170 54H130Z" fill="#FF8A1F" fill-opacity=".7" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M150 34V44" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="49" r="2" fill="#111"/></svg>
+<h3>Jadwal ditebak, bahan telat</h3><p>Bagian produksi menerima pesanan tanpa menghitung kebutuhan bahan dan kapasitas. Barang setengah jadi menumpuk di satu mesin, sementara pesanan lain menunggu.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M150 40V54M150 54H70M150 54H230M70 54V68M230 54V68M70 98V108M70 108H36M70 108H104M230 98V108M230 108H196M230 108H264" fill="none" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="120" y="12" width="60" height="28" fill="#FFD21F"/><rect x="40" y="68" width="60" height="30" fill="#FF8A1F" fill-opacity=".7"/><rect x="200" y="68" width="60" height="30" fill="#FF8A1F" fill-opacity=".7"/><rect x="14" y="112" width="44" height="24" fill="#2F5BFF" fill-opacity=".6"/><rect x="82" y="112" width="44" height="24" fill="#2F5BFF" fill-opacity=".6"/><rect x="174" y="112" width="44" height="24" fill="#2F5BFF" fill-opacity=".6"/><rect x="242" y="112" width="44" height="24" fill="#2F5BFF" fill-opacity=".6"/></g></svg>
+<h3>Hitung dari permintaan</h3><p>Tim menguraikan pesanan menjadi kebutuhan komponen dan bahan, lalu menghitung kapan masing-masing harus dipesan atau dibuat agar produk jadi tepat waktu.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M20 14V126H284" fill="none" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="42" y="36" width="42" height="90" fill="#FF8A1F" fill-opacity=".7"/><rect x="102" y="52" width="42" height="74" fill="#FF8A1F" fill-opacity=".7"/><rect x="162" y="88" width="42" height="38" fill="#FFD21F"/><rect x="222" y="48" width="42" height="78" fill="#FF8A1F" fill-opacity=".7"/></g><path d="M183 78V62M175 70L183 62L191 70" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 88H284" stroke="#2F5BFF" stroke-width="3" stroke-dasharray="6 5"/></svg>
+<h3>Jaga aliran di titik tersempit</h3><p>Stasiun berkapasitas paling kecil menentukan keluaran seluruh pabrik. Pengendalian difokuskan ke sana, dan persediaan dijaga seperlunya agar aliran lancar.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua kemampuan yang saling melengkapi: mengenal ragam sistem perencanaan dan pengendalian produksi (SP3), lalu mencocokkannya dengan karakter perusahaan.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–3</span><h3 style="font-size:28px">Sisi 1: ragam sistem SP3</h3><p style="margin-top:6px">Mengenal sistem yang dikenal dalam teori dan praktik perusahaan manufaktur, dari perencanaan terpadu sampai pengendalian aliran.</p><ul><li>MRP II, DRP, FSA, dan LOMC</li><li>Theory of constraints dan just in time</li><li>FMS dan sistem MTO</li></ul></div>
+<div class="card ht"><span class="tag">Topik 4–6</span><h3 style="font-size:28px">Sisi 2: cocok untuk siapa</h3><p style="margin-top:6px">Memahami bagaimana jenis produksi dan karakter perusahaan memengaruhi pilihan, rancangan, dan integrasi SP3.</p><ul><li>Produksi batch dan kontinu</li><li>Produksi berbasis proyek</li><li>ERP dan SCM</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>6 topik, 6 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun barang dibuat dan harus tiba tepat waktu dengan ongkos terkendali.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18L14 24V18L24 24V18L34 24V8H40V40Z" fill="#FFD21F"/><path d="M10 32H14M20 32H24M30 32H34" stroke-width="3"/></svg><h3>Manufaktur massal</h3><p>Otomotif dan elektronik yang merakit banyak komponen dengan jadwal yang rapat.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M6 34L26 14L32 20L12 40Z" fill="#FF8A1F" fill-opacity=".7"/><path d="M26 14L32 8L38 14L32 20" fill="#FFD21F"/></svg><h3>Produksi pesanan khusus</h3><p>Furnitur dan mesin yang dibuat sesuai spesifikasi pelanggan, sehingga waktu tunggu perlu dijanjikan dengan tepat.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M22 4C22 4 10 18 10 28A12 12 0 0 0 34 28C34 18 22 4 22 4Z" fill="#2F5BFF" fill-opacity=".6"/><path d="M16 30A6 6 0 0 0 22 36" stroke-width="3"/></svg><h3>Industri proses</h3><p>Kimia, makanan, dan minuman yang berproduksi terus-menerus dan sulit dihentikan.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M8 40V10H14M8 10H34L40 16" /><path d="M34 16V28" stroke-width="3"/><rect x="29" y="28" width="10" height="8" fill="#FFD21F"/><path d="M14 40H4M26 40H36" /></svg><h3>Konstruksi dan galangan</h3><p>Pekerjaan berbasis proyek dengan banyak kegiatan, sumber daya bersama, dan tenggat yang saling bergantung.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="14" width="26" height="18" fill="#FF8A1F" fill-opacity=".7"/><path d="M30 20h8l4 6v6H30z" fill="#FFD21F"/><circle cx="12" cy="35" r="4" fill="#fff"/><circle cx="34" cy="35" r="4" fill="#fff"/></svg><h3>Distribusi dan rantai pasok</h3><p>Pengaturan persediaan dan pengiriman dari pemasok, pabrik, sampai pelanggan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari karakter perusahaan ke rancangan SP3</h2>
+<p class="sub">Contoh alur perancangan. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Kenali perusahaan</b>Catat produk, variasi, volume, pola permintaan, dan proses produksinya.</div>
+<div class="card t"><span class="tag">2</span><b>Pilih pendekatan</b>Cocokkan karakter itu dengan sistem yang ada, misalnya MRP II, JIT, atau MTO.</div>
+<div class="card"><span class="tag">3</span><b>Rancang sistemnya</b>Tentukan aspek yang dibutuhkan: jadwal induk, kebutuhan bahan, penjadwalan, dan pengendalian.</div>
+<div class="card"><span class="tag">4</span><b>Terapkan bertahap</b>Siapkan data dan orang, uji coba, lalu jalankan di lantai produksi.</div>
+<div class="card hp"><span class="tag">5</span><b>Evaluasi</b>Ukur ketepatan waktu dan persediaan, lalu perbaiki rancangan.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar SP3.</p>
+<div class="notes">
+<div class="card s"><h3>Tidak ada satu sistem untuk semua</h3><p>Sistem yang cocok untuk produksi massal belum tentu cocok untuk pesanan khusus atau proyek. Karakter perusahaan menentukan pilihan.</p></div>
+<div class="card s"><h3>Banyak singkatan</h3><p>MRP, DRP, JIT, FMS, MTO, ERP, SCM. Membuat peta istilah sejak awal akan sangat membantu.</p></div>
+<div class="card s"><h3>Data harus akurat</h3><p>Rencana sebaik apa pun akan meleset bila data struktur produk, waktu proses, dan persediaan tidak tepat.</p></div>
+<div class="card s"><h3>Sistem bukan sekadar perangkat lunak</h3><p>Penerapan SP3 atau ERP juga menyangkut proses kerja dan kesiapan orang, bukan hanya pembelian aplikasi.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Empat capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Kenal ragam SP3</h3><p>Memahami SP3 yang dikenal dalam teori dan praktik perusahaan manufaktur.</p><p class="en">Understanding SP3 which is known in the theory and practice of manufacturing companies.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Paham kaitannya dengan perusahaan</h3><p>Memahami hubungan antara karakteristik SP3 dan karakteristik perusahaan.</p><p class="en">Understanding the relationship between SP3 characteristics and company characteristics.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Paham aspek perancangan</h3><p>Memahami aspek-aspek dalam perancangan SP3.</p><p class="en">Understand aspects of SP3 design.</p></div>
+<div class="card"><span class="tag">CPMK 4</span><h3>Paham tahapan dan pelaksanaan</h3><p>Memahami tahapan dan pelaksanaan perancangan SP3.</p><p class="en">Understand the stages and implementation of SP3 design.</p></div>
+</div>
+</section>
+<footer>TI5007 · Sistem Perencanaan dan Pengendalian Produksi</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFD21F",P:'#FF8A1F" fill-opacity=".7',T:'#2F5BFF" fill-opacity=".6',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Sistem MRP II, DRP, FSA, dan LOMC","MRP II, DRP, FSA, and LOMC systems","Bagaimana kebutuhan bahan, kapasitas, dan distribusi direncanakan secara terpadu?","Dari jadwal induk produk jadi, sistem menghitung komponen yang harus dipesan atau dibuat, serta kapan barang dikirim ke gudang distribusi.",'<rect x="22" y="4" width="16" height="12" fill="A"/><rect x="4" y="42" width="16" height="12" fill="P"/><rect x="40" y="42" width="16" height="12" fill="T"/><path d="M30 16V30M12 30H48M12 30V42M48 30V42" fill="none"/>',["kebutuhan bahan","jadwal induk","perencanaan kapasitas"]],
+["Theory of constraints dan just in time","Theory of constraints and just in time","Bagaimana aliran produksi dijaga lancar dengan persediaan seminimal mungkin?","Memusatkan perhatian pada mesin yang paling lambat, dan menarik bahan hanya ketika stasiun berikutnya membutuhkan.",'<path d="M6 8H54L36 30V50L24 44V30Z" fill="P"/><circle cx="30" cy="18" r="4" fill="A"/>',["bottleneck","kanban","sistem tarik"]],
+["FMS dan sistem MTO","Flexible manufacturing systems and make-to-order system","Bagaimana produksi menyesuaikan diri dengan variasi dan pesanan pelanggan?","Sel mesin yang bisa berganti jenis produk dengan cepat, sehingga pesanan khusus dikerjakan hanya setelah pelanggan memesan.",'<rect x="6" y="12" width="20" height="20" fill="T"/><rect x="34" y="12" width="20" height="20" fill="A"/><rect x="20" y="38" width="20" height="16" fill="P"/><path d="M26 22H34M16 32L26 38M44 32L34 38" fill="none"/>',["fleksibilitas","make-to-order","waktu tunggu pesanan"]],
+["Sistem produksi batch dan sistem produksi kontinu","Batch production system and continuous production system","Bagaimana produksi diatur bila dikerjakan per kelompok atau mengalir tanpa henti?","Pabrik roti membuat adonan per lot sesuai jadwal, sedangkan pabrik minuman mengalirkan produk terus-menerus di satu lini.",'<rect x="6" y="30" width="14" height="14" fill="P"/><rect x="24" y="30" width="14" height="14" fill="P"/><rect x="42" y="30" width="14" height="14" fill="P"/><path d="M6 20H54M46 12L54 20L46 28" fill="none"/>',["ukuran lot","waktu setup","aliran kontinu"]],
+["Sistem produksi berbasis proyek","Project-based production system","Bagaimana kegiatan, sumber daya, dan waktu diatur untuk produk yang dibuat sekali jalan?","Membangun kapal atau pabrik baru dengan jaringan kegiatan, lalu mengawasi jalur kritis agar tidak terlambat.",'<rect x="6" y="10" width="26" height="9" fill="P"/><rect x="18" y="26" width="26" height="9" fill="A"/><rect x="30" y="42" width="24" height="9" fill="T"/><path d="M6 6V56" fill="none"/>',["jaringan kegiatan","jalur kritis","alokasi sumber daya"]],
+["Sistem ERP dan SCM","ERP and SCM systems","Bagaimana informasi dari seluruh fungsi dan mitra pasok disatukan?","Pesanan penjualan otomatis memicu rencana produksi dan pembelian ke pemasok, dengan data yang sama dilihat semua bagian.",'<circle cx="30" cy="30" r="9" fill="A"/><circle cx="10" cy="12" r="6" fill="P"/><circle cx="50" cy="12" r="6" fill="T"/><circle cx="10" cy="48" r="6" fill="T"/><circle cx="50" cy="48" r="6" fill="P"/><path d="M14 16L23 24M46 16L37 24M14 44L23 36M46 44L37 36" fill="none"/>',["basis data terpadu","pemasok","aliran informasi"]]];
+const S2=[3,4,5];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6035 Perencanaan Strategis Sistem Informasi</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6035 Perencanaan Strategis Sistem Informasi (Information System Strategic Planning), Teknik dan Manajemen Industri FTI, kelompok keahlian SIK (konsentrasi KK di kurikulum lama). Palet ungu, cyan, dan kuning dengan latar grid. Berisi cerita organisasi dengan banyak aplikasi tanpa peta, 4 topik dengan ilustrasi SVG (sistem enterprise terintegrasi, metodologi perencanaan, tata kelola IT, proyek perencanaan), penerapan industri, alur perencanaan, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F6FF;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,59,224,.12);--p:#5A3BE0;--pd:#3F26B5;--t:#0E7490;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eee9ff;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e0f6fa}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.cps.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E6DFFF;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38" fill="#fff"/><circle cx="50" cy="50" r="24" fill="#22B8CF" fill-opacity=".6"/><circle cx="50" cy="50" r="10" fill="#FFB300"/><path d="M50 12V28M50 72V88M12 50H28M72 50H88"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 80C16 58 46 66 46 46C46 28 76 36 84 20" stroke-dasharray="2 9"/><circle cx="16" cy="80" r="9" fill="#5A3BE0" fill-opacity=".5"/><circle cx="46" cy="52" r="9" fill="#22B8CF" fill-opacity=".7"/><path d="M84 8V34"/><path d="M84 10H98L92 17L98 24H84Z" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 10L86 24V50C86 72 68 86 50 92C32 86 14 72 14 50V24Z" fill="#5A3BE0" fill-opacity=".4"/><path d="M34 50L46 62L68 38" stroke-width="6"/><circle cx="50" cy="50" r="0"/></svg>
+</div>
+<span class="pill">TI6035 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Perencanaan<br>Strategis Sistem<br>Informasi</h1>
+<p class="hen">Information System Strategic Planning</p>
+<p class="sub">Dari “kenapa aplikasi kita banyak tapi tidak nyambung dengan strategi?” sampai “bagaimana menyusun rencana dan tata kelola sistem informasi yang mendukung arah organisasi?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>SIK*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: banyak aplikasi, belum ada peta</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak organisasi yang sistem informasinya tumbuh tanpa arah.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="18" y="22" width="76" height="46" fill="#5A3BE0" fill-opacity=".5"/><rect x="112" y="40" width="70" height="40" fill="#22B8CF" fill-opacity=".7"/><rect x="198" y="18" width="82" height="48" fill="#FFB300"/><rect x="36" y="86" width="74" height="44" fill="#22B8CF" fill-opacity=".7"/><rect x="132" y="98" width="80" height="34" fill="#5A3BE0" fill-opacity=".5"/><rect x="226" y="82" width="54" height="48" fill="#fff"/></g><path d="M28 36H80M28 50H64M122 54H168M208 32H266M208 46H250M46 100H96M46 114H80M142 112H198M236 96H270M236 110H260" stroke="#111" stroke-width="3"/></svg>
+<h3>Setiap divisi membeli aplikasinya sendiri</h3><p>Keuangan, produksi, dan pemasaran memilih aplikasi masing-masing. Hasilnya tumpang tindih, data tidak saling terhubung, dan biaya perawatan membengkak.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="16" y="52" width="64" height="46" fill="#FFB300"/><path d="M80 75H104M96 67L104 75L96 83"/><rect x="104" y="52" width="64" height="46" fill="#22B8CF" fill-opacity=".7"/><path d="M168 75H192M184 67L192 75L184 83"/><rect x="192" y="26" width="92" height="30" fill="#5A3BE0" fill-opacity=".5"/><rect x="192" y="62" width="92" height="30" fill="#5A3BE0" fill-opacity=".5"/><rect x="192" y="98" width="92" height="30" fill="#5A3BE0" fill-opacity=".5"/></g><path d="M202 41H250M202 77H240M202 113H260" stroke="#111" stroke-width="3"/></svg>
+<h3>Rencana berangkat dari strategi bisnis</h3><p>Tim memulai dari tujuan organisasi, menilai aplikasi yang ada, lalu menentukan aplikasi dan proyek mana yang perlu dibangun dan dalam urutan apa.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><ellipse cx="150" cy="56" rx="62" ry="22" fill="#fff"/><circle cx="104" cy="30" r="11" fill="#5A3BE0" fill-opacity=".5"/><circle cx="150" cy="22" r="11" fill="#22B8CF" fill-opacity=".7"/><circle cx="196" cy="30" r="11" fill="#FFB300"/><circle cx="104" cy="84" r="11" fill="#22B8CF" fill-opacity=".7"/><circle cx="196" cy="84" r="11" fill="#5A3BE0" fill-opacity=".5"/></g><path d="M20 126H280" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><circle cx="40" cy="126" r="7" fill="#FFB300"/><circle cx="110" cy="126" r="7" fill="#22B8CF" fill-opacity=".7"/><circle cx="180" cy="126" r="7" fill="#5A3BE0" fill-opacity=".5"/><circle cx="250" cy="126" r="7" fill="#fff"/></g></svg>
+<h3>Ada yang memutuskan dan mengawasi</h3><p>Komite pengarah menetapkan prioritas dan menyetujui anggaran. Setelah proyek berjalan, mereka memeriksa apakah manfaat yang dijanjikan benar-benar tercapai.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua pertanyaan besar</h2>
+<p class="sub">Topik 1–2 menjawab ke mana arah sistem informasi. Topik 3–4 menjawab siapa yang mengelolanya dan bagaimana rencana nyata disusun.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–2</span><h3 style="font-size:28px">Rencana: ke mana arahnya</h3><p style="margin-top:6px">Memahami aplikasi yang ada dan metode menyusun rencana sistem informasi yang selaras dengan strategi bisnis.</p><ul><li>Jenis aplikasi enterprise</li><li>Menilai kondisi sekarang</li><li>Menyusun urutan proyek</li></ul></div>
+<div class="card ht"><span class="tag">Topik 3–4</span><h3 style="font-size:28px">Kelola: siapa dan bagaimana</h3><p style="margin-top:6px">Menetapkan siapa memutuskan investasi IT, lalu menyusun rencana nyata untuk sebuah organisasi.</p><ul><li>Peran dan tanggung jawab</li><li>Pengendalian risiko dan nilai</li><li>Proyek penyusunan rencana</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>4 topik, 4 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah dan contoh adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun organisasi perlu memastikan investasi sistem informasinya mengarah ke tujuan yang sama.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Manufaktur</h3><p>Menyelaraskan sistem produksi, persediaan, dan pembelian dengan rencana pertumbuhan.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M4 16L22 6L40 16Z" fill="#FFB300"/><path d="M10 20V34M18 20V34M26 20V34M34 20V34" stroke-width="3"/><rect x="4" y="36" width="36" height="5" fill="#22B8CF" fill-opacity=".6"/></svg><h3>Perbankan</h3><p>Menata portofolio aplikasi layanan digital dengan tata kelola dan kontrol risiko yang ketat.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="8" y="8" width="28" height="28" fill="#5A3BE0" fill-opacity=".5"/><path d="M22 14V30M14 22H30" stroke-width="5"/></svg><h3>Rumah sakit</h3><p>Merencanakan sistem rekam medis dan administrasi yang terhubung antarunit layanan.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="10" y="4" width="24" height="34" fill="#22B8CF" fill-opacity=".6"/><path d="M16 14H28M16 22H28M16 30H24" stroke-width="3"/></svg><h3>Instansi pemerintah</h3><p>Menyusun cetak biru sistem layanan yang terintegrasi antarinstansi.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M22 10C16 6 8 6 4 8V36C8 34 16 34 22 38C28 34 36 34 40 36V8C36 6 28 6 22 10Z" fill="#FFB300"/><path d="M22 10V38"/></svg><h3>Perguruan tinggi</h3><p>Mengelola sistem akademik, penelitian, dan keuangan yang berkembang bersamaan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari strategi ke rencana</h2>
+<p class="sub">Contoh alur perencanaan. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Pahami strategi</b>Pelajari tujuan bisnis dan prioritas organisasi.</div>
+<div class="card t"><span class="tag">2</span><b>Nilai kondisi sekarang</b>Petakan aplikasi, data, dan infrastruktur yang sudah ada.</div>
+<div class="card"><span class="tag">3</span><b>Temukan kesenjangan</b>Bandingkan kondisi sekarang dengan kebutuhan strategi.</div>
+<div class="card"><span class="tag">4</span><b>Susun portofolio</b>Pilih proyek, tentukan prioritas, dan buat peta jalan.</div>
+<div class="card hp"><span class="tag">5</span><b>Tetapkan tata kelola</b>Tentukan siapa memutuskan, mengawasi, dan mengevaluasi.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar perencanaan strategis sistem informasi.</p>
+<div class="notes">
+<div class="card s"><h3>Bisnis dulu, teknologi kemudian</h3><p>Rencana sistem informasi yang baik berangkat dari tujuan organisasi, bukan dari produk teknologi yang sedang populer.</p></div>
+<div class="card s"><h3>Prioritas itu tak terhindarkan</h3><p>Anggaran dan tenaga terbatas, jadi tidak semua usulan bisa dikerjakan sekaligus. Memilih dan mengurutkan adalah inti perencanaan.</p></div>
+<div class="card s"><h3>Rencana bukan dokumen sekali jadi</h3><p>Strategi dan teknologi berubah. Rencana perlu ditinjau dan disesuaikan secara berkala.</p></div>
+<div class="card s"><h3>Tata kelola bukan sekadar aturan</h3><p>Intinya kejelasan siapa yang memutuskan dan bertanggung jawab, supaya investasi IT memberi nilai bagi organisasi.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Tiga capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps five">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham fungsi aplikasi IS</h3><p>Memahami fungsi berbagai jenis aplikasi IS dalam organisasi.</p><p class="en">Understand the function of various types of IS applications in an organization.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Paham pengelolaan IS/IT</h3><p>Memahami bagaimana IS/IT dikelola dalam organisasi.</p><p class="en">Understanding how IS/IT is managed in an organization.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Mampu merencanakan pengembangan SI</h3><p>Mampu melakukan perencanaan pengembangan sistem informasi dalam organisasi.</p><p class="en">Able to plan information system development in an organization.</p></div>
+</div>
+</section>
+<footer>TI6035 · Perencanaan Strategis Sistem Informasi</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A3BE0" fill-opacity=".6',T:'#22B8CF" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Overview Sistem Enterprise Terintegrasi","Integrated Enterprise System Overview","Jenis aplikasi apa saja yang ada di organisasi, dan bagaimana mereka saling terhubung?","ERP mengurus operasi, CRM mengurus pelanggan, dan SCM mengurus rantai pasok. Jika terhubung, data pesanan mengalir tanpa diketik ulang.",'<path d="M30 30L10 12M30 30L50 12M30 30L10 48M30 30L50 48"/><circle cx="10" cy="12" r="6" fill="P"/><circle cx="50" cy="12" r="6" fill="T"/><circle cx="10" cy="48" r="6" fill="T"/><circle cx="50" cy="48" r="6" fill="P"/><circle cx="30" cy="30" r="9" fill="A"/>',["ERP","CRM","SCM","integrasi"]],
+["Metodologi Perencanaan Sistem Informasi","Information Systems Planning Methodology","Langkah dan kerangka apa yang dipakai untuk menyusun rencana SI yang selaras dengan strategi bisnis?","Mulai dari tujuan bisnis, menilai aplikasi yang ada, menentukan kesenjangan, lalu menyusun daftar proyek yang berurutan.",'<path d="M10 50C10 36 30 40 30 28C30 18 44 20 48 10" stroke-dasharray="2 6"/><circle cx="10" cy="50" r="6" fill="P"/><circle cx="30" cy="32" r="6" fill="T"/><path d="M48 6V24"/><path d="M48 8H58L54 13L58 18H48Z" fill="A"/>',["keselarasan strategi","analisis kesenjangan","portofolio aplikasi","peta jalan"]],
+["Tata Kelola IT/IS dalam Organisasi","IT/IS Governance in the Organization","Siapa yang memutuskan investasi IT, dan bagaimana memastikan IT memberi nilai dengan risiko terkendali?","Komite pengarah menyetujui proyek IT berdasarkan manfaat bisnis, lalu memeriksa hasilnya setelah sistem berjalan.",'<path d="M30 4L52 12V30C52 44 42 52 30 56C18 52 8 44 8 30V12Z" fill="P"/><path d="M19 30L27 38L42 22" stroke-width="4"/>',["pengambilan keputusan","manajemen risiko","kebijakan","COBIT"]],
+["Proyek Perencanaan Sistem Informasi","Information Systems Planning Project","Bagaimana semua konsep dipakai untuk menyusun rencana SI nyata bagi sebuah organisasi?","Tim memilih satu organisasi, menganalisis kondisi sistem informasinya, lalu menyusun rencana dan peta jalan pengembangannya.",'<rect x="10" y="8" width="40" height="46" fill="W"/><rect x="20" y="3" width="20" height="10" fill="A"/><path d="M18 26L22 30L28 22M18 40L22 44L28 36"/><path d="M34 26H44M34 40H44"/>',["studi kasus","analisis kondisi","rencana","presentasi"]]];
+const S2=[2,3];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

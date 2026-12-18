@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5020 Manajemen Industri Kecil Modern</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI5020 Manajemen Industri Kecil Modern (Management of Modern SMEs), Teknik dan Manajemen Industri, FTI, kelompok keahlian SM (konsentrasi KK di kurikulum lama). Palet oranye, biru, dan kuning dengan latar grid. Berisi cerita usaha keripik yang laris tapi pemiliknya kewalahan, 5 topik (konsep, analisis, tipe, perkembangan, pembinaan industri kecil) dengan ilustrasi SVG, penerapan industri, alur mengembangkan UKM, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F1;--fg:#111;--mut:#4B4B4B;--grid:rgba(194,84,10,.12);--p:#C2540A;--pd:#963F05;--t:#2F5BFF;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(34px,6.5vw,64px);line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#ffefdf;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e6ecff}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFE6CC;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34L18 14H82L90 34Z" fill="#FF8A1F" fill-opacity=".7"/><path d="M10 34Q20 46 30 34Q40 46 50 34Q60 46 70 34Q80 46 90 34"/><rect x="16" y="46" width="68" height="40" fill="#fff"/><rect x="40" y="60" width="20" height="26" fill="#FFD21F"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 90V46"/><path d="M50 60C50 40 34 34 18 36C18 56 32 62 50 60Z" fill="#2F5BFF" fill-opacity=".6"/><path d="M50 48C50 28 64 20 82 22C82 44 68 50 50 48Z" fill="#FFD21F"/><path d="M30 90H70"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="34" fill="#FFD21F"/><circle cx="50" cy="50" r="22" fill="#FF8A1F" fill-opacity=".7"/><path d="M50 36V64M42 42Q50 36 58 42Q42 50 42 58Q50 64 58 58" stroke-width="3"/></svg>
+</div>
+<span class="pill">TI5020 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Manajemen<br>Industri Kecil<br>Modern</h1>
+<p class="hen">Management of Modern SMEs</p>
+<p class="sub">Dari “apa yang membuat mengelola usaha kecil berbeda?” sampai “bagaimana usaha kecil bisa tumbuh dan naik kelas?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>SM*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: keripik laris, pemilik kewalahan</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak usaha kecil.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><circle cx="150" cy="60" r="14" fill="#FFD21F"/><path d="M126 120V96A24 24 0 0 1 174 96V120Z" fill="#FF8A1F" fill-opacity=".7"/><rect x="24" y="22" width="62" height="26" fill="#fff"/><rect x="214" y="22" width="62" height="26" fill="#fff"/><rect x="24" y="100" width="62" height="26" fill="#fff"/><rect x="214" y="100" width="62" height="26" fill="#fff"/></g><path d="M86 38L128 74M214 38L172 74M86 112L126 98M214 112L174 98" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M34 35H70M34 43H56M224 35H260M224 43H246M34 113H70M34 121H56M224 113H260M224 121H246" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg>
+<h3>Semua dikerjakan sendiri</h3><p>Pesanan melonjak, tetapi pemilik masih merangkap produksi, keuangan, dan penjualan. Mutu tidak stabil dan pesanan sering terlambat.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="70" y="12" width="76" height="60" fill="#FFD21F"/><rect x="154" y="12" width="76" height="60" fill="#FF8A1F" fill-opacity=".7"/><rect x="70" y="78" width="76" height="60" fill="#2F5BFF" fill-opacity=".6"/><rect x="154" y="78" width="76" height="60" fill="#fff"/></g><path d="M84 50H132M84 58H118M168 50H216M168 58H202M84 116H132M84 124H118M168 116H216M168 124H202" stroke="#111" stroke-width="2.5" stroke-linecap="round"/><circle cx="92" cy="28" r="6" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="176" cy="28" r="6" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="92" cy="94" r="6" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="176" cy="94" r="6" fill="#fff" stroke="#111" stroke-width="3"/></svg>
+<h3>Kenali kekuatan dan kelemahan</h3><p>Pemilik menilai produk, pasar, keuangan, dan operasi usahanya. Ternyata permintaan besar, tetapi kapasitas dan pencatatan masih lemah.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M10 128H290" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="24" y="96" width="50" height="32" fill="#FF8A1F" fill-opacity=".7"/><rect x="92" y="72" width="60" height="56" fill="#FFD21F"/><rect x="170" y="42" width="70" height="86" fill="#2F5BFF" fill-opacity=".6"/></g><path d="M40 96L49 84L58 96M108 72L122 58L136 72" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M180 30H244M236 22L244 30L236 38" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M258 128V70M250 78L258 70L266 78" fill="none" stroke="#FF8A1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Tumbuh dengan pendampingan</h3><p>Usaha menata pembagian tugas, mengikuti pelatihan, dan mendapat akses pembiayaan serta mitra. Kapasitas naik tanpa mengorbankan mutu.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua kemampuan yang saling melengkapi: mengenali dan menilai usaha kecil, lalu memahami bagaimana usaha itu tumbuh dan dibina.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–3</span><h3 style="font-size:28px">Sisi 1: mengenal dan menilai</h3><p style="margin-top:6px">Memahami konsep manajemen industri kecil, cara menganalisisnya, dan ragam tipenya.</p><ul><li>Konsep manajemen industri kecil</li><li>Analisis industri kecil</li><li>Tipe industri kecil</li></ul></div>
+<div class="card ht"><span class="tag">Topik 4–5</span><h3 style="font-size:28px">Sisi 2: tumbuh dan dibina</h3><p style="margin-top:6px">Memahami bagaimana industri kecil berkembang, dan dukungan yang membantunya naik kelas.</p><ul><li>Perkembangan industri kecil</li><li>Pembinaan industri kecil</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>5 topik, 5 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun usaha berskala kecil perlu dikelola agar bertahan dan berkembang.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M8 18H36V38H8Z" fill="#FFD21F"/><path d="M12 18C12 8 32 8 32 18" fill="none"/><path d="M16 26H28" stroke-width="3"/></svg><h3>Makanan olahan</h3><p>Usaha camilan dan makanan rumahan yang bertumbuh dari dapur sendiri ke skala produksi.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M14 6L6 14L12 20L16 16V38H28V16L32 20L38 14L30 6C28 10 16 10 14 6Z" fill="#FF8A1F" fill-opacity=".7"/></svg><h3>Kerajinan dan fesyen</h3><p>Usaha tekstil dan kriya yang bergantung pada keterampilan dan desain khas.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="10" fill="#FFD21F"/><circle cx="22" cy="22" r="4" fill="#fff"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6M9 9l4 4M31 31l4 4M35 9l-4 4M13 31l-4 4" stroke-width="3"/></svg><h3>Bengkel dan komponen</h3><p>Usaha logam dan permesinan kecil yang memasok komponen ke industri besar.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="12" y="4" width="20" height="36" fill="#2F5BFF" fill-opacity=".5"/><path d="M18 34H26" stroke-width="3"/><path d="M16 12H28" stroke-width="3"/></svg><h3>Usaha digital dan jasa</h3><p>Usaha yang menjual lewat platform daring dan memerlukan pengelolaan sederhana namun rapi.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari ide usaha ke usaha yang tumbuh</h2>
+<p class="sub">Contoh alur pengelolaan. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Identifikasi dan pilih</b>Kenali jenis usaha dan pilih yang paling sesuai dengan sumber daya yang ada.</div>
+<div class="card t"><span class="tag">2</span><b>Analisis kondisi</b>Nilai produk, pasar, keuangan, dan operasi untuk melihat peluang dan masalah.</div>
+<div class="card"><span class="tag">3</span><b>Organisasikan</b>Atur pembagian tugas dan peran agar tidak semua bertumpu pada pemilik.</div>
+<div class="card"><span class="tag">4</span><b>Kelola</b>Jalankan operasi dengan efektif dan efisien, dan catat kinerjanya.</div>
+<div class="card hp"><span class="tag">5</span><b>Kembangkan</b>Manfaatkan pembinaan dan peluang pasar untuk naik kelas.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar manajemen industri kecil.</p>
+<div class="notes">
+<div class="card s"><h3>Pemilik adalah pusatnya</h3><p>Keputusan sering bertumpu pada satu atau dua orang, sehingga perilaku pemilik sangat memengaruhi usaha.</p></div>
+<div class="card s"><h3>Sumber daya terbatas</h3><p>Modal, waktu, dan tenaga yang terbatas membuat pilihan harus tepat dan sederhana.</p></div>
+<div class="card s"><h3>Teori perlu disesuaikan</h3><p>Konsep manajemen perusahaan besar tidak selalu bisa ditiru langsung, sehingga perlu diadaptasi ke skala kecil.</p></div>
+<div class="card s"><h3>Tumbuh juga perlu dikelola</h3><p>Pertumbuhan yang cepat tanpa pengaturan justru bisa menurunkan mutu dan membebani keuangan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Satu capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps" style="grid-template-columns:minmax(0,640px)">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham konsep dan perilaku UKM</h3><p>Mahasiswa memahami pengetahuan dasar tentang konsep manajemen UKM dan perilakunya dalam konteks organisasi untuk mengidentifikasi, memilih, mengorganisir, mengelola, dan mengembangkan UKM secara efektif dan efisien.</p><p class="en">Students understand basic knowledge about the concept of SME management and its behavior in an organizational context to identify, select, organize, manage, and develop SMEs effectively and efficiently.</p></div>
+</div>
+</section>
+<footer>TI5020 · Manajemen Industri Kecil Modern</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFD21F",P:'#FF8A1F" fill-opacity=".7',T:'#2F5BFF" fill-opacity=".6',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Konsep manajemen industri kecil","Small industry management concept","Apa yang membedakan mengelola industri kecil dari perusahaan besar?","Pemilik sering merangkap pengambil keputusan, bagian keuangan, dan pemasaran, sehingga cara mengelolanya berbeda.",'<path d="M6 24L12 8H48L54 24Z" fill="P"/><path d="M6 24Q12 32 18 24Q24 32 30 24Q36 32 42 24Q48 32 54 24" fill="none"/><rect x="10" y="32" width="40" height="22" fill="W"/><rect x="24" y="40" width="12" height="14" fill="A"/>',["UKM","peran pemilik","perilaku organisasi"]],
+["Analisis industri kecil","Small industry analysis","Bagaimana kondisi, peluang, dan masalah sebuah usaha kecil dinilai?","Menilai produk, pasar, keuangan, dan operasi usaha kerajinan untuk menemukan kelemahan dan peluangnya.",'<circle cx="26" cy="26" r="16" fill="A"/><path d="M38 38L54 54" stroke-width="6"/><path d="M18 32V26M26 32V20M34 32V24" stroke-width="4" fill="none"/>',["SWOT","analisis pasar","kelayakan usaha"]],
+["Tipe industri kecil","Type of small industry","Ada jenis usaha kecil apa saja, dan apa bedanya?","Industri rumahan, usaha kerajinan, dan manufaktur kecil punya karakter dan kebutuhan pengelolaan yang berbeda.",'<rect x="6" y="6" width="20" height="20" fill="P"/><circle cx="44" cy="16" r="10" fill="T"/><path d="M6 54L16 34L26 54Z" fill="A"/><rect x="34" y="34" width="20" height="20" fill="W"/>',["skala usaha","sektor","karakter usaha"]],
+["Perkembangan industri kecil","Development of small industries","Bagaimana usaha kecil tumbuh dan naik kelas?","Usaha yang mulai dari dapur rumah menambah kapasitas, merekrut karyawan, dan menjual lewat jalur digital.",'<path d="M6 54H20V40H34V26H48V12H56" fill="none"/><circle cx="13" cy="47" r="4" fill="P"/><circle cx="27" cy="33" r="4" fill="T"/><circle cx="41" cy="19" r="4" fill="A"/>',["pertumbuhan","inovasi","naik kelas"]],
+["Pembinaan industri kecil","Small industry fostering","Dukungan apa yang membantu usaha kecil berkembang?","Pelatihan, pendampingan, akses pembiayaan, dan kemitraan dari pemerintah atau perusahaan besar.",'<circle cx="30" cy="14" r="8" fill="A"/><path d="M16 54V38A14 14 0 0 1 44 38V54Z" fill="P"/><path d="M50 30V8M43 15L50 8L57 15" fill="none"/>',["pendampingan","pembiayaan","kemitraan"]]];
+const S2=[3,4];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

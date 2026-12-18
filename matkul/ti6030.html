@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6030 Perancangan e-Bisnis</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6030 Perancangan e-Bisnis (e-Business Design), Teknik dan Manajemen Industri FTI, kelompok keahlian SIK (konsentrasi KK di kurikulum lama). Palet ungu, cyan, dan kuning dengan latar grid. Berisi cerita usaha kecil yang pindah ke bisnis digital, 4 topik dengan ilustrasi SVG (transformasi digital, ERP CRM SCM SRM, model bisnis digital, proyek), penerapan industri, alur perancangan, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F6FF;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,59,224,.12);--p:#5A3BE0;--pd:#3F26B5;--t:#0E7490;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eee9ff;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e0f6fa}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.cps.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E6DFFF;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="36" fill="#fff"/><ellipse cx="50" cy="50" rx="16" ry="36"/><path d="M14 50H86M20 30H80M20 70H80"/><circle cx="50" cy="50" r="9" fill="#FFB300"/><circle cx="78" cy="26" r="8" fill="#22B8CF" fill-opacity=".7"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50L16 20M50 50L84 20M50 50L16 80M50 50L84 80"/><circle cx="16" cy="20" r="9" fill="#5A3BE0" fill-opacity=".5"/><circle cx="84" cy="20" r="9" fill="#22B8CF" fill-opacity=".7"/><circle cx="16" cy="80" r="9" fill="#22B8CF" fill-opacity=".7"/><circle cx="84" cy="80" r="9" fill="#5A3BE0" fill-opacity=".5"/><circle cx="50" cy="50" r="14" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="84" height="72" fill="#fff"/><path d="M8 50H92M36 14V86M64 14V86M36 68H92"/><rect x="8" y="14" width="28" height="36" fill="#5A3BE0" fill-opacity=".5" stroke="none"/><rect x="64" y="14" width="28" height="36" fill="#22B8CF" fill-opacity=".6" stroke="none"/><rect x="36" y="50" width="28" height="18" fill="#FFB300" stroke="none"/><rect x="8" y="14" width="84" height="72"/></svg>
+</div>
+<span class="pill">TI6030 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Perancangan<br>e-Bisnis</h1>
+<p class="hen">e-Business Design</p>
+<p class="sub">Dari “bagaimana usaha kecil bisa berjualan ke seluruh negeri lewat internet?” sampai “bagaimana merancang model bisnis digital yang benar-benar berjalan?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>SIK*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: dari toko di sudut jalan ke toko online</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak usaha yang ingin pindah ke ranah digital.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M30 24H92V58H46L36 68V58H30Z" fill="#22B8CF" fill-opacity=".7"/><rect x="26" y="88" width="66" height="40" fill="#5A3BE0" fill-opacity=".5"/><rect x="208" y="24" width="66" height="40" fill="#FFB300"/><rect x="104" y="60" width="92" height="40" fill="#fff"/></g><path d="M92 42L104 66M92 106L104 94M196 80L218 64M118 74H180M118 86H160" stroke="#111" stroke-width="3"/></svg>
+<h3>Pesanan masuk dari segala arah</h3><p>Pesanan datang lewat chat, telepon, dan marketplace. Dicatat di buku, stok sering salah hitung, dan pelanggan tidak tahu pesanannya sudah sampai mana.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M150 75L56 32M150 75L244 32M150 75L56 118M150 75L244 118" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="24" y="16" width="64" height="32" fill="#5A3BE0" fill-opacity=".5"/><rect x="212" y="16" width="64" height="32" fill="#22B8CF" fill-opacity=".7"/><rect x="24" y="102" width="64" height="32" fill="#22B8CF" fill-opacity=".7"/><rect x="212" y="102" width="64" height="32" fill="#5A3BE0" fill-opacity=".5"/><circle cx="150" cy="75" r="26" fill="#FFB300"/></g></svg>
+<h3>Aplikasi menyambungkan semuanya</h3><p>Pesanan, stok, pelanggan, dan pemasok terhubung dalam sistem. Pesanan yang dicatat sekali langsung memicu pengiriman dan pemesanan ulang bahan.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="14" y="14" width="272" height="122" fill="#fff"/><path d="M14 75H286M82 14V136M150 14V136M218 14V136"/><rect x="82" y="14" width="68" height="61" fill="#FFB300"/><rect x="14" y="14" width="68" height="122" fill="#5A3BE0" fill-opacity=".5"/><rect x="150" y="14" width="68" height="122" fill="#22B8CF" fill-opacity=".7"/><rect x="218" y="14" width="68" height="61" fill="#5A3BE0" fill-opacity=".3"/></g><path d="M24 40H70M24 56H56M160 40H206M160 56H192M92 40H138M228 40H274M228 56H258" stroke="#111" stroke-width="3"/></svg>
+<h3>Model bisnisnya dirancang ulang</h3><p>Pemilik memutuskan siapa pelanggannya, lewat kanal apa menjual, dan dari mana pendapatan baru datang, misalnya paket langganan bulanan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi e-bisnis</h2>
+<p class="sub">Topik 1–2 membahas teknologi dan aplikasi yang dipakai. Topik 3–4 membahas model bisnis yang dirancang di atasnya.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–2</span><h3 style="font-size:28px">Teknologi: apa yang dipakai</h3><p style="margin-top:6px">Mengenal transformasi digital dan aplikasi e-bisnis yang menopang operasional perusahaan.</p><ul><li>Teknologi pendorong seperti IoT dan AI</li><li>ERP, CRM, SCM, dan SRM</li><li>Peran dan dampak bagi organisasi</li></ul></div>
+<div class="card ht"><span class="tag">Topik 3–4</span><h3 style="font-size:28px">Model bisnis: bagaimana nilai tercipta</h3><p style="margin-top:6px">Merancang cara perusahaan menciptakan, menyampaikan, dan menangkap nilai lewat kanal digital.</p><ul><li>Pelanggan dan proposisi nilai</li><li>Kanal dan sumber pendapatan</li><li>Proyek perancangan model bisnis</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>4 topik, 4 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah dan contoh adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun sebuah usaha ingin menjangkau, melayani, atau mengelola bisnisnya lewat jalur digital.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Manufaktur</h3><p>Sensor pada mesin dan sistem terpadu mengatur produksi, pembelian, dan perawatan.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="8" y="20" width="28" height="20" fill="#fff"/><path d="M4 20L8 6H36L40 20Z" fill="#5A3BE0" fill-opacity=".6"/><rect x="18" y="28" width="8" height="12" fill="#FFB300"/></svg><h3>Ritel dan e-commerce</h3><p>Toko online, marketplace, dan data pelanggan dikelola dalam satu alur.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 16L22 6L40 16Z" fill="#FFB300"/><path d="M10 20V34M18 20V34M26 20V34M34 20V34" stroke-width="3"/><rect x="4" y="36" width="36" height="5" fill="#22B8CF" fill-opacity=".6"/></svg><h3>Perbankan dan fintech</h3><p>Layanan keuangan berpindah ke aplikasi dengan model bisnis dan pendapatan baru.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="3" y="12" width="24" height="20" fill="#5A3BE0" fill-opacity=".6"/><path d="M27 18H35L41 24V32H27Z" fill="#FFB300"/><circle cx="12" cy="34" r="4" fill="#fff"/><circle cx="33" cy="34" r="4" fill="#fff"/></svg><h3>Logistik</h3><p>Pelacakan paket dan koordinasi pemasok serta pengiriman berjalan secara digital.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="10" y="4" width="24" height="34" fill="#22B8CF" fill-opacity=".6"/><path d="M16 14H28M16 22H28M16 30H24" stroke-width="3"/></svg><h3>Layanan publik</h3><p>Perizinan dan pelayanan warga dipindah ke platform digital yang terhubung antarinstansi.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari peluang ke rancangan</h2>
+<p class="sub">Contoh alur perancangan. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Pahami bisnis</b>Kenali pelanggan, proses, dan masalah usaha yang ada sekarang.</div>
+<div class="card t"><span class="tag">2</span><b>Temukan peluang</b>Cari bagian yang bisa diperbaiki atau dibuka lewat teknologi digital.</div>
+<div class="card"><span class="tag">3</span><b>Pilih aplikasi</b>Tentukan aplikasi e-bisnis yang cocok untuk mendukungnya.</div>
+<div class="card"><span class="tag">4</span><b>Rancang model bisnis</b>Susun pelanggan, nilai yang ditawarkan, kanal, dan pendapatan.</div>
+<div class="card hp"><span class="tag">5</span><b>Uji dan paparkan</b>Periksa kelayakannya, lalu presentasikan rancangan.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar perancangan e-bisnis.</p>
+<div class="notes">
+<div class="card s"><h3>Teknologi adalah alat</h3><p>IoT dan AI baru berguna jika menjawab masalah bisnis yang nyata. Mulailah dari kebutuhan, bukan dari tren.</p></div>
+<div class="card s"><h3>Transformasi melibatkan orang</h3><p>Perubahan digital menyentuh cara kerja dan kebiasaan orang. Aplikasi yang tepat tidak menolong jika tidak dipakai.</p></div>
+<div class="card s"><h3>Model bisnis bisa dicoba kecil</h3><p>Rancangan bisa diuji dulu pada satu produk atau segmen sebelum diterapkan ke seluruh usaha.</p></div>
+<div class="card s"><h3>Teknologi cepat berubah</h3><p>Nama platform dan produk silih berganti. Cara berpikir tentang nilai, pelanggan, dan pendapatan lebih awet.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Tiga capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps five">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham transformasi digital</h3><p>Memahami peran dan dampak transformasi digital dalam organisasi.</p><p class="en">Understanding the role and impact of digital transformation in organizations.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu melihat peluang aplikasi</h3><p>Mampu mengidentifikasi peluang pengembangan aplikasi e-bisnis.</p><p class="en">Able to identify e-business application development opportunities.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Mampu merancang model bisnis</h3><p>Mampu merancang model bisnis digital.</p><p class="en">Able to design digital business models.</p></div>
+</div>
+</section>
+<footer>TI6030 · Perancangan e-Bisnis</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A3BE0" fill-opacity=".6',T:'#22B8CF" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["e-Bisnis dan Transformasi Bisnis Digital","e-Business and Digital Business Transformation (IoT, AI, etc.)","Apa itu e-bisnis, dan bagaimana teknologi seperti IoT dan AI mengubah cara perusahaan bekerja?","Pabrik memasang sensor IoT pada mesin dan memakai AI untuk memperkirakan kapan perlu perawatan, sehingga mesin jarang berhenti mendadak.",'<rect x="18" y="18" width="24" height="24" fill="P"/><path d="M24 18V8M36 18V8M24 42V52M36 42V52M18 24H8M18 36H8M42 24H52M42 36H52"/><circle cx="30" cy="30" r="5" fill="A"/>',["transformasi digital","IoT","AI"]],
+["Pengenalan Aplikasi eBisnis","Introduction to eBusiness Applications (ERP, CRM, SCM, SRM)","Aplikasi apa yang menopang e-bisnis, dan masing-masing mengurus bagian yang mana?","ERP mengelola sumber daya internal, CRM pelanggan, SCM aliran barang, dan SRM hubungan dengan pemasok.",'<path d="M30 30L10 12M30 30L50 12M30 30L10 48M30 30L50 48"/><circle cx="10" cy="12" r="6" fill="P"/><circle cx="50" cy="12" r="6" fill="T"/><circle cx="10" cy="48" r="6" fill="T"/><circle cx="50" cy="48" r="6" fill="P"/><circle cx="30" cy="30" r="9" fill="A"/>',["ERP","CRM","SCM","SRM"]],
+["Perancangan Model Bisnis Digital","Digital Business Model Design","Bagaimana perusahaan menciptakan, menyampaikan, dan menangkap nilai lewat kanal digital?","Perajin batik menjual lewat marketplace dan situs sendiri, dengan langganan kain bulanan sebagai sumber pendapatan baru.",'<rect x="5" y="8" width="50" height="44" fill="W"/><path d="M5 30H55M22 8V52M38 8V30"/><rect x="5" y="8" width="17" height="44" fill="P"/><rect x="22" y="8" width="16" height="22" fill="A"/><rect x="38" y="30" width="17" height="22" fill="T"/>',["proposisi nilai","segmen pelanggan","sumber pendapatan","kanal"]],
+["Proyek Perancangan Bisnis Model Digital","Digital Business Model Design Project","Bagaimana semua konsep dipakai untuk merancang model bisnis digital yang utuh?","Tim memilih satu usaha nyata, mencari peluang digitalnya, merancang model bisnisnya, lalu mempresentasikan hasilnya.",'<path d="M16 6V54"/><path d="M16 10H46L38 20L46 30H16Z" fill="A"/><ellipse cx="16" cy="54" rx="9" ry="3" fill="P"/>',["studi kasus","identifikasi peluang","rancangan","presentasi"]]];
+const S2=[2,3];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5013 Pengambilan Keputusan Multi Kriteria</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI5013 Pengambilan Keputusan Multi Kriteria (Multi Criteria Decision Making), Teknik dan Manajemen Industri FTI, wajib jalur kelompok keahlian SIK. Palet ungu, cyan, dan kuning dengan latar grid. Berisi cerita kasus memilih lokasi gudang dengan tiga kriteria, 2 topik dengan ilustrasi SVG, penerapan industri, alur analisis keputusan, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F6FF;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,59,224,.12);--p:#5A3BE0;--pd:#3F26B5;--t:#0E7490;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eee9ff;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e0f6fa}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+#g{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.cps.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E6DFFF;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 14V80M24 80H76M18 28H82"/><path d="M18 28L8 54H28Z" fill="#5A3BE0" fill-opacity=".5"/><path d="M82 28L72 54H92Z" fill="#22B8CF" fill-opacity=".7"/><circle cx="50" cy="14" r="7" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 12L88 40L74 84H26L12 40Z" fill="#fff"/><path d="M50 50V12M50 50L88 40M50 50L74 84M50 50L26 84M50 50L12 40" stroke-width="2"/><path d="M50 26L76 44L64 72L34 70L30 44Z" fill="#5A3BE0" fill-opacity=".45"/><circle cx="50" cy="50" r="6" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="16" width="84" height="68" fill="#fff"/><path d="M8 38H92M8 61H92M36 16V84M64 16V84"/><rect x="8" y="16" width="84" height="22" fill="#5A3BE0" fill-opacity=".6"/><circle cx="50" cy="49" r="7" fill="#FFB300"/><rect x="68" y="66" width="20" height="14" fill="#22B8CF" fill-opacity=".7"/></svg>
+</div>
+<span class="pill">TI5013 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Pengambilan<br>Keputusan<br>Multi Kriteria</h1>
+<p class="hen">Multi Criteria Decision Making</p>
+<p class="sub">Dari “pilihan mana yang terbaik kalau murah, cepat, dan aman tidak bisa didapat sekaligus?” sampai “bagaimana memutuskan secara terukur dan bisa dipertanggungjawabkan?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>SIK</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: tiga lokasi, tiga jagoan</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak perusahaan saat memilih satu dari beberapa pilihan.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="14" y="28" width="88" height="96" fill="#fff"/><rect x="106" y="28" width="88" height="96" fill="#fff"/><rect x="198" y="28" width="88" height="96" fill="#fff"/><rect x="14" y="28" width="88" height="20" fill="#5A3BE0" fill-opacity=".6"/><rect x="106" y="28" width="88" height="20" fill="#22B8CF" fill-opacity=".7"/><rect x="198" y="28" width="88" height="20" fill="#FFB300"/><rect x="24" y="62" width="68" height="12" fill="#FFB300"/><rect x="24" y="84" width="30" height="12" fill="#fff"/><rect x="24" y="106" width="44" height="12" fill="#fff"/><rect x="116" y="62" width="30" height="12" fill="#fff"/><rect x="116" y="84" width="68" height="12" fill="#FFB300"/><rect x="116" y="106" width="44" height="12" fill="#fff"/><rect x="208" y="62" width="44" height="12" fill="#fff"/><rect x="208" y="84" width="30" height="12" fill="#fff"/><rect x="208" y="106" width="68" height="12" fill="#FFB300"/></g></svg>
+<h3>Setiap lokasi unggul di satu hal</h3><p>Lokasi A paling murah, B paling dekat pelanggan, C paling aman dari banjir. Tiap pihak membela jagoannya, dan tidak ada yang unggul di semua hal.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="20" y="22" width="260" height="106" fill="#fff"/><path d="M20 57H280M20 92H280M104 22V128M192 22V128"/><rect x="20" y="22" width="84" height="35" fill="#5A3BE0" fill-opacity=".6"/><rect x="104" y="22" width="88" height="35" fill="#22B8CF" fill-opacity=".7"/><rect x="192" y="22" width="88" height="35" fill="#FFB300"/></g><g stroke="#111" stroke-width="3" fill="#5A3BE0" fill-opacity=".5"><circle cx="148" cy="75" r="9"/><circle cx="236" cy="75" r="5"/><circle cx="148" cy="110" r="5"/><circle cx="236" cy="110" r="9"/></g><path d="M34 70H88M34 105H62" stroke="#111" stroke-width="5"/></svg>
+<h3>Kriteria diberi bobot dan nilai</h3><p>Tim sepakat biaya lebih penting dari jarak. Tiap lokasi lalu diberi nilai untuk setiap kriteria, dan semuanya dicatat dalam satu tabel keputusan.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="20" y="20" width="150" height="26" fill="#FFB300"/><rect x="20" y="58" width="118" height="26" fill="#22B8CF" fill-opacity=".7"/><rect x="20" y="96" width="84" height="26" fill="#5A3BE0" fill-opacity=".5"/></g><path d="M214 28V120" stroke="#111" stroke-width="2" stroke-dasharray="3 5"/><g stroke="#111" stroke-width="3" stroke-linejoin="round" fill="none"><path d="M196 74H232M196 74L204 66M196 74L204 82M232 74L224 66M232 74L224 82"/></g></svg>
+<h3>Urutkan, lalu uji kepekaannya</h3><p>Hasilnya berupa peringkat. Sebelum memutuskan, tim menggeser bobot sedikit dan melihat apakah pilihan terbaik tetap sama.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua bagian besar</h2>
+<p class="sub">Topik 1 membangun cara berpikir tentang keputusan dengan banyak kriteria. Topik 2 mengubah cara berpikir itu menjadi model yang bisa dihitung.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1</span><h3 style="font-size:28px">Konsep: apa yang diputuskan</h3><p style="margin-top:6px">Mengenali masalah keputusan: apa pilihannya, apa ukurannya, dan siapa yang memutuskan.</p><ul><li>Alternatif dan kriteria</li><li>Tujuan yang saling bertentangan</li><li>Preferensi pengambil keputusan</li></ul></div>
+<div class="card ht"><span class="tag">Topik 2</span><h3 style="font-size:28px">Model: bagaimana menghitungnya</h3><p style="margin-top:6px">Menyusun dan menganalisis model yang mengubah penilaian menjadi peringkat atau pilihan terbaik.</p><ul><li>Pembobotan kriteria</li><li>Penilaian dan perankingan</li><li>Uji kepekaan hasil</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>2 topik, 2 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah dan contoh adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun satu pilihan harus dinilai dari beberapa sisi sekaligus.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Pemilihan pemasok</h3><p>Menimbang harga, mutu, ketepatan kirim, dan kemampuan pemasok sekaligus.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M22 40C12 28 8 22 8 16A14 14 0 0 1 36 16C36 22 32 28 22 40Z" fill="#5A3BE0" fill-opacity=".6"/><circle cx="22" cy="16" r="5" fill="#FFB300"/></svg><h3>Lokasi fasilitas</h3><p>Memilih lokasi pabrik atau gudang dari biaya, jarak, akses, dan risiko.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M26 4L10 24H21L18 40L34 18H23Z" fill="#FFB300"/></svg><h3>Energi dan lingkungan</h3><p>Membandingkan sumber energi dari biaya, keandalan, dan dampak lingkungan.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="17" fill="#FFB300"/><circle cx="22" cy="22" r="10" fill="#fff"/><path d="M22 16V28M18 20H26" stroke-width="3"/></svg><h3>Investasi proyek</h3><p>Menyaring beberapa usulan proyek dengan imbal hasil, risiko, dan kesiapan.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 16L22 6L40 16Z" fill="#22B8CF" fill-opacity=".6"/><path d="M10 20V34M18 20V34M26 20V34M34 20V34" stroke-width="3"/><rect x="4" y="36" width="36" height="5" fill="#FFB300"/></svg><h3>Kebijakan publik</h3><p>Menimbang program pemerintah dari manfaat, biaya, dan pihak yang terdampak.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari masalah ke keputusan</h2>
+<p class="sub">Contoh alur analisis. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Kenali masalah</b>Tentukan tujuan keputusan dan siapa yang terlibat.</div>
+<div class="card t"><span class="tag">2</span><b>Susun pilihan</b>Daftar alternatif dan kriteria yang dipakai menilainya.</div>
+<div class="card"><span class="tag">3</span><b>Beri bobot dan nilai</b>Tentukan pentingnya tiap kriteria dan nilai tiap alternatif.</div>
+<div class="card"><span class="tag">4</span><b>Hitung dan urutkan</b>Gabungkan nilai dengan model, lalu buat peringkat.</div>
+<div class="card hp"><span class="tag">5</span><b>Uji dan putuskan</b>Geser bobot, cek hasilnya, lalu ambil keputusan.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar pengambilan keputusan multi kriteria.</p>
+<div class="notes">
+<div class="card s"><h3>Jarang ada pilihan sempurna</h3><p>Kriteria sering saling bertentangan. Intinya mengelola pertukaran di antara kriteria, bukan mencari yang unggul di semuanya.</p></div>
+<div class="card s"><h3>Bobot adalah penilaian manusia</h3><p>Angka bobot mencerminkan preferensi pengambil keputusan. Dua orang yang berbeda bisa sah-sah saja memilih bobot berbeda.</p></div>
+<div class="card s"><h3>Hasil perlu diuji</h3><p>Peringkat yang berubah drastis karena bobot bergeser sedikit adalah tanda untuk berhati-hati.</p></div>
+<div class="card s"><h3>Model membantu, bukan memutuskan</h3><p>Model membuat alasan keputusan jelas dan bisa diperiksa. Keputusan akhir tetap ada pada manusia.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Dua capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps five">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham pendekatan analisis</h3><p>Memahami beberapa pendekatan dalam menganalisis keputusan multi-criteria.</p><p class="en">Understand several approaches to analyzing multi-criteria decisions.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu merancang model</h3><p>Mampu merancang dan menganalisis model keputusan multi-kriteria.</p><p class="en">Able to design and analyze multi-criteria decision models.</p></div>
+</div>
+</section>
+<footer>TI5013 · Pengambilan Keputusan Multi Kriteria</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A3BE0" fill-opacity=".6',T:'#22B8CF" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Konsep Pengambilan Keputusan Multi-criteria","Multi-criteria Decision Making Concept","Apa yang membuat keputusan menjadi multi-kriteria, dan apa saja unsurnya?","Memilih lokasi gudang: yang paling murah belum tentu dekat pelanggan atau aman banjir, sehingga harus ada pertukaran antar kriteria.",'<path d="M30 12V48M18 50H42M10 22H50"/><path d="M10 22L4 38H16Z" fill="P"/><path d="M50 22L44 38H56Z" fill="T"/><circle cx="30" cy="12" r="5" fill="A"/>',["alternatif","kriteria","trade-off","preferensi"]],
+["Model-model Keputusan Multi-criteria","Multi-criteria Decision Models","Bagaimana penilaian dan preferensi disusun menjadi model yang bisa dihitung?","Memberi bobot tiap kriteria, menilai tiap lokasi, mengurutkannya, lalu mengecek apakah peringkat berubah saat bobot digeser.",'<rect x="6" y="10" width="48" height="40" fill="W"/><rect x="6" y="10" width="48" height="12" fill="P"/><path d="M6 36H54M22 10V50M38 10V50"/><circle cx="30" cy="29" r="4" fill="A"/><rect x="42" y="39" width="8" height="8" fill="T"/>',["pembobotan","perankingan","analisis sensitivitas","optimasi multi-tujuan"]]];
+const S2=[1];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6024 Pengembangan Organisasi dan Sistem Perusahaan</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6024 Pengembangan Organisasi dan Sistem Perusahaan (Organizational and Enterprise System Development), Teknik dan Manajemen Industri, FTI, kelompok keahlian MI (konsentrasi KK di kurikulum lama). Palet biru, oranye, dan kuning dengan latar grid. Berisi cerita kasus bengkel furnitur yang tumbuh cepat, 5 topik dengan ilustrasi SVG, tingkat intervensi, alur pengembangan organisasi, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F8FF;--fg:#111;--mut:#4B4B4B;--grid:rgba(36,72,216,.12);--p:#2448D8;--pd:#1A34A8;--t:#C2410C;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#e8eeff;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#ffeadb}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#DCE6FF;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="32" y="8" width="36" height="22" fill="#FFB300"/><rect x="6" y="64" width="34" height="22" fill="#2448D8" fill-opacity=".5"/><rect x="60" y="64" width="34" height="22" fill="#FF8A1F" fill-opacity=".7"/><path d="M50 30V47M23 64V47H77V64"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M80 34A32 32 0 0 0 22 38" stroke-width="5"/><path d="M20 66A32 32 0 0 0 78 62" stroke-width="5"/><path d="M84 12V34H62M16 88V66H38" stroke-width="5"/><circle cx="50" cy="50" r="10" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 90V40" stroke-width="5"/><path d="M50 62C50 40 30 30 14 32C14 54 30 64 50 62Z" fill="#2448D8" fill-opacity=".5"/><path d="M50 46C50 28 66 16 86 18C86 38 70 50 50 46Z" fill="#FFB300"/><path d="M30 90H70"/></svg>
+</div>
+<span class="pill">TI6024 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px;font-size:clamp(34px,6vw,64px)">Pengembangan<br>Organisasi dan<br>Sistem Perusahaan</h1>
+<p class="hen">Organizational and Enterprise System Development</p>
+<p class="sub">Dari “kenapa perusahaan yang makin besar justru makin lambat?” sampai “perubahan seperti apa yang cocok untuk organisasi ini?”. Gambaran cerita, tingkat intervensi, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>MI*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: bengkel furnitur yang tumbuh terlalu cepat</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak perusahaan saat ukurannya melonjak.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><circle cx="150" cy="75" r="22" fill="#FFB300"/><rect x="14" y="14" width="40" height="24" fill="#2448D8" fill-opacity=".5"/><rect x="130" y="8" width="40" height="24" fill="#FF8A1F" fill-opacity=".7"/><rect x="246" y="14" width="40" height="24" fill="#2448D8" fill-opacity=".5"/><rect x="14" y="112" width="40" height="24" fill="#FF8A1F" fill-opacity=".7"/><rect x="130" y="118" width="40" height="24" fill="#2448D8" fill-opacity=".5"/><rect x="246" y="112" width="40" height="24" fill="#FF8A1F" fill-opacity=".7"/></g><path d="M54 38L130 62M150 32V53M246 38L170 62M54 112L130 88M150 118V97M246 112L170 88" fill="none" stroke="#111" stroke-width="3"/></svg>
+<h3>Semua keputusan lewat satu orang</h3><p>Bengkel keluarga tumbuh dari 20 menjadi 300 pekerja. Pemilik masih memutuskan segalanya, sehingga pesanan menumpuk dan pembagian tugas kabur.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="100" y="14" width="60" height="26" fill="#2448D8" fill-opacity=".5"/><rect x="30" y="86" width="60" height="26" fill="#2448D8" fill-opacity=".5"/><rect x="110" y="86" width="60" height="26" fill="#FF8A1F" fill-opacity=".7"/></g><path d="M130 40V63M60 86V63H140V86" fill="none" stroke="#111" stroke-width="3"/><circle cx="230" cy="86" r="22" fill="#fff" fill-opacity=".8" stroke="#111" stroke-width="4"/><path d="M246 102L270 126" stroke="#111" stroke-width="6"/></svg>
+<h3>Diagnosis sebelum solusi</h3><p>Konsultan internal mengamati alur kerja dan mewawancarai karyawan. Penyebabnya ternyata peran yang tumpang tindih dan informasi yang tersendat antarbagian.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="110" y="12" width="60" height="26" fill="#FFB300"/><rect x="30" y="64" width="60" height="26" fill="#2448D8" fill-opacity=".5"/><rect x="110" y="64" width="60" height="26" fill="#FF8A1F" fill-opacity=".7"/><rect x="190" y="64" width="60" height="26" fill="#2448D8" fill-opacity=".5"/><rect x="30" y="112" width="60" height="26" fill="#fff"/><rect x="110" y="112" width="60" height="26" fill="#fff"/><rect x="190" y="112" width="60" height="26" fill="#fff"/></g><path d="M140 38V51M60 64V51H220V64M60 90V112M140 90V112M220 90V112" fill="none" stroke="#111" stroke-width="3"/><path d="M270 100V50M260 62L270 48L280 62" fill="none" stroke="#111" stroke-width="4"/></svg>
+<h3>Rapikan struktur, siapkan sistemnya</h3><p>Perusahaan membentuk divisi, mendelegasikan wewenang, melatih para penyelia, dan menambah sistem pencatatan pesanan. Perubahan dijalankan bertahap.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi pengembangan</h2>
+<p class="sub">Organisasi yang berkembang perlu dibenahi pada manusianya dan pada rancangan kerjanya. Keduanya harus berjalan bersama.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Sisi manusia</span><h3 style="font-size:28px">Bagaimana orang menerima perubahan?</h3><p style="margin-top:6px">Perubahan berhasil bila orang di dalamnya memahami, mau, dan mampu menjalankannya.</p><ul><li>Hambatan dan penolakan terhadap perubahan</li><li>Budaya, peran, dan cara berkomunikasi</li><li>Intervensi pada individu dan tim</li></ul></div>
+<div class="card ht"><span class="tag">Sisi rancangan</span><h3 style="font-size:28px">Struktur dan sistem apa yang dibutuhkan?</h3><p style="margin-top:6px">Ukuran dan kompleksitas perusahaan menentukan seberapa formal struktur dan sistem yang cocok.</p><ul><li>Struktur, wewenang, dan pembagian tugas</li><li>Sistem pencatatan, perencanaan, dan pengendalian</li><li>Penyesuaian saat perusahaan tumbuh</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>5 bahan kajian, 5 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah dan contoh adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dari individu sampai seluruh organisasi</h2>
+<p class="sub">Intervensi bisa diarahkan ke tingkat yang berbeda, dan tiap tingkat punya pendekatan sendiri.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="14" r="8" fill="#FFB300"/><path d="M6 40C6 26 38 26 38 40Z" fill="#2448D8" fill-opacity=".5"/></svg><h3>Individu</h3><p>Pelatihan, pembinaan, dan penyesuaian peran agar orang siap menjalankan tugas baru.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><circle cx="14" cy="14" r="6" fill="#FFB300"/><circle cx="30" cy="16" r="5" fill="#FF8A1F" fill-opacity=".7"/><path d="M4 38C4 26 24 26 24 38Z" fill="#2448D8" fill-opacity=".5"/><path d="M26 38C26 30 38 30 40 38Z" fill="#FF8A1F" fill-opacity=".7"/></svg><h3>Tim</h3><p>Memperjelas tujuan, peran, dan cara berkoordinasi dalam kelompok kerja.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="12" width="14" height="20" fill="#2448D8" fill-opacity=".5"/><rect x="26" y="12" width="14" height="20" fill="#FF8A1F" fill-opacity=".7"/><path d="M18 18H26M23 14L27 18L23 22M26 28H18M21 24L17 28L21 32" stroke-width="3"/></svg><h3>Antarkelompok</h3><p>Memperbaiki hubungan dan arus informasi antar-bagian yang saling bergantung.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="10" y="6" width="24" height="34" fill="#FFB300"/><path d="M16 14h4M24 14h4M16 22h4M24 22h4M16 30h4M24 30h4" stroke-width="3"/></svg><h3>Seluruh organisasi</h3><p>Menata ulang strategi, struktur, budaya, dan sistem perusahaan secara keseluruhan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Diagnosis, intervensi, evaluasi</h2>
+<p class="sub">Contoh alur proyek pengembangan organisasi. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Sepakati</b>Pahami kebutuhan perubahan dan tetapkan lingkup bersama pihak yang terlibat.</div>
+<div class="card t"><span class="tag">2</span><b>Diagnosis</b>Kumpulkan data dan cari akar masalah pada struktur, proses, dan budaya.</div>
+<div class="card"><span class="tag">3</span><b>Rancang</b>Pilih jenis intervensi yang sesuai dan susun rencananya.</div>
+<div class="card"><span class="tag">4</span><b>Jalankan</b>Terapkan intervensi sambil mengelola penolakan dan komunikasi.</div>
+<div class="card hp"><span class="tag">5</span><b>Evaluasi</b>Ukur hasilnya, lalu lembagakan yang berhasil dan perbaiki yang belum.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar pengembangan organisasi.</p>
+<div class="notes">
+<div class="card s"><h3>Penolakan punya alasan</h3><p>Orang menolak perubahan karena takut kehilangan, tidak paham, atau merasa tidak dilibatkan. Alasan ini perlu dipahami, bukan dilawan.</p></div>
+<div class="card s"><h3>Diagnosis mendahului solusi</h3><p>Mengganti sistem atau struktur sebelum tahu akar masalahnya sering memindahkan masalah ke tempat lain.</p></div>
+<div class="card s"><h3>Intervensi harus sesuai kebutuhan</h3><p>Pelatihan tidak menyelesaikan masalah struktur, dan perubahan struktur tidak menyelesaikan masalah komunikasi. Pilih alat sesuai penyebabnya.</p></div>
+<div class="card s"><h3>Sistem mengikuti pertumbuhan</h3><p>Sistem yang terlalu rumit membebani perusahaan kecil, sedangkan sistem yang terlalu sederhana menghambat perusahaan yang membesar.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Empat capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham hambatan dan manajemen perubahan</h3><p>Mampu mengidentifikasi hambatan-hambatan dalam perubahan, memahami jenis-jenis perubahan, dan merumuskan kerangka manajemen perubahan.</p><p class="en">Able to identify barriers to change, understand types of change, and formulate a change management framework.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu merumuskan kerangka pengembangan</h3><p>Mampu merumuskan kerangka pengembangan organisasi yang meliputi diagnosis organisasi dan penyusunan rencana intervensi organisasi.</p><p class="en">Able to formulate an organizational development framework that includes organizational diagnosis and preparation of organizational intervention plans.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Mampu memilih intervensi</h3><p>Mampu menentukan jenis intervensi yang sesuai dengan kebutuhan organisasi.</p><p class="en">Able to determine the type of intervention that suits the needs of the organization.</p></div>
+<div class="card"><span class="tag">CPMK 4</span><h3>Mampu menentukan kebutuhan sistem</h3><p>Mampu menentukan kebutuhan sistem perusahaan sesuai pertumbuhan organisasi.</p><p class="en">Able to determine company system needs according to organizational growth.</p></div>
+</div>
+</section>
+<footer>TI6024 · Pengembangan Organisasi dan Sistem Perusahaan</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#2448D8" fill-opacity=".6',T:'#FF8A1F" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Dasar-dasar Organisasi","Organizational Basics","Apa yang membentuk sebuah organisasi dan bagaimana ia bekerja?","Dua perusahaan dengan jumlah pekerja sama bisa berbeda jauh dalam kecepatan keputusan karena struktur dan pembagian wewenangnya tidak sama.",'<rect x="21" y="6" width="18" height="12" fill="A"/><rect x="6" y="40" width="18" height="12" fill="P"/><rect x="36" y="40" width="18" height="12" fill="T"/><path d="M30 18V30M15 40V30H45V40"/>',["struktur organisasi","peran dan wewenang","budaya organisasi"]],
+["Manajemen Perubahan","Change Management","Mengapa perubahan sering ditolak, dan bagaimana mengelolanya?","Pekerja menolak sistem pencatatan baru karena merasa pekerjaannya bertambah, padahal tujuannya mengurangi kesalahan pesanan.",'<path d="M46 20A18 18 0 0 0 14 22" fill="none"/><path d="M14 40A18 18 0 0 0 46 38" fill="none"/><path d="M48 8V22H34"/><path d="M12 52V38H26"/><circle cx="30" cy="30" r="6" fill="A"/>',["hambatan perubahan","jenis perubahan","kerangka manajemen perubahan"]],
+["Kerangka Pengembangan Organisasi","Organizational Development Framework","Bagaimana pengembangan organisasi dirancang secara sistematis?","Tim mendiagnosis lewat survei dan wawancara, lalu menyusun rencana intervensi berdasarkan temuan, bukan berdasarkan dugaan.",'<rect x="10" y="10" width="38" height="44" fill="W"/><rect x="20" y="5" width="18" height="10" fill="A"/><path d="M17 26l4 4 7-8M17 42l4 4 7-8M33 28h10M33 44h10"/>',["diagnosis organisasi","siklus penelitian aksi","rencana intervensi"]],
+["Intervensi Organisasi","Organizational Intervention","Intervensi apa yang cocok untuk masalah yang ditemukan?","Masalah koordinasi antarbagian ditangani lewat forum lintas fungsi, sedangkan masalah keterampilan ditangani lewat pelatihan.",'<circle cx="30" cy="30" r="12" fill="A"/><circle cx="30" cy="30" r="4" fill="W"/><path d="M30 6V14M30 46V54M6 30H14M46 30H54M13 13L19 19M41 41L47 47M47 13L41 19M13 47L19 41" stroke-width="5"/>',["intervensi individu dan tim","intervensi struktural","evaluasi intervensi"]],
+["Pertumbuhan Organisasi dan Sistem Perusahaan","Organizational Growth and Company Systems","Sistem apa yang dibutuhkan saat perusahaan membesar?","Bengkel kecil cukup mencatat pesanan di buku, tetapi pabrik dengan ratusan pekerja memerlukan sistem terintegrasi untuk pesanan, bahan, dan produksi.",'<rect x="8" y="34" width="12" height="18" fill="P"/><rect x="24" y="24" width="12" height="28" fill="T"/><rect x="40" y="12" width="12" height="40" fill="A"/><path d="M8 28L26 16L36 10"/>',["tahap pertumbuhan","sistem informasi perusahaan","formalisasi"]]];
+const S2=[1,3];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

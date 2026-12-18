@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6042 Analisis Risiko dan Keputusan</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6042 Analisis Risiko dan Keputusan (Risk and Decision Analysis), Teknik dan Manajemen Industri, FTI, kelompok keahlian MR (konsentrasi KK di kurikulum lama). Palet abu-abu slate, amber, dan kuning dengan latar grid. Berisi cerita kasus gudang di lokasi rawan banjir, 6 topik dengan ilustrasi SVG, penerapan, alur analisis risiko dan keputusan, dan 4 CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F8;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,95,103,.13);--p:#5A5F67;--pd:#3B3F46;--t:#B45309;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(36px,7.4vw,80px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eceef0;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#fdf0dc}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E3E6EA;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="72" height="72" fill="#fff"/><circle cx="32" cy="32" r="6" fill="#5A5F67" fill-opacity=".6"/><circle cx="68" cy="32" r="6" fill="#D97706" fill-opacity=".7"/><circle cx="50" cy="50" r="6" fill="#FFB300"/><circle cx="32" cy="68" r="6" fill="#D97706" fill-opacity=".7"/><circle cx="68" cy="68" r="6" fill="#5A5F67" fill-opacity=".6"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="40" width="16" height="16" fill="#FFB300"/><path d="M22 48L50 24M22 48L50 72"/><circle cx="58" cy="24" r="9" fill="#5A5F67" fill-opacity=".5"/><circle cx="58" cy="72" r="9" fill="#D97706" fill-opacity=".7"/><path d="M67 24L92 12M67 24L92 36M67 72L92 60M67 72L92 84"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 8L94 86H6Z" fill="#FFB300"/><path d="M50 36V58M50 70V72"/></svg>
+</div>
+<span class="pill">TI6042 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Analisis<br>Risiko dan<br>Keputusan</h1>
+<p class="hen">Risk and Decision Analysis</p>
+<p class="sub">Dari “bagaimana mengambil keputusan ketika hasilnya tidak bisa dipastikan?” sampai “bagaimana risiko dikenali, diukur, dan dipertimbangkan secara terukur?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>MR*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: gudang murah di lokasi rawan banjir</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak keputusan bisnis.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><g fill="#fff"><circle cx="50" cy="34" r="14"/><circle cx="72" cy="26" r="18"/><circle cx="96" cy="36" r="13"/></g><path d="M54 56V68M74 54V72M92 56V66" stroke-width="3"/><rect x="150" y="56" width="74" height="62" fill="#5A5F67" fill-opacity=".55"/><rect x="162" y="68" width="14" height="14" fill="#fff"/><rect x="198" y="68" width="14" height="14" fill="#fff"/><path d="M6 114C26 104 46 124 66 114S106 104 126 114S166 124 186 114S226 104 246 114S276 124 296 114V142H6Z" fill="#FFB300"/><path d="M262 14L284 52H240Z" fill="#FFB300"/><path d="M262 28V40M262 45V46" stroke-width="4"/></g></svg>
+<h3>Murah, tapi apa risikonya?</h3><p>Sebuah perusahaan tergoda membangun gudang di lahan yang murah. Lahan itu rawan banjir, dan ada risiko lain seperti pasokan terlambat dan kurs. Semuanya perlu dikenali dulu.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="90" y="12" width="50" height="38" fill="#5A5F67" fill-opacity=".55"/><rect x="140" y="12" width="50" height="38" fill="#D97706" fill-opacity=".7"/><rect x="190" y="12" width="50" height="38" fill="#FFB300"/><rect x="90" y="50" width="50" height="38" fill="#5A5F67" fill-opacity=".55"/><rect x="140" y="50" width="50" height="38" fill="#5A5F67" fill-opacity=".55"/><rect x="190" y="50" width="50" height="38" fill="#D97706" fill-opacity=".7"/><rect x="90" y="88" width="50" height="38" fill="#fff"/><rect x="140" y="88" width="50" height="38" fill="#5A5F67" fill-opacity=".55"/><rect x="190" y="88" width="50" height="38" fill="#5A5F67" fill-opacity=".55"/><path d="M76 130V12M70 20L76 10L82 20M90 138H246M238 132L248 138L238 144" fill="none"/><circle cx="215" cy="31" r="10" fill="#fff"/></g></svg>
+<h3>Ukur dan nilai risikonya</h3><p>Tiap risiko dinilai dari kemungkinan terjadi dan besarnya dampak. Risiko banjir ternyata berada di area paling berbahaya dan harus ditangani lebih dulu.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><path d="M40 75L110 40M40 75L110 110M120 40L200 20M120 40L200 62M120 110L200 92M120 110L200 130" fill="none"/><rect x="20" y="65" width="20" height="20" fill="#FFB300"/><circle cx="114" cy="40" r="10" fill="#5A5F67" fill-opacity=".55"/><circle cx="114" cy="110" r="10" fill="#D97706" fill-opacity=".7"/><rect x="200" y="12" width="40" height="16" fill="#fff"/><rect x="200" y="54" width="40" height="16" fill="#fff"/><rect x="200" y="84" width="40" height="16" fill="#FFB300"/><rect x="200" y="122" width="40" height="16" fill="#fff"/></g></svg>
+<h3>Putuskan dengan perhitungan</h3><p>Pilihan seperti membangun di lokasi murah, di lokasi aman, atau menyewa digambarkan dalam pohon keputusan. Nilai harapan tiap pilihan dibandingkan sebelum memutuskan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua hal yang dipelajari bersamaan: memahami dan mengukur risiko, lalu mengambil keputusan di tengah ketidakpastian.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–3</span><h3 style="font-size:28px">Sisi 1: mengenali dan mengukur risiko</h3><p style="margin-top:6px">Memahami apa itu risiko, dari mana datangnya, dan seberapa besar pengaruhnya.</p><ul><li>Konsep dasar risiko</li><li>Identifikasi risiko</li><li>Pengukuran dan evaluasi risiko</li></ul></div>
+<div class="card ht"><span class="tag">Topik 4–6</span><h3 style="font-size:28px">Sisi 2: memutuskan dengan data</h3><p style="margin-top:6px">Memakai metode kuantitatif untuk memilih tindakan terbaik saat hasilnya belum pasti.</p><ul><li>Analisis keputusan</li><li>Metode kuantitatif untuk analisis risiko</li><li>Teknik keputusan di bawah ketidakpastian</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>6 topik, 6 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun keputusan penting harus diambil sebelum hasilnya diketahui.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="16" fill="#FFB300"/><path d="M17 18C17 14 27 14 27 18C27 22 17 22 17 26C17 30 27 30 27 26"/></svg><h3>Keuangan dan investasi</h3><p>Menimbang imbal hasil dan kemungkinan rugi sebelum menanam modal.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="3" y="12" width="22" height="18" fill="#FFB300"/><path d="M25 18H33L40 24V30H25Z" fill="#5A5F67" fill-opacity=".6"/><circle cx="12" cy="33" r="4" fill="#fff"/><circle cx="32" cy="33" r="4" fill="#fff"/></svg><h3>Rantai pasok dan operasi</h3><p>Menyiapkan diri terhadap gangguan pasokan, permintaan yang berubah, dan mesin yang rusak.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M12 40V6M12 10H38M12 18L30 10"/><path d="M34 10V24" stroke-dasharray="2 4"/><rect x="28" y="24" width="12" height="8" fill="#FFB300"/><rect x="6" y="40" width="20" height="4" fill="#5A5F67" fill-opacity=".6"/></svg><h3>Proyek dan infrastruktur</h3><p>Memperkirakan risiko biaya, jadwal, dan mutu sejak perencanaan.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M22 4L38 10V22C38 32 30 38 22 42C14 38 6 32 6 22V10Z" fill="#FFB300"/><path d="M14 22L20 28L30 16"/></svg><h3>Keselamatan dan kesehatan kerja</h3><p>Menilai bahaya di tempat kerja dan memprioritaskan pengendaliannya.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M6 22H18L34 10M18 22L34 34"/><rect x="2" y="16" width="8" height="12" fill="#FFB300"/><circle cx="38" cy="10" r="5" fill="#5A5F67" fill-opacity=".6"/><circle cx="38" cy="34" r="5" fill="#D97706" fill-opacity=".7"/></svg><h3>Strategi bisnis dan teknologi baru</h3><p>Memilih antara beberapa opsi ketika pasar dan teknologi belum pasti.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari risiko ke keputusan</h2>
+<p class="sub">Contoh alur analisis risiko dan keputusan. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Identifikasi</b>Telusuri sumber risiko yang bisa memengaruhi tujuan.</div>
+<div class="card t"><span class="tag">2</span><b>Ukur</b>Perkirakan kemungkinan dan dampak tiap risiko dengan data atau penilaian ahli.</div>
+<div class="card"><span class="tag">3</span><b>Evaluasi</b>Bandingkan risiko dengan batas yang bisa diterima dan urutkan prioritasnya.</div>
+<div class="card"><span class="tag">4</span><b>Putuskan</b>Susun alternatif, hitung hasil yang diharapkan, dan pilih tindakan.</div>
+<div class="card hp"><span class="tag">5</span><b>Pantau</b>Tinjau hasilnya dan perbarui analisis saat kondisi berubah.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar analisis risiko dan keputusan.</p>
+<div class="notes">
+<div class="card s"><h3>Risiko bukan kepastian buruk</h3><p>Risiko berkaitan dengan ketidakpastian. Tujuannya mengelolanya secara sadar, bukan menghilangkannya.</p></div>
+<div class="card s"><h3>Keputusan baik, hasil bisa buruk</h3><p>Hasil juga dipengaruhi faktor yang tidak terkendali. Keputusan dinilai dari kualitas pertimbangannya, bukan hasil sesaat.</p></div>
+<div class="card s"><h3>Data selalu terbatas</h3><p>Perkiraan kemungkinan dan dampak sering tidak sempurna. Karena itu perlu paham asumsi dan kepekaan hasilnya.</p></div>
+<div class="card s"><h3>Latih dengan kasus kecil</h3><p>Pohon keputusan dengan dua atau tiga pilihan sudah cukup untuk melatih cara berpikirnya.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Empat capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham konsep dan identifikasi risiko</h3><p>Mahasiswa mampu menjelaskan konsep dasar risiko dan metode identifikasi risiko.</p><p class="en">Students are able to explain the basic concepts of risk and risk identification methods.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu mengukur dan mengevaluasi risiko</h3><p>Mahasiswa mampu menerapkan teknik pengukuran dan evaluasi risiko dalam berbagai konteks industri.</p><p class="en">Students are able to apply risk measurement and evaluation techniques in various industrial contexts.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Mampu menganalisis keputusan</h3><p>Mahasiswa mampu menganalisis keputusan menggunakan metode kuantitatif dan kualitatif.</p><p class="en">Students are able to analyze decisions using quantitative and qualitative methods.</p></div>
+<div class="card"><span class="tag">CPMK 4</span><h3>Mampu membuat solusi berbasis data</h3><p>Mahasiswa mampu mengembangkan solusi berbasis data untuk pengambilan keputusan di bawah ketidakpastian.</p><p class="en">Students are able to develop data-based solutions for decision making under uncertainty.</p></div>
+</div>
+</section>
+<footer>TI6042 · Analisis Risiko dan Keputusan</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A5F67" fill-opacity=".55',T:'#D97706" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Konsep dasar risiko","Basic concepts of risk","Apa itu risiko, dan apa bedanya dengan bahaya dan ketidakpastian?","Hujan deras adalah bahaya. Risikonya adalah kemungkinan gudang tergenang dan besarnya kerugian bila itu terjadi.",'<path d="M30 6L56 52H4Z" fill="A"/><path d="M30 22V36M30 43V44"/>',["risiko","ketidakpastian","kemungkinan dan dampak"]],
+["Identifikasi risiko","Risk identification","Dari mana saja risiko bisa muncul, dan bagaimana menemukannya sejak awal?","Tim mendaftar risiko pembangunan pabrik lewat diskusi kelompok, tinjauan proyek serupa, dan daftar periksa.",'<circle cx="26" cy="26" r="16" fill="W"/><path d="M38 38L54 54M26 18V28M26 33V34"/>',["sumber risiko","daftar risiko","brainstorming dan checklist"]],
+["Pengukuran dan evaluasi risiko","Risk measurement and evaluation","Seberapa besar sebuah risiko, dan mana yang harus ditangani lebih dulu?","Setiap risiko diberi skor kemungkinan dan dampak, lalu diurutkan pada matriks risiko.",'<rect x="6" y="6" width="14" height="14" fill="W"/><rect x="23" y="6" width="14" height="14" fill="P"/><rect x="40" y="6" width="14" height="14" fill="T"/><rect x="6" y="23" width="14" height="14" fill="W"/><rect x="23" y="23" width="14" height="14" fill="P"/><rect x="40" y="23" width="14" height="14" fill="T"/><rect x="6" y="40" width="14" height="14" fill="W"/><rect x="23" y="40" width="14" height="14" fill="W"/><rect x="40" y="40" width="14" height="14" fill="A"/>',["matriks risiko","kemungkinan dan dampak","prioritas risiko"]],
+["Analisis keputusan","Decision analysis","Bagaimana menyusun pilihan dan membandingkan hasilnya secara terstruktur?","Perusahaan menggambar pohon keputusan: bangun sekarang, tunda, atau sewa, lengkap dengan hasil dan peluang tiap cabang.",'<rect x="4" y="26" width="10" height="10" fill="A"/><path d="M14 31L30 14M14 31L30 48M42 14L54 8M42 14L54 20"/><circle cx="36" cy="14" r="6" fill="P"/><circle cx="36" cy="48" r="6" fill="T"/>',["alternatif keputusan","pohon keputusan","nilai harapan"]],
+["Metode kuantitatif untuk analisis risiko","Quantitative methods for risk analysis","Bagaimana ketidakpastian dinyatakan dalam angka dan distribusi?","Lama pengiriman dimodelkan sebagai distribusi peluang, lalu disimulasikan untuk melihat kemungkinan keterlambatan.",'<path d="M6 52C18 52 22 8 30 8C38 8 42 52 54 52Z" fill="A"/><path d="M30 8V52M6 52H54"/>',["probabilitas","distribusi","simulasi"]],
+["Teknik keputusan di bawah ketidakpastian","Decision-making techniques under uncertainty","Bagaimana memilih tindakan bila peluang hasilnya tidak diketahui pasti?","Saat permintaan produk baru sulit ditebak, perusahaan membandingkan strategi yang berhati-hati dengan yang berani.",'<rect x="10" y="10" width="40" height="40" fill="W"/><circle cx="20" cy="20" r="3.5" fill="P"/><circle cx="40" cy="20" r="3.5" fill="P"/><circle cx="30" cy="30" r="3.5" fill="A"/><circle cx="20" cy="40" r="3.5" fill="T"/><circle cx="40" cy="40" r="3.5" fill="T"/>',["kriteria keputusan","sensitivitas","nilai informasi"]]];
+const S2=[3,4,5];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

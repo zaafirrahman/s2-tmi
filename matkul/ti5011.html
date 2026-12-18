@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5011 Manajemen Strategis</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI5011 Manajemen Strategis (Teknik dan Manajemen Industri, FTI), wajib jalur kelompok keahlian MI. Palet biru, oranye, dan kuning dengan latar grid. Berisi cerita kasus jaringan kedai kopi, 5 topik dengan ilustrasi SVG, tiga tingkat strategi, alur proses strategis, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F8FF;--fg:#111;--mut:#4B4B4B;--grid:rgba(36,72,216,.12);--p:#2448D8;--pd:#1A34A8;--t:#C2410C;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#e8eeff;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#ffeadb}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#DCE6FF;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38" fill="#2448D8" fill-opacity=".3"/><path d="M64 34L56 56L36 66L44 44Z" fill="#FFB300"/><circle cx="50" cy="50" r="5" fill="#fff"/><path d="M50 10V18M50 82V90M10 50H18M82 50H90"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="44" cy="58" r="32" fill="#2448D8" fill-opacity=".4"/><circle cx="44" cy="58" r="19" fill="#fff"/><circle cx="44" cy="58" r="7" fill="#FFB300"/><path d="M44 58L84 18M70 16H84V30" stroke-width="5"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 90V72H30V54H52V36H74V90Z" fill="#FF8A1F" fill-opacity=".7"/><path d="M74 36V8" stroke-width="5"/><path d="M74 8L94 16L74 24Z" fill="#FFB300"/></svg>
+</div>
+<span class="pill">TI5011 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Manajemen<br>Strategis</h1>
+<p class="hen">Strategic Management</p>
+<p class="sub">Dari “kenapa bisnis sudah ramai tetapi tidak makin unggul?” sampai “bisnis apa saja yang layak dimasuki sebuah perusahaan?”. Gambaran cerita, tingkatan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>MI</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: kedai kopi yang cabangnya di mana-mana</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak perusahaan di berbagai industri.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="24" y="30" width="32" height="30" fill="#2448D8" fill-opacity=".5"/><rect x="104" y="22" width="32" height="30" fill="#FF8A1F" fill-opacity=".7"/><rect x="64" y="92" width="32" height="30" fill="#FFB300"/><rect x="164" y="84" width="32" height="30" fill="#2448D8" fill-opacity=".5"/><rect x="236" y="36" width="32" height="30" fill="#FF8A1F" fill-opacity=".7"/></g><path d="M214 118c0-8 12-8 12-16s-12-8-12-8" fill="none" stroke="#111" stroke-width="4"/><circle cx="214" cy="130" r="3" fill="#111" stroke="none"/></svg>
+<h3>Ramai, tetapi tanpa arah</h3><p>Kedai kopi cepat membuka cabang di banyak kota dan menambah menu. Tetapi pelanggan sulit menyebut apa yang membedakannya dari pesaing.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="70" y="14" width="74" height="56" fill="#2448D8" fill-opacity=".5"/><rect x="152" y="14" width="74" height="56" fill="#FFB300"/><rect x="70" y="78" width="74" height="56" fill="#FFB300"/><rect x="152" y="78" width="74" height="56" fill="#FF8A1F" fill-opacity=".7"/></g><path d="M240 44L260 44M250 34L260 44L250 54" fill="none" stroke="#111" stroke-width="4"/></svg>
+<h3>Baca kondisi dulu</h3><p>Manajemen memetakan kekuatan dan kelemahan internal, lalu peluang dan ancaman di pasar: pesaing, pemasok, pelanggan, dan tren konsumsi.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M24 124C70 124 70 80 120 80S170 40 218 40" fill="none" stroke="#111" stroke-width="5" stroke-dasharray="2 10"/><circle cx="24" cy="124" r="9" fill="#2448D8" fill-opacity=".6" stroke="#111" stroke-width="3"/><circle cx="120" cy="80" r="9" fill="#FF8A1F" fill-opacity=".7" stroke="#111" stroke-width="3"/><path d="M226 128V28" stroke="#111" stroke-width="5"/><path d="M226 28L270 42L226 56Z" fill="#FFB300" stroke="#111" stroke-width="3"/></svg>
+<h3>Pilih fokus, lalu jalankan</h3><p>Perusahaan memilih ceruk yang jelas, misalnya kopi lokal premium, dan berhenti mengejar semua segmen. Sumber daya diarahkan ke pilihan itu.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Satu arah, dua pertanyaan besar</h2>
+<p class="sub">Strategi dibahas di dua tingkat yang saling terkait. Tantangannya memastikan keduanya searah.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Tingkat bisnis</span><h3 style="font-size:28px">Bagaimana bersaing di satu pasar?</h3><p style="margin-top:6px">Strategi bisnis menjawab cara sebuah unit usaha menang melawan pesaing di industri yang dipilihnya.</p><ul><li>Keunggulan bersaing yang berkelanjutan</li><li>Pilihan: biaya rendah, diferensiasi, atau fokus</li><li>Dibentuk oleh analisis industri dan sumber daya internal</li></ul></div>
+<div class="card ht"><span class="tag">Tingkat korporat</span><h3 style="font-size:28px">Bisnis apa saja yang dimasuki?</h3><p style="margin-top:6px">Strategi korporat menjawab ke arah mana perusahaan bergerak secara keseluruhan dan bagaimana mengelola banyak bisnis.</p><ul><li>Diversifikasi dan integrasi vertikal</li><li>Akuisisi, aliansi, dan divestasi</li><li>Pengelolaan portofolio unit bisnis</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>5 bahan kajian, 5 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah dan contoh adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dari lingkungan sampai fungsi</h2>
+<p class="sub">Strategi tersusun berlapis, dari kondisi luar sampai kegiatan sehari-hari.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="16" fill="#2448D8" fill-opacity=".5"/><path d="M6 22H38M22 6C14 14 14 30 22 38M22 6C30 14 30 30 22 38" stroke-width="3"/></svg><h3>Lingkungan eksternal</h3><p>Industri, pesaing, regulasi, dan tren yang membentuk peluang serta ancaman.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="10" y="6" width="24" height="34" fill="#FFB300"/><path d="M16 14h4M24 14h4M16 22h4M24 22h4M16 30h4M24 30h4" stroke-width="3"/></svg><h3>Korporat</h3><p>Menentukan arah dan portofolio bisnis perusahaan secara keseluruhan.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="16" fill="#2448D8" fill-opacity=".5"/><circle cx="22" cy="22" r="8" fill="#fff"/><circle cx="22" cy="22" r="2.5" fill="#FFB300"/></svg><h3>Unit bisnis</h3><p>Merumuskan cara memenangkan persaingan di pasar yang dipilih.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="9" fill="#FFB300"/><path d="M22 4V10M22 34V40M4 22H10M34 22H40M9 9L13 13M31 31L35 35M35 9L31 13M13 31L9 35" stroke-width="4"/></svg><h3>Fungsional</h3><p>Menerjemahkan strategi menjadi rencana operasi, pemasaran, SDM, dan keuangan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Rumuskan, jalankan, evaluasi</h2>
+<p class="sub">Contoh alur proses manajemen strategis. Di praktiknya langkah-langkah ini berulang dan saling memengaruhi.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Analisis</b>Baca lingkungan eksternal dan kemampuan internal perusahaan.</div>
+<div class="card t"><span class="tag">2</span><b>Arahkan</b>Tetapkan visi, misi, dan tujuan jangka panjang.</div>
+<div class="card"><span class="tag">3</span><b>Pilih</b>Bandingkan alternatif strategi di tingkat bisnis dan korporat, lalu putuskan.</div>
+<div class="card"><span class="tag">4</span><b>Jalankan</b>Terjemahkan strategi menjadi program, anggaran, dan struktur organisasi.</div>
+<div class="card hp"><span class="tag">5</span><b>Evaluasi</b>Pantau hasil, bandingkan dengan tujuan, dan sesuaikan bila kondisi berubah.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar manajemen strategis.</p>
+<div class="notes">
+<div class="card s"><h3>Strategi bukan rencana tahunan</h3><p>Rencana kerja merinci kegiatan. Strategi menentukan arah dan pilihan besar yang membuat kegiatan itu bermakna.</p></div>
+<div class="card s"><h3>Strategi berarti memilih</h3><p>Memilih fokus berarti rela tidak melakukan hal lain. Strategi yang mencoba melayani semua pihak biasanya tidak membedakan perusahaan dari pesaing.</p></div>
+<div class="card s"><h3>Analisis harus berujung keputusan</h3><p>Matriks dan diagram hanya alat bantu. Yang dinilai adalah alasan di balik pilihan strategi dan keterkaitannya dengan data.</p></div>
+<div class="card s"><h3>Kasus jarang punya satu jawaban</h3><p>Dua analis bisa memilih strategi berbeda dan sama-sama kuat, selama asumsi dan argumennya konsisten.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Tiga capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham konsep dan prinsipnya</h3><p>Mahasiswa memiliki pemahaman tentang konsep dan prinsip manajemen strategis.</p><p class="en">Students have an understanding of the concepts and principles of strategic management.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Tahu arah riset terkini</h3><p>Mahasiswa mengetahui perkembangan terkini arah riset dalam bidang Manajemen Strategis.</p><p class="en">Students learn about the latest developments in research directions in the field of Strategic Management.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Mampu menganalisis kasus</h3><p>Mahasiswa mampu menganalisis kasus untuk memecahkan kasus nyata.</p><p class="en">Students are able to analyze cases to solve real cases.</p></div>
+</div>
+</section>
+<footer>TI5011 · Manajemen Strategis</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#2448D8" fill-opacity=".6',T:'#FF8A1F" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Konsep dan Prinsip Manajemen Strategis","Concepts and Principles of Strategic Management","Apa itu strategi, dan mengapa perlu dikelola secara sistematis?","Dua kedai kopi menjual produk yang mirip, tetapi satu punya arah jangka panjang yang jelas sehingga keputusan cabang, menu, dan harganya konsisten.",'<circle cx="30" cy="30" r="22" fill="W"/><path d="M40 20L35 36L20 40L25 24Z" fill="A"/><circle cx="30" cy="30" r="2.5" fill="#111"/>',["visi dan misi","proses manajemen strategis","keunggulan bersaing"]],
+["Pengembangan Strategi Bisnis","Business Strategy Development","Bagaimana sebuah unit usaha memenangkan persaingan di pasarnya?","Kedai kopi memilih bersaing lewat biji kopi lokal premium dan pengalaman pelanggan, bukan lewat harga termurah.",'<circle cx="28" cy="32" r="20" fill="P"/><circle cx="28" cy="32" r="11" fill="W"/><circle cx="28" cy="32" r="4" fill="A"/><path d="M28 32L52 8M44 8H52V16"/>',["lima kekuatan Porter","strategi generik","analisis SWOT"]],
+["Pengembangan Strategi Korporat","Corporate Strategy Development","Bisnis apa saja yang dimasuki, dan bagaimana mengelolanya bersama?","Pemilik kedai kopi menimbang membuka lini roti, menjual biji kopi ritel, atau bermitra dengan petani kopi.",'<circle cx="30" cy="30" r="22" fill="T"/><path d="M30 30V8A22 22 0 0 1 52 30Z" fill="A"/><path d="M30 30L14 45.5"/>',["diversifikasi","integrasi vertikal","matriks portofolio"]],
+["Analisa Kasus","Case Analysis","Bagaimana menguraikan situasi nyata sampai menjadi rekomendasi?","Membaca kasus perusahaan, merumuskan masalah strategis, membandingkan alternatif, lalu mengusulkan satu pilihan beserta alasannya.",'<rect x="8" y="8" width="30" height="40" fill="W"/><path d="M14 18h18M14 26h18M14 34h10"/><circle cx="38" cy="38" r="10" fill="A"/><path d="M45 45L54 54" stroke-width="5"/>',["rumusan masalah","alternatif strategi","rekomendasi"]],
+["Analisa Riset Terkini Bidang Manajemen Strategis","Analysis of the Latest Research in Strategic Management","Ke arah mana penelitian manajemen strategis berkembang?","Membaca artikel jurnal terbaru tentang strategi di era digital, lalu menilai bagaimana temuannya dipakai pada kasus perusahaan.",'<path d="M24 8H36M26 8V24L12 48C10 52 12 54 16 54H44C48 54 50 52 48 48L34 24V8" fill="none"/><path d="M19 40H41L47 49C48 52 46 53 44 53H16C14 53 12 52 13 49Z" fill="P"/><circle cx="42" cy="14" r="5" fill="A"/>',["tinjauan literatur","tren riset","kontribusi penelitian"]]];
+const S2=[1,3];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

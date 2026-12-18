@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6044 Keuangan Entrepreneurial</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6044 Keuangan Entrepreneurial (Entrepreneurial Finance), Teknik dan Manajemen Industri, FTI, kelompok keahlian MR (konsentrasi KK di kurikulum lama). Palet abu-abu slate, amber, dan kuning dengan latar grid. Berisi cerita kasus usaha baru yang ramai tetapi kehabisan kas, 7 topik dengan ilustrasi SVG, penerapan, alur pengelolaan keuangan usaha baru, dan 3 CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F8;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,95,103,.13);--p:#5A5F67;--pd:#3B3F46;--t:#B45309;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(36px,7.4vw,80px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eceef0;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#fdf0dc}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E3E6EA;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38" fill="#FFB300"/><circle cx="50" cy="50" r="26"/><path d="M42 40C42 30 58 30 58 40C58 50 42 50 42 60C42 70 58 70 58 60"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 90H90M10 10V90"/><rect x="18" y="62" width="14" height="28" fill="#5A5F67" fill-opacity=".5"/><rect x="38" y="48" width="14" height="42" fill="#5A5F67" fill-opacity=".5"/><rect x="58" y="34" width="14" height="56" fill="#D97706" fill-opacity=".7"/><rect x="78" y="20" width="12" height="70" fill="#FFB300"/><path d="M20 50L44 36L64 24L86 8"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 6C70 20 72 50 62 72H38C28 50 30 20 50 6Z" fill="#FFB300"/><circle cx="50" cy="38" r="8" fill="#fff"/><path d="M38 60L22 76L38 74M62 60L78 76L62 74M44 82L50 96L56 82"/></svg>
+</div>
+<span class="pill">TI6044 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Keuangan<br>Entrepreneurial</h1>
+<p class="hen">Entrepreneurial Finance</p>
+<p class="sub">Dari “kenapa usaha yang ramai pembeli bisa kehabisan uang?” sampai “bagaimana usaha baru dinilai, didanai, dan dibawa tumbuh sampai keluar dari pendanaan awal?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>MR*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: usaha ramai, kas menipis</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dialami banyak usaha baru.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><path d="M20 12V132H284" fill="none"/><rect x="40" y="96" width="34" height="36" fill="#5A5F67" fill-opacity=".55"/><rect x="92" y="78" width="34" height="54" fill="#5A5F67" fill-opacity=".55"/><rect x="144" y="56" width="34" height="76" fill="#D97706" fill-opacity=".7"/><rect x="196" y="34" width="34" height="98" fill="#FFB300"/><path d="M50 40C100 46 150 74 240 108" fill="none" stroke="#B45309" stroke-width="5" stroke-dasharray="8 6"/><circle cx="250" cy="112" r="9" fill="#fff"/></g></svg>
+<h3>Penjualan naik, uang habis</h3><p>Sebuah kedai baru ramai pembeli, tetapi pemilik terus kekurangan uang tunai untuk membayar pemasok dan sewa. Penjualan yang naik belum tentu berarti kas yang sehat.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="20" y="14" width="76" height="122" fill="#fff"/><path d="M30 34H86M30 50H86M30 66H70M30 82H86M30 98H62" stroke-width="2.5"/><rect x="108" y="14" width="76" height="122" fill="#fff"/><rect x="118" y="86" width="14" height="36" fill="#5A5F67" fill-opacity=".55"/><rect x="138" y="62" width="14" height="60" fill="#D97706" fill-opacity=".7"/><rect x="158" y="40" width="14" height="82" fill="#FFB300"/><path d="M200 122A42 42 0 0 1 284 122Z" fill="#fff"/><path d="M242 122L266 92" stroke-width="4"/><circle cx="242" cy="122" r="7" fill="#FFB300"/></g></svg>
+<h3>Baca laporan dan rasionya</h3><p>Laporan keuangan disusun rapi, lalu dianalisis dengan rasio keuangan. Dari situ terlihat bahwa uang tertahan di persediaan dan piutang.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="20" y="105" width="60" height="27" fill="#5A5F67" fill-opacity=".55"/><rect x="80" y="80" width="60" height="52" fill="#5A5F67" fill-opacity=".55"/><rect x="140" y="55" width="60" height="77" fill="#D97706" fill-opacity=".7"/><rect x="200" y="30" width="76" height="102" fill="#FFB300"/><g fill="#FFB300"><circle cx="50" cy="92" r="9"/><circle cx="110" cy="67" r="9"/><circle cx="170" cy="42" r="9"/></g><path d="M238 30V6M238 6H266L258 14L266 22H238" fill="#fff"/></g></svg>
+<h3>Tentukan pendanaan dan jalan keluar</h3><p>Pemilik memilih kombinasi modal sendiri, pinjaman, dan investor. Ia juga menyiapkan arah jangka panjang, seperti diakuisisi atau melantai di bursa.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua hal yang dipelajari bersamaan: membaca dan menilai keuangan usaha baru, lalu mencari dan mengelola pendanaannya.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–5</span><h3 style="font-size:28px">Sisi 1: membaca dan menilai usaha</h3><p style="margin-top:6px">Memahami kondisi keuangan usaha baru dan seberapa bernilai usaha itu.</p><ul><li>Peran wirausaha dan keuangannya dalam inovasi</li><li>Laporan keuangan dan analisis rasio</li><li>Evaluasi dan valuasi usaha baru</li></ul></div>
+<div class="card ht"><span class="tag">Topik 6–7</span><h3 style="font-size:28px">Sisi 2: mendanai usaha</h3><p style="margin-top:6px">Memilih sumber modal dan memahami jalur pendanaan sampai pemilik atau investor keluar.</p><ul><li>Struktur dan sumber pemodalan</li><li>Ekosistem pendanaan dan exit strategy</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>7 topik, 7 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun sebuah usaha baru perlu dinilai, didanai, dan dikelola keuangannya.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M22 4C30 10 32 22 28 32H16C12 22 14 10 22 4Z" fill="#FFB300"/><path d="M16 28L8 36H16M28 28L36 36H28"/><circle cx="22" cy="16" r="3" fill="#fff"/></svg><h3>Startup dan usaha teknologi</h3><p>Menghitung kebutuhan dana, kecepatan pembakaran kas, dan tahap pendanaan berikutnya.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="6" y="18" width="32" height="20" fill="#fff"/><path d="M4 18L8 6H36L40 18Z" fill="#FFB300"/><path d="M18 38V28H26V38"/></svg><h3>UMKM dan usaha keluarga</h3><p>Memisahkan keuangan pribadi dan usaha, serta memilih pinjaman yang sesuai.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="14" r="10" fill="#FFB300"/><path d="M4 40C4 28 40 28 40 40Z" fill="#5A5F67" fill-opacity=".6"/></svg><h3>Investor dan modal ventura</h3><p>Menilai usaha baru sebelum menanam modal dan menentukan porsi kepemilikan.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="10" y="6" width="24" height="34" fill="#fff"/><path d="M16 12H20M24 12H28M16 20H20M24 20H28M16 28H20M24 28H28" stroke-width="3"/><rect x="18" y="34" width="8" height="6" fill="#FFB300"/></svg><h3>Korporasi dan unit usaha baru</h3><p>Menilai proyek inovasi internal dan mengalokasikan dana untuk unit baru.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 16L22 6L40 16Z" fill="#FFB300"/><rect x="8" y="16" width="28" height="20" fill="#fff"/><path d="M15 20V32M22 20V32M29 20V32M4 40H40"/></svg><h3>Perbankan dan lembaga pembiayaan</h3><p>Menilai kelayakan usaha baru sebelum memberi kredit atau pembiayaan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari peluang ke pendanaan</h2>
+<p class="sub">Contoh alur pengelolaan keuangan usaha baru. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Rumuskan peluang</b>Tentukan peluang usaha dan perkirakan kebutuhan dana awalnya.</div>
+<div class="card t"><span class="tag">2</span><b>Susun laporan</b>Siapkan sistem pencatatan dan laporan keuangan sejak awal.</div>
+<div class="card"><span class="tag">3</span><b>Analisis dan nilai</b>Baca kondisi usaha lewat rasio, lalu perkirakan nilainya.</div>
+<div class="card"><span class="tag">4</span><b>Pilih pendanaan</b>Tentukan struktur dan sumber modal yang sesuai tahap usaha.</div>
+<div class="card hp"><span class="tag">5</span><b>Rencanakan exit</b>Siapkan jalur keluar yang sejalan dengan tujuan pemilik dan investor.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar keuangan entrepreneurial.</p>
+<div class="notes">
+<div class="card s"><h3>Untung belum tentu punya kas</h3><p>Usaha bisa tampak menguntungkan di laporan tetapi kekurangan uang tunai. Keduanya perlu dibaca terpisah.</p></div>
+<div class="card s"><h3>Usaha baru, data terbatas</h3><p>Riwayat keuangan usaha baru pendek dan masa depannya tidak pasti, sehingga analisis butuh asumsi yang jelas.</p></div>
+<div class="card s"><h3>Valuasi itu perkiraan</h3><p>Nilai usaha bergantung pada asumsi dan metode. Memahami cara menghitungnya lebih penting daripada angka akhirnya.</p></div>
+<div class="card s"><h3>Latih dengan usaha kecil</h3><p>Coba susun laporan sederhana dan hitung beberapa rasio untuk usaha yang Anda kenal.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Tiga capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham konsep dan komponen</h3><p>Mahasiswa memiliki pemahaman mengenai konsep dan komponen keuangan entrepreneurial.</p><p class="en">Students have an understanding of the concepts and components of entrepreneurial finance.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu menganalisa dan mengevaluasi strategi</h3><p>Mahasiswa mampu menganalisa dan mengevaluasi strategi keuangan entrepreneurial.</p><p class="en">Students are able to analyze and evaluate entrepreneurial financial strategies.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Mampu mendesain tools keuangan</h3><p>Mahasiswa mampu mendesain dan mengaplikasikan tools untuk keuangan entrepreneurial.</p><p class="en">Students are able to design and apply tools for entrepreneurial finance.</p></div>
+</div>
+</section>
+<footer>TI6044 · Keuangan Entrepreneurial</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A5F67" fill-opacity=".55',T:'#D97706" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Entrepreneurial sebagai bagian proses inovasi sukses","Entrepreneurial as part of a successful innovation process","Mengapa ide inovatif butuh wirausaha dan pengelolaan keuangan agar sampai ke pasar?","Sebuah teknologi hasil riset kampus baru berdampak setelah dibentuk usaha yang mencari dana dan menjualnya.",'<path d="M30 54V28"/><path d="M30 36C16 36 14 24 14 20C26 20 30 28 30 36Z" fill="A"/><path d="M30 30C42 30 46 20 46 14C36 14 30 22 30 30Z" fill="P"/><rect x="14" y="52" width="32" height="4" fill="T"/>',["inovasi","wirausaha","komersialisasi"]],
+["Keuangan berwirausaha","Entrepreneurial finance","Apa yang membuat keuangan usaha baru berbeda dari keuangan perusahaan mapan?","Usaha baru belum punya riwayat laba dan jaminan, tetapi harus memutuskan seberapa besar dana yang dibutuhkan dan kapan kas habis.",'<rect x="10" y="38" width="40" height="12" fill="A"/><rect x="10" y="26" width="40" height="12" fill="T"/><rect x="10" y="14" width="40" height="12" fill="P"/>',["kebutuhan dana","arus kas","risiko usaha baru"]],
+["Sistem pelaporan keuangan usaha baru","New business financial reporting system","Laporan apa yang perlu disiapkan, dan untuk siapa?","Pemilik kedai menyusun laporan laba rugi, neraca, dan arus kas sederhana untuk dirinya sendiri, bank, dan calon investor.",'<rect x="10" y="6" width="40" height="48" fill="W"/><path d="M16 18H44M16 28H44M16 38H34"/><rect x="38" y="36" width="8" height="12" fill="A"/>',["laporan laba rugi","neraca","arus kas"]],
+["Analisis usaha baru dengan rasio keuangan","New business analysis with financial ratios","Bagaimana membaca kesehatan usaha dari angka-angka laporannya?","Rasio likuiditas menunjukkan apakah usaha mampu membayar kewajiban jangka pendeknya dengan kas dan aset lancar.",'<circle cx="30" cy="16" r="8" fill="A"/><circle cx="30" cy="44" r="8" fill="P"/><path d="M10 30H50"/>',["rasio likuiditas","rasio profitabilitas","rasio solvabilitas"]],
+["Evaluasi dan valuasi usaha baru","New business evaluation and valuation","Berapa nilai sebuah usaha baru, dan apakah layak dijalankan atau didanai?","Pendiri dan investor memperkirakan arus kas masa depan untuk menaksir nilai usaha sebelum menyepakati porsi kepemilikan.",'<path d="M30 8V50M12 50H48M10 20H50"/><path d="M10 20L4 34H16Z" fill="P"/><path d="M50 20L44 34H56Z" fill="A"/>',["valuasi","kelayakan usaha","proyeksi keuangan"]],
+["Struktur dan sumber pemodalan","Capital structure and sources","Dari mana modal berasal, dan berapa komposisi yang tepat antara utang dan ekuitas?","Pemilik memadukan tabungan sendiri, pinjaman bank, dan dana investor, dengan konsekuensi berbeda pada kepemilikan dan kewajiban.",'<circle cx="30" cy="30" r="22" fill="W"/><path d="M30 30L30 8A22 22 0 0 1 49 41Z" fill="A"/><path d="M30 30L49 41A22 22 0 0 1 14 46Z" fill="T"/>',["utang dan ekuitas","modal sendiri","biaya modal"]],
+["Ekosistem pendanaan dan exit strategy","Funding ecosystem and exit strategy","Siapa saja pemberi dana di tiap tahap usaha, dan bagaimana jalan keluarnya?","Usaha tumbuh dari modal pendiri ke investor awal, lalu modal ventura, sebelum diakuisisi atau melantai di bursa.",'<rect x="6" y="40" width="12" height="14" fill="P"/><rect x="20" y="30" width="12" height="24" fill="P"/><rect x="34" y="20" width="12" height="34" fill="T"/><rect x="48" y="8" width="8" height="46" fill="A"/>',["angel dan modal ventura","tahap pendanaan","akuisisi dan IPO"]]];
+const S2=[5,6];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

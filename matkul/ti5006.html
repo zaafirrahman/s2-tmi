@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5006 Sistem Pemeliharaan</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI5006 Sistem Pemeliharaan (Teknik dan Manajemen Industri, FTI), wajib jalur kelompok keahlian SM. Palet oranye, biru, dan kuning dengan latar grid. Berisi cerita kasus mesin mati saat pesanan besar, 8 topik dengan ilustrasi SVG, penerapan industri, alur proyek, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F1;--fg:#111;--mut:#4B4B4B;--grid:rgba(194,84,10,.12);--p:#C2540A;--pd:#963F05;--t:#2F5BFF;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#ffefdf;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e6ecff}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFE6CC;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="22" fill="#FF8A1F" fill-opacity=".7"/><circle cx="50" cy="50" r="8" fill="#fff"/><path d="M50 12v14M50 74v14M12 50h14M74 50h14M23 23l10 10M67 67l10 10M77 23l-10 10M33 67l-10 10" stroke-width="9"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10V90H90"/><path d="M16 20C22 70 32 76 50 76C68 76 78 70 86 18"/><circle cx="50" cy="76" r="7" fill="#2F5BFF" fill-opacity=".6"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10H78L50 50L78 90H22L50 50Z" fill="#FFD21F"/><path d="M34 80H66L50 62Z" fill="#FF8A1F" fill-opacity=".7"/></svg>
+</div>
+<span class="pill">TI5006 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Sistem<br>Pemeliharaan</h1>
+<p class="hen">Maintenance Systems</p>
+<p class="sub">Dari “kapan mesin ini sebaiknya diperbaiki atau diganti?” sampai “bagaimana menjaga mesin tetap andal dengan ongkos paling hemat?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>SM</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: mesin mati di tengah pesanan besar</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak pabrik dan fasilitas.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M10 112H290" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="20" y="70" width="90" height="42" fill="#FF8A1F" fill-opacity=".7"/><rect x="112" y="70" width="80" height="42" fill="#fff" stroke-dasharray="5 4"/><rect x="194" y="70" width="90" height="42" fill="#FF8A1F" fill-opacity=".7"/></g><path d="M152 20L172 54H132Z" fill="#FFD21F" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M152 32V42" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="152" cy="48" r="2" fill="#111"/></svg>
+<h3>Menunggu rusak, baru diperbaiki</h3><p>Mesin kunci berhenti mendadak saat pesanan besar dikerjakan. Suku cadang harus dipesan darurat, dan pengiriman pun terlambat.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M20 14V126H284" fill="none" stroke="#111" stroke-width="3"/><path d="M80 24V126M220 24V126" stroke="#111" stroke-width="2" stroke-dasharray="3 5"/><path d="M30 26C40 100 60 112 150 112C240 112 262 100 276 24" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="112" r="8" fill="#2F5BFF" fill-opacity=".6" stroke="#111" stroke-width="3"/><circle cx="46" cy="88" r="6" fill="#FF8A1F" fill-opacity=".7" stroke="#111" stroke-width="3"/><circle cx="256" cy="86" r="6" fill="#FF8A1F" fill-opacity=".7" stroke="#111" stroke-width="3"/></svg>
+<h3>Pelajari pola kerusakannya</h3><p>Tim mencatat kapan dan mengapa mesin rusak. Dari data itu terlihat kapan mesin paling rawan, yaitu awal pakai dan saat mulai aus.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M20 14V126H284" fill="none" stroke="#111" stroke-width="3"/><path d="M30 24C90 80 170 110 270 116" fill="none" stroke="#2F5BFF" stroke-width="4" stroke-linecap="round"/><path d="M30 116C130 112 210 86 270 22" fill="none" stroke="#FF8A1F" stroke-width="4" stroke-linecap="round"/><path d="M30 22C70 78 110 92 150 92C190 92 230 78 270 22" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M150 92V126" stroke="#111" stroke-width="2" stroke-dasharray="3 5"/><circle cx="150" cy="92" r="8" fill="#FFD21F" stroke="#111" stroke-width="3"/></svg>
+<h3>Cari kebijakan yang paling hemat</h3><p>Perawatan terlalu sering memboroskan biaya, terlalu jarang membuat mesin sering rusak. Model membantu menemukan titik tengahnya.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua kemampuan yang saling melengkapi: memahami pemeliharaan dari sisi bisnis, dan mengoptimalkannya dengan model kuantitatif.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–4</span><h3 style="font-size:28px">Sisi 1: bisnis dan strategi</h3><p style="margin-top:6px">Memahami mengapa pemeliharaan penting bagi kinerja bisnis, dan pendekatan apa yang tersedia untuk mengelolanya.</p><ul><li>Evolusi manajemen pemeliharaan</li><li>Manajemen pemeliharaan strategik</li><li>TPM, RCM, CBM, dan RBM</li></ul></div>
+<div class="card ht"><span class="tag">Topik 5–8</span><h3 style="font-size:28px">Sisi 2: model kuantitatif</h3><p style="margin-top:6px">Memodelkan kerusakan dan keandalan, lalu mencari kebijakan pemeliharaan dan penggantian yang optimal.</p><ul><li>Pemodelan kerusakan dan keandalan</li><li>Model inspeksi, pemeliharaan, dan penggantian</li><li>Optimisasi berbasis kondisi</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>8 topik, 8 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun mesin atau aset yang rusak berarti kerugian.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="10" fill="#FFD21F"/><circle cx="22" cy="22" r="4" fill="#fff"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6M9 9l4 4M31 31l4 4M35 9l-4 4M13 31l-4 4" stroke-width="3"/></svg><h3>Lini produksi</h3><p>Merawat mesin kunci agar produksi tidak terhenti dan mutu tetap stabil.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M24 4L8 24h12l-4 16 20-22H24z" fill="#FFD21F"/></svg><h3>Energi dan utilitas</h3><p>Menjaga pembangkit dan peralatan pendukung tetap andal dengan ongkos terkendali.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 24L40 8L28 40L22 28Z" fill="#2F5BFF" fill-opacity=".6"/><path d="M22 28L40 8"/></svg><h3>Penerbangan dan transportasi</h3><p>Inspeksi terjadwal dan penggantian komponen demi keselamatan dan ketepatan jadwal.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="14" width="26" height="18" fill="#FF8A1F" fill-opacity=".7"/><path d="M30 20h8l4 6v6H30z" fill="#FFD21F"/><circle cx="12" cy="35" r="4" fill="#fff"/><circle cx="34" cy="35" r="4" fill="#fff"/></svg><h3>Pertambangan dan alat berat</h3><p>Memantau kondisi alat agar tidak mati di lokasi yang sulit dijangkau.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="10" y="6" width="24" height="34" fill="#2F5BFF" fill-opacity=".5"/><path d="M16 14h4M24 14h4M16 22h4M24 22h4M16 30h4M24 30h4" stroke-width="3"/></svg><h3>Gedung dan fasilitas</h3><p>Merawat lift, pendingin, dan sistem listrik sebelum menimbulkan gangguan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari data kerusakan ke kebijakan</h2>
+<p class="sub">Contoh alur proyek. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Kumpulkan data</b>Catat waktu dan penyebab kerusakan, biaya, dan lamanya mesin berhenti.</div>
+<div class="card t"><span class="tag">2</span><b>Modelkan</b>Cocokkan data dengan model kerusakan untuk memahami pola dan keandalan.</div>
+<div class="card"><span class="tag">3</span><b>Rumuskan kebijakan</b>Bandingkan inspeksi, perawatan pencegahan, dan penggantian.</div>
+<div class="card"><span class="tag">4</span><b>Optimalkan</b>Cari kebijakan yang menekan ongkos dan atau memaksimalkan ketersediaan.</div>
+<div class="card hp"><span class="tag">5</span><b>Terapkan</b>Jalankan, lalu perbarui seiring data kondisi mesin bertambah.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar sistem pemeliharaan.</p>
+<div class="notes">
+<div class="card s"><h3>Perawatan bukan sekadar biaya</h3><p>Kerusakan mendadak mengganggu produksi dan pengiriman, sehingga dampak bisnisnya sering lebih besar daripada ongkos perbaikannya.</p></div>
+<div class="card s"><h3>Data kerusakan sangat berharga</h3><p>Pola baru terlihat bila kejadian dicatat rapi, termasuk waktu, penyebab, dan lamanya perbaikan.</p></div>
+<div class="card s"><h3>Banyak probabilitas</h3><p>Pemodelan keandalan umumnya memakai distribusi probabilitas. Dasar statistik akan sangat membantu.</p></div>
+<div class="card s"><h3>Optimum bergantung pada tujuan</h3><p>Kebijakan yang paling murah bisa berbeda dengan yang membuat mesin paling sering siap pakai. Tentukan dulu tujuannya.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Tiga capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham sisi bisnisnya</h3><p>Memahami manajemen pemeliharaan dari perspektif bisnis yang mempertimbangkan aspek teknik (pola kerusakan, keandalan, penggunaan peralatan/mesin) dan aspek komersial (dampak kerusakan pada kinerja bisnis).</p><p class="en">Understand maintenance management from a business perspective that considers technical aspects (failure patterns, reliability, equipment/machine usage) and commercial aspects (impact of damage on business performance).</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Paham pendekatan kuantitatif</h3><p>Memahami pendekatan kuantitatif (model kerusakan/keandalan, dan kebijakan pemeliharaan dan penggantian) untuk manajemen pemeliharaan efektif.</p><p class="en">Understand quantitative approaches (failure/reliability models, and maintenance and replacement policies) for effective maintenance management.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Mampu menganalisis dan mengoptimalkan</h3><p>Mampu menggunakan pendekatan kuantitatif untuk menganalisis data kerusakan, memodelkan kebijakan pemeliharaan dan mencari solusi optimal (yang meminimasi ongkos pemeliharaan dan/atau maksimasi availabilitas).</p><p class="en">Able to use quantitative approaches to analyze damage data, model maintenance policies and find optimal solutions (which minimize maintenance costs and/or maximize availability).</p></div>
+</div>
+</section>
+<footer>TI5006 · Sistem Pemeliharaan</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFD21F",P:'#FF8A1F" fill-opacity=".7',T:'#2F5BFF" fill-opacity=".6',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Pengantar sistem dan manajemen pemeliharaan","Introduction to maintenance systems and management","Mengapa pemeliharaan perlu dikelola sebagai sebuah sistem?","Pabrik yang punya jadwal, suku cadang, dan catatan perawatan terpadu lebih jarang berhenti mendadak.",'<circle cx="30" cy="30" r="14" fill="P"/><circle cx="30" cy="30" r="5" fill="W"/><path d="M30 6v8M30 46v8M6 30h8M46 30h8M13 13l6 6M41 41l6 6M47 13l-6 6M19 41l-6 6"/>',["sistem pemeliharaan","aset","ketersediaan mesin"]],
+["Evolusi manajemen pemeliharaan","The evolution of maintenance management","Bagaimana cara merawat mesin berubah dari masa ke masa?","Dulu mesin diperbaiki setelah rusak. Kini perawatan direncanakan, bahkan disesuaikan dengan kondisi mesin.",'<path d="M6 54H20V40H34V26H48V12H56" fill="none"/><circle cx="13" cy="47" r="4" fill="P"/><circle cx="27" cy="33" r="4" fill="T"/><circle cx="41" cy="19" r="4" fill="A"/>',["korektif","preventif","prediktif"]],
+["Manajemen pemeliharaan strategik","Strategic maintenance management","Bagaimana pemeliharaan mendukung tujuan bisnis perusahaan?","Memilih mesin mana yang dirawat paling ketat karena menentukan kelancaran seluruh lini produksi.",'<circle cx="30" cy="30" r="22" fill="W"/><circle cx="30" cy="30" r="14" fill="P"/><circle cx="30" cy="30" r="6" fill="A"/><path d="M30 30L54 6M46 6h8v8"/>',["strategi","tingkat layanan","dampak bisnis"]],
+["TPM, RCM, CBM, dan RBM","Total productive maintenance, reliability center maintenance, condition-based maintenance, and risk-based maintenance","Pendekatan apa saja yang bisa dipilih untuk mengelola pemeliharaan?","TPM melibatkan operator merawat mesinnya, CBM memantau kondisi, dan RBM memprioritaskan perawatan pada aset yang berisiko paling besar.",'<rect x="6" y="6" width="22" height="22" fill="P"/><rect x="32" y="6" width="22" height="22" fill="T"/><rect x="6" y="32" width="22" height="22" fill="A"/><rect x="32" y="32" width="22" height="22" fill="W"/>',["perawatan oleh operator","analisis fungsi dan kegagalan","pemantauan kondisi"]],
+["Pemodelan kerusakan (keandalan) sistem","System failure (reliability) modeling","Bagaimana pola kerusakan sebuah mesin digambarkan secara matematis?","Mencocokkan waktu antar-kerusakan dengan distribusi seperti Weibull untuk memperkirakan umur pakai.",'<path d="M6 6V54H54"/><path d="M10 12C14 40 20 44 30 44C42 44 46 42 52 10" fill="none"/><circle cx="30" cy="44" r="4" fill="A"/>',["laju kerusakan","distribusi Weibull","fungsi keandalan"]],
+["Manajemen keandalan sistem","System reliability management","Bagaimana menjaga dan meningkatkan keandalan sistem yang terdiri dari banyak komponen?","Menambah komponen cadangan pada bagian yang paling sering membuat seluruh sistem berhenti.",'<path d="M30 6L52 14V30C52 44 42 52 30 56C18 52 8 44 8 30V14Z" fill="P"/><path d="M20 30l8 8 14-16" stroke-width="5"/>',["seri dan paralel","redundansi","MTBF"]],
+["Model pemeliharaan (inspeksi) serta model pemeliharaan dan penggantian","Maintenance (inspection) model as well as maintenance and replacement model","Kapan sebaiknya mesin diperiksa, dirawat, atau diganti?","Menghitung selang waktu penggantian komponen yang menyeimbangkan ongkos penggantian dan risiko rusak.",'<path d="M12 30A18 18 0 0 1 44 18" fill="none"/><path d="M48 30A18 18 0 0 1 16 42" fill="none"/><path d="M46 8v12H34M14 52V40h12" fill="none"/><circle cx="30" cy="30" r="6" fill="A"/>',["selang inspeksi","penggantian umur","ongkos total"]],
+["Optimisasi pemeliharaan berbasis kondisi","Condition-based maintenance optimization","Berapa batas kondisi yang sebaiknya memicu perawatan?","Menentukan tingkat getaran mesin yang menandakan perlunya perawatan, agar tidak terlalu dini dan tidak terlambat.",'<path d="M8 40A22 22 0 0 1 52 40Z" fill="P"/><path d="M30 40L42 22"/><circle cx="30" cy="40" r="5" fill="A"/><path d="M8 50H52"/>',["ambang kondisi","sensor","degradasi"]]];
+const S2=[4,5,6,7];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

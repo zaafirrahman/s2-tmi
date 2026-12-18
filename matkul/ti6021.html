@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6021 Teori Penjadwalan</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6021 Teori Penjadwalan (Scheduling Theory), Teknik dan Manajemen Industri, FTI, kelompok keahlian SM (konsentrasi KK di kurikulum lama). Palet oranye, biru, dan kuning dengan latar grid. Berisi cerita pesanan menumpuk dan jadwal yang berantakan, 3 topik (mesin tunggal, paralel, flow shop, job shop; batch dan lot streaming; pendekatan matematik dan heuristik) dengan ilustrasi SVG, penerapan industri, alur dari pesanan ke jadwal, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8F1;--fg:#111;--mut:#4B4B4B;--grid:rgba(194,84,10,.12);--p:#C2540A;--pd:#963F05;--t:#2F5BFF;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(34px,6.5vw,64px);line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#ffefdf;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e6ecff}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFE6CC;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10V90H90"/><rect x="18" y="20" width="34" height="14" fill="#FF8A1F" fill-opacity=".7"/><rect x="40" y="42" width="30" height="14" fill="#2F5BFF" fill-opacity=".6"/><rect x="58" y="64" width="28" height="14" fill="#FFD21F"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="38" fill="#FFD21F"/><circle cx="50" cy="50" r="30" fill="#fff"/><path d="M50 26V50L66 60" stroke-width="6"/><path d="M50 14V20M50 80V86M14 50H20M80 50H86" stroke-width="3"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30H36C58 30 58 70 80 70H90M82 62L90 70L82 78" /><path d="M10 70H36C58 70 58 30 80 30H90M82 22L90 30L82 38"/><circle cx="50" cy="50" r="10" fill="#FF8A1F" fill-opacity=".7"/></svg>
+</div>
+<span class="pill">TI6021 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Teori<br>Penjadwalan</h1>
+<p class="hen">Scheduling Theory</p>
+<p class="sub">Dari “pesanan mana yang dikerjakan lebih dulu, di mesin mana, dan kapan?” sampai “bagaimana memilih strategi penjadwalan yang cocok dengan kondisi nyata?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>SM*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: pesanan menumpuk, jadwal berantakan</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak pabrik dan penyedia jasa.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M20 14V126H284" fill="none" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="30" y="30" width="60" height="24" fill="#FF8A1F" fill-opacity=".7"/><rect x="130" y="30" width="70" height="24" fill="#2F5BFF" fill-opacity=".6"/><rect x="48" y="78" width="40" height="24" fill="#FFD21F"/><rect x="108" y="78" width="80" height="24" fill="#FF8A1F" fill-opacity=".7"/><rect x="214" y="78" width="46" height="24" fill="#2F5BFF" fill-opacity=".6"/></g><path d="M226 14V126" stroke="#111" stroke-width="3" stroke-dasharray="4 5"/><path d="M226 24L242 50H210Z" fill="#FF8A1F" fill-opacity=".7" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M226 33V40" stroke="#111" stroke-width="4" stroke-linecap="round"/></svg>
+<h3>Dikerjakan seadanya</h3><p>Pesanan dikerjakan menurut urutan datang. Mesin sering menganggur menunggu, sementara beberapa pesanan lewat dari tenggat.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M150 10V140M10 75H290" stroke="#111" stroke-width="2" stroke-dasharray="3 5"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="58" y="26" width="44" height="26" fill="#FFD21F"/><rect x="196" y="16" width="40" height="20" fill="#FF8A1F" fill-opacity=".7"/><rect x="196" y="42" width="40" height="20" fill="#FF8A1F" fill-opacity=".7"/><rect x="24" y="96" width="30" height="24" fill="#2F5BFF" fill-opacity=".6"/><rect x="62" y="96" width="30" height="24" fill="#2F5BFF" fill-opacity=".6"/><rect x="100" y="96" width="30" height="24" fill="#2F5BFF" fill-opacity=".6"/></g><g fill="#fff" stroke="#111" stroke-width="3"><circle cx="176" cy="96" r="10"/><circle cx="220" cy="96" r="10"/><circle cx="264" cy="96" r="10"/><circle cx="198" cy="128" r="10"/><circle cx="242" cy="128" r="10"/></g><path d="M20 39H58M102 39H134M166 26H196M166 52H196M236 26H266M236 52H266M54 108H62M92 108H100" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M184 102L192 120M212 102L204 120M228 102L236 120M256 102L248 120M176 106L242 118" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/></svg>
+<h3>Kenali jenis susunan mesinnya</h3><p>Satu mesin, mesin paralel, flow shop, atau job shop punya aturan dan kesulitan yang berbeda, sehingga cara menjadwalkannya pun berbeda.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M20 14V126H284" fill="none" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="30" y="30" width="52" height="24" fill="#FF8A1F" fill-opacity=".7"/><rect x="82" y="30" width="62" height="24" fill="#2F5BFF" fill-opacity=".6"/><rect x="144" y="30" width="50" height="24" fill="#FFD21F"/><rect x="48" y="78" width="40" height="24" fill="#FFD21F"/><rect x="88" y="78" width="56" height="24" fill="#FF8A1F" fill-opacity=".7"/><rect x="144" y="78" width="60" height="24" fill="#2F5BFF" fill-opacity=".6"/></g><path d="M226 14V126" stroke="#111" stroke-width="3" stroke-dasharray="4 5"/><circle cx="226" cy="114" r="9" fill="#FFD21F" stroke="#111" stroke-width="3"/><path d="M221 114L225 118L232 109" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h3>Pilih strategi yang cocok</h3><p>Dengan model matematik atau aturan heuristik, jadwal disusun agar mesin terpakai rapat dan semua pesanan selesai sebelum tenggat.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua kemampuan yang saling melengkapi: mengenali ragam masalah penjadwalan, lalu memilih pendekatan penyelesaian yang sesuai dengan kondisi nyata.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–2</span><h3 style="font-size:28px">Sisi 1: ragam masalah</h3><p style="margin-top:6px">Memahami konfigurasi mesin dan cara menjadwalkan pekerjaan, termasuk pengelompokan dan pemecahan lot.</p><ul><li>Mesin tunggal, paralel, flow shop, job shop</li><li>Penjadwalan batch dan lot streaming</li></ul></div>
+<div class="card ht"><span class="tag">Topik 3</span><h3 style="font-size:28px">Sisi 2: cara menyelesaikan</h3><p style="margin-top:6px">Memahami pendekatan matematik dan heuristik, serta kapan masing-masing cocok dipakai.</p><ul><li>Pendekatan matematik</li><li>Pendekatan heuristik</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>3 topik, 3 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun pekerjaan berbagi sumber daya yang terbatas dan punya tenggat.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="10" fill="#FFD21F"/><circle cx="22" cy="22" r="4" fill="#fff"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6M9 9l4 4M31 31l4 4M35 9l-4 4M13 31l-4 4" stroke-width="3"/></svg><h3>Bengkel dan job shop</h3><p>Banyak pesanan unik dengan rute mesin yang berbeda-beda dan tenggat sendiri-sendiri.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="14" width="10" height="16" fill="#FF8A1F" fill-opacity=".7"/><rect x="17" y="14" width="10" height="16" fill="#FFD21F"/><rect x="30" y="14" width="10" height="16" fill="#2F5BFF" fill-opacity=".6"/><path d="M4 38H40" stroke-width="3"/></svg><h3>Lini perakitan dan tekstil</h3><p>Pekerjaan melewati urutan mesin yang sama, sehingga urutan pesanan memengaruhi waktu selesai.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M22 6C22 6 10 20 10 28A12 12 0 0 0 34 28C34 20 22 6 22 6Z" fill="#2F5BFF" fill-opacity=".6"/><path d="M16 30A6 6 0 0 0 22 36" stroke-width="3"/></svg><h3>Produksi batch</h3><p>Makanan, kimia, dan farmasi yang dibuat per kelompok dengan ukuran dan waktu setup tertentu.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="6" y="10" width="32" height="28" fill="#fff"/><path d="M6 18H38M14 6V14M30 6V14" stroke-width="3"/><path d="M12 26H20M24 26H32M12 32H24" stroke-width="3"/></svg><h3>Jasa dan logistik</h3><p>Penjadwalan ruang operasi, kru, dermaga, dan armada pengiriman.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari pesanan ke jadwal</h2>
+<p class="sub">Contoh alur. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Kenali kondisi</b>Catat jenis susunan mesin, waktu proses, tenggat, dan batasan yang berlaku.</div>
+<div class="card t"><span class="tag">2</span><b>Tetapkan tujuan</b>Pilih yang diutamakan, misalnya waktu selesai total, keterlambatan, atau pemakaian mesin.</div>
+<div class="card"><span class="tag">3</span><b>Pilih pendekatan</b>Tentukan memakai model matematik, heuristik, atau gabungan keduanya.</div>
+<div class="card"><span class="tag">4</span><b>Susun dan uji</b>Bentuk jadwalnya, lalu periksa apakah memenuhi batasan dan tujuan.</div>
+<div class="card hp"><span class="tag">5</span><b>Terapkan dan sesuaikan</b>Jalankan, lalu jadwalkan ulang bila ada pesanan mendadak atau mesin rusak.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar teori penjadwalan.</p>
+<div class="notes">
+<div class="card s"><h3>Banyak notasi dan istilah</h3><p>Penjadwalan punya cara penulisan dan jenis masalah tersendiri. Peta istilah akan sangat membantu.</p></div>
+<div class="card s"><h3>Optimal belum tentu praktis</h3><p>Banyak masalah penjadwalan sulit dihitung saat ukurannya besar, sehingga heuristik sering dipakai.</p></div>
+<div class="card s"><h3>Tujuan menentukan jadwal</h3><p>Jadwal terbaik untuk waktu selesai tercepat bisa berbeda dengan yang paling sedikit terlambat.</p></div>
+<div class="card s"><h3>Kondisi nyata berubah</h3><p>Mesin rusak dan pesanan mendadak terjadi, sehingga jadwal perlu fleksibel dan mudah diperbarui.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Satu capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps" style="grid-template-columns:minmax(0,560px)">
+<div class="card"><span class="tag">CPMK 1</span><h3>Mampu memilih strategi penjadwalan</h3><p>Mahasiswa mampu menentukan strategi penjadwalan yang sesuai dengan kondisi nyata.</p><p class="en">Students are able to determine scheduling strategies that suit real conditions.</p></div>
+</div>
+</section>
+<footer>TI6021 · Teori Penjadwalan</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFD21F",P:'#FF8A1F" fill-opacity=".7',T:'#2F5BFF" fill-opacity=".6',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Konfigurasi dan penjadwalan mesin tunggal, mesin paralel, flow shop, dan job shop","Configuration and scheduling of single machines, parallel machines, flow shops and job shops","Bagaimana urutan dan penugasan pekerjaan diatur pada susunan mesin yang berbeda?","Satu mesin mengerjakan banyak pesanan secara berurutan, sedangkan di job shop tiap pesanan punya rute mesin yang berbeda.",'<rect x="4" y="8" width="16" height="12" fill="A"/><rect x="40" y="8" width="16" height="10" fill="P"/><rect x="40" y="22" width="16" height="10" fill="P"/><rect x="4" y="40" width="12" height="12" fill="T"/><rect x="24" y="40" width="12" height="12" fill="T"/><rect x="44" y="40" width="12" height="12" fill="T"/><path d="M16 46H24M36 46H44" fill="none"/>',["makespan","flow shop","job shop"]],
+["Penjadwalan batch dan lot streaming","Batch and lot streaming scheduling","Bagaimana pesanan dikelompokkan atau dipecah agar mengalir lebih cepat?","Pesanan 1.000 unit dipecah menjadi lot kecil, sehingga stasiun berikutnya bisa mulai sebelum seluruh pesanan selesai di stasiun pertama.",'<rect x="6" y="8" width="24" height="12" fill="P"/><rect x="18" y="24" width="12" height="12" fill="A"/><rect x="30" y="24" width="12" height="12" fill="A"/><rect x="30" y="40" width="12" height="12" fill="T"/><rect x="42" y="40" width="12" height="12" fill="T"/>',["ukuran batch","lot streaming","waktu setup"]],
+["Pendekatan matematik dan heuristik","Mathematical and heuristic approaches","Kapan memakai model matematik yang pasti optimal, dan kapan aturan praktis yang cepat?","Model integer bisa menjamin jadwal optimal untuk masalah kecil, sedangkan aturan prioritas seperti pesanan terpendek lebih dulu dipakai bila pesanan banyak dan jadwal perlu cepat.",'<path d="M4 30H20C34 30 34 14 48 14H56M50 8L56 14L50 20" fill="none"/><path d="M4 30H20C34 30 34 46 48 46H56M50 40L56 46L50 52" fill="none"/><circle cx="30" cy="30" r="7" fill="A"/>',["pemrograman matematika","heuristik","aturan prioritas"]]];
+const S2=[2];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

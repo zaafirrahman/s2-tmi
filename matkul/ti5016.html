@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5016 Manajemen Proyek Sistem Kompleks</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI5016 Manajemen Proyek Sistem Kompleks (Teknik dan Manajemen Industri, FTI), wajib jalur kelompok keahlian MR. Palet abu-abu slate, amber, dan kuning dengan latar grid. Berisi cerita kasus proyek pabrik yang molor, 6 topik dengan ilustrasi SVG, penerapan, alur proyek, dan 8 CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F8;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,95,103,.13);--p:#5A5F67;--pd:#3B3F46;--t:#B45309;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eceef0;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#fdf0dc}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E3E6EA;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10V90H90"/><rect x="16" y="20" width="36" height="12" fill="#5A5F67" fill-opacity=".5"/><rect x="34" y="42" width="40" height="12" fill="#D97706" fill-opacity=".7"/><rect x="56" y="64" width="30" height="12" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M26 46L40 26M26 54L40 74M60 26L74 46M60 74L74 54"/><rect x="6" y="40" width="20" height="20" fill="#5A5F67" fill-opacity=".5"/><rect x="40" y="12" width="20" height="20" fill="#D97706" fill-opacity=".7"/><rect x="40" y="68" width="20" height="20" fill="#FFB300"/><rect x="74" y="40" width="20" height="20" fill="#5A5F67" fill-opacity=".5"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 90L40 50L60 70L80 40L94 90Z" fill="#5A5F67" fill-opacity=".4"/><path d="M80 40V10" stroke-width="5"/><path d="M80 10H98L92 20L98 30H80Z" fill="#FFB300"/></svg>
+</div>
+<span class="pill">TI5016 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Manajemen<br>Proyek<br>Sistem Kompleks</h1>
+<p class="hen">Project Management for Complex System</p>
+<p class="sub">Dari “bagaimana proyek sebesar ini bisa selesai tepat waktu?” sampai “bagaimana mengelola proyek ketika banyak bagian saling memengaruhi?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>MR</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: pabrik baru yang molor</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi banyak proyek besar.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M42 75L100 36M42 75L100 114M100 36L170 75M100 114L170 75" stroke="#111" stroke-width="3"/><path d="M170 75L236 40M170 75L236 110" stroke="#111" stroke-width="3" stroke-dasharray="5 4"/><circle cx="170" cy="75" r="30" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="3 5"/><g stroke="#111" stroke-width="3"><circle cx="42" cy="75" r="14" fill="#5A5F67" fill-opacity=".55"/><circle cx="100" cy="36" r="14" fill="#5A5F67" fill-opacity=".55"/><circle cx="100" cy="114" r="14" fill="#5A5F67" fill-opacity=".55"/><circle cx="170" cy="75" r="14" fill="#FFB300"/><circle cx="236" cy="40" r="14" fill="#fff" stroke-dasharray="4 3"/><circle cx="236" cy="110" r="14" fill="#fff" stroke-dasharray="4 3"/></g></svg>
+<h3>Satu keterlambatan merambat</h3><p>Pembangunan pabrik melibatkan kontraktor, pemasok mesin, dan pengurus izin. Satu pengiriman yang terlambat menunda pekerjaan sesudahnya.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="20" y="18" width="70" height="16" fill="#FFB300"/><rect x="90" y="44" width="60" height="16" fill="#FFB300"/><rect x="150" y="70" width="90" height="16" fill="#FFB300"/><rect x="50" y="96" width="80" height="16" fill="#5A5F67" fill-opacity=".55"/><rect x="130" y="122" width="70" height="16" fill="#5A5F67" fill-opacity=".55"/></g><path d="M90 34V44M150 60V70" stroke="#111" stroke-width="3"/></svg>
+<h3>Rencanakan lingkup dan jadwal</h3><p>Pekerjaan dipecah menjadi paket-paket kecil lalu disusun menjadi jadwal. Rantai kegiatan yang paling menentukan durasi proyek dijaga ketat.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M20 14V126H284" fill="none" stroke="#111" stroke-width="3"/><path d="M24 122C80 118 120 90 150 70C180 50 230 32 280 26" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="6 5"/><path d="M24 122C80 122 120 106 150 92C180 78 220 68 250 64" fill="none" stroke="#B45309" stroke-width="5" stroke-linecap="round"/><path d="M250 64V32M244 40L250 30L256 40M244 56L250 66L256 56" fill="none" stroke="#111" stroke-width="3"/><circle cx="250" cy="64" r="8" fill="#FFB300" stroke="#111" stroke-width="3"/></svg>
+<h3>Pantau dan kendalikan</h3><p>Tiap bulan kemajuan dibandingkan dengan rencana. Saat tertinggal, status proyek ditetapkan dan tindakan korektif diambil sebelum selisihnya membesar.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua hal yang dipelajari bersamaan: cara mengelola proyek, dan memahami sistem rumit tempat proyek itu berjalan.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1, 3–5</span><h3 style="font-size:28px">Sisi 1: mengelola proyek</h3><p style="margin-top:6px">Dasar-dasar yang berlaku untuk hampir semua proyek, dari memilih proyek sampai mengendalikannya.</p><ul><li>Karakteristik dan siklus hidup proyek</li><li>Ruang lingkup dan jadwal</li><li>Struktur organisasi, pemantauan, dan pengendalian</li></ul></div>
+<div class="card ht"><span class="tag">Topik 2, 6</span><h3 style="font-size:28px">Sisi 2: sistem yang kompleks</h3><p style="margin-top:6px">Banyak komponen dan pihak yang saling bergantung membuat hasil sulit diprediksi dan pengelolaan makin menantang.</p><ul><li>Definisi, konteks, dan komponen</li><li>Saling ketergantungan antarbagian</li><li>Mengelola proyek di dalamnya</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>6 topik, 6 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun pekerjaan besar dilakukan sekali dengan banyak pihak terlibat.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M12 40V6M12 10H38M12 18L30 10"/><path d="M34 10V24" stroke-dasharray="2 4"/><rect x="28" y="24" width="12" height="8" fill="#FFB300"/><rect x="6" y="40" width="20" height="4" fill="#5A5F67" fill-opacity=".6"/></svg><h3>Konstruksi dan infrastruktur</h3><p>Jalan, jembatan, dan gedung dengan banyak kontraktor dan jadwal yang saling mengunci.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Pembangunan pabrik</h3><p>Mengoordinasikan desain, pengadaan mesin, pemasangan, dan uji coba sebelum produksi.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="18" r="12" fill="#FFB300"/><path d="M17 32H27M18 37H26"/></svg><h3>Pengembangan produk baru</h3><p>Menyelaraskan riset, desain, produksi, dan peluncuran dalam satu jadwal.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="6" width="36" height="24" fill="#5A5F67" fill-opacity=".5"/><path d="M14 38H30M22 30V38"/></svg><h3>Transformasi digital</h3><p>Memigrasikan sistem dan proses di banyak unit tanpa mengganggu operasi.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M24 4L8 24h12l-4 16 20-22H24z" fill="#FFB300"/></svg><h3>Transportasi dan energi</h3><p>Proyek jaringan listrik atau jalur kereta yang melibatkan banyak instansi.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari ide ke selesai</h2>
+<p class="sub">Contoh alur proyek. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Pilih proyek</b>Nilai beberapa alternatif dan pilih yang terbaik untuk portofolio.</div>
+<div class="card t"><span class="tag">2</span><b>Rencanakan</b>Tentukan ruang lingkup, pecah pekerjaan, dan susun jadwal.</div>
+<div class="card"><span class="tag">3</span><b>Organisasikan</b>Bentuk tim, tetapkan struktur proyek dan peran manajer.</div>
+<div class="card"><span class="tag">4</span><b>Pantau</b>Bandingkan kemajuan dengan rencana dan tentukan status proyek.</div>
+<div class="card hp"><span class="tag">5</span><b>Kendalikan</b>Ambil tindakan korektif dan jaga komunikasi dengan semua pihak.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar manajemen proyek sistem kompleks.</p>
+<div class="notes">
+<div class="card s"><h3>Proyek bukan operasi rutin</h3><p>Proyek punya awal, akhir, dan tujuan yang unik. Cara mengelolanya berbeda dari pekerjaan harian.</p></div>
+<div class="card s"><h3>Rencana pasti berubah</h3><p>Pada sistem kompleks banyak hal tak terduga. Pemantauan dan penyesuaian sama pentingnya dengan rencana awal.</p></div>
+<div class="card s"><h3>Orang adalah bagian terbesar</h3><p>Komunikasi, negosiasi, dan kerja sama tim sering menentukan keberhasilan, sama pentingnya dengan teknik penjadwalan.</p></div>
+<div class="card s"><h3>Latih dengan kasus kecil</h3><p>Menyusun jadwal dan mengevaluasi kemajuan melibatkan perhitungan sederhana. Berlatih dengan kasus kecil sangat membantu.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Delapan capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham sistem kompleks</h3><p>Mahasiswa mampu memahami definisi, konteks dan komponen dari sistem kompleks.</p><p class="en">Students are able to understand the definition, context and components of complex systems.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Paham proyek dan siklus hidupnya</h3><p>Mahasiswa mampu menjelaskan karakteristik proyek, siklus hidup proyek, dan peran manajemen proyek.</p><p class="en">Students are able to explain project characteristics, project life cycle, and the role of project management.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Mampu memilih proyek</h3><p>Mahasiswa mampu memilih alternatif terbaik dari sekumpulan proyek dan memahami pentingnya portofolio proyek.</p><p class="en">Students are able to choose the best alternative from a set of projects and understand the importance of a project portfolio.</p></div>
+<div class="card"><span class="tag">CPMK 4</span><h3>Mampu merancang struktur proyek</h3><p>Mahasiswa mampu menjelaskan dan merancang alternatif struktur proyek, peran manajer proyek.</p><p class="en">Students are able to explain and design alternative project structures, the role of project managers.</p></div>
+<div class="card t"><span class="tag">CPMK 5</span><h3>Mampu merencanakan lingkup dan jadwal</h3><p>Mahasiswa mampu membuat perencanaan ruang lingkup dan jadwal proyek.</p><p class="en">Students are able to plan the scope and schedule of a project.</p></div>
+<div class="card s"><span class="tag">CPMK 6</span><h3>Mampu mengevaluasi kemajuan</h3><p>Mahasiswa mampu mengevaluasi kemajuan proyek menggunakan dan menentukan status proyek.</p><p class="en">Students are able to evaluate project progress using and determine project status.</p></div>
+<div class="card"><span class="tag">CPMK 7</span><h3>Paham proyek di sistem kompleks</h3><p>Mahasiswa mampu memahami bagaimana mengelola proyek dalam konteks sistem kompleks.</p><p class="en">Students are able to understand how to manage projects in the context of complex systems.</p></div>
+<div class="card t"><span class="tag">CPMK 8</span><h3>Paham komunikasi dan kerja sama</h3><p>Mahasiswa memahami pentingnya komunikasi, negosiasi dan kerja sama tim dalam proyek.</p><p class="en">Students understand the importance of communication, negotiation and teamwork in projects.</p></div>
+</div>
+</section>
+<footer>TI5016 · Manajemen Proyek Sistem Kompleks</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A5F67" fill-opacity=".55',T:'#D97706" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Konsep dan prinsip dasar manajemen proyek","Basic concepts and principles of project management","Apa yang membedakan proyek dari pekerjaan rutin, dan apa peran manajemen proyek?","Membangun lini produksi baru punya tujuan, batas waktu, dan anggaran yang jelas, berbeda dari operasi harian pabrik.",'<rect x="12" y="10" width="36" height="44" fill="W"/><rect x="22" y="6" width="16" height="10" fill="A"/><path d="M20 26l4 4 8-8M20 40l4 4 8-8M36 28H42M36 42H42"/>',["siklus hidup proyek","portofolio proyek","pemilihan proyek"]],
+["Konsep dan prinsip dasar sistem kompleks","Basic concepts and principles of complex systems","Apa yang membuat sebuah sistem disebut kompleks?","Sebuah bandara punya ribuan komponen, pihak, dan aturan yang saling memengaruhi, sehingga satu perubahan berdampak ke banyak tempat.",'<path d="M30 30L12 12M30 30L50 12M30 30L12 50M30 30L50 50M12 12L50 12M12 50L50 50"/><circle cx="30" cy="30" r="8" fill="A"/><circle cx="12" cy="12" r="5" fill="P"/><circle cx="50" cy="12" r="5" fill="T"/><circle cx="12" cy="50" r="5" fill="T"/><circle cx="50" cy="50" r="5" fill="P"/>',["komponen dan hubungan","saling ketergantungan","konteks sistem"]],
+["Perencanaan proyek","Project Planning","Bagaimana menentukan apa yang dikerjakan, kapan, dan oleh siapa?","Memecah pembangunan pabrik menjadi paket-paket kecil, lalu menyusunnya menjadi jadwal.",'<path d="M6 6V52H54"/><rect x="10" y="10" width="26" height="8" fill="P"/><rect x="18" y="24" width="30" height="8" fill="T"/><rect x="30" y="38" width="24" height="8" fill="A"/>',["ruang lingkup","work breakdown structure","jaringan kerja dan jadwal"]],
+["Pengorganisasian proyek","Project organization","Bagaimana tim proyek disusun, dan apa peran manajer proyek?","Memilih antara tim yang berdiri sendiri khusus proyek atau meminjam orang dari departemen fungsional.",'<rect x="20" y="6" width="20" height="12" fill="A"/><rect x="4" y="38" width="16" height="12" fill="P"/><rect x="22" y="38" width="16" height="12" fill="P"/><rect x="40" y="38" width="16" height="12" fill="T"/><path d="M30 18V28M12 38V28H48V38M30 28V38"/>',["struktur proyek","manajer proyek","tim lintas fungsi"]],
+["Monitoring dan pengendalian proyek","Project Monitoring and Control","Bagaimana mengetahui proyek sesuai rencana atau tidak, dan apa yang dilakukan bila menyimpang?","Membandingkan kemajuan pekerjaan dengan jadwal dan anggaran tiap bulan, lalu menentukan status proyek dan tindakan perbaikannya.",'<rect x="6" y="26" width="48" height="12" fill="W"/><rect x="6" y="26" width="30" height="12" fill="P"/><path d="M36 14V50M36 14H50L46 20L50 26H36" fill="A"/>',["kemajuan proyek","earned value","tindakan korektif"]],
+["Aplikasi manajemen proyek dalam sistem kompleks","Project management applications in complex systems","Apa yang berubah ketika proyek berjalan di dalam sistem yang kompleks?","Proyek jaringan listrik melibatkan banyak instansi, sehingga komunikasi dan negosiasi sama pentingnya dengan jadwal.",'<rect x="6" y="28" width="14" height="26" fill="P"/><rect x="23" y="12" width="14" height="42" fill="T"/><rect x="40" y="22" width="14" height="32" fill="A"/><path d="M13 22L30 6L47 16" fill="none"/>',["komunikasi","negosiasi","kerja sama tim"]]];
+const S2=[1,5];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

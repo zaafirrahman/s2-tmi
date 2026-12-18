@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6047 Kepemimpinan dan Manajemen Organisasi</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6047 Kepemimpinan dan Manajemen Organisasi (Leadership and Organization), Teknik dan Manajemen Industri, FTI, kelompok keahlian MR (konsentrasi KK di kurikulum lama). Palet abu-abu slate, amber, dan kuning dengan latar grid. Berisi cerita dua tim dengan pemimpin berbeda, 4 topik dengan ilustrasi SVG, penerapan, alur memilih gaya kepemimpinan, dan catatan bahwa data CPMK belum tersedia.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F8;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,95,103,.13);--p:#5A5F67;--pd:#3B3F46;--t:#B45309;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(36px,7.4vw,80px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eceef0;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#fdf0dc}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E3E6EA;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+.nodata{background:#fff;color:#B00020;border:3px dashed #C8102E;padding:48px 24px;text-align:center;font:700 18px/1.4 var(--body)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 78L18 30L38 52L50 22L62 52L82 30L90 78Z" fill="#FFB300"/><path d="M10 88H90"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 70A42 42 0 0 1 92 70Z" fill="#fff"/><path d="M50 70L72 40"/><circle cx="50" cy="70" r="8" fill="#FFB300"/><path d="M8 84H92"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="64" width="22" height="26" fill="#5A5F67" fill-opacity=".5"/><rect x="34" y="44" width="22" height="46" fill="#D97706" fill-opacity=".7"/><rect x="60" y="22" width="22" height="68" fill="#FFB300"/><path d="M14 52L44 30L72 10M62 10H72V20"/></svg>
+</div>
+<span class="pill">TI6047 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Kepemimpinan<br>dan Manajemen<br>Organisasi</h1>
+<p class="hen">Leadership and Organization</p>
+<p class="sub">Dari “kenapa dua tim dengan kemampuan sama bisa menghasilkan kinerja berbeda?” sampai “bagaimana teori kepemimpinan berkembang dan gaya apa yang cocok untuk situasi tertentu?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>MR*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: dua tim, dua pemimpin</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang sering dijumpai di banyak organisasi.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><path d="M20 132H280" fill="none"/><rect x="60" y="100" width="70" height="32" fill="#5A5F67" fill-opacity=".55"/><rect x="170" y="40" width="70" height="92" fill="#FFB300"/><circle cx="95" cy="84" r="11" fill="#fff"/><circle cx="205" cy="24" r="11" fill="#fff"/><path d="M262 90V50M254 58L262 48L270 58" fill="none" stroke="#B45309" stroke-width="5"/></g></svg>
+<h3>Anggota sama, hasil berbeda</h3><p>Dua tim produksi di pabrik yang sama punya kemampuan dan sumber daya serupa. Tim yang satu jauh lebih produktif, dan perbedaannya ada pada cara pemimpinnya mengarahkan.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="20" y="80" width="70" height="50" fill="#5A5F67" fill-opacity=".55"/><path d="M55 90L59 100H70L61 106L64 117L55 110L46 117L49 106L40 100H51Z" fill="#fff"/><rect x="115" y="55" width="70" height="75" fill="#D97706" fill-opacity=".7"/><path d="M135 100H165M157 92L165 100L157 108" fill="none"/><rect x="210" y="30" width="70" height="100" fill="#FFB300"/><path d="M225 112A20 20 0 0 1 265 112Z" fill="#fff"/><path d="M245 112L256 94" fill="none"/><path d="M92 105H113M105 99L113 105L105 111M187 92H208M200 86L208 92L200 98" fill="none"/></g></svg>
+<h3>Cara pandang yang terus berkembang</h3><p>Teori bergeser dari mencari sifat pemimpin yang hebat, ke mengamati perilakunya, lalu ke menyadari bahwa situasi ikut menentukan apa yang efektif.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><circle cx="150" cy="38" r="18" fill="#FFB300"/><path d="M138 56L84 94M162 56L216 94" fill="none"/><path d="M92 86L84 94L96 96M208 86L216 94L204 96" fill="none"/><circle cx="64" cy="112" r="11" fill="#5A5F67" fill-opacity=".55"/><path d="M48 142V126Q64 116 80 126V142Z" fill="#5A5F67" fill-opacity=".55"/><circle cx="236" cy="112" r="11" fill="#D97706" fill-opacity=".7"/><path d="M220 142V126Q236 116 252 126V142Z" fill="#D97706" fill-opacity=".7"/><path d="M10 50H70M10 62H50" stroke-dasharray="5 5" fill="none"/></g></svg>
+<h3>Gaya menyesuaikan situasi</h3><p>Pemimpin memberi arahan rinci kepada anggota baru yang belum paham tugas, dan memberi kepercayaan kepada anggota berpengalaman yang sudah mandiri.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Dua hal yang dipelajari bersamaan: mengapa kepemimpinan penting dan bagaimana teorinya berkembang, lalu pendekatan-pendekatan yang menjelaskan kepemimpinan yang efektif.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–2</span><h3 style="font-size:28px">Sisi 1: dasar dan perkembangan</h3><p style="margin-top:6px">Memahami peran kepemimpinan dan bagaimana pandangan tentangnya berubah dari waktu ke waktu.</p><ul><li>Pentingnya kepemimpinan</li><li>Evolusi teori kepemimpinan</li></ul></div>
+<div class="card ht"><span class="tag">Topik 3–4</span><h3 style="font-size:28px">Sisi 2: pendekatan utama</h3><p style="margin-top:6px">Dua cara pandang untuk menjelaskan dan memilih gaya kepemimpinan yang efektif.</p><ul><li>Pendekatan behavioral</li><li>Pendekatan situasional</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>4 topik, 4 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun orang perlu dipimpin dan dikelola untuk mencapai tujuan bersama.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Supervisor dan lini produksi</h3><p>Memimpin operator dan menjaga kerja sama tim di lantai pabrik.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="32" height="34" fill="#fff"/><rect x="14" y="2" width="16" height="8" fill="#FFB300"/><path d="M12 20L16 24L22 16M12 32L16 36L22 28M26 22H32M26 34H32"/></svg><h3>Manajer proyek dan tim lintas fungsi</h3><p>Mengarahkan anggota dari berbagai latar belakang menuju satu target.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M8 22C8 12 18 6 28 8M28 8L22 4M28 8L24 14M36 22C36 32 26 38 16 36M16 36L22 40M16 36L20 30"/><circle cx="22" cy="22" r="5" fill="#FFB300"/></svg><h3>Perubahan organisasi</h3><p>Memilih cara memimpin yang tepat selama organisasi berubah.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M4 16L22 6L40 16Z" fill="#FFB300"/><rect x="8" y="16" width="28" height="20" fill="#fff"/><path d="M15 20V32M22 20V32M29 20V32M4 40H40"/></svg><h3>Organisasi publik dan pendidikan</h3><p>Memimpin dengan sumber daya terbatas dan banyak pihak berkepentingan.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="16" cy="12" r="6" fill="#FFB300"/><path d="M6 38C6 26 26 26 26 38Z" fill="#5A5F67" fill-opacity=".6"/><path d="M34 36V14M28 20L34 12L40 20"/></svg><h3>Pengembangan pemimpin</h3><p>Menyiapkan calon pemimpin lewat pelatihan, penugasan, dan umpan balik.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari mengamati ke memilih gaya</h2>
+<p class="sub">Contoh alur menganalisis dan memilih gaya kepemimpinan. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Pahami tugas dan tim</b>Kenali tujuan kerja, kemampuan anggota, dan tantangan yang dihadapi.</div>
+<div class="card t"><span class="tag">2</span><b>Amati perilaku</b>Catat bagaimana pemimpin mengarahkan tugas dan memperhatikan orang.</div>
+<div class="card"><span class="tag">3</span><b>Baca situasi</b>Nilai kesiapan anggota, tuntutan tugas, dan kondisi organisasi.</div>
+<div class="card"><span class="tag">4</span><b>Pilih gaya</b>Sesuaikan cara memimpin dengan kebutuhan situasi.</div>
+<div class="card hp"><span class="tag">5</span><b>Evaluasi</b>Tinjau hasilnya dan sesuaikan kembali bila situasi berubah.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar kepemimpinan dan manajemen organisasi.</p>
+<div class="notes">
+<div class="card s"><h3>Memimpin berbeda dari mengelola</h3><p>Kepemimpinan menyangkut pengaruh dan arah, sedangkan manajemen menyangkut pengaturan sumber daya. Keduanya saling melengkapi.</p></div>
+<div class="card s"><h3>Teori saling melengkapi</h3><p>Tiap pendekatan menangkap satu sisi kepemimpinan. Yang penting memahami asumsi dan batasannya.</p></div>
+<div class="card s"><h3>Tidak ada gaya terbaik untuk semua</h3><p>Gaya yang efektif bergantung pada orang, tugas, dan situasinya.</p></div>
+<div class="card s"><h3>Latih dengan pengalaman sendiri</h3><p>Ingat satu pemimpin yang pernah Anda ikuti, lalu analisis perilakunya dan situasi saat itu.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="nodata">Data CPMK untuk mata kuliah TI6047 tidak tersedia, sehingga bagian ini sengaja dikosongkan.</div>
+</section>
+<footer>TI6047 · Kepemimpinan dan Manajemen Organisasi</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A5F67" fill-opacity=".55',T:'#D97706" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Pentingnya kepemimpinan","The importance of leadership","Mengapa kepemimpinan memengaruhi kinerja dan arah sebuah organisasi?","Pabrik dengan mesin dan prosedur yang sama bisa berbeda hasil karena kepala bagiannya memotivasi dan mengarahkan timnya dengan cara yang berbeda.",'<circle cx="30" cy="14" r="8" fill="A"/><path d="M16 36C16 26 44 26 44 36Z" fill="A"/><circle cx="12" cy="48" r="4" fill="P"/><circle cx="30" cy="50" r="4" fill="P"/><circle cx="48" cy="48" r="4" fill="T"/>',["pengaruh","visi dan arah","kinerja tim"]],
+["Evolusi teori kepemimpinan","The evolution of leadership theory","Bagaimana pandangan tentang kepemimpinan yang efektif berubah dari waktu ke waktu?","Dulu orang mencari ciri bawaan pemimpin hebat. Kini kepemimpinan dilihat sebagai perilaku yang bisa dipelajari dan sesuai konteks.",'<rect x="6" y="38" width="14" height="16" fill="P"/><rect x="23" y="26" width="14" height="28" fill="T"/><rect x="40" y="12" width="14" height="42" fill="A"/><path d="M8 28L26 16L46 6"/>',["pendekatan sifat","perkembangan teori","perubahan paradigma"]],
+["Pendekatan behavioral","Behavioral approach","Perilaku apa dari pemimpin yang membuat tim efektif?","Pemimpin dinilai dari seberapa besar ia memperhatikan penyelesaian tugas dan seberapa besar ia memperhatikan orang-orangnya.",'<rect x="8" y="8" width="44" height="44" fill="W"/><path d="M30 8V52M8 30H52"/><circle cx="41" cy="19" r="6" fill="A"/>',["perilaku pemimpin","orientasi tugas","orientasi orang"]],
+["Pendekatan situasional","Situational approach","Mengapa gaya yang berhasil di satu situasi bisa gagal di situasi lain?","Anggota baru butuh arahan rinci, sedangkan anggota berpengalaman lebih cocok diberi kebebasan mengambil keputusan.",'<rect x="6" y="14" width="48" height="8" fill="W"/><circle cx="20" cy="18" r="7" fill="A"/><rect x="6" y="38" width="48" height="8" fill="W"/><circle cx="40" cy="42" r="7" fill="P"/>',["kesiapan anggota","kecocokan gaya","faktor situasi"]]];
+const S2=[2,3];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

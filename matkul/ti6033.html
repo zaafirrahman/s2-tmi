@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6033 Sistem Cerdas untuk Aplikasi Industri</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6033 Sistem Cerdas untuk Aplikasi Industri (Smart Systems for Industrial Applications), Teknik dan Manajemen Industri FTI, kelompok keahlian SIK (konsentrasi KK di kurikulum lama). Palet ungu, cyan, dan kuning dengan latar grid. Berisi cerita satu sensor yang memicu banyak keputusan, 5 topik dengan ilustrasi SVG (AI, pabrik pintar, kesehatan, smart cities, transformasi bisnis), penerapan industri lain, alur penerapan AI, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F6FF;--fg:#111;--mut:#4B4B4B;--grid:rgba(90,59,224,.12);--p:#5A3BE0;--pd:#3F26B5;--t:#0E7490;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#eee9ff;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e0f6fa}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.cps.five{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#E6DFFF;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="26" width="48" height="48" fill="#5A3BE0" fill-opacity=".45"/><path d="M38 26V12M50 26V12M62 26V12M38 74V88M50 74V88M62 74V88M26 38H12M26 50H12M26 62H12M74 38H88M74 50H88M74 62H88"/><circle cx="50" cy="50" r="12" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="26" fill="#22B8CF" fill-opacity=".7"/><circle cx="50" cy="50" r="38" stroke-width="10" stroke-dasharray="9 11"/><circle cx="50" cy="50" r="10" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 88V44H38V88Z" fill="#22B8CF" fill-opacity=".7"/><path d="M38 88V20H72V88Z" fill="#5A3BE0" fill-opacity=".5"/><path d="M72 88V52H92V88Z" fill="#FFB300"/><path d="M46 32H64M46 46H64M46 60H64M18 56H30M18 68H30M78 62H86M78 74H86"/><path d="M4 88H96"/></svg>
+</div>
+<span class="pill">TI6033 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Sistem Cerdas<br>untuk Aplikasi<br>Industri</h1>
+<p class="hen">Smart Systems for Industrial Applications</p>
+<p class="sub">Dari “bagaimana mesin bisa memberi tahu kapan akan rusak?” sampai “bagaimana AI mengubah pabrik, rumah sakit, kota, dan bisnis?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>SIK*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: satu sensor, banyak keputusan</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola yang sama, yaitu sensor, data, lalu AI, muncul di banyak bidang.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M24 128V70L66 94V70L108 94V50H148V128Z" fill="#5A3BE0" fill-opacity=".5"/><path d="M228 28L272 108H184Z" fill="#FFB300"/></g><path d="M228 54V84M228 96V98" stroke="#111" stroke-width="6" stroke-linecap="round"/><path d="M158 78H176" stroke="#111" stroke-width="3" stroke-dasharray="3 5"/></svg>
+<h3>Mesin berhenti tanpa peringatan</h3><p>Salah satu mesin tiba-tiba mati di tengah produksi. Pesanan terlambat, dan perbaikan darurat jauh lebih mahal daripada perawatan terjadwal.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><rect x="16" y="44" width="62" height="62" fill="#22B8CF" fill-opacity=".7"/><rect x="118" y="44" width="62" height="62" fill="#5A3BE0" fill-opacity=".5"/><path d="M130 44V30M149 44V30M168 44V30M130 106V120M149 106V120M168 106V120"/><circle cx="149" cy="75" r="14" fill="#FFB300"/><rect x="222" y="44" width="62" height="62" fill="#fff"/><path d="M236 76L248 88L270 58" fill="none" stroke-width="5"/></g><path d="M80 75H116M182 75H220" stroke="#111" stroke-width="3"/><path d="M28 75L38 62L48 88L58 70L68 75" fill="none" stroke="#111" stroke-width="3"/></svg>
+<h3>Sensor dan AI memberi peringatan dini</h3><p>Sensor getaran mengirim data terus-menerus. AI mengenali pola sebelum rusak, dan perawatan dijadwalkan saat mesin sedang tidak dipakai.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><path d="M150 75L58 34M150 75L242 34M150 75L150 126" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3" stroke-linejoin="round"><circle cx="150" cy="75" r="22" fill="#FFB300"/><rect x="34" y="14" width="48" height="40" fill="#5A3BE0" fill-opacity=".5"/><rect x="218" y="14" width="48" height="40" fill="#22B8CF" fill-opacity=".7"/><rect x="126" y="108" width="48" height="34" fill="#5A3BE0" fill-opacity=".5"/><path d="M58 24V44M48 34H68" stroke-width="5"/><path d="M226 48V28H240V48M240 48V36H258V48"/><path d="M134 130V118L144 124V118L154 124V114H166V130Z" fill="#fff"/></g></svg>
+<h3>Pola yang sama dipakai di tempat lain</h3><p>Rumah sakit memprediksi pasien yang berisiko memburuk. Kota mengatur lampu lalu lintas dari data kendaraan. Caranya mirip: sensor, data, model.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Satu fondasi, empat medan terapan</h2>
+<p class="sub">Topik 1 membahas teknologi AI yang menjadi fondasi. Topik 2–5 melihat bagaimana teknologi itu dipakai di empat bidang.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1</span><h3 style="font-size:28px">Teknologi: apa yang dipakai</h3><p style="margin-top:6px">Mengenal teknologi, layanan, dan aplikasi informasi dan komunikasi yang digerakkan AI.</p><ul><li>Cara AI belajar dari data</li><li>Sensor, jaringan, dan komputasi</li><li>Layanan cerdas bagi pengguna</li></ul></div>
+<div class="card ht"><span class="tag">Topik 2–5</span><h3 style="font-size:28px">Aplikasi: di mana dipakai</h3><p style="margin-top:6px">Melihat bagaimana AI memecahkan masalah nyata di manufaktur, kesehatan, kota, dan bisnis.</p><ul><li>Pabrik pintar</li><li>Kesehatan dan smart cities</li><li>Transformasi bisnis yang cerdas</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>5 topik, 5 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah dan contoh adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana lagi?</h2>
+<p class="sub">Selain empat bidang di atas, sistem cerdas juga masuk ke banyak sektor lain.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="3" y="12" width="24" height="20" fill="#5A3BE0" fill-opacity=".6"/><path d="M27 18H35L41 24V32H27Z" fill="#FFB300"/><circle cx="12" cy="34" r="4" fill="#fff"/><circle cx="33" cy="34" r="4" fill="#fff"/></svg><h3>Logistik</h3><p>Merencanakan rute pengiriman dan memperkirakan permintaan agar gudang tidak kosong atau penuh.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M26 4L10 24H21L18 40L34 18H23Z" fill="#FFB300"/></svg><h3>Energi</h3><p>Memperkirakan kebutuhan listrik dan menyeimbangkan pasokan dari berbagai pembangkit.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M22 40V20" stroke-width="3"/><path d="M22 24C10 24 8 14 8 8C18 8 22 14 22 24Z" fill="#22B8CF" fill-opacity=".6"/><path d="M22 28C32 28 36 20 36 14C28 14 22 18 22 28Z" fill="#FFB300"/></svg><h3>Pertanian</h3><p>Memantau kondisi tanah dan tanaman lewat sensor dan citra untuk menentukan waktu tanam dan panen.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M4 16L22 6L40 16Z" fill="#FFB300"/><path d="M10 20V34M18 20V34M26 20V34M34 20V34" stroke-width="3"/><rect x="4" y="36" width="36" height="5" fill="#22B8CF" fill-opacity=".6"/></svg><h3>Perbankan</h3><p>Menilai risiko kredit dan mendeteksi transaksi mencurigakan secara otomatis.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="8" y="20" width="28" height="20" fill="#fff"/><path d="M4 20L8 6H36L40 20Z" fill="#5A3BE0" fill-opacity=".6"/><rect x="18" y="28" width="8" height="12" fill="#FFB300"/></svg><h3>Ritel</h3><p>Merekomendasikan produk dan mengatur harga serta stok sesuai pola belanja pelanggan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari masalah ke sistem cerdas</h2>
+<p class="sub">Contoh alur penerapan AI. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Tentukan masalah</b>Pilih masalah nyata yang layak dibantu AI, dan tentukan ukuran keberhasilannya.</div>
+<div class="card t"><span class="tag">2</span><b>Kumpulkan data</b>Pasang sensor atau ambil data yang ada, lalu periksa kualitasnya.</div>
+<div class="card"><span class="tag">3</span><b>Bangun model</b>Latih model AI dari data, dan pilih yang paling sesuai.</div>
+<div class="card"><span class="tag">4</span><b>Uji di lapangan</b>Coba pada skala kecil dan lihat apakah hasilnya berguna bagi pengguna.</div>
+<div class="card hp"><span class="tag">5</span><b>Terapkan dan pantau</b>Jalankan secara penuh, lalu pantau dan perbarui seiring kondisi berubah.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar sistem cerdas untuk aplikasi industri.</p>
+<div class="notes">
+<div class="card s"><h3>AI butuh data yang baik</h3><p>Model hanya sebaik data yang dipakai melatihnya. Data yang bias atau tidak lengkap menghasilkan keputusan yang keliru.</p></div>
+<div class="card s"><h3>Manusia tetap terlibat</h3><p>Di bidang seperti kesehatan, AI membantu dan memberi usulan. Keputusan akhir tetap pada tenaga ahli yang bertanggung jawab.</p></div>
+<div class="card s"><h3>Etika dan privasi penting</h3><p>Data pasien dan data warga bersifat sensitif. Penerapan yang baik memikirkan keamanan dan kepercayaan sejak awal.</p></div>
+<div class="card s"><h3>Teknologi cepat berubah</h3><p>Alat dan model baru terus bermunculan. Cara berpikir tentang masalah, data, dan nilai bisnis lebih awet.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Lima capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps five">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham teknologi AI</h3><p>Memahami teknologi, layanan, dan aplikasi berbasis AI.</p><p class="en">Understanding AI-based technologies, services, and applications.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Paham AI di manufaktur</h3><p>Memahami aplikasi artificial intelligence (AI) dalam bidang manufaktur.</p><p class="en">Understanding artificial intelligence (AI) applications in manufacturing.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Paham AI di kesehatan</h3><p>Memahami aplikasi artificial intelligence (AI) dalam healthcare.</p><p class="en">Understanding artificial intelligence (AI) applications in healthcare.</p></div>
+<div class="card"><span class="tag">CPMK 4</span><h3>Paham AI di smart cities</h3><p>Memahami aplikasi artificial intelligence (AI) dalam smart cities.</p><p class="en">Understanding artificial intelligence (AI) applications in smart cities.</p></div>
+<div class="card t"><span class="tag">CPMK 5</span><h3>Paham AI di transformasi bisnis</h3><p>Memahami aplikasi artificial intelligence (AI) dalam business transformation.</p><p class="en">Understanding artificial intelligence (AI) applications in business transformation.</p></div>
+</div>
+</section>
+<footer>TI6033 · Sistem Cerdas untuk Aplikasi Industri</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#5A3BE0" fill-opacity=".6',T:'#22B8CF" fill-opacity=".7',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Teknologi, Layanan, dan Aplikasi Berbasis AI","AI-driven Information and Communication Technologies, Services, and Applications","Teknologi AI apa yang menopang layanan dan aplikasi cerdas, dan bagaimana cara kerjanya?","Asisten virtual yang menjawab pertanyaan pelanggan, kamera yang mengenali objek, dan sistem rekomendasi, semuanya dibangun di atas data dan jaringan komunikasi.",'<rect x="18" y="18" width="24" height="24" fill="P"/><path d="M24 18V8M36 18V8M24 42V52M36 42V52M18 24H8M18 36H8M42 24H52M42 36H52"/><circle cx="30" cy="30" r="5" fill="A"/>',["machine learning","IoT","komputasi awan","layanan cerdas"]],
+["Pabrik Pintar","Smart Factory","Bagaimana AI dan sensor membuat produksi lebih lancar dan efisien?","Sensor getaran pada mesin dan AI memperkirakan kapan bearing aus, sehingga perawatan dijadwalkan sebelum mesin rusak.",'<path d="M6 52V28L22 38V28L38 38V14H54V52Z" fill="P"/><circle cx="46" cy="40" r="5" fill="A"/><path d="M14 46H30"/>',["perawatan prediktif","inspeksi visual","digital twin","robotika"]],
+["AI dalam Perawatan Kesehatan","AI in Healthcare","Bagaimana AI membantu diagnosis, perawatan, dan pengelolaan layanan kesehatan?","AI membantu dokter membaca citra rontgen dengan menandai area yang mencurigakan, dan memperkirakan pasien yang berisiko memburuk.",'<rect x="6" y="6" width="48" height="48" fill="W"/><path d="M30 16V32M22 24H38" stroke-width="5"/><path d="M10 44H20L24 38L30 50L35 42H50" fill="none" stroke="#5A3BE0"/>',["citra medis","prediksi risiko","rekam medis","telemedisin"]],
+["Smart Cities","Smart Cities","Bagaimana data dan AI membuat kota lebih tertata, aman, dan hemat sumber daya?","Lampu lalu lintas menyesuaikan durasi hijau menurut kepadatan kendaraan yang dibaca kamera dan sensor di jalan.",'<path d="M4 54V30H20V54Z" fill="T"/><path d="M20 54V8H42V54Z" fill="P"/><path d="M42 54V24H56V54Z" fill="A"/><path d="M27 18H35M27 28H35M27 38H35"/>',["lalu lintas cerdas","energi","sensor kota","layanan publik"]],
+["Transformasi Bisnis yang Cerdas","Smart Business Transformation","Bagaimana AI mengubah proses, produk, dan model bisnis perusahaan?","Perusahaan asuransi memakai AI untuk memeriksa klaim secara otomatis, sehingga klaim sederhana cair dalam hitungan menit.",'<path d="M8 52H54M8 52V8"/><rect x="14" y="36" width="8" height="16" fill="T"/><rect x="26" y="26" width="8" height="26" fill="P"/><rect x="38" y="16" width="8" height="36" fill="A"/>',["otomasi proses","rekomendasi","chatbot","keputusan berbasis data"]]];
+const S2=[1,2,3,4];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>
