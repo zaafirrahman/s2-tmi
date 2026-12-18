@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5002 Analisis Data dan Statistik</title>
+<meta name="claude:search" content="Infografis neo-brutalism profesional untuk mata kuliah TI5002 Analisis Data dan Statistik (Teknik dan Manajemen Industri, FTI). Palet merah, teal, dan kuning dengan latar grid. Berisi cerita kasus pabrik, 11 metode dengan ilustrasi SVG, penerapan industri, dan tips belajar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF9F6;--fg:#111;--mut:#4B4B4B;--grid:rgba(217,43,37,.12);--p:#D92B25;--pd:#B01F1A;--t:#0B7F89;--s:#FFB300;--y:#FFE14D;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(44px,8.5vw,92px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:var(--y);color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:26px;font-weight:600;font-size:15px}
+.legend i{display:inline-block;width:16px;height:16px;border:2.5px solid #111;vertical-align:-2px;margin-right:6px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:var(--y);color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.cap{font:800 14px var(--disp);color:var(--pd)}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#fdecea;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e3f4f5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px;counter-reset:s}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+a{color:var(--pd)}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFF1BF;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 86L88 16"/><circle cx="22" cy="74" r="8" fill="#FFB300"/><circle cx="44" cy="62" r="8" fill="#D92B25" fill-opacity=".6"/><circle cx="62" cy="48" r="8" fill="#0B7F89" fill-opacity=".6"/><circle cx="80" cy="28" r="8" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 82C30 82 32 16 50 16S70 82 92 82Z" fill="#D92B25" fill-opacity=".45"/><path d="M50 16V82" stroke-dasharray="6 5"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M38 12h24M44 12v28L18 86h64L56 40V12" fill="#0B7F89" fill-opacity=".5"/><circle cx="50" cy="68" r="6" fill="#FFB300"/></svg>
+</div>
+<span class="pill">TI5002 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Analisis Data<br>dan Statistik</h1>
+<p class="sub">Mata kuliah yang melatih kita berhenti menebak dan mulai mengambil keputusan dari bukti. Berikut gambaran cerita, penerapan, dan metodenya.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jurusan</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: pabrik kerupuk dengan cacat 8%</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola kerjanya mirip yang terjadi di industri.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#FFE14D" stroke="none"/><g stroke="#111" stroke-width="3" fill="#fff"><rect x="10" y="10" width="140" height="42"/><rect x="150" y="54" width="140" height="42"/><rect x="30" y="98" width="140" height="42"/></g><g font-family="IBM Plex Sans,sans-serif" font-weight="600" font-size="14" fill="#111" stroke="none"><text x="20" y="36">Operator malam!</text><text x="160" y="80">Bahannya jelek!</text><text x="40" y="124">Mesinnya tua!</text></g></svg>
+<h3>Semua orang menebak</h3><p>Cacat 8%, tiga orang punya tiga teori, dan tidak ada yang punya bukti.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#e3f4f5" stroke="none"/><path d="M20 130L280 30" stroke="#111" stroke-width="4"/><g fill="#D92B25" fill-opacity=".7" stroke="#111" stroke-width="3"><circle cx="50" cy="118" r="8"/><circle cx="100" cy="104" r="8"/><circle cx="150" cy="86" r="8"/><circle cx="200" cy="68" r="8"/><circle cx="250" cy="44" r="8"/></g></svg>
+<h3>Analis membaca datanya</h3><p>Regresi dan logit pada data tiga bulan menunjuk suhu penggorengan dan kecepatan konveyor sebagai faktor utama.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff7e0" stroke="none"/><g stroke="#111" stroke-width="3"><ellipse cx="150" cy="76" rx="120" ry="60" fill="#D92B25" fill-opacity=".35"/><ellipse cx="150" cy="76" rx="78" ry="38" fill="#0B7F89" fill-opacity=".5"/><ellipse cx="150" cy="76" rx="34" ry="16" fill="#FFB300"/></g><circle cx="150" cy="76" r="4" fill="#111"/></svg>
+<h3>Eksperimen mencari titik terbaik</h3><p>Faktorial sebagian menyaring faktor, response surface mencari setelan optimal. Di cerita ini cacat turun ke 3%.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua jalur dalam satu semester</h2>
+<p class="sub">Pembeda utama yang kurang terlihat dari daftar topik di SIX.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–6</span><h3 style="font-size:28px">Jalur 1: membaca data</h3><p style="margin-top:6px">Data datang dari survei, sistem, atau catatan produksi. Kondisinya tidak kita atur, jadi tugasnya menemukan pola dan hubungan.</p><ul><li>Regresi majemuk dan logit</li><li>Faktor, klaster, kelas laten, SEM</li><li>Catatan: hubungan belum tentu sebab-akibat</li></ul></div>
+<div class="card ht"><span class="tag">Topik 7–11</span><h3 style="font-size:28px">Jalur 2: membuat data</h3><p style="margin-top:6px">Kita merancang percobaan: apa yang diubah, berapa kali diulang, bagaimana diacak. Karena kondisi dikendalikan, kesimpulan sebab-akibat jauh lebih kuat.</p><ul><li>Prinsip desain eksperimen</li><li>ANOVA, post-hoc, kontras, blok</li><li>Faktorial sebagian dan response surface</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>11 topik, 11 pertanyaan</h2>
+<p class="sub">Daripada menghafal nama metode, ingat pertanyaan yang dijawabnya. Contoh adalah gambaran umum penerapan di industri, bukan materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di hampir semua tempat yang punya data dan harus mengambil keputusan.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Manufaktur</h3><p>Kendali kualitas, pengurangan cacat, optimasi setelan mesin.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="14" width="26" height="18" fill="#0B7F89" fill-opacity=".6"/><path d="M30 20h8l4 6v6H30z" fill="#FFB300"/><circle cx="12" cy="35" r="4" fill="#fff"/><circle cx="34" cy="35" r="4" fill="#fff"/></svg><h3>Logistik</h3><p>Prediksi waktu kirim, pengelompokan rute dan gudang.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M6 12h32l-3 20H9z" fill="#D92B25" fill-opacity=".6"/><path d="M14 12a8 8 0 0116 0"/></svg><h3>Ritel dan pemasaran</h3><p>Segmentasi pelanggan, peluang churn, dan uji A/B yang pada dasarnya eksperimen.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="14" r="8" fill="#D92B25" fill-opacity=".6"/><path d="M6 40c0-12 32-12 32 0z" fill="#D92B25" fill-opacity=".6"/></svg><h3>SDM dan layanan</h3><p>Mengukur kepuasan, kinerja, dan loyalitas lewat kuesioner dan SEM.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M24 4L8 24h12l-4 16 20-22H24z" fill="#FFB300"/></svg><h3>Energi dan proses</h3><p>Mencari kondisi operasi paling efisien dengan response surface.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M16 6h12v10h10v12H28v10H16V28H6V16h10z" fill="#0B7F89" fill-opacity=".6"/></svg><h3>Kesehatan</h3><p>Menguji efektivitas perlakuan dan memodelkan peluang risiko dengan logit.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Satu proyek, banyak metode</h2>
+<p class="sub">Di praktik, metode dipakai berurutan. Contoh alur proyek perbaikan kualitas: langkah 1–2 dari Jalur 1, langkah 3–5 dari Jalur 2.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Kenali data</b>Bersihkan, cek outlier, lihat sebaran.</div>
+<div class="card"><span class="tag">2</span><b>Cari kandidat</b>Regresi dan logit menunjuk faktor yang diduga penting.</div>
+<div class="card t"><span class="tag">3</span><b>Saring</b>Faktorial sebagian: banyak faktor, sedikit percobaan.</div>
+<div class="card t"><span class="tag">4</span><b>Konfirmasi</b>ANOVA, post-hoc, kontras: mana yang benar-benar beda.</div>
+<div class="card ht"><span class="tag">5</span><b>Optimalkan</b>Response surface mencari setelan terbaik.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar statistik terapan.</p>
+<div class="notes">
+<div class="card s"><h3>Tafsir lebih penting dari hitung</h3><p>Software menghitung dalam hitungan detik. Tugas kita menjelaskan arti angkanya sebagai keputusan.</p></div>
+<div class="card s"><h3>Asumsi wajib dicek</h3><p>Normalitas, kebebasan galat, ragam homogen. Tanpa cek asumsi, hasil bisa menyesatkan.</p></div>
+<div class="card s"><h3>Korelasi bukan sebab</h3><p>Karena itu ada jalur eksperimen: untuk membuktikan, bukan hanya melihat hubungan.</p></div>
+<div class="card s"><h3>Alat bantu beragam</h3><p>Yang umum dipakai: R, Python, SPSS, Minitab, JMP. Konsepnya sama, tampilannya berbeda.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Tiga capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham dasarnya</h3><p>Prinsip dan kerangka umum mengolah, menafsirkan, dan menganalisis data untuk penelitian empiris.</p><p class="en">Understand the basic principles and general framework of data analysis for empirical research.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu merancang</h3><p>Memahami dan menerapkan kerangka pengumpulan hingga analisis data dengan metode desain eksperimen.</p><p class="en">Apply the framework for collecting and analyzing data using experimental design.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Mampu memilih</h3><p>Mengenal alat analisis terkini dan menentukan alat yang tepat untuk masalah yang dihadapi.</p><p class="en">Know recent tools and choose the right one for the problem.</p></div>
+</div>
+</section>
+<footer>TI5002 · Analisis Data dan Statistik</footer>
+<div class="back"><a href="matkul.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#D92B25" fill-opacity=".6',T:'#0B7F89" fill-opacity=".6',W:"#fff"};
+const T=[
+["Pengantar analisis data dan statistika multivariat","Datanya sebenarnya bilang apa?","Merapikan data produksi sebulan yang penuh outlier dan data kosong sebelum dianalisis.",'<rect x="8" y="34" width="8" height="18" fill="A"/><rect x="20" y="24" width="8" height="28" fill="P"/><rect x="32" y="40" width="8" height="12" fill="T"/><circle cx="42" cy="20" r="10" fill="W"/><path d="M49 27l8 8"/>'],
+["Regresi linear majemuk","Faktor mana yang paling berpengaruh ke hasil?","Memprediksi waktu pengiriman dari jarak, muatan, jumlah titik berhenti, dan jam berangkat.",'<path d="M6 50L54 12"/><circle cx="14" cy="42" r="4" fill="A"/><circle cx="26" cy="38" r="4" fill="P"/><circle cx="36" cy="22" r="4" fill="T"/><circle cx="48" cy="20" r="4" fill="A"/>'],
+["Regresi non-linear (logit)","Berapa peluang kejadian ya atau tidak?","Peluang produk lolos QC dari suhu dan kecepatan mesin, atau peluang pelanggan berhenti berlangganan.",'<path d="M6 50C30 50 26 12 54 12" fill="none"/><circle cx="12" cy="50" r="4" fill="P"/><circle cx="48" cy="12" r="4" fill="A"/>'],
+["Analisis faktor eksploratori","Dua puluh pertanyaan kuesioner itu sebenarnya mengukur apa?","Survei kepuasan karyawan 30 butir mengerucut jadi beberapa faktor, misalnya gaji, atasan, dan beban kerja.",'<circle cx="10" cy="12" r="4" fill="A"/><circle cx="10" cy="30" r="4" fill="A"/><circle cx="10" cy="48" r="4" fill="A"/><circle cx="48" cy="20" r="8" fill="P"/><circle cx="48" cy="42" r="8" fill="T"/><path d="M14 12L40 20M14 30L40 22M14 30L40 40M14 48L40 44"/>'],
+["Analisis klaster dan kelas laten","Ada kelompok tersembunyi apa di antara pelanggan atau mesin?","Segmentasi pelanggan jadi tipe hemat, impulsif, dan loyal. Tiap tipe butuh strategi berbeda.",'<circle cx="18" cy="18" r="12" fill="A"/><circle cx="42" cy="22" r="10" fill="P"/><circle cx="28" cy="44" r="11" fill="T"/>'],
+["Structural equation modeling","Bagaimana jalur sebab-akibat antar konsep abstrak?","Apakah kualitas layanan memengaruhi kepuasan, lalu loyalitas? Konsep yang tak terukur langsung dimodelkan sebagai variabel laten.",'<ellipse cx="12" cy="30" rx="9" ry="8" fill="A"/><rect x="40" y="6" width="16" height="14" fill="P"/><rect x="40" y="40" width="16" height="14" fill="T"/><path d="M21 27L40 15M21 33L40 45"/>'],
+["Pengantar perancangan eksperimen","Bagaimana mengatur percobaan agar kesimpulan bisa dipercaya?","Mengacak urutan, mengulang percobaan, dan memblok gangguan seperti shift operator.",'<path d="M24 6h12M27 6v18L12 52h36L33 24V6" fill="T"/><circle cx="30" cy="42" r="4" fill="A"/>'],
+["ANOVA rancangan acak lengkap, post-hoc, kontras","Dari empat pemasok, adakah yang berbeda nyata? Yang mana?","Uji kekuatan tarik bahan dari empat pemasok. ANOVA mendeteksi beda, post-hoc menunjuk pasangannya.",'<rect x="6" y="30" width="12" height="22" fill="A"/><rect x="24" y="14" width="12" height="38" fill="T"/><rect x="42" y="26" width="12" height="26" fill="P"/>'],
+["ANOVA multifaktor dan desain blok","Kalau ada dua faktor atau lebih, bagaimana interaksinya?","Suhu dan tekanan: berpengaruh sendiri-sendiri atau saling memengaruhi? Blok dipakai saat bahan dari batch berbeda.",'<rect x="6" y="6" width="14" height="14" fill="A"/><rect x="23" y="6" width="14" height="14" fill="T"/><rect x="40" y="6" width="14" height="14" fill="P"/><rect x="6" y="23" width="14" height="14" fill="T"/><rect x="23" y="23" width="14" height="14" fill="P"/><rect x="40" y="23" width="14" height="14" fill="A"/><rect x="6" y="40" width="14" height="14" fill="P"/><rect x="23" y="40" width="14" height="14" fill="A"/><rect x="40" y="40" width="14" height="14" fill="T"/>'],
+["ANOVA desain faktorial sebagian","Faktornya tujuh tapi anggaran percobaan terbatas?","Menyaring faktor penting dengan sebagian kecil kombinasi. Konsekuensinya, sebagian efek saling tercampur (aliasing).",'<rect x="8" y="24" width="30" height="30" fill="A"/><path d="M8 24l14-14h30L38 24M52 10v30L38 54" fill="T"/>'],
+["Metodologi response surface","Di mana setelan paling optimal?","Mencari suhu dan waktu pengovenan yang memaksimalkan kekuatan produk, lalu menanjak ke puncak peta kontur.",'<ellipse cx="30" cy="32" rx="26" ry="18" fill="T"/><ellipse cx="30" cy="32" rx="17" ry="11" fill="A"/><ellipse cx="30" cy="32" rx="8" ry="5" fill="W"/><circle cx="30" cy="32" r="2" fill="#111"/>']];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=i>5,ic=t[3].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="q">${t[1]}</div><div class="e"><b>Contoh:</b> ${t[2]}</div></article>`}).join("");
+</script>
+</body>
+</html>

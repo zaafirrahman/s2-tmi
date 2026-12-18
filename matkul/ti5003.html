@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5003 Pemodelan dan Berpikir Sistem</title>
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI5003 Pemodelan dan Berpikir Sistem (Teknik dan Manajemen Industri, FTI). Palet merah, teal, dan kuning dengan latar grid. Berisi cerita kasus gudang, 10 topik dengan ilustrasi SVG, penerapan industri, alur proyek, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF9F6;--fg:#111;--mut:#4B4B4B;--grid:rgba(217,43,37,.12);--p:#D92B25;--pd:#B01F1A;--t:#0B7F89;--s:#FFB300;--y:#FFE14D;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(44px,8.5vw,92px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:var(--y);color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:26px;font-weight:600;font-size:15px}
+.legend i{display:inline-block;width:16px;height:16px;border:2.5px solid #111;vertical-align:-2px;margin-right:6px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:var(--y);color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.cap{font:800 14px var(--disp);color:var(--pd)}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#fdecea;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#e3f4f5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px;counter-reset:s}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+a{color:var(--pd)}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#FFF1BF;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+.band .en,header .en{font-size:14px;color:#555;margin:6px 0 0}</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="26" r="11" fill="#FFB300"/><circle cx="78" cy="26" r="11" fill="#0B7F89" fill-opacity=".6"/><circle cx="50" cy="76" r="11" fill="#D92B25" fill-opacity=".6"/><path d="M33 26h34M28 36l16 30M72 36L56 66"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40a30 30 0 0150-12M76 60a30 30 0 01-50 12" /><path d="M76 14v16H60M24 86V70h16" /><circle cx="50" cy="50" r="8" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="34" width="32" height="32" fill="#0B7F89" fill-opacity=".6"/><path d="M6 50h28M66 50h28M82 40l12 10-12 10"/><circle cx="14" cy="50" r="6" fill="#FFB300"/></svg>
+</div>
+
+<span class="pill">TI5003 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Pemodelan dan<br>Berpikir Sistem</h1>
+<p class="sub">Mata kuliah yang melatih kita melihat masalah sebagai satu sistem utuh, lalu menyederhanakannya jadi model yang bisa diuji. Berikut gambaran cerita, penerapan, dan topiknya.</p>
+<p class="en">System Thinking and Modelling</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jurusan</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: gudang yang selalu kehabisan stok</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola kerjanya mirip yang terjadi di industri.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#FFE14D" stroke="none"/><g stroke="#111" stroke-width="3" fill="#fff"><rect x="10" y="10" width="140" height="42"/><rect x="150" y="54" width="140" height="42"/><rect x="30" y="98" width="140" height="42"/></g><g font-family="IBM Plex Sans,sans-serif" font-weight="600" font-size="14" fill="#111" stroke="none"><text x="20" y="36">Pasokan telat!</text><text x="160" y="80">Pesan lebih banyak!</text><text x="40" y="124">Gudang penuh!</text></g></svg>
+<h3>Tiap bagian menyalahkan bagian lain</h3><p>Stok sering kosong, lalu menumpuk. Masing-masing divisi punya solusi sendiri dan masalahnya tak kunjung selesai.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#e3f4f5" stroke="none"/><g stroke="#111" stroke-width="3" fill="#fff"><rect x="20" y="55" width="70" height="40"/><rect x="115" y="20" width="70" height="40"/><rect x="210" y="55" width="70" height="40"/><rect x="115" y="95" width="70" height="40"/></g><path d="M90 70L115 48M185 48L210 70M210 82L185 112M115 112L90 82" stroke="#111" stroke-width="3" fill="none"/></svg>
+<h3>Analis menggambar sistemnya</h3><p>Diagram sebab-akibat menunjukkan pesanan, pasokan, dan stok saling memengaruhi dan membentuk putaran umpan balik.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff7e0" stroke="none"/><path d="M20 120L100 90L160 60L280 25" stroke="#111" stroke-width="4" fill="none"/><path d="M20 125L100 100L160 80L280 50" stroke="#D92B25" stroke-width="4" stroke-dasharray="8 6" fill="none"/></svg>
+<h3>Model diuji sebelum dipakai</h3><p>Model matematik disimulasikan dan dicocokkan dengan data nyata lewat verifikasi dan validasi. Baru setelah itu keputusan diambil.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua cara memandang masalah</h2>
+<p class="sub">Pembeda yang kurang terlihat dari daftar topik di SIX.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–4, 10</span><h3 style="font-size:28px">Memahami dan menggambar</h3><p style="margin-top:6px">Masalah belum jelas dan banyak sudut pandang. Tugasnya merumuskan sistem, batasnya, dan hubungan antar bagiannya.</p><ul><li>Konsep sistem dan pemodelan</li><li>Model diagramatik dan konseptual</li><li>Soft system untuk masalah yang tak terstruktur</li></ul></div>
+<div class="card ht"><span class="tag">Topik 5–9</span><h3 style="font-size:28px">Menghitung dan menguji</h3><p style="margin-top:6px">Masalah sudah terukur. Sistem dirumuskan secara matematis, dicari jawabannya, lalu diperiksa apakah modelnya layak dipercaya.</p><ul><li>Model deskriptif, optimasi, dan empiris</li><li>Verifikasi: modelnya dibuat dengan benar?</li><li>Validasi: modelnya mewakili kenyataan?</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>10 topik, 10 pertanyaan</h2>
+<p class="sub">Daripada menghafal nama model, ingat pertanyaan yang dijawabnya. Contoh adalah gambaran umum penerapan di industri, bukan materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di hampir semua tempat yang punya banyak bagian saling terhubung.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 40V18l12 8V18l12 8V10h12v30z" fill="#FFB300"/></svg><h3>Manufaktur</h3><p>Perencanaan produksi, keseimbangan lini, dan simulasi alur pabrik.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="14" width="26" height="18" fill="#0B7F89" fill-opacity=".6"/><path d="M30 20h8l4 6v6H30z" fill="#FFB300"/><circle cx="12" cy="35" r="4" fill="#fff"/><circle cx="34" cy="35" r="4" fill="#fff"/></svg><h3>Rantai pasok</h3><p>Persediaan, rute distribusi, dan efek bullwhip antar mata rantai.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="14" r="8" fill="#D92B25" fill-opacity=".6"/><path d="M6 40c0-12 32-12 32 0z" fill="#D92B25" fill-opacity=".6"/></svg><h3>Organisasi dan layanan</h3><p>Soft system untuk masalah banyak pemangku kepentingan dan tujuan yang belum sepakat.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M24 4L8 24h12l-4 16 20-22H24z" fill="#FFB300"/></svg><h3>Energi dan lingkungan</h3><p>Memetakan dampak kebijakan lewat umpan balik antar komponen sistem.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M16 6h12v10h10v12H28v10H16V28H6V16h10z" fill="#0B7F89" fill-opacity=".6"/></svg><h3>Kesehatan</h3><p>Mengatur antrean pasien, kapasitas ruang, dan alokasi tenaga medis.</p></div>
+<div class="card s"><svg viewBox="0 0 44 44" fill="none"><path d="M6 12h32l-3 20H9z" fill="#D92B25" fill-opacity=".6"/><path d="M14 12a8 8 0 0116 0"/></svg><h3>Ritel dan jasa</h3><p>Memperkirakan permintaan dan mengatur kapasitas layanan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Satu proyek, banyak model</h2>
+<p class="sub">Di praktik, model dipakai berurutan. Contoh alur proyek perbaikan sistem: langkah 1–2 pemahaman, langkah 3–5 perhitungan.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Rumuskan sistem</b>Tentukan batas, komponen, dan tujuan.</div>
+<div class="card"><span class="tag">2</span><b>Gambarkan</b>Diagram dan model konseptual menyepakati cara pandang.</div>
+<div class="card t"><span class="tag">3</span><b>Matematikkan</b>Pilih model deskriptif, optimasi, atau empiris.</div>
+<div class="card t"><span class="tag">4</span><b>Verifikasi dan validasi</b>Periksa kebenaran model dan kecocokannya dengan kenyataan.</div>
+<div class="card ht"><span class="tag">5</span><b>Sampaikan</b>Laporan dan presentasi yang dipahami pemangku kepentingan.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar pemodelan sistem.</p>
+<div class="notes">
+<div class="card s"><h3>Semua model itu salah</h3><p>Model adalah penyederhanaan. Yang penting apakah ia cukup berguna untuk tujuan tertentu.</p></div>
+<div class="card s"><h3>Batas sistem menentukan</h3><p>Apa yang dimasukkan dan dikeluarkan mengubah hasil analisis. Putuskan di awal dan catat alasannya.</p></div>
+<div class="card s"><h3>Jangan lompat ke rumus</h3><p>Memahami masalah dulu, baru memilih model. Model bagus untuk masalah yang salah tetap tidak berguna.</p></div>
+<div class="card s"><h3>Komunikasi itu bagian dari kerja</h3><p>Hasil analisis harus bisa dijelaskan secara tertulis dan lisan kepada orang non-teknis.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Tiga capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham dasarnya</h3><p>Memahami konsep sistem dan model.</p><p class="en">Understand the concept of systems and models.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Mampu menerapkan</h3><p>Memahami prinsip pemodelan sistem dan menerapkannya dalam konteks pemecahan masalah.</p><p class="en">Understand the principles of system modeling and apply them in problem solving.</p></div>
+<div class="card s"><span class="tag">CPMK 3</span><h3>Mampu menyampaikan</h3><p>Menyampaikan hasil analisis model sistem lewat laporan tertulis dan presentasi lisan yang mudah dipahami pemangku kepentingan.</p><p class="en">Convey model analysis results in written reports and oral presentations that stakeholders can understand.</p></div>
+</div>
+</section>
+<footer>TI5003 · Pemodelan dan Berpikir Sistem</footer>
+<div class="back"><a href="matkul.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#D92B25" fill-opacity=".6',T:'#0B7F89" fill-opacity=".6',W:"#fff"};
+const T=[
+["Konsep sistem","Apa yang dimaksud sistem, dan di mana batasnya?","Menentukan apakah gudang, pemasok, dan pelanggan dianggap satu sistem atau tiga sistem terpisah.",'<circle cx="30" cy="30" r="24" fill="W"/><circle cx="20" cy="26" r="6" fill="A"/><circle cx="40" cy="24" r="6" fill="P"/><circle cx="30" cy="42" r="6" fill="T"/><path d="M25 28L36 25M23 31L28 38M37 29L32 38"/>'],
+["Pemodelan sistem","Bagian mana yang perlu dimodelkan, dan seberapa rinci?","Memodelkan lini produksi cukup pada tingkat stasiun kerja, tanpa menggambar tiap baut.",'<rect x="8" y="30" width="22" height="22" fill="A"/><rect x="26" y="10" width="26" height="26" fill="T"/><path d="M30 30L44 22"/>'],
+["Model diagramatik","Bagaimana menggambarkan hubungan antar bagian?","Diagram alir proses dan diagram sebab-akibat untuk memetakan penyebab keterlambatan kirim.",'<rect x="6" y="6" width="18" height="14" fill="A"/><rect x="36" y="6" width="18" height="14" fill="P"/><rect x="21" y="40" width="18" height="14" fill="T"/><path d="M24 13h12M15 20l12 20M45 20L33 40"/>'],
+["Model konseptual","Apa gambaran ringkas yang disepakati bersama?","Peta komponen, aliran bahan dan informasi, serta asumsi sebelum menulis satu rumus pun.",'<path d="M30 6l22 14v20L30 54 8 40V20z" fill="T"/><circle cx="30" cy="30" r="7" fill="A"/>'],
+["Model matematik","Bagaimana sistem ditulis sebagai persamaan?","Menyatakan hubungan permintaan, kapasitas, dan biaya dalam variabel dan batasan.",'<rect x="6" y="8" width="48" height="44" fill="W"/><path d="M16 20h12M22 14v12M34 38h12M34 24h12M34 28h12M16 40l10 8M26 40L16 48" /><circle cx="46" cy="14" r="3" fill="A"/>'],
+["Model deskriptif","Sistem ini sekarang sebenarnya bagaimana?","Simulasi antrean di gerbang pabrik untuk melihat waktu tunggu truk pada jam sibuk.",'<rect x="6" y="34" width="8" height="18" fill="A"/><rect x="20" y="22" width="8" height="30" fill="P"/><rect x="34" y="28" width="8" height="24" fill="T"/><rect x="48" y="12" width="8" height="40" fill="A"/>'],
+["Model optimasi","Pilihan mana yang paling baik dengan sumber daya terbatas?","Mengatur jadwal mesin agar biaya terkecil dan tenggat tetap terpenuhi.",'<ellipse cx="30" cy="32" rx="26" ry="18" fill="T"/><ellipse cx="30" cy="32" rx="17" ry="11" fill="A"/><ellipse cx="30" cy="32" rx="8" ry="5" fill="W"/><circle cx="30" cy="32" r="2" fill="#111"/>'],
+["Model empiris","Apa pola yang muncul dari data nyata?","Memperkirakan permintaan bulan depan dari data penjualan dua tahun terakhir.",'<path d="M6 50L54 12" fill="none"/><circle cx="14" cy="42" r="4" fill="A"/><circle cx="26" cy="38" r="4" fill="P"/><circle cx="36" cy="22" r="4" fill="T"/><circle cx="48" cy="20" r="4" fill="A"/>'],
+["Verifikasi dan validasi model","Modelnya benar, dan cukup mirip kenyataan?","Memeriksa kode simulasi tanpa galat, lalu membandingkan keluaran dengan data lapangan sebulan terakhir.",'<circle cx="30" cy="30" r="24" fill="T"/><path d="M17 31l9 9 18-20" stroke-width="5" fill="none"/>'],
+["Soft system","Bagaimana kalau masalahnya sendiri belum disepakati?","Rapat lintas divisi yang tiap pihak punya definisi masalah berbeda, lalu dirumuskan bersama.",'<circle cx="16" cy="20" r="8" fill="A"/><circle cx="44" cy="20" r="8" fill="P"/><circle cx="30" cy="44" r="8" fill="T"/><path d="M24 20h12M20 28l8 10M40 28l-8 10"/>']];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=i>3&&i<9,ic=t[3].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="q">${t[1]}</div><div class="e"><b>Contoh:</b> ${t[2]}</div></article>`}).join("");
+</script>
+</body>
+</html>

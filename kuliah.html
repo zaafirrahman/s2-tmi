@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuliah | Repo S2 TMI</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0C0C0A">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0C0C0A;--ink:#FFFFFF;--mut:#A9A9A0;--line:rgba(255,255,255,.6);--line2:rgba(255,255,255,.26);
+--grid:rgba(255,255,255,.05);--gridM:rgba(255,255,255,.12);--nb:#161614;--ni:#0C0C0A;--amber:#FFC400;
+--disp:"Barlow Condensed","Arial Narrow",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body);padding:36px clamp(24px,5vw,64px) 56px;
+background-image:linear-gradient(var(--gridM) 1px,transparent 1px),linear-gradient(90deg,var(--gridM) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+body::before{content:"";position:fixed;inset:10px;border:1.5px solid var(--line);pointer-events:none}
+.wrap{max-width:1000px;margin:0 auto}
+.back{display:inline-block;font:600 20px/1 var(--disp);color:var(--amber);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+.back:hover{border-bottom-color:var(--amber)}
+.back:focus-visible,.tool:focus-visible{outline:3px solid #fff;outline-offset:4px}
+h1{margin:22px 0 0;font:700 clamp(68px,13vw,148px)/.88 var(--disp);letter-spacing:-.01em}
+.tag{margin:14px 0 0;max-width:34em;font-size:18px;font-weight:500;color:var(--mut)}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+.tool{display:flex;flex-direction:column;gap:20px;padding:24px 24px 24px 30px;background:var(--nb);color:var(--ink);text-decoration:none;
+border:1.5px solid var(--line);border-radius:3px;box-shadow:inset 6px 0 0 var(--amber);transition:transform .15s,box-shadow .15s,background-color .15s}
+.tool:hover{transform:translate(-3px,-3px);box-shadow:inset 6px 0 0 var(--amber),6px 6px 0 var(--amber)}
+.tool:hover .go{background:var(--amber);color:var(--ni)}
+.ic{height:96px}
+.ic svg{height:100%;width:auto;display:block;fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter}
+.tool h2{margin:0;font:600 38px/1 var(--disp)}
+.tool p{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--mut)}
+.go{align-self:flex-start;margin-top:auto;padding:8px 16px;border:1.5px solid var(--amber);border-radius:3px;color:var(--amber);font:600 20px/1 var(--disp);transition:background-color .15s,color .15s}
+.note{margin:40px 0 0;font-size:13.5px;color:var(--mut)}
+@media (max-width:860px){.tools{grid-template-columns:1fr;margin-top:36px}.ic{height:80px}}
+@media (prefers-reduced-motion:reduce){.tool,.go{transition:none}.tool:hover{transform:none}}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">&larr; Repo S2</a>
+  <h1>Kuliah</h1>
+  <p class="tag">Pusat bahan perkuliahan: unduh materi dan tugas, serta pahami gambaran tiap mata kuliah.</p>
+
+  <main class="tools">
+    <a class="tool" href="bahan/">
+      <div class="ic">
+        <svg viewBox="0 0 96 96" role="img" aria-label="Ikon Bahan Kuliah">
+          <path d="M24 10h34l16 16v60H24z"/>
+          <path d="M58 10v16h16"/>
+          <path d="M34 44h30M34 56h30M34 68h20"/>
+        </svg>
+      </div>
+      <div>
+        <h2>Bahan Kuliah</h2>
+        <p>File materi dan tugas kuliah, dikumpulkan per mata kuliah agar mudah dicari dan diunduh.</p>
+      </div>
+      <span class="go">Buka bahan</span>
+    </a>
+    <a class="tool" href="matkul/">
+      <div class="ic">
+        <svg viewBox="0 0 96 96" role="img" aria-label="Ikon Mata Kuliah">
+          <path d="M8 34L48 14l40 20-40 20z"/>
+          <path d="M24 44v22c0 6 11 12 24 12s24-6 24-12V44"/>
+          <path d="M88 34v26"/>
+        </svg>
+      </div>
+      <div>
+        <h2>Mata Kuliah</h2>
+        <p>Pencerdasan mata kuliah: gambaran isi, capaian pembelajaran, dan arah tiap mata kuliah.</p>
+      </div>
+      <span class="go">Buka matkul</span>
+    </a>
+  </main>
+
+</div>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').catch(function(e){console.warn('SW gagal:',e)});
+  });
+}
+</script>
+</body>
+</html>
