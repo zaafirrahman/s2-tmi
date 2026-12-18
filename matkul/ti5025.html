@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5025 Strategi Peningkatan Kinerja</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI5025 Strategi Peningkatan Kinerja, Teknik dan Manajemen Industri, FTI, wajib jalur kelompok keahlian ERK3. Palet hijau, raspberry, dan kuning dengan latar grid. Berisi cerita kasus lini perakitan penuh tumpukan barang, 8 topik dengan ilustrasi SVG, penerapan industri, alur perbaikan ala Toyota, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6FBF7;--fg:#111;--mut:#4B4B4B;--grid:rgba(12,127,69,.12);--p:#0C7F45;--pd:#095F34;--t:#D6336C;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#e6f5ec;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#fde6ef}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#DDF3E4;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="24" fill="#FFB300"/><circle cx="50" cy="50" r="9" fill="#fff"/><path d="M50 10v14M50 76v14M10 50h14M76 50h14M22 22l10 10M68 68l10 10M78 22L68 32M32 68L22 78" stroke-width="9"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="60" width="18" height="30" fill="#0C7F45" fill-opacity=".5"/><rect x="38" y="44" width="18" height="46" fill="#D6336C" fill-opacity=".6"/><rect x="66" y="26" width="18" height="64" fill="#FFB300"/><path d="M12 40L44 22L60 30L90 8M74 8H90V24"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 50A32 32 0 0 1 72 26M82 50A32 32 0 0 1 28 74" stroke-width="7"/><path d="M76 10V30H56M24 90V70H44"/><circle cx="50" cy="50" r="10" fill="#D6336C" fill-opacity=".7"/></svg>
+</div>
+<span class="pill">TI5025 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Strategi<br>Peningkatan<br>Kinerja</h1>
+<p class="hen">Performance Improvement Strategy</p>
+<p class="sub">Dari “kenapa kerja sudah keras tapi hasilnya begitu-begitu saja?” sampai “bagaimana memperbaiki cara kerja sedikit demi sedikit, terus-menerus?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>ERK3</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: lini yang selalu sibuk tapi telat</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi pabrik, layanan, dan industri proses.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><rect x="10" y="104" width="280" height="14" fill="#f1f1f1" stroke="#111" stroke-width="3"/><g fill="#FFB300" stroke="#111" stroke-width="3"><rect x="24" y="76" width="28" height="28"/><rect x="56" y="76" width="28" height="28"/><rect x="88" y="76" width="28" height="28"/><rect x="40" y="48" width="28" height="28"/><rect x="72" y="48" width="28" height="28"/><rect x="56" y="20" width="28" height="28"/></g><circle cx="230" cy="58" r="14" fill="#FFB300" stroke="#111" stroke-width="3"/><path d="M230 72V104M230 82L206 96M230 82L254 96" fill="none" stroke="#111" stroke-width="5"/><circle cx="268" cy="30" r="14" fill="#fff" stroke="#111" stroke-width="3"/><path d="M268 22V30L274 34" fill="none" stroke="#111" stroke-width="3"/></svg>
+<h3>Sibuk, tapi barang menumpuk</h3><p>Semua orang bekerja penuh, namun barang setengah jadi menumpuk di satu titik dan operator di titik berikutnya menganggur menunggu. Pesanan pelanggan terlambat.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="12" y="30" width="46" height="40" fill="#0C7F45" fill-opacity=".5"/><rect x="70" y="30" width="46" height="40" fill="#D6336C" fill-opacity=".6"/><rect x="128" y="30" width="46" height="40" fill="#0C7F45" fill-opacity=".5"/><rect x="186" y="30" width="46" height="40" fill="#D6336C" fill-opacity=".6"/><rect x="244" y="30" width="46" height="40" fill="#FFB300"/></g><path d="M59 50H69M117 50H127M175 50H185M233 50H243" stroke="#111" stroke-width="3" fill="none"/><path d="M82 42L104 60M104 42L82 60M198 42L220 60M220 42L198 60" stroke="#111" stroke-width="4" fill="none"/><rect x="12" y="102" width="278" height="16" fill="#fff" stroke="#111" stroke-width="3"/><rect x="12" y="102" width="26" height="16" fill="#0C7F45" fill-opacity=".7" stroke="#111" stroke-width="3"/><rect x="38" y="102" width="190" height="16" fill="#D6336C" fill-opacity=".6" stroke="#111" stroke-width="3"/><path d="M12 134H290" stroke="#111" stroke-width="3" stroke-dasharray="4 3"/></svg>
+<h3>Dilihat dengan kacamata Toyota</h3><p>Pekerjaan dipetakan dari pesanan sampai barang terkirim. Waktu yang benar-benar menambah nilai ternyata kecil, sisanya menunggu, memindahkan, dan mengerjakan ulang.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="24" y="100" width="48" height="30" fill="#0C7F45" fill-opacity=".6"/><rect x="72" y="76" width="48" height="54" fill="#FFB300"/><rect x="120" y="52" width="48" height="78" fill="#D6336C" fill-opacity=".6"/></g><path d="M40 86L100 60L150 36" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="4 3"/><path d="M212 78L237 102L277 54" fill="none" stroke="#0C7F45" stroke-width="9"/></svg>
+<h3>Perbaiki sedikit demi sedikit</h3><p>Aliran kerja diratakan, tumpukan dikurangi, dan perbaikan kecil dicoba lalu dibakukan. Perbaikannya berlanjut, tidak berhenti di satu proyek.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Tiga bagian dalam satu semester</h2>
+<p class="sub">Topik 1–2 menjadi fondasi: mengapa produktivitas penting bagi kelangsungan bisnis dan bekal rekayasa sistem kerja. Sisanya terbagi menjadi dua sisi yang saling melengkapi.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 3–4</span><h3 style="font-size:28px">Sisi 1: cara berpikir Toyota</h3><p style="margin-top:6px">Pendekatan perbaikan yang berangkat dari pengamatan langsung dan filosofi tentang manusia, mutu, dan aliran kerja.</p><ul><li>Peningkatan produktivitas ala Toyota</li><li>Pemborosan, aliran, dan perbaikan berkelanjutan</li><li>Filosofi dan prinsip Toyota Way</li></ul></div>
+<div class="card ht"><span class="tag">Topik 5–8</span><h3 style="font-size:28px">Sisi 2: menerapkan di berbagai konteks</h3><p style="margin-top:6px">Satu gagasan diuji di tempat yang berbeda. Tugasnya memilih teknik yang paling tepat untuk situasinya, lalu membuktikannya lewat kasus.</p><ul><li>Industri jasa dan industri proses</li><li>Pendekatan kontemporer lain</li><li>Kasus perbaikan kinerja</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>8 topik, 8 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun ada pekerjaan yang bisa dibuat lebih cepat, lebih bermutu, dan lebih hemat.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 30H40M8 30V22L14 12H30L36 22V30" fill="#0C7F45" fill-opacity=".6"/><circle cx="14" cy="34" r="4" fill="#fff"/><circle cx="30" cy="34" r="4" fill="#fff"/></svg><h3>Perakitan dan manufaktur</h3><p>Meratakan aliran, mengurangi tumpukan, dan mencegah cacat sejak di stasiun kerja.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M6 28H38M10 28C10 16 34 16 34 28" fill="#D6336C" fill-opacity=".5"/><path d="M22 16V12M18 12H26"/><path d="M4 36H40"/></svg><h3>Layanan</h3><p>Memperpendek waktu tunggu pelanggan di rumah sakit, bank, atau restoran tanpa menurunkan mutu.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="8" y="8" width="20" height="26" rx="3" fill="#FFB300"/><path d="M28 18H38V38M14 34V40M22 34V40"/></svg><h3>Industri proses</h3><p>Menaikkan hasil dan mengurangi waktu henti pada pabrik kimia, pangan, atau energi.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M6 14L22 6L38 14V32L22 40L6 32Z" fill="#0C7F45" fill-opacity=".6"/><path d="M6 14L22 22L38 14M22 22V40"/></svg><h3>Gudang dan logistik</h3><p>Mengurangi jarak tempuh, penanganan ganda, dan keterlambatan pengiriman.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="32" height="32" rx="3" fill="#fff"/><path d="M12 16H32M12 23H32M12 30H24"/><circle cx="32" cy="30" r="4" fill="#FFB300"/></svg><h3>Kantor dan administrasi</h3><p>Merapikan alur dokumen dan persetujuan yang berputar-putar dan lama.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari pengamatan ke perbaikan</h2>
+<p class="sub">Contoh alur proyek perbaikan. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Amati</b>Datangi tempat kerja dan lihat langsung, bukan hanya membaca laporan.</div>
+<div class="card t"><span class="tag">2</span><b>Ukur</b>Kumpulkan data waktu, hasil, cacat, dan produktivitas.</div>
+<div class="card"><span class="tag">3</span><b>Temukan pemborosan</b>Cari tunggu, tumpukan, gerakan sia-sia, dan kerja ulang.</div>
+<div class="card"><span class="tag">4</span><b>Perbaiki</b>Pilih teknik yang tepat, coba dalam skala kecil, lalu ukur hasilnya.</div>
+<div class="card hp"><span class="tag">5</span><b>Bakukan</b>Jadikan cara baru sebagai standar, lalu cari perbaikan berikutnya.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar strategi peningkatan kinerja.</p>
+<div class="notes">
+<div class="card s"><h3>Sibuk belum tentu produktif</h3><p>Banyak usaha belum berarti banyak nilai. Latihan utamanya membedakan pekerjaan yang menambah nilai dan yang tidak.</p></div>
+<div class="card s"><h3>Lihat dengan mata sendiri</h3><p>Banyak masalah baru tampak setelah kita mengamati pekerjaan langsung di lapangan, bukan hanya dari data di meja.</p></div>
+<div class="card s"><h3>Tidak ada teknik tunggal</h3><p>Toyota hanya satu pendekatan. Teknik terbaik tergantung jenis industri, tujuan, dan sumber daya yang ada.</p></div>
+<div class="card s"><h3>Banyak studi kasus</h3><p>Siapkan diri berdiskusi dan berargumen. Biasakan menyebut alasan, data, dan dampak usulan perbaikanmu.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Dua capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Mengenali dan mengusulkan perbaikan</h3><p>Mahasiswa mampu mengenali permasalahan produktivitas dan kualitas di tempat kerja, serta mengusulkan perbaikannya melalui pendekatan Toyota.</p><p class="en">Students are able to identify productivity and quality problems in the workplace, and propose improvements using the Toyota approach.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Memilih teknik yang optimal</h3><p>Mahasiswa mampu memilih teknik perbaikan kerja yang optimal, dengan memperhatikan aspek efektivitas dan efisiensi.</p><p class="en">Students are able to choose optimal work improvement techniques, taking into account aspects of effectiveness and efficiency.</p></div>
+</div>
+</section>
+<footer>TI5025 · Strategi Peningkatan Kinerja</footer>
+<div class="back"><a href="matkul.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#0C7F45" fill-opacity=".6',T:'#D6336C" fill-opacity=".6',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Produktivitas dan kelangsungan bisnis","Productivity and business continuity","Mengapa produktivitas menentukan apakah sebuah bisnis bisa bertahan?","Dua pabrik menjual produk serupa, tetapi yang biayanya lebih rendah per unit mampu bertahan saat harga turun.",'<rect x="8" y="38" width="10" height="16" fill="P"/><rect x="24" y="28" width="10" height="26" fill="T"/><rect x="40" y="16" width="10" height="38" fill="A"/><path d="M6 54H54M8 24L26 14L36 18L52 6M44 6H52V14" fill="none"/>',["produktivitas","efisiensi","daya saing"]],
+["Rekayasa sistem kerja (review)","Work systems engineering (review)","Bagaimana pekerjaan dipelajari, diukur, dan dirancang agar lebih baik?","Mengukur waktu baku sebuah proses perakitan dan membandingkan metode kerja yang berbeda.",'<circle cx="30" cy="34" r="20" fill="W"/><path d="M24 6H36M30 6V14M30 34V22M30 34L40 40" fill="none"/><circle cx="30" cy="34" r="3" fill="A"/>',["studi waktu","studi gerakan","metode kerja"]],
+["Peningkatan produktivitas: pendekatan Toyota","Increasing productivity: the Toyota approach","Bagaimana menaikkan produktivitas dengan menghilangkan pemborosan?","Memetakan aliran dari pesanan sampai pengiriman, lalu menandai tunggu, tumpukan, dan kerja ulang.",'<circle cx="30" cy="30" r="14" fill="A"/><circle cx="30" cy="30" r="5" fill="W"/><path d="M30 6V16M30 44V54M6 30H16M44 30H54M13 13L20 20M40 40L47 47M47 13L40 20M20 40L13 47" stroke-width="5"/>',["kaizen","pemborosan (muda)","just-in-time"]],
+["Filosofi dan prinsip Toyota Way","Philosophy and principles of the Toyota Way","Nilai apa yang melandasi cara Toyota bekerja dan memperbaiki diri?","Pekerja lini boleh menghentikan proses ketika menemukan masalah, lalu tim bersama mencari penyebabnya.",'<path d="M6 24L30 6L54 24Z" fill="T"/><rect x="12" y="28" width="6" height="24" fill="P"/><rect x="27" y="28" width="6" height="24" fill="P"/><rect x="42" y="28" width="6" height="24" fill="P"/><rect x="6" y="52" width="48" height="5" fill="A"/>',["menghormati manusia","genchi genbutsu","jidoka"]],
+["Perbaikan kinerja di industri jasa","Performance improvement in the service industry","Apa yang berbeda ketika “produk”-nya adalah layanan dan pelanggan ikut hadir?","Memperpendek antrean pendaftaran pasien dengan mengatur ulang alur loket dan tenaga yang bertugas.",'<path d="M8 40H52M12 40C12 22 48 22 48 40" fill="T"/><path d="M30 22V16M24 14H36"/><path d="M6 48H54"/>',["waktu tunggu","kepuasan pelanggan","alur layanan"]],
+["Perbaikan kinerja di industri proses","Performance improvement in the process industry","Bagaimana memperbaiki kinerja ketika produksinya mengalir terus-menerus?","Mengurangi waktu henti dan variasi mutu pada unit pengolahan yang beroperasi sepanjang hari.",'<rect x="12" y="8" width="26" height="36" rx="4" fill="A"/><path d="M38 20H52V54M18 44V52M32 44V52"/><path d="M18 22H32M18 30H32" stroke-width="2.5"/>',["hasil (yield)","waktu henti","variasi proses"]],
+["Perbaikan kinerja: pendekatan kontemporer lain","Performance improvement: other contemporary approaches","Pendekatan lain apa yang bisa dipakai, dan kapan lebih cocok daripada Toyota?","Memakai pendekatan berbasis data untuk mengurangi cacat, atau fokus pada hambatan terbesar sistem.",'<path d="M10 30A20 20 0 0 1 44 16M50 30A20 20 0 0 1 16 44" fill="none"/><path d="M40 8l6 9-10 2M20 52l-6-9 10-2" fill="none"/><circle cx="30" cy="30" r="8" fill="A"/>',["Six Sigma","teori kendala","perbaikan berbasis data"]],
+["Kasus","Case","Bagaimana menggabungkan semua teknik untuk satu masalah nyata?","Membaca kasus sebuah perusahaan, mendiagnosis masalahnya, lalu mengusulkan dan membenarkan langkah perbaikan.",'<rect x="8" y="10" width="34" height="44" rx="3" fill="W"/><path d="M15 22H35M15 30H35M15 38H26" fill="none"/><circle cx="40" cy="38" r="10" fill="A"/><path d="M47 46L55 54" stroke-width="5"/>',["diagnosis","usulan perbaikan","argumentasi"]]];
+const S2=[4,5,6,7];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

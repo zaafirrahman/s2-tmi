@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6022 Ergonomi Makro</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI6022 Ergonomi Makro (Macroergonomics), Teknik dan Manajemen Industri, FTI, mata kuliah peminatan, kelompok keahlian ERK3 (konsentrasi KK di kurikulum lama). Palet hijau, raspberry, dan kuning dengan latar grid. Berisi cerita kasus pabrik dengan mesin baru, 12 topik dengan ilustrasi SVG, penerapan industri, alur analisis sistem kerja, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6FBF7;--fg:#111;--mut:#4B4B4B;--grid:rgba(12,127,69,.12);--p:#0C7F45;--pd:#095F34;--t:#D6336C;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#e6f5ec;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#fde6ef}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#DDF3E4;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 14L88 80H12Z" fill="#fff"/><circle cx="50" cy="14" r="9" fill="#FFB300"/><circle cx="88" cy="80" r="9" fill="#0C7F45" fill-opacity=".7"/><circle cx="12" cy="80" r="9" fill="#D6336C" fill-opacity=".7"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="22" fill="#FFB300"/><circle cx="50" cy="50" r="8" fill="#fff"/><path d="M50 12V28M50 72V88M12 50H28M72 50H88M23 23L34 34M66 66L77 77M77 23L66 34M34 66L23 77" stroke-width="7"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 82C12 44 40 18 86 16C86 60 62 88 16 82Z" fill="#0C7F45" fill-opacity=".45"/><path d="M16 82L58 40"/><circle cx="74" cy="30" r="8" fill="#FFB300"/></svg>
+</div>
+<span class="pill">TI6022 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Ergonomi<br>Makro</h1>
+<p class="hen">Macroergonomics</p>
+<p class="sub">Dari “kenapa teknologi canggih belum tentu membuat kerja lebih baik?” sampai “bagaimana menyelaraskan manusia, teknologi, dan organisasi dalam satu sistem kerja?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>ERK3*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: pabrik dengan mesin baru</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang muncul saat organisasi memasang teknologi baru tanpa menyentuh cara kerjanya.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><rect x="20" y="40" width="110" height="64" rx="6" fill="#0C7F45" fill-opacity=".5" stroke="#111" stroke-width="3"/><circle cx="75" cy="72" r="15" fill="#FFB300" stroke="#111" stroke-width="3"/><circle cx="75" cy="72" r="5" fill="#fff" stroke="#111" stroke-width="3"/><path d="M135 72H172" stroke="#111" stroke-width="3" stroke-dasharray="5 5" fill="none"/><circle cx="210" cy="80" r="14" fill="#FFB300" stroke="#111" stroke-width="3"/><path d="M180 130C180 96 240 96 240 130Z" fill="#D6336C" fill-opacity=".55" stroke="#111" stroke-width="3"/><path d="M268 22V46M268 58V60" stroke="#111" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
+<h3>Mesin baru, kerja tetap berantakan</h3><p>Pabrik memasang lini otomatis yang mahal. Pelatihan singkat, pembagian tugas tidak berubah, dan komunikasi antarshift masih lewat catatan kertas. Operator bingung dan produktivitas malah turun.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><circle cx="118" cy="62" r="38" fill="#0C7F45" fill-opacity=".45"/><circle cx="182" cy="62" r="38" fill="#D6336C" fill-opacity=".45"/><circle cx="150" cy="98" r="38" fill="#FFB300" fill-opacity=".55"/></g><circle cx="150" cy="74" r="7" fill="#fff" stroke="#111" stroke-width="3"/></svg>
+<h3>Lihat sistemnya sebagai satu kesatuan</h3><p>Tim menelusuri tiga sisi sekaligus: manusia (keterampilan, peran), teknologi (mesin, antarmuka), dan organisasi (struktur, prosedur, komunikasi).</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><circle cx="80" cy="64" r="12" fill="#FFB300" stroke="#111" stroke-width="3"/><path d="M52 116C52 84 108 84 108 116Z" fill="#0C7F45" fill-opacity=".6" stroke="#111" stroke-width="3"/><rect x="196" y="58" width="76" height="52" rx="5" fill="#D6336C" fill-opacity=".5" stroke="#111" stroke-width="3"/><path d="M118 86H188M126 78L118 86L126 94M180 78L188 86L180 94" stroke="#111" stroke-width="3" fill="none"/><path d="M136 36L148 48L170 18" stroke="#0C7F45" stroke-width="9" fill="none"/></svg>
+<h3>Rancang bersama orang yang terdampak</h3><p>Pekerja ikut menyusun perubahan: peran diperjelas, pelatihan disesuaikan, dan alur komunikasi dirapikan agar teknologi baru benar-benar terpakai.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua bagian dalam satu semester</h2>
+<p class="sub">Bagian pertama membangun konsep dan kerangka berpikirnya. Bagian kedua memakainya pada kasus nyata dan isu keberlanjutan.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–8</span><h3 style="font-size:28px">Bagian 1: konsep dan kerangka</h3><p style="margin-top:6px">Memahami apa itu ergonomi makro, bagaimana ia berkembang, dan alat analisis untuk melihat sistem kerja secara utuh.</p><ul><li>Pengantar, sejarah, dan konteks Industri 4.0 &amp; Society 5.0</li><li>Socio-technical system serta people &amp; technology</li><li>MEAD, MAS, dan model seimbang HTO</li></ul></div>
+<div class="card ht"><span class="tag">Topik 9–12</span><h3 style="font-size:28px">Bagian 2: penerapan dan keberlanjutan</h3><p style="margin-top:6px">Melihat bagaimana kerangka tadi dipakai di industri berbeda, lalu memperluasnya ke isu lingkungan.</p><ul><li>Studi kasus manufaktur</li><li>Studi kasus oil &amp; gas dan jasa</li><li>Green ergonomics dan sustainability</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>12 topik, 12 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun teknologi, orang, dan organisasi harus bekerja sebagai satu sistem.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M4 38V18L13 25V18L22 25V18L31 25V38Z" fill="#fff"/><rect x="30" y="6" width="7" height="24" fill="#0C7F45" fill-opacity=".6"/><rect x="9" y="29" width="6" height="9" fill="#FFB300"/></svg><h3>Manufaktur</h3><p>Menata lini produksi yang makin otomatis: peran operator, pelatihan, dan koordinasi antarbagian.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M22 5L12 38M22 5L32 38M15 27H29M18 16H26"/><path d="M4 40H40"/><circle cx="22" cy="5" r="3" fill="#FFB300"/></svg><h3>Oil &amp; gas</h3><p>Mengelola prosedur keselamatan dan kerja sama banyak pihak di fasilitas berisiko tinggi.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M6 30A16 16 0 0 1 38 30Z" fill="#FFB300"/><rect x="3" y="30" width="38" height="5" fill="#fff"/><rect x="19" y="9" width="6" height="5" fill="#D6336C"/></svg><h3>Layanan</h3><p>Merapikan alur layanan, peran staf, dan sistem informasi di rumah sakit, bank, atau kantor layanan publik.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="14" fill="#fff"/><circle cx="22" cy="22" r="6" fill="#0C7F45" fill-opacity=".6"/><path d="M22 4V10M22 34V40M4 22H10M34 22H40"/></svg><h3>Transformasi digital</h3><p>Menyiapkan manusia dan organisasi saat sistem baru, robot, atau analitik data mulai dipakai.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M6 36C4 18 16 7 38 6C38 26 28 38 6 36Z" fill="#0C7F45" fill-opacity=".6"/><path d="M6 36L24 18"/></svg><h3>Keberlanjutan</h3><p>Merancang kerja yang hemat sumber daya sekaligus menjaga kesehatan dan kenyamanan pekerja.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari pengamatan ke perbaikan</h2>
+<p class="sub">Contoh alur umum analisis sistem kerja secara makro. Bukan langkah resmi suatu kerangka, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Pindai sistem</b>Kenali tujuan organisasi, lingkungan kerja, dan teknologi yang dipakai.</div>
+<div class="card t"><span class="tag">2</span><b>Petakan</b>Uraikan sisi manusia, teknologi, dan organisasi beserta hubungannya.</div>
+<div class="card"><span class="tag">3</span><b>Temukan celah</b>Cari bagian yang tidak selaras: peran kabur, prosedur kaku, antarmuka sulit.</div>
+<div class="card"><span class="tag">4</span><b>Rancang bersama</b>Susun perbaikan dengan melibatkan pekerja dan pihak terkait.</div>
+<div class="card hp"><span class="tag">5</span><b>Terapkan dan evaluasi</b>Uji, ukur dampaknya, lalu sesuaikan lagi.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar ergonomi makro.</p>
+<div class="notes">
+<div class="card s"><h3>Bukan hanya soal tubuh dan alat</h3><p>Fokusnya meluas dari satu pekerja dan mejanya ke struktur, alur kerja, dan komunikasi di seluruh organisasi.</p></div>
+<div class="card s"><h3>Teknologi canggih belum tentu berhasil</h3><p>Sistem baru yang tidak cocok dengan peran dan kebiasaan kerja sering tidak terpakai sebagaimana mestinya.</p></div>
+<div class="card s"><h3>Libatkan yang terdampak</h3><p>Pekerja paling paham masalah sehari-hari. Perubahan lebih mudah diterima bila mereka ikut merancang.</p></div>
+<div class="card s"><h3>Satu sistem, banyak sisi</h3><p>Manusia, teknologi, organisasi, bahkan lingkungan saling memengaruhi. Mengubah satu sisi berefek ke yang lain.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Dua capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Menganalisis dan memperbaiki</h3><p>Mahasiswa mampu melakukan analisis dan perbaikan aspek ergonomi makro untuk mendukung strategi perusahaan.</p><p class="en">Students are able to analyze and improve macro ergonomic aspects to support company strategy.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Memakai instrumen analisis</h3><p>Mahasiswa mampu menggunakan instrumen yang relevan dalam melakukan analisis makro ergonomi.</p><p class="en">Students are able to use relevant instruments in conducting macro ergonomic analysis.</p></div>
+</div>
+</section>
+<footer>TI6022 · Ergonomi Makro</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#0C7F45" fill-opacity=".6',T:'#D6336C" fill-opacity=".6',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Pengantar ergonomi makro","Introduction to macro ergonomics","Apa bedanya ergonomi makro dengan ergonomi yang berfokus pada satu pekerja dan alatnya?","Memperbaiki kursi operator itu skala mikro. Menata ulang struktur tim, alur kerja, dan komunikasi antarbagian itu skala makro.",'<circle cx="30" cy="30" r="25" fill="W"/><circle cx="30" cy="30" r="16" fill="P"/><circle cx="30" cy="30" r="6" fill="A"/>',["sistem kerja","mikro dan makro","organisasi"]],
+["Tinjauan sejarah","Historical overview","Bagaimana ergonomi berkembang sampai ikut memperhatikan organisasi dan sistem kerja?","Dari menyesuaikan alat dengan tubuh, ke menyadari bahwa cara kerja dan organisasi juga memengaruhi kinerja.",'<path d="M6 40H54"/><path d="M12 32V48M30 26V48M48 20V48"/><circle cx="12" cy="30" r="5" fill="W"/><circle cx="30" cy="24" r="5" fill="P"/><circle cx="48" cy="18" r="5" fill="A"/>',["perkembangan","tonggak","perubahan fokus"]],
+["Ergonomi dan Industri 4.0 &amp; Society 5.0","Ergonomics and Industry 4.0 &amp; Society 5.0","Apa dampak otomasi dan digitalisasi terhadap manusia di tempat kerja?","Pabrik memasang robot kolaboratif. Peran pekerja bergeser dari mengoperasikan ke mengawasi dan mengambil keputusan.",'<circle cx="30" cy="30" r="14" fill="A"/><circle cx="30" cy="30" r="5" fill="W"/><path d="M30 6V16M30 44V54M6 30H16M44 30H54M13 13L20 20M40 40L47 47M47 13L40 20M20 40L13 47"/>',["Industri 4.0","Society 5.0","digitalisasi"]],
+["Socio-technical system","Socio-technical system","Mengapa sistem sosial dan sistem teknis harus dirancang bersama?","Mesin baru yang bagus tetap gagal bila pembagian tugas dan cara tim berkoordinasi tidak ikut disesuaikan.",'<rect x="4" y="8" width="18" height="14" fill="P"/><rect x="38" y="8" width="18" height="14" fill="T"/><circle cx="13" cy="46" r="8" fill="A"/><circle cx="47" cy="46" r="8" fill="W"/><path d="M22 15H38M13 22V38M47 22V38M21 46H39"/>',["subsistem sosial","subsistem teknis","optimasi bersama"]],
+["People &amp; technology","People &amp; technology","Bagaimana manusia dan teknologi saling memengaruhi di tempat kerja?","Antarmuka sistem yang membingungkan membuat pekerja membuat jalan pintas yang justru berisiko.",'<circle cx="16" cy="16" r="7" fill="A"/><path d="M4 48C4 32 28 32 28 48Z" fill="P"/><rect x="34" y="18" width="22" height="18" rx="2" fill="W"/><path d="M45 36V46M38 46H52"/>',["interaksi","antarmuka","adopsi teknologi"]],
+["Kerangka dan penerapan MEAD","MEAD framework and implementation","Bagaimana ergonomi makro diterapkan secara bertahap di dalam organisasi?","Perusahaan memetakan kondisi sistem kerja, menemukan masalah, lalu merancang perbaikan bersama pekerja.",'<rect x="6" y="38" width="14" height="14" fill="W"/><rect x="23" y="26" width="14" height="26" fill="P"/><rect x="40" y="14" width="14" height="38" fill="A"/><path d="M8 28L20 16M14 16H20V22"/>',["kerangka","analisis dan desain","partisipasi"]],
+["Macroergonomic Analysis Structure (MAS)","Macroergonomic Analysis Structure (MAS)","Bagaimana sebuah struktur analisis membantu menemukan masalah di sistem kerja?","Pertanyaan terstruktur membantu tim melihat aspek yang terlewat, bukan hanya yang paling kelihatan.",'<rect x="6" y="8" width="48" height="44" fill="W"/><path d="M6 23H54M6 38H54M30 23V52"/><rect x="8" y="25" width="20" height="11" fill="A"/><rect x="32" y="40" width="20" height="10" fill="T"/>',["struktur analisis","pemetaan sistem","temuan"]],
+["The Balanced Model HTO","The Balanced Model HTO","Bagaimana menyeimbangkan sisi manusia, teknologi, dan organisasi?","Menambah teknologi tanpa melatih pekerja dan menyesuaikan prosedur membuat sistem timpang.",'<path d="M30 10L52 48H8Z" fill="W"/><circle cx="30" cy="10" r="7" fill="A"/><circle cx="52" cy="48" r="7" fill="P"/><circle cx="8" cy="48" r="7" fill="T"/><circle cx="30" cy="35" r="4" fill="W"/>',["human","technology","organization"]],
+["Studi kasus 1: ergonomi makro di industri manufaktur","Case study 1: macro ergonomics in the manufacturing industry","Seperti apa ergonomi makro di lini produksi?","Lini produksi dengan otomasi baru dikaji dari tata kerja, pelatihan, dan komunikasi antarshift.",'<rect x="38" y="8" width="9" height="30" fill="P"/><path d="M6 50V26L20 36V26L34 36V26L48 36V50Z" fill="W"/><rect x="38" y="36" width="12" height="14" fill="W"/><rect x="12" y="40" width="8" height="10" fill="A"/>',["lini produksi","otomasi","tata kerja"]],
+["Studi kasus 2: ergonomi makro di industri oil &amp; gas","Case study 2: macro ergonomics in the oil &amp; gas industry","Apa yang khas di industri berisiko tinggi dengan banyak pihak terlibat?","Prosedur keselamatan dan koordinasi antara kontraktor dan operator dipandang sebagai bagian dari sistem kerja.",'<path d="M26 8L14 50M26 8L38 50M18 36H34M22 22H30"/><circle cx="26" cy="8" r="4" fill="A"/><rect x="42" y="34" width="12" height="16" fill="P"/><path d="M6 52H54"/>',["keselamatan","kontraktor","prosedur"]],
+["Studi kasus 3: ergonomi makro di industri jasa","Case study 3: macro ergonomics in the service industry","Bagaimana ergonomi makro dipakai di layanan yang berhubungan langsung dengan pelanggan?","Rumah sakit atau bank menata alur layanan, peran staf, dan sistem informasi agar staf dan pelanggan sama-sama terbantu.",'<path d="M8 42A22 22 0 0 1 52 42Z" fill="A"/><rect x="4" y="42" width="52" height="8" fill="W"/><rect x="26" y="14" width="8" height="6" fill="T"/>',["layanan","staf","pelanggan"]],
+["Green ergonomics dan sustainability","Green ergonomics and sustainability","Bagaimana rancangan kerja ikut mendukung keberlanjutan?","Mengurangi limbah dan energi sambil menjaga kesehatan dan kenyamanan pekerja.",'<path d="M8 50C4 24 26 8 54 8C54 36 38 54 8 50Z" fill="P"/><path d="M8 50L38 20"/><circle cx="46" cy="46" r="6" fill="A"/>',["green ergonomics","keberlanjutan","lingkungan kerja"]]];
+const S2=[8,9,10,11];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

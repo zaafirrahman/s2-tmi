@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI6023 Perancangan Berbasis Kognitif dan Afektif</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI6023 Perancangan Berbasis Kognitif dan Afektif (Cognitive and Affective Design), Teknik dan Manajemen Industri, FTI, kelompok keahlian ERK3 (konsentrasi KK di kurikulum lama). Palet hijau, raspberry, dan kuning dengan latar grid. Berisi cerita kasus panel kontrol yang membingungkan, 11 topik dengan ilustrasi SVG, penerapan, alur perancangan, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6FBF7;--fg:#111;--mut:#4B4B4B;--grid:rgba(12,127,69,.12);--p:#0C7F45;--pd:#095F34;--t:#D6336C;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#e6f5ec;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#fde6ef}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#DDF3E4;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 90V74C14 66 10 36 30 20C52 4 84 18 84 44C84 54 76 58 72 66V90Z" fill="#fff"/><circle cx="52" cy="42" r="10" fill="#FFB300"/><path d="M52 24V30M52 54V60M34 42H40M64 42H70" stroke-width="5"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 88C14 62 10 30 30 20C42 14 50 22 50 30C50 22 58 14 70 20C90 30 86 62 50 88Z" fill="#D6336C" fill-opacity=".7"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 50C22 22 78 22 94 50C78 78 22 78 6 50Z" fill="#fff"/><circle cx="50" cy="50" r="16" fill="#FFB300"/><circle cx="50" cy="50" r="6" fill="#111"/></svg>
+</div>
+<span class="pill">TI6023 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px;font-size:clamp(34px,7vw,72px)">Perancangan<br>Berbasis<br>Kognitif dan<br>Afektif</h1>
+<p class="hen">Cognitive and Affective Design</p>
+<p class="sub">Dari “kenapa pengguna salah pakai padahal petunjuknya sudah ada?” sampai “bagaimana merancang produk yang mudah dipahami sekaligus terasa menyenangkan?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>ERK3*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: panel kontrol yang membingungkan</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang muncul pada ruang kontrol, kokpit, aplikasi, dan produk sehari-hari.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><rect x="16" y="20" width="160" height="104" rx="6" fill="#fff" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><circle cx="40" cy="44" r="8" fill="#D6336C"/><circle cx="70" cy="44" r="8" fill="#FFB300"/><circle cx="100" cy="44" r="8" fill="#fff"/><circle cx="130" cy="44" r="8" fill="#D6336C"/><circle cx="154" cy="44" r="8" fill="#FFB300"/><circle cx="40" cy="74" r="8" fill="#FFB300"/><circle cx="70" cy="74" r="8" fill="#D6336C"/><circle cx="100" cy="74" r="8" fill="#FFB300"/><circle cx="130" cy="74" r="8" fill="#fff"/><circle cx="154" cy="74" r="8" fill="#D6336C"/><circle cx="40" cy="104" r="8" fill="#fff"/><circle cx="70" cy="104" r="8" fill="#FFB300"/><circle cx="100" cy="104" r="8" fill="#D6336C"/><circle cx="130" cy="104" r="8" fill="#FFB300"/><circle cx="154" cy="104" r="8" fill="#fff"/></g><circle cx="226" cy="76" r="14" fill="#FFB300" stroke="#111" stroke-width="3"/><path d="M196 132C196 100 256 100 256 132Z" fill="#0C7F45" fill-opacity=".6" stroke="#111" stroke-width="3"/><path d="M276 20V42M276 54V56" stroke="#111" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
+<h3>Semua menyala, tidak ada yang menonjol</h3><p>Panel penuh lampu dan alarm dengan bobot yang sama. Operator kewalahan, dan peringatan yang benar-benar genting hampir terlewat.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><circle cx="82" cy="76" r="46" fill="#0C7F45" fill-opacity=".45" stroke="#111" stroke-width="3"/><g fill="#FFB300" stroke="#111" stroke-width="3"><circle cx="64" cy="62" r="7"/><circle cx="92" cy="58" r="7"/><circle cx="80" cy="90" r="7"/></g><path d="M140 76H178M170 68L178 76L170 84" stroke="#111" stroke-width="3" fill="none"/><rect x="192" y="40" width="88" height="72" rx="5" fill="#D6336C" fill-opacity=".45" stroke="#111" stroke-width="3"/><path d="M206 98A30 30 0 0 1 266 98" fill="none" stroke="#111" stroke-width="3"/><path d="M236 98L252 72" stroke="#111" stroke-width="4" fill="none"/></svg>
+<h3>Telusuri cara orang berpikir</h3><p>Tim mengkaji apa yang diperhatikan operator, apa yang diingat, seberapa berat tuntutannya, dan seberapa jelas ia memahami situasi.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><rect x="16" y="20" width="160" height="104" rx="6" fill="#fff" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><rect x="30" y="36" width="60" height="30" fill="#0C7F45" fill-opacity=".6"/><rect x="100" y="36" width="62" height="30" fill="#FFB300"/><rect x="30" y="78" width="132" height="14" fill="#fff"/></g><circle cx="146" cy="108" r="9" fill="#D6336C" stroke="#111" stroke-width="3"/><path d="M236 118C204 96 202 66 218 58C228 53 236 60 236 66C236 60 244 53 254 58C270 66 268 96 236 118Z" fill="#D6336C" fill-opacity=".6" stroke="#111" stroke-width="3"/></svg>
+<h3>Tata ulang, dan buat terasa nyaman</h3><p>Informasi diurutkan menurut prioritas dan tampilan disederhanakan. Kesan yang ingin dirasakan pengguna, seperti tenang dan percaya diri, ikut dirancang.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Sisi kognitif membahas cara manusia menerima dan mengolah informasi. Sisi afektif membahas perasaan dan kesan, lalu bagaimana keduanya masuk ke rancangan.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 1–8</span><h3 style="font-size:28px">Sisi 1: kognitif, cara berpikir</h3><p style="margin-top:6px">Memahami proses mental pengguna supaya produk dan sistem tidak menuntut lebih dari yang bisa ditangani.</p><ul><li>Pengantar, pemodelan, aspek, dan fungsi kognitif</li><li>Atensi, persepsi, situational awareness, dan memory</li><li>Beban kerja mental dan studi kasus rekayasa kognitif</li></ul></div>
+<div class="card ht"><span class="tag">Topik 9–11</span><h3 style="font-size:28px">Sisi 2: afektif, perasaan dan kesan</h3><p style="margin-top:6px">Memahami emosi pengguna dan menerjemahkannya menjadi keputusan rancangan.</p><ul><li>Pengantar affective design</li><li>Kansei Engineering</li><li>Studi kasus rekayasa afektif</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>11 topik, 11 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun manusia berinteraksi dengan sistem atau produk yang harus dipahami dan layak dipakai.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="6" width="36" height="26" fill="#0C7F45" fill-opacity=".6"/><path d="M14 38H30M22 32V38"/><circle cx="14" cy="18" r="3" fill="#FFB300"/><path d="M22 24V14M29 24V18M35 24V12"/></svg><h3>Ruang kontrol dan penerbangan</h3><p>Menjaga kesadaran situasi dan beban mental operator saat informasi datang bertubi-tubi.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="11" y="3" width="22" height="38" rx="4" fill="#fff"/><path d="M22 28C15 23 15 17 19 16C21 15 22 17 22 18C22 17 23 15 25 16C29 17 29 23 22 28Z" fill="#D6336C" stroke-width="2"/><path d="M19 36H25"/></svg><h3>Aplikasi dan antarmuka</h3><p>Menata menu, tampilan, dan alur agar mudah dipahami dan nyaman dipakai.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="16" fill="#FFB300"/><circle cx="16" cy="18" r="2" fill="#111"/><circle cx="28" cy="18" r="2" fill="#111"/><path d="M14 26Q22 35 30 26"/></svg><h3>Produk konsumen</h3><p>Menerjemahkan kesan seperti “hangat” atau “modern” menjadi bentuk, warna, dan bahan.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><path d="M4 28L8 18H34L40 28V34H4Z" fill="#D6336C" fill-opacity=".6"/><circle cx="13" cy="35" r="5" fill="#fff"/><circle cx="31" cy="35" r="5" fill="#fff"/><path d="M12 18L16 10H28L32 18"/></svg><h3>Kendaraan</h3><p>Menyusun dasbor dan sistem peringatan agar pengemudi tidak terdistraksi dan tetap merasa aman.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="32" height="32" rx="4" fill="#fff"/><rect x="19" y="11" width="6" height="22" fill="#D6336C"/><rect x="11" y="19" width="22" height="6" fill="#D6336C"/></svg><h3>Layanan kesehatan</h3><p>Merancang alat dan tampilan medis yang tidak membebani pikiran tenaga kesehatan di situasi genting.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari pengguna ke rancangan</h2>
+<p class="sub">Contoh alur umum merancang dengan pendekatan kognitif dan afektif. Bukan langkah resmi suatu metode, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Kenali pengguna</b>Pahami siapa mereka, tugasnya, dan situasi pemakaiannya.</div>
+<div class="card t"><span class="tag">2</span><b>Telaah</b>Lihat tuntutan perhatian, ingatan, dan beban mental, serta kesan yang diharapkan.</div>
+<div class="card"><span class="tag">3</span><b>Rancang konsep</b>Terjemahkan temuan menjadi tampilan, alur, bentuk, dan bahan.</div>
+<div class="card"><span class="tag">4</span><b>Uji</b>Coba dengan pengguna, tanyakan pemahaman dan perasaan mereka.</div>
+<div class="card hp"><span class="tag">5</span><b>Perbaiki</b>Sesuaikan rancangan berdasarkan hasil uji, lalu ulangi bila perlu.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar rekayasa kognitif dan afektif.</p>
+<div class="notes">
+<div class="card s"><h3>Kognitif dan afektif saling memengaruhi</h3><p>Produk yang membingungkan membuat frustrasi, dan perasaan yang buruk membuat orang lebih mudah salah.</p></div>
+<div class="card s"><h3>Pengguna tidak seragam</h3><p>Kapasitas perhatian, pengalaman, dan selera berbeda-beda. Rancangan perlu diuji pada penggunanya.</p></div>
+<div class="card s"><h3>Perasaan bisa dipelajari</h3><p>Kesan yang tampak subjektif bisa dikumpulkan dan dikaitkan dengan elemen rancangan secara sistematis.</p></div>
+<div class="card s"><h3>Isu terus berkembang</h3><p>Teknologi baru terus mengubah cara orang berinteraksi, sehingga isu kontemporer ikut dibahas.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Tiga capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Mengidentifikasi dan menganalisis</h3><p>Mahasiswa mampu mengidentifikasi dan menganalisis permasalahan terkait rekayasa kognitif dan afektif.</p><p class="en">Students are able to identify and analyze problems related to cognitive and affective engineering.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Merancang produk</h3><p>Mahasiswa mampu merancang produk berdasarkan pendekatan rekayasa kognitif dan afektif.</p><p class="en">Students are able to design products based on cognitive and affective engineering approaches.</p></div>
+<div class="card"><span class="tag">CPMK 3</span><h3>Memahami isu kontemporer</h3><p>Mahasiswa memiliki kemampuan untuk memahami isu kontemporer terkait rekayasa kognitif dan afektif.</p><p class="en">Students have the ability to understand contemporary issues related to cognitive and affective engineering.</p></div>
+</div>
+</section>
+<footer>TI6023 · Perancangan Berbasis Kognitif dan Afektif</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#0C7F45" fill-opacity=".6',T:'#D6336C" fill-opacity=".6',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Pengantar kognitif","Introduction to cognition","Apa itu kognisi dan mengapa perancang perlu memahaminya?","Pengguna salah menekan tombol bukan karena ceroboh, tetapi karena tampilannya menuntut terlalu banyak untuk dipikirkan sekaligus.",'<path d="M20 54V44C8 40 6 22 18 12C32 4 52 10 52 26C52 33 47 35 45 40V54Z" fill="W"/><circle cx="31" cy="25" r="6" fill="A"/>',["kognisi","pengolahan informasi","pengguna"]],
+["Pemodelan kognitif","Cognitive modeling","Bagaimana proses berpikir manusia digambarkan agar bisa dianalisis?","Model sederhana menggambarkan alur: informasi masuk, diolah, lalu menghasilkan tindakan, sehingga titik macetnya bisa dicari.",'<rect x="3" y="22" width="14" height="16" fill="W"/><rect x="23" y="22" width="14" height="16" fill="P"/><rect x="43" y="22" width="14" height="16" fill="A"/><path d="M17 30H23M37 30H43"/>',["model","alur pengolahan","tindakan"]],
+["Aspek dan fungsi kognitif","Cognitive aspects and functions","Fungsi mental apa saja yang terlibat saat orang mengerjakan tugas?","Membaca instruksi, mengingat urutan, lalu memutuskan langkah melibatkan beberapa fungsi kognitif sekaligus.",'<circle cx="30" cy="30" r="25" fill="W"/><path d="M30 30V5A25 25 0 0 1 55 30Z" fill="P"/><path d="M30 30H55A25 25 0 0 1 30 55Z" fill="A"/><path d="M30 30V55A25 25 0 0 1 5 30Z" fill="T"/>',["pemahaman","penalaran","keputusan"]],
+["Atensi dan persepsi","Attention and perception","Apa yang ditangkap pengguna, dan apa yang terlewat?","Peringatan kecil di sudut layar tidak terlihat, padahal isinya penting.",'<path d="M4 30C14 14 46 14 56 30C46 46 14 46 4 30Z" fill="W"/><circle cx="30" cy="30" r="9" fill="A"/><circle cx="30" cy="30" r="3" fill="#111"/>',["perhatian","persepsi","pencarian visual"]],
+["Situational awareness","Situational awareness","Seberapa baik seseorang memahami situasi sekitar dan apa yang akan terjadi berikutnya?","Operator yang tahu kondisi saat ini dan bisa memperkirakan perubahannya lebih siap bertindak.",'<circle cx="30" cy="30" r="25" fill="W"/><circle cx="30" cy="30" r="14"/><path d="M30 5V55M5 30H55"/><path d="M30 30L48 14"/><circle cx="42" cy="22" r="4" fill="T"/><circle cx="30" cy="30" r="3" fill="A"/>',["kesadaran situasi","persepsi","proyeksi"]],
+["Memory","Memory","Berapa banyak yang bisa diingat pengguna, dan bagaimana rancangan membantunya?","Menu yang menampilkan pilihan lebih mudah dipakai daripada yang menuntut pengguna menghafal perintah.",'<path d="M20 4V12M30 4V12M40 4V12M20 48V56M30 48V56M40 48V56M4 20H12M4 30H12M4 40H12M48 20H56M48 30H56M48 40H56"/><rect x="12" y="12" width="36" height="36" fill="P"/><rect x="22" y="22" width="16" height="16" fill="A"/>',["memori kerja","memori jangka panjang","daya ingat"]],
+["Mental/cognitive workload","Mental/cognitive workload","Seberapa berat tuntutan tugas pada pikiran pengguna?","Operator yang harus memantau banyak layar dan menjawab alarm sekaligus mudah kewalahan.",'<path d="M14 8H46V46C46 51 42 54 38 54H22C18 54 14 51 14 46Z" fill="W"/><path d="M14 28Q22 24 30 28T46 28V46C46 51 42 54 38 54H22C18 54 14 51 14 46Z" fill="T"/><path d="M8 20H14M8 32H14M8 44H14"/>',["beban mental","tuntutan tugas","kapasitas"]],
+["Studi kasus rekayasa kognitif","Cognitive engineering case study","Bagaimana konsep kognitif dipakai merancang ulang sistem nyata?","Antarmuka panel kontrol ditata ulang agar informasi penting menonjol dan alarm tidak saling menumpuk.",'<rect x="4" y="8" width="52" height="34" rx="3" fill="W"/><circle cx="17" cy="25" r="7" fill="A"/><path d="M30 34V20M40 34V26M49 34V16"/><path d="M30 42V52M22 52H38"/>',["antarmuka","panel kontrol","perancangan ulang"]],
+["Pengantar affective design","Introduction to affective design","Bagaimana perasaan pengguna memengaruhi cara mereka menilai dan memakai produk?","Dua produk berfungsi sama, tetapi satu terasa menyenangkan dan lebih sering dipilih.",'<path d="M30 54C8 38 6 20 18 14C25 11 30 16 30 20C30 16 35 11 42 14C54 20 52 38 30 54Z" fill="T"/>',["emosi","kesan","kepuasan"]],
+["Kansei Engineering","Kansei Engineering","Bagaimana perasaan atau kesan pengguna diterjemahkan menjadi elemen rancangan?","Kata kesan seperti “hangat” atau “modern” dipetakan ke warna, bentuk, dan bahan produk.",'<circle cx="30" cy="26" r="20" fill="A"/><circle cx="23" cy="21" r="2.5" fill="#111"/><circle cx="37" cy="21" r="2.5" fill="#111"/><path d="M20 32Q30 42 40 32"/><path d="M8 54H52"/><circle cx="38" cy="54" r="4" fill="W"/>',["kata kansei","elemen desain","kesan"]],
+["Studi kasus rekayasa afektif","Affective engineering case study","Bagaimana rancangan afektif diterapkan pada produk nyata?","Produk dirancang ulang berdasarkan kesan yang diinginkan pengguna, lalu diuji apakah kesan itu tercapai.",'<rect x="16" y="4" width="28" height="52" rx="5" fill="W"/><path d="M30 40C20 33 20 25 25 23C28 22 30 24 30 26C30 24 32 22 35 23C40 25 40 33 30 40Z" fill="T"/><path d="M26 50H34"/>',["produk","kesan pengguna","evaluasi"]]];
+const S2=[8,9,10];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

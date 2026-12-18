@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5026 Manajemen Beban Kerja</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah peminatan TI5026 Manajemen Beban Kerja (Workload Management), Teknik dan Manajemen Industri, FTI, kelompok keahlian ERK3 (konsentrasi KK di kurikulum lama). Palet hijau, raspberry, dan kuning dengan latar grid. Berisi cerita kasus operator shift malam, 10 topik dengan ilustrasi SVG, penerapan industri, alur pengelolaan beban kerja, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6FBF7;--fg:#111;--mut:#4B4B4B;--grid:rgba(12,127,69,.12);--p:#0C7F45;--pd:#095F34;--t:#D6336C;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#e6f5ec;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#fde6ef}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#DDF3E4;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="30" width="76" height="40" rx="5" fill="#fff"/><rect x="84" y="42" width="9" height="16" fill="#111"/><rect x="13" y="35" width="20" height="30" fill="#D6336C" fill-opacity=".7"/><path d="M58 36L50 52H62L54 66" stroke-width="5"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 72C10 72 6 46 24 42C20 20 52 14 62 28C80 22 94 44 82 58C92 74 72 86 58 76C50 86 34 84 30 72Z" fill="#0C7F45" fill-opacity=".3"/><path d="M50 26V74M50 40H66M50 56H34"/><circle cx="50" cy="48" r="8" fill="#FFB300"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="54" r="36" fill="#FFB300"/><path d="M50 30V54L68 64"/><circle cx="50" cy="54" r="4" fill="#111"/><path d="M26 12L14 24M74 12L86 24" stroke-width="7" stroke="#D6336C"/></svg>
+</div>
+<span class="pill">TI5026 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Manajemen<br>Beban<br>Kerja</h1>
+<p class="hen">Workload Management</p>
+<p class="sub">Dari “kenapa pekerja tetap lelah dan salah padahal sudah berusaha?” sampai “bagaimana mengukur dan mengatur beban kerja supaya manusia tetap prima?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Peminatan</div><div><small>Kelompok keahlian</small>ERK3*</div></div>
+<p style="font:400 12px/1.3 var(--body);color:#666;margin-top:14px">*konsentrasi KK di kurikulum lama</p>
+</header>
+
+<section class="band">
+<h2>Cerita: operator shift malam</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi pabrik, ruang kontrol, dan layanan kesehatan.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><rect x="20" y="40" width="110" height="60" rx="6" fill="#fff" stroke="#111" stroke-width="3"/><rect x="130" y="58" width="12" height="24" fill="#111" stroke="#111" stroke-width="3"/><rect x="27" y="47" width="24" height="46" fill="#D6336C" fill-opacity=".75" stroke="#111" stroke-width="3"/><path d="M262 14A22 22 0 1 0 282 46A17 17 0 0 1 262 14Z" fill="#FFB300" stroke="#111" stroke-width="3"/><circle cx="210" cy="80" r="14" fill="#FFB300" stroke="#111" stroke-width="3"/><path d="M180 130C180 96 240 96 240 130Z" fill="#0C7F45" fill-opacity=".6" stroke="#111" stroke-width="3"/><path d="M203 78H217" stroke="#111" stroke-width="3" fill="none"/></svg>
+<h3>Lelah, tapi target tetap sama</h3><p>Operator shift malam memantau mesin selama delapan jam dengan target yang sama seperti siang. Menjelang pagi ia mulai salah baca dan lambat bereaksi.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="14" y="28" width="82" height="76" fill="#0C7F45" fill-opacity=".5"/><rect x="109" y="28" width="82" height="76" fill="#D6336C" fill-opacity=".5"/><rect x="204" y="28" width="82" height="76" fill="#FFB300"/></g><g stroke="#111" stroke-width="3" fill="none"><path d="M28 90V70M44 90V56M60 90V64M76 90V46"/></g><circle cx="136" cy="66" r="18" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="162" cy="66" r="18" fill="#fff" stroke="#111" stroke-width="3"/><g fill="#fff" stroke="#111" stroke-width="3"><circle cx="220" cy="66" r="6"/><circle cx="236" cy="66" r="6"/><circle cx="270" cy="66" r="6"/></g><circle cx="253" cy="66" r="6" fill="#111" stroke="#111" stroke-width="3"/><path d="M14 126H286" stroke="#111" stroke-width="3" stroke-dasharray="4 3"/></svg>
+<h3>Beban kerja diukur dari tiga sisi</h3><p>Hasil kerjanya dicatat, tugas tambahan dipakai untuk melihat sisa kapasitas, dan operator ditanya seberapa berat ia merasakannya.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="12" y="52" width="30" height="40" fill="#0C7F45" fill-opacity=".6"/><rect x="42" y="52" width="30" height="40" fill="#0C7F45" fill-opacity=".6"/><rect x="72" y="52" width="18" height="40" fill="#fff"/><rect x="90" y="52" width="30" height="40" fill="#0C7F45" fill-opacity=".6"/><rect x="120" y="52" width="30" height="40" fill="#0C7F45" fill-opacity=".6"/><rect x="150" y="52" width="18" height="40" fill="#fff"/><rect x="168" y="52" width="30" height="40" fill="#FFB300"/></g><path d="M12 112H198" stroke="#111" stroke-width="3" stroke-dasharray="4 3"/><path d="M222 78L246 102L284 54" fill="none" stroke="#0C7F45" stroke-width="9"/></svg>
+<h3>Atur ulang jadwal dan tugas</h3><p>Tugas berat ditempatkan di jam kewaspadaan tinggi, jeda disisipkan, dan sebagian pemantauan dibantu sistem informasi.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Tiga bagian dalam satu semester</h2>
+<p class="sub">Topik 1 menjadi fondasi: apa itu manajemen beban kerja. Sisanya terbagi menjadi dua sisi yang saling melengkapi.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 2–4</span><h3 style="font-size:28px">Sisi 1: tubuh dan ritmenya</h3><p style="margin-top:6px">Manusia punya batas kapasitas dan jam biologis. Tugasnya memahami kapan tubuh siap bekerja dan kapan perlu istirahat.</p><ul><li>Kapasitas kerja, stres, dan kelelahan</li><li>Latihan dan pekerjaan fisik</li><li>Body rhythm dan jadwal kerja</li></ul></div>
+<div class="card ht"><span class="tag">Topik 5–10</span><h3 style="font-size:28px">Sisi 2: pikiran dan cara mengukurnya</h3><p style="margin-top:6px">Beban mental tidak terlihat langsung. Tugasnya memahami konsepnya lalu memilih cara ukur yang tepat.</p><ul><li>Beban kerja mental</li><li>Pengukuran kinerja, tugas sekunder, dan subjektif</li><li>Simulasi serta disosiasi beban kerja dan kinerja</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>10 topik, 10 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun orang bekerja dengan jam, tugas, dan tuntutan yang bisa terlalu berat atau terlalu ringan.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M26 6A14 14 0 1 0 38 26A11 11 0 0 1 26 6Z" fill="#FFB300"/><path d="M4 40H40"/></svg><h3>Pabrik dengan shift</h3><p>Menyusun jadwal kerja malam dan rotasi shift yang tidak menguras pekerja.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="6" width="36" height="26" fill="#0C7F45" fill-opacity=".6"/><path d="M14 38H30M22 32V38"/><path d="M10 24L16 16L22 22L32 12" stroke-width="3"/></svg><h3>Ruang kontrol</h3><p>Menjaga beban mental operator tidak terlalu tinggi saat alarm banyak atau terlalu rendah saat monoton.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="6" y="6" width="32" height="32" rx="4" fill="#fff"/><rect x="19" y="11" width="6" height="22" fill="#D6336C"/><rect x="11" y="19" width="22" height="6" fill="#D6336C"/></svg><h3>Tenaga kesehatan</h3><p>Mengatur jumlah pasien dan jam jaga perawat dan dokter agar tetap waspada.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><circle cx="14" cy="10" r="5" fill="#FFB300"/><path d="M14 16L18 28H32M18 28L10 40"/><rect x="28" y="16" width="12" height="12" fill="#D6336C" fill-opacity=".6"/></svg><h3>Pekerjaan fisik</h3><p>Menakar tuntutan angkat dan gerak pada konstruksi, gudang, dan pertanian.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="16" fill="#FFB300"/><circle cx="22" cy="22" r="4" fill="#fff"/><path d="M6 22H18M26 22H38M22 26V38"/></svg><h3>Transportasi</h3><p>Mengatur jam kerja pengemudi dan pilot, serta beban perhatian saat mengendalikan kendaraan.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari pengamatan ke pengaturan</h2>
+<p class="sub">Contoh alur pengelolaan beban kerja. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Pahami tuntutan</b>Petakan tugas, tempo, jam kerja, dan kondisi tempat kerja.</div>
+<div class="card t"><span class="tag">2</span><b>Ukur</b>Pakai ukuran fisik, kinerja, tugas sekunder, atau penilaian subjektif.</div>
+<div class="card"><span class="tag">3</span><b>Bandingkan</b>Cocokkan beban dengan kapasitas pekerja dan jam kerjanya.</div>
+<div class="card"><span class="tag">4</span><b>Atur ulang</b>Rancang tugas, jadwal, dan dukungan teknologi informasi.</div>
+<div class="card hp"><span class="tag">5</span><b>Evaluasi</b>Ukur lagi, lihat dampaknya pada pekerja dan hasil kerja.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar manajemen beban kerja.</p>
+<div class="notes">
+<div class="card s"><h3>Terlalu berat atau terlalu ringan</h3><p>Beban yang terlalu tinggi menyebabkan kelelahan dan salah. Beban yang terlalu rendah juga merusak kewaspadaan karena membosankan.</p></div>
+<div class="card s"><h3>Kinerja baik belum tentu ringan</h3><p>Orang bisa mempertahankan hasil dengan usaha yang sangat besar. Karena itu kinerja dan beban kerja perlu dilihat terpisah.</p></div>
+<div class="card s"><h3>Satu ukuran tidak cukup</h3><p>Ukuran objektif dan perasaan pekerja sering saling melengkapi. Pilih sesuai pertanyaan dan situasinya.</p></div>
+<div class="card s"><h3>Lintas bidang</h3><p>Materinya menyentuh fisiologi, psikologi, dan teknik. Istilah baru dipakai untuk keputusan rancangan kerja yang konkret.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Lima capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Beban kerja fisik</h3><p>Mahasiswa mampu memahami beban kerja manusia baik secara fisik.</p><p class="en">Students are able to understand the human workload both physically.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Beban kerja mental</h3><p>Mahasiswa mampu memahami beban kerja manusia baik secara mental.</p><p class="en">Students are able to understand the human workload both mentally.</p></div>
+<div class="card"><span class="tag">CPMK 3</span><h3>Mengukur beban fisik</h3><p>Mahasiswa mampu memahami pengukuran beban kerja fisik.</p><p class="en">Students are able to understand the measurement of physical workload.</p></div>
+<div class="card t"><span class="tag">CPMK 4</span><h3>Mengukur beban mental</h3><p>Mahasiswa mampu memahami pengukuran beban kerja mental.</p><p class="en">Students are able to understand the measurement of mental workload.</p></div>
+<div class="card"><span class="tag">CPMK 5</span><h3>Merancang sistem kerja</h3><p>Mahasiswa mampu merancang manajemen sistem kerja berdasarkan beban kerja yang diintegrasikan dengan informasi dan teknologi.</p><p class="en">Students are able to design work system management based on workload integrated with information and technology.</p></div>
+</div>
+</section>
+<footer>TI5026 · Manajemen Beban Kerja</footer>
+<div class="back"><a href="index.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#0C7F45" fill-opacity=".6',T:'#D6336C" fill-opacity=".6',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Pengantar manajemen beban kerja","Introduction to workload management","Mengapa beban kerja perlu dikelola, dan apa yang dimaksud “beban”?","Dua pekerja dengan tugas sama bisa merasakan beban berbeda karena kapasitas dan kondisinya tidak sama.",'<path d="M30 8V50M16 50H44M10 20H50"/><path d="M10 20L4 36H20Z" fill="A"/><path d="M50 20L40 36H56Z" fill="P"/>',["tuntutan kerja","kapasitas","keseimbangan"]],
+["Kapasitas kerja, stres, dan kelelahan","Work capacity, stress, and fatigue","Seberapa banyak yang bisa dikerjakan manusia sebelum lelah dan kinerja turun?","Pekerja gudang yang mengangkat sepanjang hari mulai ceroboh di jam-jam akhir shift.",'<rect x="6" y="18" width="42" height="24" rx="3" fill="W"/><rect x="48" y="25" width="6" height="10" fill="#111"/><rect x="10" y="22" width="9" height="16" fill="T"/><path d="M28 22l-4 8h8l-4 8" fill="none"/>',["kapasitas kerja","stres","kelelahan"]],
+["Latihan dan pekerjaan","Exercise and work","Bagaimana tubuh bereaksi terhadap kerja fisik, dan apa dampak latihan?","Menilai denyut jantung pekerja saat mengangkat beban untuk melihat apakah pekerjaannya terlalu berat.",'<rect x="4" y="22" width="8" height="16" fill="T"/><rect x="12" y="16" width="8" height="28" fill="P"/><path d="M20 30H40"/><rect x="40" y="16" width="8" height="28" fill="P"/><rect x="48" y="22" width="8" height="16" fill="T"/>',["kerja fisik","denyut jantung","kebugaran"]],
+["Body rhythm dan jadwal kerja","Body rhythm and work schedule","Kapan tubuh paling siap dan paling tidak siap bekerja?","Menyusun rotasi shift agar pekerja tidak harus berganti dari malam ke pagi secara tiba-tiba.",'<circle cx="28" cy="32" r="22" fill="W"/><path d="M28 16V32L40 38"/><circle cx="28" cy="32" r="3" fill="A"/><path d="M50 4A8 8 0 1 0 56 14A6 6 0 0 1 50 4Z" fill="A"/>',["ritme sirkadian","shift kerja","kantuk"]],
+["Beban kerja mental","Mental workload","Seberapa berat tuntutan pada perhatian, ingatan, dan keputusan?","Operator ruang kontrol yang harus memantau banyak layar sambil merespons alarm.",'<path d="M18 40C8 40 6 26 16 24C14 12 32 8 38 16C48 12 56 24 48 32C54 42 42 48 34 44C28 50 20 48 18 40Z" fill="P"/><path d="M30 18V42M30 28H40M30 36H22" fill="none"/>',["perhatian","memori kerja","tuntutan tugas"]],
+["Pengukuran kinerja yang berdiri sendiri dari beban kerja","Stand-alone performance measurement of workload","Apa yang bisa disimpulkan dari hasil kerja itu sendiri?","Mencatat ketepatan dan kecepatan operator, lalu melihat apakah turun ketika tugas makin padat.",'<path d="M8 46A22 22 0 0 1 52 46Z" fill="W"/><path d="M30 46L42 28"/><circle cx="30" cy="46" r="4" fill="A"/><path d="M10 52H50"/>',["ketepatan","kecepatan","kesalahan"]],
+["Pengukuran kinerja tugas sekunder dari beban kerja","Secondary task performance measurement of workload","Bagaimana sisa kapasitas diukur lewat tugas tambahan?","Pengemudi diminta menekan tombol saat lampu menyala. Respons yang lambat menandakan tugas utamanya sudah berat.",'<circle cx="22" cy="30" r="16" fill="P"/><circle cx="38" cy="30" r="16" fill="T"/><path d="M30 22V38" fill="none"/>',["tugas ganda","kapasitas sisa","waktu reaksi"]],
+["Pengukuran subjektif dari beban kerja","Subjective measurement of workload","Bagaimana pekerja sendiri menilai seberapa berat tugasnya?","Pekerja mengisi skala penilaian beban kerja setelah menyelesaikan satu tugas.",'<path d="M6 30H54"/><circle cx="10" cy="30" r="5" fill="W"/><circle cx="20" cy="30" r="5" fill="W"/><circle cx="30" cy="30" r="5" fill="A"/><circle cx="40" cy="30" r="5" fill="W"/><circle cx="50" cy="30" r="5" fill="W"/><path d="M12 46H48"/>',["kuesioner","skala penilaian","persepsi beban"]],
+["Simulasi beban kerja","Workload simulation","Bagaimana beban kerja diuji sebelum sistem benar-benar dipakai?","Mensimulasikan hari kerja di ruang kontrol dengan jumlah alarm berbeda untuk melihat titik kewalahan.",'<rect x="6" y="8" width="48" height="34" rx="3" fill="W"/><path d="M25 18L38 25L25 32Z" fill="A"/><path d="M22 52H38M30 42V52"/>',["model komputer","skenario","uji rancangan"]],
+["Disosiasi beban kerja dan kinerja","Dissociation of workload and performance","Mengapa kinerja bisa tetap baik padahal beban kerja sangat berat, atau sebaliknya?","Pekerja mempertahankan hasil dengan sangat berusaha, lalu tiba-tiba kinerjanya jatuh.",'<path d="M6 6V54H54"/><path d="M10 44L28 30L50 12" stroke="#D6336C" stroke-width="4"/><path d="M10 20L28 26L50 46" stroke="#0C7F45" stroke-width="4"/><circle cx="50" cy="12" r="4" fill="T"/><circle cx="50" cy="46" r="4" fill="P"/>',["disosiasi","usaha kompensasi","titik jenuh"]]];
+const S2=[4,5,6,7,8,9];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

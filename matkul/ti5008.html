@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TI5008 Rekayasa Faktor Manusia</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<meta name="claude:search" content="Infografis neo-brutalism untuk mata kuliah TI5008 Rekayasa Faktor Manusia (Teknik dan Manajemen Industri, FTI), wajib jalur kelompok keahlian ERK3. Palet hijau, raspberry, dan kuning dengan latar grid. Berisi cerita kasus alarm ruang kontrol, 14 topik dengan ilustrasi SVG, penerapan industri, alur proyek, dan CPMK.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6FBF7;--fg:#111;--mut:#4B4B4B;--grid:rgba(12,127,69,.12);--p:#0C7F45;--pd:#095F34;--t:#D6336C;--s:#FFB300;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--fg);font:400 16px/1.55 var(--body);padding:40px clamp(20px,5vw,64px) 48px;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);font-weight:800;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,86px);line-height:.95;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px)}
+.sub{font-size:18px;color:var(--mut);margin:12px 0 0;max-width:56ch}
+.hen{font:800 clamp(18px,3vw,26px)/1.2 var(--disp);color:var(--pd);margin:12px 0 0}
+section{margin-top:84px}
+section>.sub{margin-bottom:46px}
+header{position:relative}
+.stk{position:absolute;right:0;top:-8px;display:flex;gap:6px}
+.stk svg{width:92px;height:92px}
+.stk svg:nth-child(1){transform:rotate(-8deg)}.stk svg:nth-child(2){transform:rotate(6deg)}.stk svg:nth-child(3){transform:rotate(-3deg)}
+.pill{display:inline-block;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 15px/1.6 var(--disp)}
+.card{position:relative;background:#fff;color:#111;border:3px solid #111;box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.t{box-shadow:6px 6px 0 var(--t)}
+.card.s{box-shadow:6px 6px 0 var(--s)}
+.card.hp{background:var(--p);color:#fff;box-shadow:6px 6px 0 #111}
+.card.ht{background:var(--t);color:#fff;box-shadow:6px 6px 0 #111}
+.tag{position:absolute;top:-16px;left:16px;background:#FFE14D;color:#111;border:2.5px solid #111;padding:0 10px;font:800 14px/1.5 var(--disp);transform:rotate(-3deg)}
+.ico{position:absolute;top:-24px;right:-12px;width:58px;height:58px}
+.ico *,.art *{stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:44px 28px}
+.card h3{font-size:22px;margin:8px 0 6px}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.art{width:100%;height:auto;display:block;border:3px solid #111;margin-bottom:12px}
+.q{font-weight:600;font-size:16px;margin-bottom:10px}
+.e{border-left:5px solid var(--p);background:#e6f5ec;padding:8px 12px;font-size:14px;line-height:1.45}
+.t .e{border-color:var(--t);background:#fde6ef}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.terms span{border:2px solid #111;padding:0 8px;font-size:13px;font-weight:600;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.two ul{margin:10px 0 0;padding-left:20px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 18px}
+.steps .card{padding:18px 14px 14px;font-size:14px}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:4px}
+.notes,.cps,.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:40px 26px}
+.chips .card{padding:34px 18px 18px}
+.chips svg{position:absolute;top:-22px;left:14px;width:48px;height:48px}
+.chips svg *{stroke:#111;stroke-width:4}
+.en{font-size:13px;color:#555;margin-top:6px}
+.card h3+.en{margin:-2px 0 10px}
+.band{margin-top:64px;margin-inline:calc(50% - 50vw);padding:56px calc(50vw - 50%) 64px;background:#DDF3E4;border-block:3px solid #111}
+.band .sub{color:#4B4B4B}.band h2{color:#111}
+footer{margin-top:80px;text-align:right;font:800 18px var(--disp);color:var(--pd)}
+@media(max-width:900px){.stk{display:none}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.meta{display:flex;flex-wrap:wrap;gap:16px 20px;margin-top:28px}.meta div{background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 16px;font-weight:600;line-height:1.3}.meta div.t{box-shadow:5px 5px 0 var(--t)}.meta small{display:block;font:800 12px var(--disp);color:#666;margin-bottom:2px}
+.back{margin-top:40px}.back a{display:inline-block;background:#FFE14D;color:#111;border:3px solid #111;box-shadow:5px 5px 0 var(--p);padding:8px 20px;font:800 18px var(--disp);text-decoration:none}.back a:hover{box-shadow:5px 5px 0 var(--s);transform:translate(-1px,-1px)}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="stk" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 92V72C14 64 10 42 22 26C34 10 62 12 72 30C78 42 74 50 80 56L72 60V72H62V92Z" fill="#0C7F45" fill-opacity=".3"/><circle cx="46" cy="42" r="12" fill="#FFB300"/><path d="M46 24v6M46 54v6M28 42h6M58 42h6M33 29l4 4M59 55l-4-4M59 29l-4 4M33 55l4-4" stroke-width="3.5"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="34" cy="20" r="10" fill="#FFB300"/><path d="M34 30L40 60H68V90M40 60L24 90"/><path d="M38 40L62 50"/><path d="M26 34V72" stroke-dasharray="2 8"/><rect x="58" y="46" width="34" height="7" fill="#D6336C" fill-opacity=".6"/><path d="M45 52A10 10 0 0 0 50 59" stroke-width="3"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 54C24 26 76 26 94 54C76 82 24 82 6 54Z" fill="#fff"/><circle cx="50" cy="54" r="17" fill="#D6336C" fill-opacity=".7"/><circle cx="50" cy="54" r="6" fill="#111"/><path d="M50 10V20M22 18l6 7M78 18l-6 7" stroke="#FFB300" stroke-width="5"/></svg>
+</div>
+<span class="pill">TI5008 · 3 SKS · TMI, FTI ITB</span>
+<h1 style="margin-top:18px">Rekayasa<br>Faktor<br>Manusia</h1>
+<p class="hen">Human Factors Engineering</p>
+<p class="sub">Dari “kenapa operator bisa salah menanggapi alarm?” sampai “bagaimana merancang kerja yang aman dan nyaman?”. Gambaran cerita, penerapan, dan topiknya ada di bawah.</p>
+<div class="meta"><div class="t"><small>Status mata kuliah</small>Wajib jalur</div><div><small>Kelompok keahlian</small>ERK3</div></div>
+</header>
+
+<section class="band">
+<h2>Cerita: 40 alarm dalam 10 menit</h2>
+<p class="sub">Kasus rekaan untuk memberi gambaran. Pola masalahnya mirip yang dihadapi ruang kontrol dan lini produksi.</p>
+<div class="grid">
+<div class="card"><span class="tag">Panel 1</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><rect x="20" y="20" width="170" height="110" fill="#f1f1f1" stroke="#111" stroke-width="3"/><g fill="#D6336C" fill-opacity=".75" stroke="#111" stroke-width="3"><circle cx="45" cy="48" r="9"/><circle cx="80" cy="48" r="9"/><circle cx="115" cy="48" r="9"/><circle cx="150" cy="48" r="9"/><circle cx="45" cy="78" r="9"/><circle cx="80" cy="78" r="9"/><circle cx="115" cy="78" r="9"/><circle cx="150" cy="78" r="9"/><circle cx="45" cy="108" r="9"/><circle cx="80" cy="108" r="9"/><circle cx="115" cy="108" r="9"/><circle cx="150" cy="108" r="9"/></g><circle cx="245" cy="62" r="16" fill="#FFB300" stroke="#111" stroke-width="3"/><path d="M215 132C215 92 275 92 275 132Z" fill="#0C7F45" fill-opacity=".6" stroke="#111" stroke-width="3"/><path d="M272 10V28" stroke="#111" stroke-width="5"/><circle cx="272" cy="38" r="2.5" fill="#111" stroke="#111"/></svg>
+<h3>Semua alarm tampak sama penting</h3><p>Dalam sepuluh menit, empat puluh alarm berbunyi. Operator shift malam kewalahan dan terlambat menyadari satu alarm yang benar-benar kritis.</p></div>
+<div class="card t"><span class="tag">Panel 2</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><g stroke="#111" stroke-width="3"><rect x="14" y="36" width="78" height="52" fill="#0C7F45" fill-opacity=".5"/><rect x="111" y="36" width="78" height="52" fill="#D6336C" fill-opacity=".5"/><rect x="208" y="36" width="78" height="52" fill="#FFB300"/></g><ellipse cx="53" cy="62" rx="24" ry="13" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="53" cy="62" r="6" fill="#111"/><path d="M130 70C122 70 122 56 131 55C130 46 144 44 150 50C158 45 170 54 164 62C170 70 160 76 153 72C148 78 135 76 130 70Z" fill="#fff" stroke="#111" stroke-width="3"/><path d="M226 62H266M254 50L268 62L254 74" fill="none" stroke="#111" stroke-width="5"/><path d="M94 62H109M103 56L109 62L103 68M191 62H206M200 56L206 62L200 68" fill="none" stroke="#111" stroke-width="3"/><rect x="14" y="108" width="272" height="16" fill="#fff" stroke="#111" stroke-width="3"/><rect x="14" y="108" width="254" height="16" fill="#D6336C" fill-opacity=".75" stroke="#111" stroke-width="3"/><path d="M220 100V132" stroke="#111" stroke-width="3" stroke-dasharray="4 3"/></svg>
+<h3>Dilihat dari sisi manusia</h3><p>Analisis faktor manusia menelusuri alur persepsi, kognisi, dan aksi. Terlalu banyak sinyal membuat beban mental melewati batas, apalagi saat lelah.</p></div>
+<div class="card s"><span class="tag">Panel 3</span>
+<svg class="art" viewBox="0 0 300 150"><rect width="300" height="150" fill="#fff" stroke="none"/><rect x="30" y="24" width="160" height="100" fill="#f1f1f1" stroke="#111" stroke-width="3"/><g stroke="#111" stroke-width="3"><circle cx="70" cy="74" r="18" fill="#D6336C" fill-opacity=".8"/><circle cx="110" cy="74" r="18" fill="#FFB300"/><circle cx="150" cy="74" r="18" fill="#0C7F45" fill-opacity=".6"/></g><path d="M222 78L244 100L280 56" fill="none" stroke="#0C7F45" stroke-width="9"/></svg>
+<h3>Rancang ulang sistemnya</h3><p>Alarm diberi prioritas, tampilan disederhanakan, dan jadwal shift diperbaiki. Operator kemudian diuji dengan simulasi sebelum rancangan dipakai.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dua sisi dalam satu semester</h2>
+<p class="sub">Topik 1–3 menjadi fondasi: apa itu faktor manusia dan bagaimana sistem berubah. Sisanya terbagi menjadi dua sisi yang saling melengkapi.</p>
+<div class="two">
+<div class="card hp"><span class="tag">Topik 4–8, 11–12</span><h3 style="font-size:28px">Sisi 1: manusia memproses informasi</h3><p style="margin-top:6px">Manusia menerima sinyal, memahaminya, memutuskan, lalu bertindak. Tugasnya memahami batas tiap tahap agar tampilan dan kontrol sesuai.</p><ul><li>Psikofisika dan display auditori atau tactile</li><li>Kognisi, keputusan, dan kontrol psikomotorik</li><li>Antarmuka komputer dan kecerdasan buatan</li></ul></div>
+<div class="card ht"><span class="tag">Topik 9–10, 13–14</span><h3 style="font-size:28px">Sisi 2: manusia dalam sistem kerja</h3><p style="margin-top:6px">Manusia bekerja bersama orang lain, mesin, dan lingkungan. Tugasnya menjaga kinerja, kesehatan, dan keselamatan di sistem yang kompleks.</p><ul><li>Stres, kelelahan, dan kinerja</li><li>Kecelakaan kerja dan pencegahannya</li><li>Sistem kerja kompleks dan lingkungan kerja</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>14 topik, 14 pertanyaan</h2>
+<p class="sub">Ingat pertanyaan yang dijawab tiap topik. Istilah, contoh, dan pengelompokan adalah gambaran umum, bukan daftar materi spesifik kelas.</p>
+<div class="grid" id="g"></div>
+</section>
+
+<section>
+<h2>Dipakai di mana?</h2>
+<p class="sub">Di mana pun manusia berinteraksi dengan mesin, tampilan, dan tempat kerja.</p>
+<div class="chips">
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><rect x="4" y="6" width="36" height="26" fill="#0C7F45" fill-opacity=".6"/><path d="M14 38H30M22 32V38"/><path d="M11 26V20M18 26V14M25 26V18M32 26V12" stroke-width="3"/></svg><h3>Ruang kontrol</h3><p>Merancang tampilan dan alarm agar operator tetap tanggap saat situasi genting.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><circle cx="14" cy="10" r="5" fill="#FFB300"/><path d="M6 32V24Q14 16 22 24V32z" fill="#D6336C" fill-opacity=".6"/><path d="M22 28H40M34 28V40"/></svg><h3>Stasiun kerja perakitan</h3><p>Menyesuaikan tinggi meja, jangkauan, dan postur agar pekerja tidak cepat lelah atau cedera.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><path d="M6 28C6 14 14 8 22 8S38 14 38 28Z" fill="#FFB300"/><rect x="3" y="28" width="38" height="7" fill="#0C7F45" fill-opacity=".6"/></svg><h3>Keselamatan kerja</h3><p>Menelusuri akar kecelakaan dan merancang pencegahannya sejak awal.</p></div>
+<div class="card t"><svg viewBox="0 0 44 44" fill="none"><rect x="12" y="4" width="20" height="36" rx="4" fill="#D6336C" fill-opacity=".5"/><circle cx="22" cy="34" r="2" fill="#fff"/></svg><h3>Aplikasi dan dasbor</h3><p>Antarmuka yang mudah dibaca, jelas urutannya, dan sulit disalahgunakan.</p></div>
+<div class="card"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="20" r="10" fill="#FFB300"/><path d="M22 3V7M22 33V37M5 20H9M35 20H39M10 8l3 3M34 8l-3 3"/></svg><h3>Lingkungan kerja</h3><p>Mengatur pencahayaan, kebisingan, suhu, dan tata letak ruang.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Dari pengamatan ke rancangan</h2>
+<p class="sub">Contoh alur proyek. Urutan di lapangan bisa berbeda, dan langkahnya sering diulang.</p>
+<div class="steps">
+<div class="card"><span class="tag">1</span><b>Amati</b>Pahami pekerjaan, pengguna, peralatan, dan lingkungan di lapangan.</div>
+<div class="card t"><span class="tag">2</span><b>Ukur</b>Kumpulkan data beban kerja, waktu reaksi, atau keluhan pekerja.</div>
+<div class="card"><span class="tag">3</span><b>Analisis</b>Cari sumber kesalahan, kelelahan, dan risiko kecelakaan.</div>
+<div class="card"><span class="tag">4</span><b>Rancang</b>Usulkan perbaikan tampilan, kontrol, alur kerja, atau lingkungan.</div>
+<div class="card hp"><span class="tag">5</span><b>Uji</b>Coba dengan pengguna nyata, lalu perbaiki lagi.</div>
+</div>
+</section>
+
+<section>
+<h2>Catatan sebelum mulai</h2>
+<p class="sub">Hal-hal yang umumnya dirasakan saat belajar rekayasa faktor manusia.</p>
+<div class="notes">
+<div class="card s"><h3>Rancang untuk rentang</h3><p>Ukuran tubuh dan kemampuan setiap orang berbeda. Rancangan untuk “orang rata-rata” sering tidak pas untuk kebanyakan orang.</p></div>
+<div class="card s"><h3>Kesalahan adalah petunjuk</h3><p>Kesalahan operator biasanya menunjuk ke tampilan, prosedur, atau beban kerja yang kurang tepat. Analisisnya menelusuri sistem, bukan mencari siapa yang salah.</p></div>
+<div class="card s"><h3>Belajar lintas bidang</h3><p>Materinya menyentuh psikologi, fisiologi, teknik, dan komputer. Istilah seperti psikofisika dan kognisi mungkin baru, tetapi dipakai untuk keputusan rancangan yang konkret.</p></div>
+<div class="card s"><h3>Banyak mengamati dan mengukur</h3><p>Observasi, kuesioner, dan pengukuran kinerja umum dipakai. Biasakan mencatat data dengan rapi sejak awal.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Bekal akhir semester</h2>
+<p class="sub">Dua capaian pembelajaran mata kuliah (CPMK).</p>
+<div class="cps">
+<div class="card"><span class="tag">CPMK 1</span><h3>Paham manusianya</h3><p>Mahasiswa mampu memahami kelebihan dan keterbatasan manusia sebagai objek yang menjadi pusat rekayasa.</p><p class="en">Students are able to understand the strengths and limitations of humans as objects that are the center of engineering.</p></div>
+<div class="card t"><span class="tag">CPMK 2</span><h3>Paham cara merekayasanya</h3><p>Mahasiswa mampu memahami rekayasa yang dilakukan terhadap faktor manusia sehingga didapatkan rancangan perbaikan yang efektif dan efisien.</p><p class="en">Students are able to understand the engineering carried out on human factors so that effective and efficient improvement designs are obtained.</p></div>
+</div>
+</section>
+<footer>TI5008 · Rekayasa Faktor Manusia</footer>
+<div class="back"><a href="matkul.html">← Matkul Hub</a></div>
+</div>
+<script>
+const R={A:"#FFB300",P:'#0C7F45" fill-opacity=".6',T:'#D6336C" fill-opacity=".6',W:"#fff"};
+// [nama, nama Inggris, pertanyaan, contoh, ikon, istilah]
+const T=[
+["Pengantar faktor manusia","Introduction to human factors","Mengapa rancangan harus menyesuaikan manusia, bukan sebaliknya?","Pintu yang selalu didorong padahal harus ditarik: masalahnya ada di rancangan, bukan di penggunanya.",'<circle cx="30" cy="16" r="9" fill="A"/><path d="M12 54C12 32 48 32 48 54Z" fill="P"/>',["kemampuan dan keterbatasan","sistem manusia-mesin","rancangan berpusat manusia"]],
+["Elemen-elemen analisis faktor manusia","Elements of human factors analysis","Apa saja yang perlu dipetakan sebelum menganalisis sebuah pekerjaan?","Memetakan operator, tugas, peralatan, dan lingkungan pada satu stasiun kerja sebelum mengusulkan perbaikan.",'<path d="M30 19L14 38M30 19L46 38M19 44H41"/><circle cx="30" cy="12" r="7" fill="P"/><circle cx="12" cy="44" r="7" fill="T"/><circle cx="48" cy="44" r="7" fill="A"/>',["analisis tugas","pengguna","lingkungan"]],
+["Perubahan sistem dari waktu ke waktu","System changes over time","Bagaimana peran manusia bergeser ketika teknologi berubah?","Operator yang dulu memutar katup sendiri kini lebih sering memantau layar dan mengawasi otomasi.",'<path d="M6 52H52"/><path d="M46 46l7 6-7 6"/><rect x="10" y="38" width="8" height="14" fill="P"/><rect x="24" y="26" width="8" height="26" fill="T"/><rect x="38" y="12" width="8" height="40" fill="A"/>',["otomasi","peran manusia","evolusi sistem"]],
+["Psikofisika","Psychophysics","Seberapa kecil perubahan yang masih bisa dirasakan manusia?","Menentukan seterang atau sekeras apa indikator agar pasti terlihat, tetapi tidak menyilaukan.",'<path d="M6 6V54H54"/><path d="M10 50C24 50 26 12 52 12" fill="none"/><circle cx="31" cy="31" r="5" fill="A"/>',["ambang deteksi","JND","persepsi"]],
+["Auditori dan tactile displays","Auditory and tactile displays","Kapan informasi lebih baik disampaikan lewat suara atau sentuhan daripada layar?","Alarm suara atau getaran untuk operator yang matanya sedang sibuk di tempat lain.",'<path d="M8 24h10l12-10v32L18 36H8z" fill="P"/><path d="M38 22c5 5 5 11 0 16M44 16c9 9 9 19 0 28" fill="none"/>',["alarm","getaran","modalitas"]],
+["Pengambilan keputusan","Decision-making","Bagaimana manusia memutuskan saat waktu singkat dan informasi tidak lengkap?","Operator memilih tindakan ketika beberapa indikator memberi sinyal yang berbeda.",'<path d="M30 54V32M30 32L12 14M30 32L48 14"/><circle cx="30" cy="34" r="6" fill="A"/><circle cx="12" cy="12" r="5" fill="P"/><circle cx="48" cy="12" r="5" fill="T"/>',["heuristik","bias","waktu keputusan"]],
+["Kognisi","Cognition","Apa batas perhatian dan ingatan manusia?","Layar dengan terlalu banyak angka membuat operator melewatkan satu angka yang penting.",'<path d="M18 40C8 40 6 26 16 24C14 12 32 8 38 16C48 12 56 24 48 32C54 42 42 48 34 44C28 50 20 48 18 40Z" fill="P"/><path d="M30 18V42M30 28H40M30 36H22" fill="none"/>',["perhatian","memori kerja","beban mental"]],
+["Keterampilan dan kontrol psikomotorik","Psychomotor skills and control","Bagaimana gerakan tangan dan mata dikendalikan serta dilatih?","Merancang tuas dan pegangan kontrol agar mudah dioperasikan dan cepat dikuasai pekerja baru.",'<rect x="20" y="44" width="20" height="10" rx="3" fill="A"/><path d="M30 44V20" stroke-width="5"/><circle cx="30" cy="14" r="8" fill="T"/><path d="M12 30H4M8 26l-4 4 4 4M48 30h8M52 26l4 4-4 4"/>',["waktu reaksi","hukum Fitts","pelatihan"]],
+["Stres, kelelahan, dan kinerja manusia","Stress, fatigue, and human performance","Bagaimana tekanan dan rasa lelah memengaruhi mutu kerja?","Pekerja shift malam lebih rawan salah di jam-jam kewaspadaan sedang rendah.",'<rect x="6" y="18" width="42" height="24" rx="3" fill="W"/><rect x="48" y="25" width="6" height="10" fill="#111"/><rect x="10" y="22" width="9" height="16" fill="T"/><path d="M28 22l-4 8h8l-4 8" fill="none"/>',["beban kerja","kelelahan","shift kerja"]],
+["Kecelakaan kerja dan pencegahannya","Workplace accidents and their prevention","Mengapa kecelakaan terjadi, dan bagaimana mencegahnya sejak rancangan?","Menelusuri kecelakaan terpeleset bukan hanya ke pekerjanya, tetapi juga ke lantai, alas kaki, jadwal, dan prosedur.",'<path d="M30 6L56 52H4Z" fill="A"/><path d="M30 22V38"/><circle cx="30" cy="45" r="2" fill="#111"/>',["akar masalah","kesalahan manusia","hierarki pengendalian"]],
+["Interaksi manusia-komputer","Human-computer interaction","Bagaimana membuat antarmuka yang mudah dipahami dan sulit disalahgunakan?","Dasbor produksi yang menonjolkan tiga indikator terpenting, bukan tiga puluh.",'<rect x="6" y="8" width="48" height="34" rx="3" fill="W"/><rect x="6" y="8" width="48" height="8" fill="P"/><path d="M22 52H38M30 42V52"/><path d="M30 24l12 8-6 1 3 7-4 2-3-7-4 4z" fill="A"/>',["usability","antarmuka","umpan balik"]],
+["Pemrograman kecerdasan buatan","Artificial intelligence programming","Bagaimana AI bisa meniru atau membantu cara manusia mengambil keputusan?","Sistem pendukung keputusan yang memberi saran, sementara manusia tetap memegang keputusan akhir.",'<rect x="12" y="14" width="36" height="32" rx="5" fill="T"/><circle cx="24" cy="30" r="5" fill="W"/><circle cx="38" cy="30" r="5" fill="A"/><path d="M30 14V8M24 40H36"/><circle cx="30" cy="6" r="3" fill="A"/>',["sistem pakar","model kognitif","kolaborasi manusia-AI"]],
+["Sistem kerja kompleks","Complex work system","Apa yang berubah saat banyak orang, mesin, dan aturan saling terhubung?","Ruang kontrol kilang dengan banyak operator, panel, prosedur, dan serah terima antar-shift.",'<path d="M13 15L24 24M47 15L36 24M13 47L24 36M47 47L36 36"/><circle cx="30" cy="30" r="8" fill="A"/><circle cx="10" cy="12" r="5" fill="P"/><circle cx="50" cy="12" r="5" fill="T"/><circle cx="10" cy="50" r="5" fill="T"/><circle cx="50" cy="50" r="5" fill="P"/>',["kerja tim","komunikasi","keandalan sistem"]],
+["Desain lingkungan kerja","Work environment design","Seperti apa lingkungan yang menunjang kerja yang sehat dan efektif?","Mengatur pencahayaan, kebisingan, suhu, dan tata letak ruang agar pekerja tidak cepat lelah.",'<path d="M8 54H32" stroke-width="4"/><path d="M20 54V30L40 12" fill="none"/><path d="M34 8L50 22L40 30L26 16Z" fill="A"/><path d="M50 36l4 4M54 30h4" stroke="#0C7F45"/>',["pencahayaan","kebisingan","iklim kerja"]]];
+const S2=[8,9,12,13];
+document.getElementById("g").innerHTML=T.map((t,i)=>{const j=S2.includes(i),ic=t[4].replace(/fill="([APTW])"/g,(m,k)=>'fill="'+R[k]+'"');
+return `<article class="card ${j?"t":""}"><span class="tag">Topik ${i+1}</span><svg class="ico" viewBox="0 0 60 60" fill="none" stroke="#111" stroke-width="3" aria-hidden="true">${ic}</svg><h3>${t[0]}</h3><div class="en">${t[1]}</div><div class="q">${t[2]}</div><div class="e"><b>Contoh:</b> ${t[3]}</div><div class="terms">${t[5].map(x=>`<span>${x}</span>`).join("")}</div></article>`}).join("");
+</script>
+</body>
+</html>

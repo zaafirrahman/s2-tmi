@@ -1,0 +1,2246 @@
+[
+  {
+    "kode": "TI5001",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Optimisasi & Intelejensia Komputasional",
+      "en": "Computational Optimization & Intelligence"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1.Konsep Optimisasi",
+        "2. Optimisasi Non-Linear",
+        "3. Metaheuristik",
+        "4. Pembelajaran Mesin",
+        "5. Jaringan Syaraf Tiruan"
+      ],
+      "en": [
+        "Optimization Concept",
+        "Non-Linear Optimization",
+        "Metaheuristics",
+        "Machine Learning",
+        "Artificial Neural Network"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "1. Mahasiswa memiliki pemahaman teoritis dari beberapa metode optimisasi dan intelejensia komputasional",
+        "2 Mahasiswa mengetahui perkembangan terkini teknik-teknik optimisasi dan intelejensia komputasional",
+        "3 Mahasiswa mampu menerapkan beberapa metode optimisasi dan intelenjensia komputasional untuk memecahkan kasus nyata"
+      ],
+      "en": [
+        "Students have a theoretical understanding of several optimization methods and computational intelligence.",
+        "Students learn about the latest developments in optimization techniques and computational intelligence.",
+        "Students are able to apply several optimization and computational intelligence methods to solve real cases."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57722"
+  },
+  {
+    "kode": "TI5002",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Analisis Data dan Statistik",
+      "en": "Data and Statistic Analysis"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Pengantar analisis data dan statistika multivariat",
+        "2. Analisis Regresi Linear Majemuk",
+        "3. Analisis Regresi Non-linear (Logit)",
+        "4. Analisis Faktor Eksploratori",
+        "5. Analisis Klaster dan Kelas Laten",
+        "6. Structural equation modeling",
+        "7. Pengantar perancangan eksperimen",
+        "8. Analisis variansi completely randomized design, post-hoc analysis, dan analisis kontras",
+        "9. Analisis variansi multifaktor dan desain blok",
+        "10. Analisis variansi desain faktorial sebagian",
+        "11. Metodologi response surface design"
+      ],
+      "en": [
+        "Introduction to data analysis and multivariate statistics",
+        "Multiple Linear Regression Analysis",
+        "Non-linear Regression Analysis (Logit)",
+        "Exploratory Factor Analysis",
+        "Analisis Klaster dan Kelas Laten",
+        "Structural equation modeling",
+        "Introduction to experimental design",
+        "Analysis of variance completely randomized design, post-hoc analysis, and contrast analysis",
+        "Multifactor analysis of variance and block design",
+        "Partial factorial design analysis of variance",
+        "Metodologi response surface design"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Memahami prinsip-prinsip dasar analisis dan kerangka umum pengolahan, interpretasi, serta analisis data dan statistik untuk penelitian empiris",
+        "Memahami dan menerapkan kerangka umum pengumpulan, pengolahan, interpretasi serta analisis data statistika memanfaatkan metode desain eksperimen",
+        "Memahami perkembangan alat analisis data statistik terkini dan mampu menentukan pilihan alat analisis yang tepat untuk situasi permasalahan yang dihadapi"
+      ],
+      "en": [
+        "Understand the basic principles of analysis and the general framework for processing, interpreting, and analyzing data and statistics for empirical research.",
+        "Understand and apply the general framework for collecting, processing, interpreting and analyzing statistical data using experimental design methods.",
+        "Understand the development of the latest statistical data analysis tools and be able to determine the right choice of analysis tools for the problem situation faced."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57723"
+  },
+  {
+    "kode": "TI5003",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Pemodelan dan Berpikir Sistem",
+      "en": "System Thinking and Modelling"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Konsep Sistem",
+        "Pemodelan sistem",
+        "Model Diagramatik",
+        "Model Konseptual",
+        "Model Matematik",
+        "Model Deskriptif",
+        "Model Optimasi",
+        "Model Empiris",
+        "Verifikasi dan validasi Model",
+        "Soft System"
+      ],
+      "en": [
+        "System Concept",
+        "System modeling",
+        "From the Model Diagram",
+        "Conceptual Model",
+        "Mathematical Model",
+        "Descriptive Model",
+        "Optimization Model",
+        "Empirical Model",
+        "Model Verification and Validation",
+        "Soft System"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mampu untuk memahami konsep sistem dan model",
+        "Mahasiswa mampu untuk memahami prinsip-prinsip pemodelan sistem dan menerapkannya dalam konteks pemecahan masalah",
+        "Mahasiswa mampu menyampaikan hasil analisis model sistem melalui laporan tertulis dan presentasi lisan dan mudah dipahami oleh pemangku kepentingan."
+      ],
+      "en": [
+        "Students are able to understand the concept of systems and models",
+        "Students are able to understand the principles of system modeling and apply them in the context of problem solving.",
+        "Students are able to convey the results of system model analysis through written reports and oral presentations and are easily understood by stakeholders."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57724"
+  },
+  {
+    "kode": "TI5004",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Metodologi Penelitian dan Literasi Digital",
+      "en": "Methodology of Research and Digital Literacy"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Nature dan tujuan penelitian, konsep dan elemen metodologi penelitian",
+        "Penentuan topik penelitian, identifikasi dan perumusan masalah, kebaruan dan/atau nilai inovatif penelitian",
+        "Research question, penentuan hipotesa, perancangan enelitian",
+        "Desain eksperimen, konsep variabel bebas dan variabel terkait atau metode pemerolehan data lainnya sesuai dengan nature keilmuannya",
+        "Sampling, sample, sampling error, sample size, karakteristik sample yang baik dan konsiderasi praktis dalam sampling",
+        "Konsep digital, model dan strategi komunikasi, penelurusan, dan kolaborasi digital secara afektif dan positif",
+        "Pemanfaatan digital tools",
+        "Prinsip-prinsip literasi data, artificial intelligence, machine learning dan deep learning",
+        "ntegritas dan etika akademik dalam riset, proyek, dan publikasi ilmiah"
+      ],
+      "en": []
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mampu untuk memahami metodolologi penelitian, khususnya yang digunakan dalam disiplin Teknik dan Manajemen Industri",
+        "Mahasiswa mampu untuk menyusun dan mempresetasikan proposal penelitian",
+        "Mampu memahami konsep digital, model dan strategi untuk berkomunikasi, berkolaborasi, melakukan penelusuran, mengkonsumsi, membuat, dan mendistribusikan informasi dalam dunia digital secara efektif dan positif",
+        "Mampu memanfaarkan digital tools secara efektif dan positif",
+        "Mampu memahami prinsip-prinsip literasi data, artificial intelligence, machine learning, dan deep learning"
+      ],
+      "en": [
+        "Students are able to understand research methodology, especially that used in the discipline of Industrial Engineering and Management.",
+        "Students are able to compile and present research proposals",
+        "Able to understand digital concepts, models and strategies to communicate, collaborate, search, consume, create and distribute information in the digital world effectively and positively.",
+        "Able to utilize digital tools effectively and positively",
+        "Able to understand the principles of data literacy, artificial intelligence, machine learning, and deep learning"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57725"
+  },
+  {
+    "kode": "TI5006",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Pemeliharaan",
+      "en": "Maintenance Systems"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Pengantar sistem dan manajemen pemeliharaan",
+        "Evolusi manajemen pemeliharaan",
+        "Strategic maintenance management",
+        "Total productive maintenance, reliability centre maintenance, condition-based maintenance, dan risk- based maintenance",
+        "Pemodelan kerusakan (keandalan) sistem",
+        "Manajemen keandalan sistem",
+        "Model pemeliharaan (inspeksi) serta model pemeliharaan dan penggantian",
+        "Optimisasi pemeliharaan berbasis kondisi"
+      ],
+      "en": [
+        "Introduction to maintenance systems and management",
+        "The evolution of maintenance management",
+        "Strategic maintenance management",
+        "Total productive maintenance, reliability center maintenance, condition-based maintenance, and risk- based maintenance",
+        "System failure (reliability) modeling",
+        "System reliability management",
+        "Maintenance (inspection) model as well as maintenance and replacement model",
+        "Condition-based maintenance optimization"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Memahami manajemen pemeliharaan dari perpektif bisnis yang mempertimbangkan aspek teknik (pola kerusakan, keandalan, penggunaan peralatan/mesin) dan aspek komersial (dampak kerusakan pada kinerja bisnis)",
+        "Memahami pendekatan kuantitatif (model kerusakan/keandalan, dan kebijakan pemeliharaan dan penggantian) untuk manajemen pemeliharaan efektif.",
+        "Mampu menggunakan pendekatan kuantitatif untuk menganalisis data kerusakan, mmemodelkan kebijakan pemeliharaan dan mencari solusi optimal (yang meminimasi ongkos pemeneliharaan dan/atau maksimasi availabilitas)"
+      ],
+      "en": [
+        "Understand maintenance management from a business perspective that considers technical aspects (failure patterns, reliability, equipment/machine usage) and commercial aspects (impact of damage on business performance)",
+        "Understand quantitative approaches (failure/reliability models, and maintenance and replacement policies) for effective maintenance management.",
+        "Able to use quantitative approaches to analyze damage data, model maintenance policies and find optimal solutions (which minimize maintenance costs and/or maximize availability)"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57726"
+  },
+  {
+    "kode": "TI5007",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Perencanaan dan Pengendalian Produksi",
+      "en": "Production Planning and Control System"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Sistem MRP II, DRP, FSA, LOMC",
+        "2. Therory of constraints, just in time",
+        "3. FMS, sistem MTO",
+        "4. Sistem produksi batch, sistem produksi kontinu",
+        "5. Sistem produksi bebrasis proyek",
+        "6. Sistem ERP dan SCM"
+      ],
+      "en": [
+        "1. MRP II, DRP, FSA, LOMC systems",
+        "2. Theory of constraints, just in time",
+        "3. FMS, MTO system",
+        "4. Batch production system, continuous production system",
+        "5. Project-based production system",
+        "6. ERP and SCM systems"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Memahami SP3 yang dikenal dalam teori dan praktik perusahaan manufaktur",
+        "Memahami hubungan antara karakteristik SP3 dan karakteristik perusahaaan",
+        "Memahami aspek-aspek dalam perancangan SP3",
+        "Memahami tahapan dan pelaksanaan perancangan SP3"
+      ],
+      "en": [
+        "Understanding SP3 which is known in the theory and practice of manufacturing companies",
+        "Understanding the relationship between SP3 characteristics and company characteristics",
+        "Understand aspects of SP3 design",
+        "Understand the stages and implementation of SP3 design"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57727"
+  },
+  {
+    "kode": "TI5008",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Rekayasa Faktor Manusia",
+      "en": "Human Factors Engineering"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Pengantar faktor manusia",
+        "Elemen-elemen analisis faktor manusia",
+        "Perubahan sistem dari waktu ke waktu",
+        "Psikofisika",
+        "Auditori dan tactile displays",
+        "Pengambilan keputusan",
+        "Kognisi",
+        "Keterampilan dan kontrol psikomotorik",
+        "Stres, kelelahan, dan kinerja manusia",
+        "Kecelakaan kerja dan pencegahannya",
+        "Interaksi manusia-komputer",
+        "Pemrograman kecerdasan buatan",
+        "Sistem kerja kompleks",
+        "Desain lingkungan kerja"
+      ],
+      "en": [
+        "Introduction to human factors",
+        "Elements of human factors analysis",
+        "System changes over time",
+        "Psychophysics",
+        "Auditory and tactile displays",
+        "Decision-making",
+        "Cognition",
+        "Psychomotor skills and control",
+        "Stress, fatigue, and human performance",
+        "Workplace accidents and their prevention",
+        "Human-computer interaction",
+        "Artificial intelligence programming",
+        "Complex work system",
+        "Work environment design"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mampu memahami kelebihan dan keterbatasan manusia sebagai objek yang menjadi pusat rekayasa",
+        "Mahasiswa mampu memahami rekayasa yang dilakukan terhadap faktor manusia sehingga didapatkan rancangan perbaikan yang efektif dan efisien"
+      ],
+      "en": [
+        "Students are able to understand the strengths and limitations of humans as objects that are the center of engineering.",
+        "Students are able to understand the engineering carried out on human factors so that effective and efficient improvement designs are obtained."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57728"
+  },
+  {
+    "kode": "TI5009",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Manajemen Keselamatan dan Kesehatan Kerja",
+      "en": "Occupational Safety & Health Management"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Teori/model penyebab kecelakaan",
+        "Sistem manajemen keselamatan dan kesehatan kerja (standard dan peraturan)",
+        "Framework identifikasi dan evaluasi risiko K3",
+        "Tanggapan atas risiko K3",
+        "Budaya K3 perusahaan",
+        "Faktor manusia dalam Manajemen K3",
+        "Safety II"
+      ],
+      "en": []
+    },
+    "cpmk": {
+      "id": [
+        "Mampu memahami pentingnya manajemen keselamatan dan kesehatan kerja",
+        "Mampu melakukan penilaian risiko dan evaluasi risiko keselamatan dan kesehatan kerja dengan menggunakan framework manajemen keselamatan dan kesehatan kerja yang relevan sesuai peraturan perundangan dan/atau standard",
+        "Mampu merancang tanggapan risiko K3 di suatu sistem dengan memanfaatkan prinsip manajemen K3"
+      ],
+      "en": []
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57729"
+  },
+  {
+    "kode": "TI5010",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Manajemen Produktivitas",
+      "en": "Productivity Management"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Konsep Produktivitas dan Manajemen Produktivitas",
+        "2. Produktivitas Tingkat Nasional",
+        "3. Produktivitas Sektor Industri",
+        "4. Produktivitas Organisasi Perusahaan",
+        "5. Produktivtas Kerja Tim dan Individu",
+        "6. Pengembangan Produktivitas dan Daya Saing"
+      ],
+      "en": [
+        "1. The Concept of Productivity and Productivity Management",
+        "2. National Level Productivity",
+        "3. Industrial Sector Productivity",
+        "4. Productivity of Company Organization",
+        "5. Team and Individual Work Productivity",
+        "6. Development of Productivity and Competitiveness"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memiliki pengetahuan dan pemahaman teoritis metode pengukuran, analisa dan peningkatan produktivitas baik pada tingkat nasional, sektoral, organisasi perusahaan, maupun kerja tim dan individu.",
+        "Mahasiswa memiliki kemampuan untuk melakukan pengukuran, membuat analisa dan merekomendasikan peningkatan produktivitas baik pada tingkat nasional, sektoral, organisasi perusahaan, maupun kerja tim dan individu.",
+        "Mahasiswa mengetahui perkembangan teori hasil penelitian dan best practices manajemen produktivitas",
+        "Mahasiswa mampu mendemontrasikan kemampuan konseptual untuk meningkatkan produktivitas pada salah satu level analisa secara kelompok maupun mandiri."
+      ],
+      "en": [
+        "Students have theoretical knowledge and understanding of methods for measuring, analyzing and improving productivity at the national, sectoral, corporate organizational, and team and individual levels.",
+        "Students have the ability to measure, analyze and recommend productivity improvements at the national, sectoral, corporate organizational, and team and individual levels.",
+        "Students learn about the development of research results theory and best practices in productivity management.",
+        "Students are able to demonstrate conceptual skills to increase productivity at one level of analysis, both in groups and independently."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57730"
+  },
+  {
+    "kode": "TI5011",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Manajemen Strategis",
+      "en": "Strategic Management"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Konsep dan prinsip Manajemen Strategis",
+        "2. Pengembangan Strategi Bisnis",
+        "3. Pengembangan Strategi korporat",
+        "4. Analisa kasus",
+        "5. Analisa riset terkini bidang Manajemen Strategis"
+      ],
+      "en": [
+        "Concepts and principles of Strategic Management",
+        "Business Strategy Development",
+        "Corporate Strategy Development",
+        "Case analysis",
+        "Analysis of the latest research in the field of Strategic Management"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memiliki pemahaman tentang konsep dan prinsip manajemen strategis",
+        "Mahasiswa mengetahui perkembangan terkini arah riset dalam bidang Manajemen Strategis",
+        "Mahasiswa mampu menganalisis kasus untuk memecahkan kasus nyata"
+      ],
+      "en": [
+        "Students have an understanding of the concepts and principles of strategic management.",
+        "Students learn about the latest developments in research directions in the field of Strategic Management.",
+        "Students are able to analyze cases to solve real cases"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57731"
+  },
+  {
+    "kode": "TI5012",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Informasi Enterprise",
+      "en": "Enterprise Information System"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Konsep Sistem Informasi dan Sistem Enterprise",
+        "Pengembangan Sistem Informasi",
+        "Perancangan Model Proses",
+        "Perancangan Model Data"
+      ],
+      "en": [
+        "Concept of Information Systems and Enterprise Systems",
+        "Information Systems Development",
+        "Process Model Design",
+        "Data Model Design"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Memahami peran sistem informasi dan pemanfaatan Internet dalam mendukung kinerja enterprise",
+        "Memahami perkembangan teknologi pendukung sistem informasi enterprise",
+        "Memahami pendekatan-pendekatan dalam pengembangan dan implementasi sistem informasi enterprise",
+        "Mampu menganalisis kebutuhan sistem informasi sebuah enterprise",
+        "Mampu merencanakan proyek implementasi SI enterprise"
+      ],
+      "en": [
+        "Understanding the role of information systems and the use of the Internet in supporting enterprise performance",
+        "Understanding the development of technology supporting enterprise information systems",
+        "Understand the approaches in developing and implementing enterprise information systems",
+        "Able to analyze the information system needs of an enterprise",
+        "Able to plan enterprise IS implementation projects"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57732"
+  },
+  {
+    "kode": "TI5013",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Pengambilan Keputusan Multi Kriteria",
+      "en": "Multi Criteria Decision Making"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Konsep Pengambilan Keputusan Multi-criteria",
+        "Model-model Keputusan Multi-criteria"
+      ],
+      "en": [
+        "Multi-criteria Decision Making Concept",
+        "Multi-criteria Decision Models"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Memahami beberapa pendekatan dalam menganalisis keputusan multi-criteria",
+        "Mampu merancang dan menganalisis model keputusan multi-kriteria"
+      ],
+      "en": [
+        "Understand several approaches to analyzing multi-criteria decisions",
+        "Able to design and analyze multi-criteria decision models"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57733"
+  },
+  {
+    "kode": "TI5014",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Rantai Nilai",
+      "en": "Value Chain System"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Value, value creation and value delivery",
+        "Rantai suplai dan rantai nilai",
+        "Strategi kompetisi dan keunggulan kompetitif perusahaan",
+        "Komponen aktivitas rantai nilai: aktivitas primer dan pendukung (Inbound logistics, operations, marketing and sales, outbound logistics, services, infrastructure and human resource management)",
+        "Kompetensi inti dan struktur rantai nilai",
+        "Organisasi dan performansi rantai nilai",
+        "Analisis rantai nilai internal perusahaan",
+        "Analisis integrasi vertikal",
+        "Sistem rantai suplai dan manajemen operasi",
+        "Penciptaan nilai melalui rantai suplai",
+        "Rantai nilai industri",
+        "Perancangan sistem rantai nilai"
+      ],
+      "en": [
+        "alue, value creation and value delivery",
+        "Supply chain and value chain",
+        "Competitive strategy and competitive advantage of the company",
+        "Value chain activity components: primary and supporting activities (inbound logistics, operations, marketing and sales, outbound logistics, services, infrastructure and human resource management)",
+        "Core competencies and value chain structure",
+        "Value chain organization and performance",
+        "Internal value chain analysis of the company",
+        "Vertical integration analysis",
+        "Supply chain systems and operations management",
+        "Value creation through the supply chain",
+        "Industrial value chain",
+        "Value chain system design"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa dapat menerapkan konsep, prinsip dan metoda untuk memberikan rekomendasi strategi dan keputusan yang sesuai untuk sistem rantai nilai berdasarkan permasalahan dan konteksnya",
+        "Mahasiswa dapat merancang struktur sistem rantai nilai strategik yang sesuai dengan konteks permasalahannya."
+      ],
+      "en": [
+        "Students can apply concepts, principles and methods to provide recommendations for appropriate strategies and decisions for value chain systems based on the problems and context.",
+        "Students can design a strategic value chain system structure that suits the context of the problem."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57734"
+  },
+  {
+    "kode": "TI5015",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Simulasi Sistem",
+      "en": "Simulation System"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Deterministic-Static Simulation",
+        "Deterministic-Dynamic Simulation",
+        "Random Number Generation",
+        "Random Variate Generation",
+        "Probabilistic-Static Simulation",
+        "Discrete-Event Simulation",
+        "Input Data Analysis",
+        "Output Data Analysis",
+        "Model Verification and Validation",
+        "System Comparison Analysis"
+      ],
+      "en": []
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mampu memahami konsep dasar dan metodologi dalam simulasi",
+        "Mahasiswa mampu mengembangkan model simulasi dan mengusulkan rekomendasi untuk perbaikan sistem menggunakan model simulasi"
+      ],
+      "en": [
+        "Students are able to understand basic concepts and methodologies in simulations",
+        "Students are able to develop simulation models and propose recommendations for system improvements using simulation models."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57735"
+  },
+  {
+    "kode": "TI5016",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Manajemen Proyek Sistem Kompleks",
+      "en": "Project Management for Complex System"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Konsep dan prinsip dasar manajemen proyek",
+        "Konsep dan prinsip dasar sistem kompleks",
+        "Perencanaan Proyek",
+        "Pengorganisasian proyek",
+        "Monitoring dan Pengendalian proyek",
+        "Aplikasi manajemen proyek dalam sistem kompleks"
+      ],
+      "en": [
+        "Basic concepts and principles of project management",
+        "Basic concepts and principles of complex systems",
+        "Project Planning",
+        "Project organization",
+        "Project Monitoring and Control",
+        "Project management applications in complex systems"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mamu memahami definisi, konteks dan komponen dari sistem kompleks",
+        "Mahasiswa mampu menjelaskan karakteristik proyek, siklus hidup proyek, dan peran manajemen proyek,",
+        "Mahasiswa mampu memilih alternatif terbaik dari sekumpulan proyek dan memahami pentingnya portofolio proyek",
+        "Mahasiswa mampu menjelaskan dan merancang alternatif struktur proyek, peran manajer proyek",
+        "Mahasiswa mampu membuat perencanaan ruang lingkup dan jadwal proyek",
+        "Mahasiswa mampu mengevaluasi kemajuan proyek menggunakan dan menentukan status proyek.",
+        "Mahasiswa mampu memahami bagaimana mengelola proyek dalam konteks sistem kompleks",
+        "Mahasiswa memahami pentingnya komunikasi, negosiasi dan kerja sama tim dalam proyek"
+      ],
+      "en": [
+        "Students are able to understand the definition, context and components of complex systems.",
+        "Students are able to explain project characteristics, project life cycle, and the role of project management,",
+        "Students are able to choose the best alternative from a set of projects and understand the importance of a project portfolio.",
+        "Students are able to explain and design alternative project structures, the role of project managers.",
+        "Students are able to plan the scope and schedule of a project.",
+        "Students are able to evaluate project progress using and determine project status.",
+        "Students are able to understand how to manage projects in the context of complex systems.",
+        "Students understand the importance of communication, negotiation and teamwork in projects."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57736"
+  },
+  {
+    "kode": "TI5017",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Pengembangan Sistem Rantai Nilai",
+      "en": "Value Chain System Development"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Sistem Rantai Nilai, Globalisasi dan Pembangunan Industri: – Konsep dasar rantai nilai – Pendekatan dalam pengembangan rantai nilai – Globalisasi dan keterlibatan negara berkembang",
+        "Dinamika Sistem Rantai Nilai dan Cakupannya – Perkembangan rantai nilai global – Dinamika global sistem rantai nilai – Dinamika sektoral sistem rantai nilai",
+        "Segmentasi industri dan strategi kompetisi",
+        "Analisis rantai nilai industrial – Pendekatan analisis rantai nilai – Analisis rantai nilai berdasarkan 7 dimensi – Proses analisis rantai nilai – Penggunaan hasil diagnosis sistem rantai nilai",
+        "Pengembangan Sistem Rantai Nilai – Drivers pengembangan rantai nilai – Siklus proyek pengembangan rantai nilai – Pengaturan (governance) sistem rantai nilai – Peningkatan kapasitas untuk memenuhi standar dan mutu",
+        "Strategi korporasi dan keunggulan kompetitif",
+        "Performansi sistem rantai nilai",
+        "Analisis rantai nilai internal perusahaan",
+        "Strategi perusahaan dan struktur rantai nilai",
+        "Alih daya proses bisnis (business process ousourcing)",
+        "Integrasi Vertikal"
+      ],
+      "en": [
+        "Value Chain Systems, Globalization, and Industrial Development: – Basic Value Chain Concepts – Approaches to Value Chain Development – Globalization and the Involvement of Developing Countries",
+        "Value Chain System Dynamics and Its Scope – Global Value Chain Developments – Global Value Chain System Dynamics – Sectoral Value Chain System Dynamics",
+        "Industry segmentation and competitive strategy",
+        "Industrial value chain analysis – Value chain analysis approach – Value chain analysis based on 7 dimensions – Value chain analysis process – Use of value chain system diagnostic results",
+        "Value Chain System Development – Value chain development drivers – Value chain development project cycle – Value chain system governance – Capacity building to meet standards and quality",
+        "Corporate strategy and competitive advantage",
+        "Value chain system performance",
+        "Internal value chain analysis of the company",
+        "Corporate strategy and value chain structure",
+        "Business process outsourcing",
+        "Vertical Integration"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memahami prinsip-prinsip dasar pengembangan rantai nilai.",
+        "Mahasiswa mampu menganalisis berbagai kerangka dan model rantai nilai.",
+        "Mahasiswa mampu menyusun rencana pengembangan sistem rantai nilai sektoral",
+        "Mahasiswa mampu merancang sistem rantai nilai yang efektif dalam organisasi.",
+        "Mahasiswa memahami prinsip-prinsip dasar pengembangan rantai nilai.",
+        "Mahasiswa mampu menganalisis berbagai kerangka dan model rantai nilai."
+      ],
+      "en": [
+        "Students understand the basic principles of value chain development.",
+        "Students are able to analyze various value chain frameworks and models.",
+        "Students are able to prepare sectoral value chain system development plans",
+        "Students are able to design an effective value chain system in an organization.",
+        "Students understand the basic principles of value chain development.",
+        "Students are able to analyze various value chain frameworks and models."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57737"
+  },
+  {
+    "kode": "TI5018",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Manufaktur Cerdas",
+      "en": "Intelligent Manufacturing System"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Konsep smart factory dan industry 4.0",
+        "2. Analisis big data, IoT, sensor, MES, dan additive manufacturing",
+        "3. Pengembangan kecerdasan buatan dan machine learning",
+        "4. Komputasi awan, cyber-physical system, indikator penilaian, dan ekspektasi kebutuhan teknologi terkini"
+      ],
+      "en": [
+        "1. The concept of smart factory and industry 4.0",
+        "2. Analysis of big data, IoT, sensors, MES, and additive manufacturing",
+        "3. Development of artificial intelligence and machine learning",
+        "4. Cloud computing, cyber-physical systems, assessment indicators, and expectations of current technology needs"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mampu memahami dan mengaplikasikan teknologi pendukung pada sistem manufaktur cerdas"
+      ],
+      "en": [
+        "Able to understand and apply supporting technology to intelligent manufacturing systems"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57738"
+  },
+  {
+    "kode": "TI5019",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Manajemen Kualitas",
+      "en": "Performance Management System"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Konsep & Prinsip Manajemen Kualitas",
+        "2. Peningkatan Berkelanjutan",
+        "3. People empowerment",
+        "4. Customer Satisfaction"
+      ],
+      "en": [
+        "1. Concepts & Principles of Quality Management",
+        "2. Continuous Improvement",
+        "3. People empowerment",
+        "4. Customer Satisfaction"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "1. Memahami kualitas produk, proses, dan organisasi sebagai dasar untuk melakukan identifikasi kebutuhan dalam pengembangan dan implementasi sistem manajemen kualitas",
+        "2. Memahami dan mampu merancang sistem manajemen kualitas dalam aspek peningkatan berkelanjutan, pemberdayaan manusia dan kepuasan pelanggan"
+      ],
+      "en": [
+        "1. Understand the quality of products, processes and organizations as a basis for identifying needs in the development and implementation of quality management systems.",
+        "2. Understand and be able to design a quality management system in the aspects of continuous improvement, human empowerment and customer satisfaction."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57739"
+  },
+  {
+    "kode": "TI5020",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Manajemen Industri Kecil Modern",
+      "en": "Management of Modern SMEs"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Konsep Manajemen Industri Kecil",
+        "2. Analisis Industri Kecil",
+        "3. Tipe Industri Kecil",
+        "4. Perkembangan Industri Kecil",
+        "5. Pembinaan Industri Kecil"
+      ],
+      "en": [
+        "1. Small Industry Management Concept",
+        "2. Small Industry Analysis",
+        "3. Type of Small Industry",
+        "4. Development of Small Industries",
+        "5. Development of Small Industries"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memahami pengetahuan dasar tentang konsep manajemen UKM dan perilakunya dalam konteks organisasi untuk mengidentifikasi, memilih, mengorganisir, mengelola, dan mengembangkan UKM secara efektif dan efisien."
+      ],
+      "en": [
+        "Students understand basic knowledge about the concept of SME management and its behavior in an organizational context to identify, select, organize, manage, and develop SMEs effectively and efficiently."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57740"
+  },
+  {
+    "kode": "TI5021",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Standardisasi Industri",
+      "en": "Industrial Standardization"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Definisi dan ruang lingkup standard dan sistem standarisasi",
+        "2. Sejarah perkembangan standard, standar kesisteman (menurut ISO)",
+        "3. Elemen-elemen sistem standarisasi (badan pengelola standar, metrology, penilaian kesesuaian, dan lembaga akreditasi)",
+        "4. Implementasi sistem manajemen kualitas"
+      ],
+      "en": [
+        "1. Definition and scope of standards and standardization systems",
+        "2. History of the development of standards, system standards (according to ISO)",
+        "3. Elements of the standardization system (standards management body, metrology, conformity assessment, and accreditation body)",
+        "4. Implementation of quality management system"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mampu mengembangkan standar baru dan mengevaluasi standar yang ada."
+      ],
+      "en": [
+        "Students are able to develop new standards and evaluate existing standards. Quality management system"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57741"
+  },
+  {
+    "kode": "TI5022",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Strategi Manufaktur",
+      "en": "Manufacturing Strategies"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Kerangka dasar pengelolaan sistem manufaktur dan perannya dalam menciptakan daya saing",
+        "2. Konsep dasar strategi dan strategi manufaktur",
+        "3. Pengembangan strategi manufaktur",
+        "4. Komponen strategi manufaktur"
+      ],
+      "en": [
+        "1. The basic framework for managing manufacturing systems and its role in creating competitiveness",
+        "2. Basic concepts of strategy and manufacturing strategy",
+        "3. Development of manufacturing strategy",
+        "4. Components of manufacturing strategy"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Kemampuan merancang strategi manufaktur dalam konteks pengambilan keputusan struktural dan infrastruktur sistem manufaktur yang didasarkan pada indeks performansi persaingan tertentu."
+      ],
+      "en": [
+        "The ability to design manufacturing strategies in the context of structural and infrastructural decision-making of manufacturing systems based on specific competitive performance indices."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57742"
+  },
+  {
+    "kode": "TI5023",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Perencanaan Desain dan Proses",
+      "en": "Design and Process Planning Systems"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Geometry and Feature Modelling in Manufacturing",
+        "2. Data Exchanging and Feature Mapping",
+        "3. Manufacturing Process Planning",
+        "4. CAD/CAPP/CAM Technology Trends"
+      ],
+      "en": []
+    },
+    "cpmk": {
+      "id": [
+        "Memahami dan mampu menggunakan desain berbasis fitur.",
+        "Memahami dan mampu menggunakan perencanaan proses berbasis fitur"
+      ],
+      "en": [
+        "Understand and be able to use feature-based design.",
+        "Understand and be able to use feature-based process planning"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57743"
+  },
+  {
+    "kode": "TI5024",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Optimasi Dinamis Sistem Manufaktur",
+      "en": "Dynamic Optimisation in Manufacturing Systems"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Teknik optimisasi untuk model bervariabel kontinyu, secara metoda analitik dan numerik, untuk model Sistem Manufaktur khususnya bidang Perencanaan dan Pengendalian Produksi.",
+        "2. Teknik-teknik meliputi: Teori Pengendalian (Control Theory), caluculus variation dan kontrol optimal."
+      ],
+      "en": [
+        "1. Optimization techniques for continuous variable models, using analytical and numerical methods, for Manufacturing System models, especially in the field of Production Planning and Control.",
+        "2. Techniques include: Control Theory, caluculus variation and optimal control."
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Menjelaskan teknik optimasi dinamis yang secara analitis menekankan pada persamaan keadaan linier, variasi kalkulus dan kendali optimal",
+        "Menerapkan teknik-teknik optimasi dinamis untuk permasalahan manufaktur khususnya di bidang perencanaan dan pengendalian produksi"
+      ],
+      "en": [
+        "Describes dynamic optimization techniques that analytically emphasize linear equations of state, calculus of variations and optimal control.",
+        "Applying dynamic optimization techniques to manufacturing problems, particularly in the field of production planning and control."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57744"
+  },
+  {
+    "kode": "TI5025",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Strategi Peningkatan Kinerja",
+      "en": "Performance Improvement Strategy"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Produktivitas dan kelangsungan bisnis",
+        "Rekayasa Sistem Kerja - Review",
+        "Peningkatan produktivitas di tempat kerja – pendekatan Toyota",
+        "Filosofi dan prinsip Toyota Way",
+        "Perbaikan kinerja di industri jasa",
+        "Perbaikan kinerja di industri proses",
+        "Perbaikan kinerja – pendekatan kontemporer lain",
+        "Kasus"
+      ],
+      "en": [
+        "Productivity and business continuity",
+        "Work Systems Engineering - Review",
+        "Increasing productivity in the workplace – the Toyota approach",
+        "Philosophy and principles of the Toyota Way",
+        "Performance improvement in the service industry",
+        "Performance improvement in the process industry",
+        "Performance improvement – ​​another contemporary approach",
+        "Case"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mampu mengenali permasalahan produktivitas dan kualitas di tempat kerja, serta mengusulkan perbaikannya melalui pendekatan Toyota",
+        "Mahasiswa mampu memilih teknik perbaikan kerja yang optimal, dengan memperhatikan aspek efektivitas dan efisiensi"
+      ],
+      "en": [
+        "Students are able to identify productivity and quality problems in the workplace, and propose improvements using the Toyota approach.",
+        "Students are able to choose optimal work improvement techniques, taking into account aspects of effectiveness and efficiency."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57745"
+  },
+  {
+    "kode": "TI5026",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Manajemen Beban Kerja",
+      "en": "Worload Management"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Pengantar manajemen beban kerja",
+        "Kapasitas kerja, stress, dan kelelahan",
+        "Latihan dan pekerjaan",
+        "Body rhythm dan jadwal kerja",
+        "Beban kerja mental",
+        "Pengukuran kinerja yang berdiri sendiri dari beban kerja",
+        "Pengukuran kinerja tugas sekunder dari beban kerja",
+        "Pengukuran subjektif dari beban kerja",
+        "Simulasi beban kerja",
+        "Disosiasi beban kerja dan kinerja"
+      ],
+      "en": [
+        "Introduction to workload management",
+        "Work capacity, stress, and fatigue",
+        "Exercise and work",
+        "Body rhythm and work schedule",
+        "Mental workload",
+        "Stand-alone performance measurement of workload",
+        "Secondary task performance measurement of workload",
+        "Subjective measurement of workload",
+        "Workload simulation",
+        "Dissociation of workload and performance"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mampu memahami beban kerja manusia baik secara fisik",
+        "Mahasiswa mampu memahami beban kerja manusia baik secara mental",
+        "Mahasiswa mampu memahami pengukuran beban kerja fisik",
+        "Mahasiswa mampu memahami pengukuran beban kerja mental",
+        "Mahasiswa mampu merancang manajemen sistem kerja berdasarkan beban kerja yang diintegrasikan dengan informasi dan teknologi"
+      ],
+      "en": [
+        "Students are able to understand the human workload both physically",
+        "Students are able to understand the human workload both mentally",
+        "Students are able to understand the measurement of physical workload",
+        "Students are able to understand the measurement of mental workload",
+        "Students are able to design work system management based on workload integrated with information and technology."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57746"
+  },
+  {
+    "kode": "TI5033",
+    "sks": 4,
+    "nama_mk": {
+      "id": "Metodologi Penelitian II (Manajemen Rekayasa)",
+      "en": "Research Methodology II (Engineering Management)"
+    },
+    "bahan_kajian": {
+      "id": [],
+      "en": []
+    },
+    "cpmk": {
+      "id": [],
+      "en": []
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/58226"
+  },
+  {
+    "kode": "TI6004",
+    "sks": 4,
+    "nama_mk": {
+      "id": "Tesis I",
+      "en": "Thesis I"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Pemetaan research gap, novelty, kontribusi ilmiah dan praktis",
+        "Operasionalisasi konstruk",
+        "Perancangan instrumen/protokol",
+        "Sampling dan power analysis",
+        "Etika penelitian",
+        "Penyusunan proposal penelitian",
+        "Presentasi proposal penelitian",
+        "Ergonomi, rekayasa kerja, dan keselamatan kerja*",
+        "Sistem manufaktur*",
+        "Manajemen industri*",
+        "Sistem informasi*",
+        "Sistem rantai nilai*",
+        "Manajemen rekayasa*"
+      ],
+      "en": [
+        "Mapping research gaps, novelty, scientific and practical contributions",
+        "Operationalization of constructs",
+        "Instrument/protocol design",
+        "Sampling dan power analysis",
+        "Research ethics",
+        "Preparation of research proposals",
+        "Research proposal presentation",
+        "Ergonomics, work engineering, and occupational safety*",
+        "Manufacturing system*",
+        "Industrial management*",
+        "Information Systems*",
+        "Value chain system*",
+        "Engineering management*"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Memiliki kemampuan untuk merancang dan melakukan pengumpulan, analisis, serta interpretasi data.",
+        "Memiliki kemampuan untuk melakukan identifikasi dan formulasi permasalahan kompleks Teknik dan Manajemen Industri",
+        "Memiliki kemampuan untuk melakukan pemecahan permasalahan dan menganalisis dampak solusi dalam konteks global, ekonomi, lingkungan, dan sosial sesuai etika profesi",
+        "Mampu menyusun proposal penelitian secara komprehensif, sistematis, dan konsisten",
+        "Mampu mempresentasikan proposal penelitian dalam sidang proposal"
+      ],
+      "en": [
+        "Have the ability to design and conduct data collection, analysis, and interpretation.",
+        "Have the ability to identify and formulate complex problems in Industrial Engineering and Management",
+        "Have the ability to solve problems and analyze the impact of solutions in a global, economic, environmental and social context in accordance with professional ethics.",
+        "Able to compile research proposals comprehensively, systematically and consistently",
+        "Able to present research proposals in proposal hearings"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57811"
+  },
+  {
+    "kode": "TI6005",
+    "sks": 4,
+    "nama_mk": {
+      "id": "Proyek I",
+      "en": "Project I"
+    },
+    "bahan_kajian": {
+      "id": [],
+      "en": []
+    },
+    "cpmk": {
+      "id": [
+        "Memiliki kemampuan untuk merancang dan melakukan pengumpulan, analisis, serta interpretasi data.",
+        "Memiliki kemampuan untuk melakukan identifikasi dan formulasi permasalahan kompleks Teknik dan Manajemen Industri",
+        "Memiliki kemampuan untuk melakukan pemecahan permasalahan dan menganalisis dampak solusi dalam konteks global, ekonomi, lingkungan, dan sosial sesuai etika profesi",
+        "Mampu menyusun proposal penelitian secara komprehensif, sistematis, dan konsisten",
+        "Mampu mempresentasikan proposal penelitian dalam sidang proposal"
+      ],
+      "en": [
+        "Have the ability to design and conduct data collection, analysis, and interpretation.",
+        "Have the ability to identify and formulate complex problems in Industrial Engineering and Management",
+        "Have the ability to solve problems and analyze the impact of solutions in a global, economic, environmental and social context in accordance with professional ethics.",
+        "Able to compile research proposals comprehensively, systematically and consistently",
+        "Able to present research proposals in proposal hearings"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57815"
+  },
+  {
+    "kode": "TI6021",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Teori Penjadwalan",
+      "en": "Scheduling Theory"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Konfigurasi dan penjadwalan mesin tunggal, mesin parallel, flow shop dan job shop",
+        "2. Penjadwalan batch dan lot streaming",
+        "3. Pendekatan matematik dan heuristik"
+      ],
+      "en": [
+        "1. Configuration and scheduling of single machines, parallel machines, flow shops and job shops",
+        "2. Batch and lot streaming scheduling",
+        "3. Mathematical and heuristic approaches"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mampu menentukan strategi penjadwalan yang sesuai dengan kondisi nyata."
+      ],
+      "en": [
+        "Students are able to determine scheduling strategies that suit real conditions."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57747"
+  },
+  {
+    "kode": "TI6022",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Ergonomi Makro",
+      "en": "Macroergonomics"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Pengantar Ergonomi Makro",
+        "Tinjauan Sejarah",
+        "Ergonomi dan Industri 4.0 & Society 5.0",
+        "Socio-Technical System",
+        "People & Technology",
+        "Kerangka dan Penerapan MEAD",
+        "Macroergonomic Analysis Structure (MAS)",
+        "The Balanced Model HTO",
+        "Studi Kasus 1: Ergonomi Makro di Industri Manufaktur",
+        "Studi Kasus 2: Ergonomi Makro di Industri Oil&Gas",
+        "Studi Kasus 3: Ergonomi Makro di Industri Jasa",
+        "Green Ergonomics dan Sustainability"
+      ],
+      "en": [
+        "Introduction to Macro Ergonomics",
+        "Historical Overview",
+        "Ergonomics and Industry 4.0 & Society 5.0",
+        "Socio-Technical System",
+        "People & Technology",
+        "MEAD Framework and Implementation",
+        "Macroergonomic Analysis Structure (MAS)",
+        "The Balanced Model HTO",
+        "Case Study 1: Macro Ergonomics in the Manufacturing Industry",
+        "Case Study 2: Macro Ergonomics in the Oil & Gas Industry",
+        "Case Study 3: Macro Ergonomics in the Service Industry",
+        "Green Ergonomics and Sustainability"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mampu melakukan analisis dan perbaikan aspek ergonomi makro untuk mendukung strategi perusahaan",
+        "Mahasiswa mampu menggunakan instrumen yang relevan dalam melakukan analisis makro ergonomi"
+      ],
+      "en": [
+        "Students are able to analyze and improve macro ergonomic aspects to support company strategy.",
+        "Students are able to use relevant instruments in conducting macro ergonomic analysis."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57748"
+  },
+  {
+    "kode": "TI6023",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Perancangan Berbasis Kognitif dan Afektif",
+      "en": "Cognitive and Afective Design"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Pengantar kognitif",
+        "Pemodelan kognitif",
+        "Aspek dan fungsi kognitif",
+        "Atensi dan persepsi",
+        "Situational awareness",
+        "Memory",
+        "Mental/cognitive Workload",
+        "Studi kasus rekayasa kognitif",
+        "Pengantar Affective Design",
+        "Kansei Engineering",
+        "Studi kasus rekayasa afektif"
+      ],
+      "en": [
+        "Introduction to cognition",
+        "Cognitive modeling",
+        "Cognitive aspects and functions",
+        "Attention and perception",
+        "Situational awareness",
+        "Memory",
+        "Mental/cognitive Workload",
+        "Cognitive engineering case study",
+        "Introduction to Affective Design",
+        "Kansei Engineering",
+        "Affective engineering case study"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mampu mengindentifikasi dan menganalisis permasalahan terkait rekayasa kognitif dan afektif",
+        "Mahasiswa mampu merancang produk berdasarkan pendekatan rekayasa kognitif dan afektif",
+        "Mahasiswa memiliki kemampuan untuk memahami isu kontemporer terkait rekayasa kognitif dan afektif"
+      ],
+      "en": [
+        "Students are able to identify and analyze problems related to cognitive and affective engineering.",
+        "Students are able to design products based on cognitive and affective engineering approaches.",
+        "Students have the ability to understand contemporary issues related to cognitive and affective engineering."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57749"
+  },
+  {
+    "kode": "TI6024",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Pengembangan Organisasi dan Sistem Perusahaan",
+      "en": "Organizational and Enterprise System Development"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Dasar-dasar Organisasi",
+        "Manajemen Perubahan",
+        "Kerangka Pengembangan Organisasi",
+        "Intervensi Organisasi",
+        "Pertumbuhan Organisasi dan Sistem Perusahaan"
+      ],
+      "en": [
+        "Organizational Basics",
+        "Change Management",
+        "Organizational Development Framework",
+        "Organizational Intervention",
+        "Organizational Growth and Company Systems"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mampu mengidentifikasi hambatan-hambatan dalam perubahan, memahami jenis-jenis perubahan, dan merumuskan kerangka manajemen perubahan",
+        "Mampu merumuskan kerangka pengembangan organisasi yang meliputi diagnosis organisasi dan penyusunan rencana intervensi organisasi",
+        "Mampu menentukan jenis intervensi yang sesuai dengan kebutuhan organisasi",
+        "Mampu menentukan kebutuhan sistem perusahaan sesuai pertumbuhan organisasi"
+      ],
+      "en": [
+        "Able to identify barriers to change, understand types of change, and formulate a change management framework.",
+        "Able to formulate an organizational development framework that includes organizational diagnosis and preparation of organizational intervention plans.",
+        "Able to determine the type of intervention that suits the needs of the organization",
+        "Able to determine company system needs according to organizational growth"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57750"
+  },
+  {
+    "kode": "TI6025",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Pemasaran Industri",
+      "en": "Industrial Marketing System"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Konsep pemasaran industri dan sistem pemasaran industri",
+        "Analisis lingkungan pasar industri",
+        "Pemasaran strategis pada konteks pemasaran industri",
+        "Pemasaran taktis pada konteks pemasaran industri (strategi produk,harga, saluran distribusi, dan komunikasi)",
+        "Pengelolaan hubungan dengan pelanggan",
+        "Pemasaran digital",
+        "Analisis data dan riset pemasaran",
+        "Pemasaran global",
+        "Etika dan tanggung jawab sosial",
+        "Perancangan Sistem Pemasaran Industri"
+      ],
+      "en": [
+        "Industrial marketing concepts and industrial marketing systems",
+        "Industrial market environment analysis",
+        "Strategic marketing in the context of industrial marketing",
+        "Tactical marketing in the context of industrial marketing (product strategy, pricing, distribution channels, and communication)",
+        "Customer relationship management",
+        "Digital marketing",
+        "Data analysis and marketing research",
+        "Global marketing",
+        "Ethics and social responsibility",
+        "Industrial Marketing System Design"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memiliki pemahaman tentang pemasaran industri dan perbedaannya dengan pemasaran konsumen.",
+        "Mahasiswa mampu memformulasikan strategi pemasaran industri untuk jangka pendek dan jangka panjang",
+        "Mahasiswa mampu mengaplikasikan ilmu yang diperoleh untuk merancang sistem pemasaran industri dari objek studi"
+      ],
+      "en": [
+        "Students have an understanding of industrial marketing and how it differs from consumer marketing.",
+        "Students are able to formulate industrial marketing strategies for the short and long term.",
+        "Students are able to apply the knowledge they have acquired to design industrial marketing systems from the object of study."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57751"
+  },
+  {
+    "kode": "TI6026",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Manajemen Keuangan Perusahaan",
+      "en": "Corporate Financial Management System"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Penilaian dan Pembiayaan Investasi",
+        "2. Struktur Model dan Keputusan Pembiayaan",
+        "3. Keputusan Dividen dan Modal Kerja",
+        "4. Evaluasi Risiko dan Pengelolaan Portofolio",
+        "5. Kebijakan Keuangan Lanjutan",
+        "6. Mini Project (Tugas Kelompok)"
+      ],
+      "en": [
+        "1. Investment Assessment and Financing",
+        "2. Model Structure and Financing Decisions",
+        "3. Dividend and Working Capital Decisions",
+        "4. Risk Evaluation and Portfolio Management",
+        "5. Advanced Financial Policies",
+        "6. Mini Project (Group Assignment)"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memiliki pengetahuan dan pemahaman teoritis Sistem dan metode Manajemen Keuangan Perusahaan",
+        "Mahasiswa memiliki kemampuan teknis untuk menghitung, menganalisa dan mengevaluasi serta menyusun rekomendasi terkait kebutuhan investasi, modal kerja, dan risiko-risiko keuangan",
+        "Mahasiswa mengetahui perkembangan teori hasil penelitian dan best practices dan Sistem Manajemen Keuangan Perusahaan",
+        "Mahasiswa secara berkelompok mampu mendemontrasikan kemampuan konseptual untuk mengerjakan Valuasi Perusahaan dengan metoda yang paling sesuai."
+      ],
+      "en": [
+        "Students have theoretical knowledge and understanding of Corporate Financial Management Systems and methods.",
+        "Students have the technical skills to calculate, analyze and evaluate as well as prepare recommendations regarding investment needs, working capital, and financial risks.",
+        "Students learn about the development of research theory and best practices and the Company's Financial Management System.",
+        "Students in groups are able to demonstrate conceptual skills to work on Company Valuation using the most appropriate method."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57752"
+  },
+  {
+    "kode": "TI6027",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Manajemen Sumber Daya Manusia (dan Modal Insani)",
+      "en": "Human Resource and Human Capital Management System"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Perkembangan Sistem Manajemen SDM & MI",
+        "2. Strategi Perancangan Sistem Manajemen SDM & MI",
+        "3. Komponen dan Aplikasi Sistem Manajemen SDM & MI",
+        "4. Kecerdasan Buatan dan Sistem Manajemen SDM & MI",
+        "5. Implementasi, Pengoperasian, Pemeliharaan dan Pengembangan Sistem Manajemen SDM & MI",
+        "6. Arah Perkembangan ke Depan & Ptoyek Kelas"
+      ],
+      "en": [
+        "1. Development of HR & MI Management System",
+        "2. HR & MI Management System Design Strategy",
+        "3. Components and Applications of HR & MI Management Systems",
+        "4. Artificial Intelligence and HR & MI Management Systems",
+        "5. Implementation, Operation, Maintenance and Development of HR & MI Management System",
+        "6. Future Development Direction & Class Project"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memiliki pengetahuan dan pemahaman teoritis metode evaluasi, perbaikan, perancangan komponen dan aplikasi Sistem Manajemen SDM & MI",
+        "Mahasiswa memiliki kemampuan teknis untuk mengevaluasi, memperbaiki, merancang dan menspefisikasikan komponen dan aplikasi Sistem Manajemen SDM & MI",
+        "Mahasiswa mengetahui perkembangan teori hasil penelitian dan best practices komponen dan aplikasi Sistem Manajemen SDM & MI",
+        "Mahasiswa secara berkelompok mampu mendemontrasikan kemampuan konseptual untuk mengevaluasi, memperbaiki, dan merancang komponen dan aplikasi Sistem Manajemen SDM & MI sesuai dengan kebutuhan Organisasi."
+      ],
+      "en": [
+        "Students have theoretical knowledge and understanding of evaluation methods, improvements, component design and applications of HR & MI Management Systems.",
+        "Students have the technical skills to evaluate, improve, design and specify components and applications of HR & MI Management Systems.",
+        "Students learn about the development of research results theory and best practices of components and applications of HR & MI Management Systems.",
+        "Students in groups are able to demonstrate conceptual skills to evaluate, improve, and design components and applications of HR & MI Management Systems according to the needs of the Organization."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57753"
+  },
+  {
+    "kode": "TI6028",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Manajemen Jasa",
+      "en": "Service Management System"
+    },
+    "bahan_kajian": {
+      "id": [],
+      "en": [
+        "Service economy & strategy",
+        "Service mapping",
+        "Service designs",
+        "Service operations",
+        "Service quality",
+        "Service mapping"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mampu mengidentifikasi masalah kompleks pada sistem manajamen jasa",
+        "Mampu melakukan perancangan sistem manajemen jasa",
+        "Mampu melakukan evaluasi dan perbaikan sistem manajemen jasa",
+        "Mampu menjelaskan perkembangan terbaru dalam penelitian sistem manajemen jasa"
+      ],
+      "en": [
+        "Able to identify complex problems in service management systems",
+        "Able to design service management systems",
+        "Able to evaluate and improve service management systems",
+        "Able to explain the latest developments in service management system research"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57754"
+  },
+  {
+    "kode": "TI6029",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Manajemen Industri Kontemporer",
+      "en": "Contemporary Industrial Management"
+    },
+    "bahan_kajian": {
+      "id": [],
+      "en": [
+        "Institutional Theory",
+        "Innovation & Organizational Ambidexterity",
+        "Multi-layer perspective of socio-technical transitions",
+        "Innovation & Business Ecosystem",
+        "Sustainable Marketing"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mampu menguasai prinsip dan topik isu-isu terkini dan arah perkembangan ke depan terkait keilmuan Manajemen Industri untuk membantu proses pengambilan keputusan terintegrasi dalam menyelesaikan isu-isu aktual terkini.",
+        "Mahasiswa menguasai pengetahuan tentang perkembangan teknologi terbaru yang terkait bidang keilmuan Manajemen Industri."
+      ],
+      "en": [
+        "Students are able to master the principles and topics of current issues and future development directions related to Industrial Management science to assist the integrated decision-making process in resolving current actual issues.",
+        "Students master knowledge about the latest technological developments related to the field of Industrial Management."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57755"
+  },
+  {
+    "kode": "TI6030",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Perancangan e-Bisnis",
+      "en": "e-Business Design"
+    },
+    "bahan_kajian": {
+      "id": [
+        "e-Bisnis dan Transformasi Bisnis Digital (IoT, AI, dll)",
+        "Pengenalan Aplikasi eBisnis (ERP, CRM, SCM, SRM)",
+        "Perancangan Model Bisnis Digital",
+        "Proyek Perancangan Bisnis Model Digital"
+      ],
+      "en": [
+        "e-Business and Digital Business Transformation (IoT, AI, etc.)",
+        "Introduction to eBusiness Applications (ERP, CRM, SCM, SRM)",
+        "Digital Business Model Design",
+        "Digital Business Model Design Project"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Memahami peran dan dampak transformasi digital dalam organisasi",
+        "Mampu mengidentifikasi peluang pengembangan aplikasi e-bisnis",
+        "Mampu merancang model bisnis digital"
+      ],
+      "en": [
+        "Understanding the role and impact of digital transformation in organizations",
+        "Able to identify e-business application development opportunities",
+        "Able to design digital business models"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57756"
+  },
+  {
+    "kode": "TI6031",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Manajemen Proyek Sistem Informasi",
+      "en": "Information Systems Project Management"
+    },
+    "bahan_kajian": {
+      "id": [
+        "-"
+      ],
+      "en": []
+    },
+    "cpmk": {
+      "id": [
+        "-"
+      ],
+      "en": []
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57757"
+  },
+  {
+    "kode": "TI6032",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Data Mining dan Manajemen Pengetahuan",
+      "en": "Data Mining and Knowledge Management"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Pengantar Manajemen Pengetahuan",
+        "Tahapan Manajemen Pengetahuan",
+        "Model-model Pengeloaan Pengetahuan",
+        "Teknik Data Mining"
+      ],
+      "en": [
+        "Introduction to Knowledge Management",
+        "Stages of Knowledge Management",
+        "Knowledge Management",
+        "Data Mining Techniques"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mampu menjelaskan peran manajemen pengetahuan dalam organisasi",
+        "Mampu menganalisis dan menyajikan kasus-kasus yang melibatkan manajemen Pengetahuan dalam memecahkan masalah praktis",
+        "Mampu menerapkan teknik data mining untuk memecahkan masalah dunia nyata"
+      ],
+      "en": [
+        "Able to explain the role of knowledge management in an organization",
+        "Able to analyze and present cases involving Knowledge management in solving practical problems",
+        "Able to apply data mining techniques to solve real-world problems"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57758"
+  },
+  {
+    "kode": "TI6033",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Cerdas untuk Aplikasi Industri",
+      "en": "Smart Systems for Industrial Applications"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Teknologi, layanan, dan aplikasi informasi dan komunikasi berbasis AI.",
+        "Pabrik pintar",
+        "AI dalam perawatan kesehatan",
+        "Smart cities",
+        "Transformasi bisnis yang cerdas"
+      ],
+      "en": [
+        "AI-driven information and communication technologies, services, and applications",
+        "Smart factory",
+        "AI in healthcare",
+        "Smart cities",
+        "Smart business transformation"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Memahami teknologi, layanan, dan aplikasi berbasis AI",
+        "Memahami aplikasi artificial intelligence (AI) dalam bidang manufaktur",
+        "Memahami aplikasi artificial intelligence (AI) dalam healthcare",
+        "Memahami aplikasi artificial intelligence (AI) dalam smart cities",
+        "Memahami aplikasi artificial intelligence (AI) dalam business transformation"
+      ],
+      "en": [
+        "Understanding AI-based technologies, services, and applications",
+        "Understanding artificial intelligence (AI) applications in manufacturing",
+        "Understanding artificial intelligence (AI) applications in healthcare",
+        "Understanding artificial intelligence (AI) applications in smart cities",
+        "Understanding artificial intelligence (AI) applications in business transformation"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57759"
+  },
+  {
+    "kode": "TI6034",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Analitika Data dan Intelijen Bisnis",
+      "en": "Data Analytics and Business Intelligence"
+    },
+    "bahan_kajian": {
+      "id": [
+        "-Konsep dan aplikasi business intelligence",
+        "Data warehousing",
+        "Konsep data mining",
+        "Teknik dan aplikasi data mining",
+        "Teknik dan aplikasi text mining"
+      ],
+      "en": [
+        "-Business intelligence concepts and applications",
+        "Data warehousing",
+        "Data mining concept",
+        "Data mining techniques and applications",
+        "Text mining techniques and applications"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "-Mahasiswa mampu memahami konsep business intelligence",
+        "Mahasiswa mampu memahami konsep data mining dan text mining",
+        "Mahasiswa mampu menerapkan data mining dan text mining"
+      ],
+      "en": [
+        "-Students are able to understand the concept of business intelligence",
+        "Students are able to understand the concepts of data mining and text mining",
+        "Students are able to apply data mining and text mining"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57760"
+  },
+  {
+    "kode": "TI6035",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Perencanaan Strategis Sistem Informasi",
+      "en": "Information System Strategic Planning"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Overview Sistem Enterprise Terintegrasi",
+        "Metodologi Perencanaan Sistem Informasi",
+        "Tata Kelola IT/IS dalam organisasi",
+        "Proyek Perencanaan Sistem Informasi"
+      ],
+      "en": [
+        "Integrated Enterprise System Overview",
+        "Information Systems Planning Methodology",
+        "IT/IS Governance in the Organization",
+        "Information Systems Planning Project"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Memahami fungsi berbagai jenis aplikasi IS dalam organisasi",
+        "Memahami bagaimana IS/IT dikelola dalam organisasi",
+        "Mampu melakukan perencanaan pengembangan sistem informasi dalam organisasi"
+      ],
+      "en": [
+        "Understand the function of various types of IS applications in an organization",
+        "Understanding how IS/IT is managed in an organization",
+        "Able to plan information system development in an organization"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57761"
+  },
+  {
+    "kode": "TI6036",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Organisasi Industri",
+      "en": "Industrial Organization"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Dasar-dasar teori organisasi industri: Produksi dan permintaan; teori neoklasik perusahaan; teori manajerial dan perilaku organisasi; ongkos transaksi; corporate governance.",
+        "Analisis struktur industri: oligopoli, game theory; konsentrasi dalam industri; barriers to entry; struktur pasar, strategi perusahaan dan performansi",
+        "Analisis strategi perusahaan: pricing, auctions; diferensiasi produk; advertensi, Research and Development; merger dan aliansi strategik; integrasi vertikal; jaringan produk dan jasa; diversifikasi",
+        "Analisis kebijakan publik"
+      ],
+      "en": [
+        "Basics of industrial organization theory: Production and demand; neoclassical theory of the firm; managerial theory and organizational behavior; transaction costs; corporate governance.",
+        "Industrial structure analysis: oligopoly, game theory; concentration in industry; barriers to entry; market structure, corporate strategy and performance",
+        "Corporate strategy analysis: pricing, auctions; product differentiation; advertising, Research and Development; mergers and strategic alliances; vertical integration; product and service networks; diversification",
+        "Public policy analysis"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa dapat mengidentifikasi kebutuhan data yang relevan, mencari sumber data yang sahih, melakukan analisis yang diperlukan terkait dengan permasalah industri, dan menginterpretasikan hasilnya.",
+        "Mahasiswa dapat menjelaskan dan menerapkan teori dan konsep organisasi industri memformulasikan masalah dan merancang kebjiakan untuk memecahkan masalah industri."
+      ],
+      "en": [
+        "Students can identify relevant data needs, find valid data sources, conduct necessary analyses related to industrial problems, and interpret the results.",
+        "Students can explain and apply industrial organization theories and concepts, formulate problems and design policies to solve industrial problems."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57762"
+  },
+  {
+    "kode": "TI6037",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Analisis Regulasi dan Kebijakan",
+      "en": "Regulation and Policy Analysis"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Landasan Teoretis Analisis Kebijakan",
+        "Kerangka Kerja dan Lembaga Regulasi",
+        "Definisi Masalah dan Perumusan Kebijakan",
+        "Desain dan Rekomendasi Kebijakan",
+        "Pemantauan dan Evaluasi Kebijakan",
+        "Penilaian Dampak Regulasi (RIA)",
+        "Analisis Ekonomi Regulasi",
+        "Evaluasi Kebijakan dan Peraturan",
+        "Analisis Kebijakan Komparatif",
+        "Etika dan Kebijakan Publik",
+        "Analisis Kebijakan dalam Praktek"
+      ],
+      "en": [
+        "Theoretical Foundations of Policy Analysis",
+        "Regulatory Frameworks and Institutions",
+        "Problem Definition and Policy Formulation",
+        "Policy Design and Recommendation",
+        "Policy Monitoring and Evaluation",
+        "Regulatory Impact Assessment (RIA)",
+        "Economic Analysis of Regulation",
+        "Evaluation of Policies and Regulations",
+        "Comparative Policy Analysis",
+        "Ethics and Public Policy",
+        "Policy Analysis in Practice"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memahami landasan teoritis analisis dan regulasi kebijakan",
+        "Mahasiswa mampu merumuskan, menyusun rencana implementasi dan mengevaluasi kebijakan publik.",
+        "Mahasiswa mahir dalam menggunakan alat analisis untuk analisis kebijakan dan penilaian dampak peraturan",
+        "Mahasiswa mampu mengevaluasi secara kritis efektivitas dan efisiensi berbagai kebijakan dan peraturan.",
+        "Mahasiswa mampu menerapkan teknik analisis kebijakan pada isu-isu dunia nyata."
+      ],
+      "en": [
+        "Students understand the theoretical basis of policy analysis and regulation.",
+        "Students are able to formulate, prepare implementation plans and evaluate public policies.",
+        "Students are proficient in using analytical tools for policy analysis and regulatory impact assessment.",
+        "Students are able to critically evaluate the effectiveness and efficiency of various policies and regulations.",
+        "Students are able to apply policy analysis techniques to real-world issues."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57763"
+  },
+  {
+    "kode": "TI6038",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Dinamika Sistem",
+      "en": "System Dinamic"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Pemikiran Sistem Umpan Balik",
+        "Blok Bangunan Dasar Dinamika Sistem",
+        "Metodologi Dinamika Sistem",
+        "Penundaan dan Nonlinieritas",
+        "Dinamika Stok dan Arus",
+        "Lingkaran Umpan Balik dan Perilaku Sistem",
+        "Teknik Pemodelan Tingkat Lanjut",
+        "Validasi dan Pengujian Model",
+        "Perancangan Kebijakan dan Analisis Skenario",
+        "Dinamika Sistem dalam Bisnis dan Ekonomi",
+        "Aplikasi Lingkungan dan Keberlanjutan"
+      ],
+      "en": [
+        "Feedback Systems Thinking",
+        "Basic Building Blocks of System Dynamics",
+        "System Dynamics Methodology",
+        "Delays and Nonlinearities",
+        "Dynamics of Stocks and Flows",
+        "Feedback Loops and System Behavior",
+        "Advanced Modeling Techniques",
+        "Model Validation and Testing",
+        "Policy Design and Scenario Analysis",
+        "System Dynamics in Business and Economics",
+        "Environmental and Sustainability Applications"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memahami prinsip dan konsep dasar dinamika sistem.",
+        "Mahasiswa memiliki kemampuan dalam pemodelan dan simulasi sistem yang kompleks.",
+        "Mahasiswa mampu menerapkan pemodelan dinamika sistem pada masalah dunia nyata.",
+        "Mahasiswa mampu melakukan evaluasi secara kritis perilaku dan kinerja model sistem."
+      ],
+      "en": [
+        "Students understand the basic principles and concepts of system dynamics.",
+        "Students have the ability to model and simulate complex systems.",
+        "Students are able to apply system dynamics modeling to real-world problems.",
+        "Students are able to critically evaluate the behavior and performance of system models."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57764"
+  },
+  {
+    "kode": "TI6039",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Analisis Sistem Sosio-Teknoekonomi",
+      "en": "Socio-Technoeconomics System Analysis"
+    },
+    "bahan_kajian": {
+      "id": [],
+      "en": [
+        "Introduction to Socio-Technical-Economic Systems",
+        "Theoretical Foundations of Socio-Technical-Economic Systems",
+        "Modelling and Simulation Techniques",
+        "Tools for System Analysis",
+        "Social Factors in System Analysis",
+        "Technical Factors in System Analysis",
+        "Economic Factors in System Analysis",
+        "Integrated System Analysis",
+        "Policy and Regulatory Analysis",
+        "Sustainability and Resilience",
+        "Risk and Uncertainty Analysis"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memahami prinsip-prinsip dasar sistem sosio-teknis-ekonomi.",
+        "Mahasiswa melakukan pemodelan dan analisis sistem yang kompleks.",
+        "Mahasiswa mahir dalam menerapkan teknik analisis dan komputasi untuk menganalisis sistem riil yang kompleks.",
+        "Mahasiswa mampu mengevaluasi secara kritis dampak faktor sosial, teknis, dan ekonomi terhadap kinerja sistem."
+      ],
+      "en": [
+        "Students understand the basic principles of socio-technical-economic systems.",
+        "Students perform modeling and analysis of complex systems.",
+        "Students are proficient in applying analytical and computational techniques to analyze complex real systems.",
+        "Students are able to critically evaluate the impact of social, technical, and economic factors on system performance."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57765"
+  },
+  {
+    "kode": "TI6040",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Ekonomi Sirkular",
+      "en": "Circular Economic Systems"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Pengantar Ekonomi Sirkuler",
+        "Prinsip dan Kerangka Ekonomi Sirkuler",
+        "Ekonomi Sirkuler dan Keberlanjutan",
+        "Model Bisnis Sirkular",
+        "Desain untuk Sirkularitas",
+        "Ekonomi Sirkuler dalam Praktik",
+        "Metrik dan Pengukuran",
+        "Inovasi Teknologi",
+        "Ekonomi Sirkuler di Kota-kota",
+        "Pembiayaan Ekonomi Sirkuler",
+        "Transisi Menuju Ekonomi Sirkuler"
+      ],
+      "en": [
+        "Introduction to the Circular Economy",
+        "Principles and Frameworks of Circular Economy",
+        "Circular Economy and Sustainability",
+        "Circular Business Models",
+        "Design for Circularity",
+        "Circular Economy in Practice",
+        "Metrics and Measurement",
+        "Technological Innovations",
+        "Circular Economy in Cities",
+        "Financing the Circular Economy",
+        "Transitioning to a Circular Economy"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memahami konsep dan prinsip dasar ekonomi sirkular.",
+        "Mahasiswa mampu melakukan analisis manfaat ekonomi, lingkungan, dan sosial dari model ekonomi sirkular.",
+        "Mahasiswa mampu mengevaluasi secara kritis kebijakan dan strategi untuk mendorong ekonomi sirkular.",
+        "Mahasiswa mampu menerapkan prinsip-prinsip ekonomi sirkular untuk merancang sistem ekonomi sirkular.",
+        "Mahasiswa mampu menerapkan prinsip ekonomi sirkular pada studi kasus dunia nyata."
+      ],
+      "en": [
+        "Students understand the basic concepts and principles of a circular economy.",
+        "Students are able to analyze the economic, environmental, and social benefits of the circular economy model.",
+        "Students are able to critically evaluate policies and strategies to promote a circular economy.",
+        "Students are able to apply the principles of circular economics to design circular economic systems.",
+        "Students are able to apply circular economy principles to real-world case studies."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57766"
+  },
+  {
+    "kode": "TI6041",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Sistem Manajemen Inovasi",
+      "en": "Innovation Management System"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Konsep manajemen inovasi dan perancangan sistem manajemen Inovasi pada perusahaan.",
+        "2. Perancangan Strategi dan Struktur organisasi untuk inovasi",
+        "3. Tools dan metode pengelolaan idea generation, idea development, dan idea selection.",
+        "4. Pengelolaan, monitoring dan evaluasi inisiatif inovasi",
+        "5. Konsep sistem inovasi pada industri dan negara",
+        "6. Perancangan kebijakan inovasi di level industri/negara."
+      ],
+      "en": [
+        "1. The concept of innovation management and the design of an innovation management system in a company.",
+        "2. Designing Strategy and Organizational Structure for Innovation",
+        "3. Tools and methods for managing idea generation, idea development, and idea selection.",
+        "4. Management, monitoring and evaluation of innovation initiatives",
+        "5. The concept of innovation systems in industry and countries",
+        "6. Designing innovation policies at the industry/country level."
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memiliki pemahaman mengenai konsep dan komponen sistem manajemen inovasi pada level korporasi, industri, dan negara.",
+        "Mahasiswa mampu menganalisa dan mengevaluasi strategi inovasi dan struktur organisasi perusahaan.",
+        "Mahasiswa mampu mendesain dan mengaplikasikan tools untuk pengelolaan inovasi di level perusahaan.",
+        "Mahasiswa mampu menganalisa dan mengevaluasi kebijakan dan sistem inovasi dilevel industri dan negara"
+      ],
+      "en": [
+        "Students have an understanding of the concepts and components of innovation management systems at the corporate, industrial and national levels.",
+        "Students are able to analyze and evaluate innovation strategies and company organizational structures.",
+        "Students are able to design and apply tools for innovation management at the company level.",
+        "Students are able to analyze and evaluate innovation policies and systems at the industrial and national levels."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57767"
+  },
+  {
+    "kode": "TI6042",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Analisis Risiko dan Keputusan",
+      "en": "Risk & Desicion Analysis"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Konsep Dasar Risiko",
+        "Identifikasi Risiko",
+        "Pengukuran dan Evaluasi Risiko",
+        "Analisis Keputusan",
+        "Metode kuantitatif untuk analisis risiko",
+        "Teknik pengambilan Keputusan dibawah ketidakpastian"
+      ],
+      "en": [
+        "Basic Concepts of Risk",
+        "Risk Identification",
+        "Risk Measurement and Evaluation",
+        "Decision Analysis",
+        "Quantitative methods for risk analysis",
+        "Decision-making techniques under uncertainty"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mampu menjelaskan konsep dasar risiko dan metode identifikasi risiko",
+        "Mahasiswa mampu menerapkan teknik pengukuran dan evaluasi risiko dalam berbagai konteks industri",
+        "Mahasiswa mampu menganalisis keputusan menggunakan metode kuantitatif dan kualitatif",
+        "Mahasiswa mampu mengembangkan solusi berbasis data untuk pengambilan keputusan di bawah ketidakpastian"
+      ],
+      "en": [
+        "Students are able to explain the basic concepts of risk and risk identification methods.",
+        "Students are able to apply risk measurement and evaluation techniques in various industrial contexts.",
+        "Students are able to analyze decisions using quantitative and qualitative methods",
+        "Students are able to develop data-based solutions for decision making under uncertainty."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57768"
+  },
+  {
+    "kode": "TI6043",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Kepemimpinan & Budaya Perusahaan",
+      "en": "Leadership and Organization Culture"
+    },
+    "bahan_kajian": {
+      "id": [
+        "1. Konsep Kepemimpinan",
+        "2. Konsep Budaya Organisasi",
+        "3. Riset terkini tentang Kepemimpinan dan Budaya Organisasi",
+        "4. Analisa kasus nyata",
+        "5. Kepemimpinan dalam Konteks Global"
+      ],
+      "en": [
+        "1. Leadership Concept",
+        "2. The Concept of Organizational Culture",
+        "3. Recent Research on Leadership and Organizational Culture",
+        "4. Real case analysis",
+        "5. Leadership in a Global Context"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memiliki pemahaman tentang makna kepemimpinan dan budaya organisasi sebagai kunci sukses daya saing organisasi",
+        "Mahasiswa mengetahui perkembangan terkini arah riset dalam bidang kepemimpinan dan budaya organisasi",
+        "Mahasiswa mampu menganalisa gaya kepemimpinan dan budaya organisasi yang relevan untuk memecahkan kasus nyata"
+      ],
+      "en": [
+        "Students have an understanding of the meaning of leadership and organizational culture as the key to successful organizational competitiveness.",
+        "Students learn about the latest developments in research directions in the field of leadership and organizational culture.",
+        "Students are able to analyze leadership styles and organizational culture that are relevant to solving real cases."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57769"
+  },
+  {
+    "kode": "TI6044",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Keuangan Entrepreneurial",
+      "en": "Entrepreneurial Finance"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Entreprenerial sebagai bagian proses inovasi sukses",
+        "Keuangan Berwirausaha",
+        "Sistem Pelaporan Keuangan Usaha Baru",
+        "Analisa Usaha Baru dengan Rasio Keuangan",
+        "Evaluasi dan Valuasi Usaha Baru",
+        "Struktur dan Sumber Pemodalan",
+        "Ekosistem Pendanaan dan Exit Strategy"
+      ],
+      "en": [
+        "Entrepreneurial as part of a successful innovation process",
+        "Entrepreneurial Finance",
+        "New Business Financial Reporting System",
+        "New Business Analysis with Financial Ratios",
+        "New Business Evaluation and Valuation",
+        "Capital Structure and Sources",
+        "Funding Ecosystem and Exit Strategy"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memiliki pemahaman mengenai konsep dan komponen keuangan entrepreunerial",
+        "Mahasiswa mampu menganalisa dan mengevaluasi strategi keuangan entrepreunerial",
+        "Mahasiswa mampu mendesain dan mengaplikasikan tools untuk keuangan entrepreneurial"
+      ],
+      "en": [
+        "Students have an understanding of the concepts and components of entrepreneurial finance.",
+        "Students are able to analyze and evaluate entrepreneurial financial strategies.",
+        "Students are able to design and apply tools for entrepreneurial finance."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57770"
+  },
+  {
+    "kode": "TI6045",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Desain Berbasis Pengguna",
+      "en": "User-Centric Design"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Pengantar (Lingkup UCD)",
+        "Standar UCD",
+        "Evolusi Konsep Disain Ergonomis",
+        "UI & UX",
+        "Interaction Design",
+        "Emotional Design",
+        "Kansei Engineering",
+        "Emphatize & Ethnography",
+        "Design for Special Population",
+        "Universal Design",
+        "Virtual/Augmented Reality"
+      ],
+      "en": [
+        "Introduction (UCD Scope)",
+        "UCD Standards",
+        "Evolution of Ergonomic Design Concepts",
+        "UI & UX",
+        "Interaction Design",
+        "Emotional Design",
+        "Kansei Engineering",
+        "Emphatize & Ethnography",
+        "Design for Special Population",
+        "Universal Design",
+        "Virtual/Augmented Reality"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa mampu melakukan analisis produk/sistem kerja dengan menggunakan tahapan-tahapan desain berbasis pengguna",
+        "Mahasiswa mampu menggunakan metode yang relevan dalam melakukan perancangan dan perbaikan produk/sistem kerja"
+      ],
+      "en": [
+        "Students are able to analyze products/work systems using user-based design stages.",
+        "Students are able to use relevant methods in designing and improving products/work systems."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57771"
+  },
+  {
+    "kode": "TI6046",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Analisis Data Statistik Lanjut",
+      "en": "Advanced Statistical Data Analysis"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Regresi Linear Majemuk Klasik dan Logit",
+        "Model Multinomial dan conditional logit",
+        "Analisis efek moderasi dan interaksi dalam model regresi",
+        "Analisis efek mediasi",
+        "Analisis regresi multilevel",
+        "Latent class analysis",
+        "Pengantar structural equation modeling (SEM)",
+        "Confirmatory factor analysis",
+        "Structural equation modeling untuk multigrup",
+        "Structural equation modeling untuk data hierarkis (Multilevel SEM)",
+        "SEM dengan metode partial least square (PLS)"
+      ],
+      "en": [
+        "Classical and Logit Multiple Linear Regression",
+        "Multinomial and conditional logit models",
+        "Analysis of moderation and interaction effects in regression models",
+        "Analysis of mediation effects",
+        "Multilevel regression analysis",
+        "Latent class analysis",
+        "Introduction to structural equation modeling (SEM)",
+        "Confirmatory factor analysis",
+        "Structural equation modeling for multigroups",
+        "Structural equation modeling for hierarchical data (Multilevel SEM)",
+        "SEM with partial least squares (PLS) method"
+      ]
+    },
+    "cpmk": {
+      "id": [
+        "Mahasiswa memahami konsep dasar model-model regresi linear, logit, multinomial logit, latent class analysis, dan structural equation model baik untuk single level dan single group sampai dengan multigroup dan multilevel",
+        "Mahasiswa mampu menerapkan mengolah, menginterpretasikan, dan menganalisis data menggunakan model-model regresi linear, logit, multinomial logit, latent class analysis, dan structural equation model baik untuk single level dan single group sampai dengan multigroup dan multilevel",
+        "Mahasiswa mahir dalam menggunakan perangkat lunak statistik untuk pemodelan dan analisis data menggunakan model-model regresi linear, logit, multinomial logit, latent class analysis, dan structural equation model baik untuk single level dan single group sampai dengan multigroup dan multilevel.",
+        "Mahasiswa mampu menerjemahkan permasalahan riset empiris terkini ke dalam model-model statistika kontemporer yang tepat untuk menyelesaikan permasalahan empiris dalam bidang teknik dan manajemen industri"
+      ],
+      "en": [
+        "Students understand the basic concepts of linear regression models, logit, multinomial logit, latent class analysis, and structural equation models for both single level and single group up to multigroup and multilevel.",
+        "Students are able to apply processing, interpreting, and analyzing data using linear regression models, logit, multinomial logit, latent class analysis, and structural equation models for both single level and single group up to multigroup and multilevel.",
+        "Students are proficient in using statistical software for data modeling and analysis using linear regression models, logit, multinomial logit, latent class analysis, and structural equation models for both single level and single group up to multigroup and multilevel.",
+        "Students are able to translate current empirical research problems into appropriate contemporary statistical models to solve empirical problems in the fields of industrial engineering and management."
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57772"
+  },
+  {
+    "kode": "TI6047",
+    "sks": 3,
+    "nama_mk": {
+      "id": "Kepemimpinan dan Manajemen Organisasi",
+      "en": "Leadership and Organization"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Pentingnya kepemimpinan",
+        "Evolusi Teori Kepemimpinan",
+        "Pendekatan Behavioral",
+        "Pendekatan Situasional"
+      ],
+      "en": [
+        "The importance of leadership",
+        "The Evolution of Leadership Theory",
+        "Behavioral Approach",
+        "Situational Approach"
+      ]
+    },
+    "cpmk": {
+      "id": [],
+      "en": []
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57949"
+  },
+  {
+    "kode": "TI6077",
+    "sks": 8,
+    "nama_mk": {
+      "id": "Tesis II",
+      "en": "Thesis II"
+    },
+    "bahan_kajian": {
+      "id": [
+        "Persiapan pengumpulan data",
+        "Pengumpulan data",
+        "Kebersihan dan keamanan data",
+        "Analisis data",
+        "Interpretasi dan validasi",
+        "Penulisan manuskrip",
+        "Submit manuskrip",
+        "Etika dan standar publikasi ilmiah",
+        "Penyusunan laporan tesis",
+        "Penyelarasan template & format laporan",
+        "Quality check dan validasi akhir",
+        "Etika penelitian",
+        "Presentasi tesis",
+        "Ergonomi, rekayasa kerja, dan keselamatan kerja*",
+        "Sistem manufaktur*",
+        "Manajemen industri*",
+        "Sistem informasi*",
+        "Sistem rantai nilai*",
+        "Manajemen rekayasa*"
+      ],
+      "en": []
+    },
+    "cpmk": {
+      "id": [
+        "Memiliki kemampuan untuk melakukan identifikasi dan formulasi permasalahan kompleks Teknik dan Manajemen Industri",
+        "Memiliki kemampuan untuk melakukan pemecahan permasalahan dan menganalisis dampak solusi dalam konteks global, ekonomi, lingkungan, dan sosial sesuai etika profesi",
+        "Memiliki kemampuan untuk mengidentifikasi kendala-kendala praktis serta standar dan regulasi yang berlaku",
+        "Memiliki kemampuan untuk melakukan perancangan alternatif solusi sistem terintegrasi untuk memenuhi kebutuhan dalam kendala-kendala praktis serta standar dan regulasi yang berlaku",
+        "Mampu menyusun laporan penelitian secara komprehensif, sistematis, dan konsisten",
+        "Mampu mempertanggungjawabkan penelitian tesis yang dikerjakan pada sidang ujian tesis dengan argumentasi ilmiah yang kuat",
+        "Memiliki kemampuan untuk menyiapkan dan mengirimkan naskah ilmiah (manuskrip) ke forum ilmiah (konferensi atau jurnal) sebagai luaran dari penelitian tesis"
+      ],
+      "en": [
+        "Have the ability to identify and formulate complex problems in Industrial Engineering and Management",
+        "Have the ability to solve problems and analyze the impact of solutions in a global, economic, environmental and social context in accordance with professional ethics.",
+        "Have the ability to identify practical constraints as well as applicable standards and regulations",
+        "Have the ability to design alternative integrated system solutions to meet needs within practical constraints and applicable standards and regulations.",
+        "Able to compile research reports comprehensively, systematically and consistently",
+        "Able to account for the thesis research carried out at the thesis examination with strong scientific arguments",
+        "prepare and submit scientific papers (manuscripts) to scientific forums (conferences or journals) as output from thesis research"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57773"
+  },
+  {
+    "kode": "TI6088",
+    "sks": 8,
+    "nama_mk": {
+      "id": "Proyek II",
+      "en": "Project II"
+    },
+    "bahan_kajian": {
+      "id": [],
+      "en": []
+    },
+    "cpmk": {
+      "id": [
+        "Memiliki kemampuan untuk melakukan identifikasi dan formulasi permasalahan kompleks Teknik dan Manajemen Industri",
+        "Memiliki kemampuan untuk melakukan pemecahan permasalahan dan menganalisis dampak solusi dalam konteks global, ekonomi, lingkungan, dan sosial sesuai etika profesi",
+        "Memiliki kemampuan untuk mengidentifikasi kendala-kendala praktis serta standar dan regulasi yang berlaku",
+        "Memiliki kemampuan untuk melakukan perancangan alternatif solusi sistem terintegrasi untuk memenuhi kebutuhan dalam kendala-kendala praktis serta standar dan regulasi yang berlaku",
+        "Mampu menyusun laporan penelitian secara komprehensif, sistematis, dan konsisten",
+        "Mampu mempertanggungjawabkan penelitian tesis yang dikerjakan pada sidang ujian tesis dengan argumentasi ilmiah yang kuat",
+        "Memiliki kemampuan untuk menyiapkan dan mengirimkan naskah ilmiah (manuskrip) ke forum ilmiah (konferensi atau jurnal) sebagai luaran dari penelitian tesis"
+      ],
+      "en": [
+        "Have the ability to identify and formulate complex problems in Industrial Engineering and Management",
+        "Have the ability to solve problems and analyze the impact of solutions in a global, economic, environmental and social context in accordance with professional ethics.",
+        "Have the ability to identify practical constraints as well as applicable standards and regulations",
+        "Have the ability to design alternative integrated system solutions to meet needs within practical constraints and applicable standards and regulations.",
+        "Able to compile research reports comprehensively, systematically and consistently",
+        "Able to account for the thesis research carried out at the thesis examination with strong scientific arguments",
+        "prepare and submit scientific papers (manuscripts) to scientific forums (conferences or journals) as output from thesis research"
+      ]
+    },
+    "url": "https://six.itb.ac.id/pub/kur2024/matakuliah/57816"
+  }
+]
