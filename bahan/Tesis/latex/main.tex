@@ -47,6 +47,8 @@
 \par\vspace{\stretch{1.5}}
 {\bfseries\fontsize{14}{17}\selectfont INSTITUT TEKNOLOGI BANDUNG\\Desember 2026\par}
 \end{titlepage}
+%% halaman kosong di balik sampul (tanpa nomor)
+\thispagestyle{empty}\mbox{}\clearpage
 % \pagenumbering{roman}\setcounter{page}{1}
 %% ---- ABSTRAK ----
 % \judulawal{ABSTRAK}\addtocounter{page}{0}
@@ -98,7 +100,7 @@
 % \begin{singlespace}\noindent\begin{tabular}{@{}p{3.5cm}p{7.5cm}c@{}}SINGKATAN & Nama & Halaman\\[4pt]
 % \textit{(isi)} & \textit{(isi)} & \\ \end{tabular}\end{singlespace}
 %% ---- ISI ----
-\clearpage\pagenumbering{arabic}
+\cleardoublepage\pagenumbering{arabic}
 \input{bab/bab1}
 % \input{bab/bab2}
 % \input{bab/bab3}
