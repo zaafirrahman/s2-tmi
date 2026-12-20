@@ -46,6 +46,9 @@ MAX_RETRY = 4             # percobaan ulang per batch jika terindikasi kena limi
 BACKOFF = 30              # detik; menunggu BACKOFF * nomor_percobaan
 MIN_ROWS = 325 + 60       # 325 warm-up + minimal ~60 titik SCORE agar threshold wajar
 HORIZON_COLS = ["Open", "High", "Low", "Close", "Volume"]
+WINDOWS = (5, 10, 14, 21)  # jendela momentum untuk analisis sensitivitas
+MARKET = {"SPY": "SPY", "VIX": "^VIX", "WTI": "CL=F", "TNX": "^TNX"}  # variabel pasar/makro
+CACHE_TAG = "v2"          # naikkan tag ini kalau kolom fitur berubah, supaya cache lama tidak terpakai
 
 
 # ───────────── INTI PERHITUNGAN (bisa diuji terpisah) ─────────────
@@ -56,6 +59,9 @@ def build_features(df: pd.DataFrame, horizon: int = HORIZON) -> pd.DataFrame:
     out["Close_yf"] = s["Close"]
     out["SCORE_yf"] = s["SCORE"]
     out["Mom14"] = s["P14"] / (s["Close"] - s["P14"]) * 100      # persen
+    for w in WINDOWS:                                            # sensitivitas jendela
+        if w != 14:
+            out[f"Mom{w}"] = (df["Close"].pct_change(w) * 100).reindex(s.index)
     out["Vol_Surge"] = s["VOL_SURGE"]
     out["Range_Pos"] = s["RANGE_POS"]
     out["ln_Price"] = np.log(s["Close"])
@@ -87,7 +93,7 @@ def _n_with_data(data, batch):
 
 def process_batch(yf, batch, idx, cache):
     """Unduh + hitung fitur satu batch. Hasil sukses disimpan di cache (bisa dilanjutkan)."""
-    cf, cfail = cache / f"feat_{idx:04d}.csv", cache / f"fail_{idx:04d}.csv"
+    cf, cfail = cache / f"feat_{CACHE_TAG}_{idx:04d}.csv", cache / f"fail_{CACHE_TAG}_{idx:04d}.csv"
     if cf.exists() and cfail.exists():
         print(f"  batch {idx}: pakai cache")
         f = pd.read_csv(cf, parse_dates=["Date"]) if cf.stat().st_size > 5 else pd.DataFrame()
@@ -136,6 +142,66 @@ def process_batch(yf, batch, idx, cache):
     return feat, fl
 
 
+def retry_single(yf, t):
+    """Coba unduh ulang SATU ticker (kegagalan batch sering hanya glitch Yahoo)."""
+    for attempt in range(1, 3):
+        try:
+            d = yf.Ticker(t).history(start=START, end=END, auto_adjust=True)
+            if d is not None and not d.empty and set(HORIZON_COLS).issubset(d.columns):
+                d = d[HORIZON_COLS].dropna()
+                d.index = pd.to_datetime(d.index).tz_localize(None).normalize()
+                if len(d) < MIN_ROWS:
+                    return None            # riwayat memang pendek / sudah delisting
+                f = build_features(d)
+                f["Ticker"] = t
+                return f.reset_index(names="Date")
+        except Exception as e:
+            print(f"  ulang {t}, percobaan {attempt}: {e}")
+        time.sleep(5 * attempt)
+    return None
+
+
+def build_market(yf, out_path):
+    """Unduh SPY, VIX, WTI, yield 10 th -> fitur pasar per tanggal. None jika gagal total."""
+    raw = None
+    for attempt in range(1, MAX_RETRY + 1):
+        try:
+            raw = yf.download(list(MARKET.values()), start=START, end=END,
+                              auto_adjust=True, progress=False, threads=False)
+            ok = raw is not None and not raw.empty and \
+                all(c in raw["Close"].columns and raw["Close"][c].notna().any() for c in MARKET.values())
+            if ok:
+                break
+        except Exception as e:
+            print(f"  data pasar, percobaan {attempt}: error ({e})")
+        raw = None
+        if attempt < MAX_RETRY:
+            print(f"  data pasar belum lengkap; tunggu {BACKOFF * attempt} detik...")
+            time.sleep(BACKOFF * attempt)
+    if raw is None:
+        if out_path.exists():
+            print("  data pasar gagal diunduh; memakai market.csv lama")
+            return pd.read_csv(out_path, parse_dates=["Date"])
+        print("PERINGATAN: data pasar gagal diunduh; kolom pasar tidak diisi (jalankan ulang nanti).")
+        return None
+    close = raw["Close"].copy()
+    close.index = pd.to_datetime(close.index).tz_localize(None).normalize()
+    spy = close[MARKET["SPY"]].dropna()                 # kalender bursa AS
+    m = pd.DataFrame(index=spy.index)
+    m["SPY_Ret1"] = spy.pct_change() * 100               # return pasar hari t
+    m["SPY_Fwd5"] = (spy.shift(-HORIZON) / spy - 1) * 100  # return pasar t -> t+5 (untuk excess return)
+    vix = close[MARKET["VIX"]].reindex(m.index).ffill(limit=3)
+    wti = close[MARKET["WTI"]].reindex(m.index).ffill(limit=3)
+    tnx = close[MARKET["TNX"]].reindex(m.index).ffill(limit=3)
+    m["VIX"] = vix                                       # level
+    m["WTI_Ret1"] = wti.pct_change() * 100               # return harian minyak (futures kontinu)
+    m["TNX"] = tnx                                       # yield 10 th (persen)
+    m["dTNX"] = tnx.diff()                               # perubahan harian yield
+    m = m.reset_index(names="Date")
+    m.to_csv(out_path, index=False)
+    return m
+
+
 def main():
     import yfinance as yf
 
@@ -157,6 +223,16 @@ def main():
         time.sleep(SLEEP_BETWEEN)
 
     failed = pd.concat(fails, ignore_index=True) if fails else pd.DataFrame(columns=["Ticker", "Alasan"])
+    # putaran ulang satu-satu untuk ticker yang gagal
+    recovered = []
+    for t in failed["Ticker"].tolist():
+        f1 = retry_single(yf, t)
+        if f1 is not None:
+            feats.append(f1)
+            recovered.append(t)
+    if recovered:
+        print(f"Dipulihkan lewat unduhan ulang satu-satu: {recovered}")
+        failed = failed[~failed["Ticker"].isin(recovered)]
     failed.to_csv(OUT_DIR / "failed_tickers.csv", index=False)
     n_block = failed["Alasan"].astype(str).str.contains("diblokir").sum()
     print(f"Berhasil: {len(tickers) - len(failed)} ticker | Gagal/dilewati: {len(failed)}")
@@ -168,6 +244,14 @@ def main():
 
     feat = pd.concat(feats, ignore_index=True)
     panel = master.merge(feat, on=["Date", "Ticker"], how="left")
+    # tandai hari bursa: tanggal di master yang sebagian besar tickernya punya data harga
+    share = panel.groupby("Date")["SCORE_yf"].transform(lambda x: x.notna().mean())
+    panel["Hari_Bursa"] = (share > 0.5).astype(int)    # 0 = hari libur bursa (harga basi), buang saat analisis
+    market = build_market(yf, OUT_DIR / "market.csv")
+    if market is not None:
+        panel = panel.merge(market, on="Date", how="left")
+        panel["Ret5_ex"] = panel["Ret5"] - panel["SPY_Fwd5"]          # excess return vs pasar
+        panel["Up5_ex"] = np.where(panel["Ret5_ex"].isna(), np.nan, (panel["Ret5_ex"] > 0).astype(float))
     panel["Trigger"] = np.where(panel["Distance_%"].isna(), np.nan, (panel["Distance_%"] > 0).astype(float))
     panel.to_csv(OUT_DIR / "panel_raw.csv", index=False)
 
@@ -182,6 +266,8 @@ def main():
         f"Median |Price - Close_yf|/Price: "
         f"{((panel['Price'] - panel['Close_yf']).abs() / panel['Price']).median() * 100:.3f}%",
         f"Baris dengan Up5 tersedia: {panel['Up5'].notna().sum()}",
+        f"Tanggal di master: {panel['Date'].nunique()} | hari bursa terdeteksi: "
+        f"{panel.loc[panel['Hari_Bursa'] == 1, 'Date'].nunique()} | baris hari libur: {(panel['Hari_Bursa'] == 0).sum()}",
     ]
     (OUT_DIR / "validation.txt").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))
