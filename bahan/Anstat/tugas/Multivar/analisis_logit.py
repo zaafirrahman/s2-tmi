@@ -8,6 +8,8 @@ Jalankan: python analisis_logit.py        (butuh pandas, numpy, scipy, statsmode
 
 Urutan: [0] siapkan sampel -> [1] logit utama & diagnostik -> [2] model tambahan (jendela, pasar,
         DV alternatif, kelompok harga) -> [3] two-way cluster, FE dua arah, desil, walk-forward -> [4] gambar
+        -> [5] asumsi OLS, sensitivitas penyaringan, Mom14^2 -> [6] walk-forward linear vs kuadrat
+Catatan: versi bernarasi dan lengkap dengan gambar ada di analisis_tugas_besar.ipynb
 """
 import pandas as pd, numpy as np, warnings
 warnings.filterwarnings("ignore")
@@ -229,4 +231,59 @@ for j,(k,l) in enumerate([('auc_sinyal','Sinyal'),('auc_pasar','Pasar'),('auc_si
 ax.axhline(.5,color='k',ls='--',lw=1); ax.set_ylim(.45,.56); ax.set_xticks(range(3)); ax.set_xticklabels([f"Fold {i}\n{R.loc['test_dari'].iloc[i-1]} s/d {R.loc['test_ke'].iloc[i-1]}" for i in (1,2,3)],fontsize=8)
 ax.set_ylabel('AUC out-of-sample'); ax.set_title('Validasi walk-forward (embargo 5 hari)'); ax.legend(fontsize=8)
 plt.tight_layout(); plt.savefig('gambar3_oos_auc.png',dpi=160); plt.close(); print('gambar selesai')
+
+
+print("\n" + "="*20 + " [5] m5.py " + "="*20)
+import statsmodels.api as sm
+from statsmodels.stats.diagnostic import het_breuschpagan
+from scipy import stats
+base=["Mom14","Vol_Surge","Range_Pos","Trigger","ln_Price"]
+p=pd.read_pickle('sample.pkl').sort_values(['Ticker','Date']).reset_index(drop=True)
+g=pd.factorize(p.Ticker)[0]
+# ---- A. Asumsi OLS (Ret5, efek tetap tanggal)
+X=design(p,base,True); o=sm.OLS(p.Ret5,X).fit(); oc=sm.OLS(p.Ret5,X).fit(cov_type='cluster',cov_kwds={'groups':g})
+r=o.resid
+print('== A. Pemeriksaan asumsi OLS (Ret5, date FE) ==')
+bp=het_breuschpagan(r,X); print('Breusch-Pagan: LM=%.1f p=%.4g (F=%.2f p=%.4g)'%(bp[0],bp[1],bp[2],bp[3]))
+jb=stats.jarque_bera(r); print('Jarque-Bera: JB=%.1f p=%.4g | skewness=%.3f kurtosis=%.3f (normal=3)'%(jb.statistic,jb.pvalue,stats.skew(r),stats.kurtosis(r,fisher=False)))
+d=pd.DataFrame({'t':p.Ticker,'r':r,'ci':p.ci})
+for L in [1,2,5,6,10]:
+    sh=d.groupby('t').r.shift(L); okk=sh.notna()&(d.ci-d.groupby('t').ci.shift(L)==L)   # hanya hari bursa beruntun
+    print(f'  autokorelasi residual lag {L:2d} (dalam ticker, hari beruntun): {d.r[okk].corr(sh[okk]):+.3f}  (n={okk.sum()})')
+print('Rasio SE cluster / SE biasa:',{c:round(oc.bse[c]/o.bse[c],2) for c in base})
+print('Heteroskedastisitas per kelompok harga (SD residual):',p.assign(r=r).groupby(pd.cut(p.Price,[0,20,100,1e5]),observed=True).r.std().round(3).to_dict())
+# ---- B. Sensitivitas penyaringan
+print('\n== B. Sensitivitas penyaringan (logit, date FE, cluster ticker) ==')
+def fitm(q):
+    gg=pd.factorize(q.Ticker)[0]; XX=design(q,base,True)
+    return sm.Logit(q.Up5,XX).fit(disp=0,maxiter=100,cov_type='cluster',cov_kwds={'groups':gg})
+for lab,kw in {'Utama (warm-up 20, harga>=$5)':{}, 'Warm-up 60 hari':{'warmup':60}, 'Harga >= $1':{'minprice':1.0}, 'Harga >= $10':{'minprice':10.0}}.items():
+    q,_=load(**kw); m=fitm(q)
+    print(f"{lab:32s} n={len(q):6d} |",' '.join(f"{c}:{m.params[c]:+.4f}(p={m.pvalues[c]:.2f})" for c in base))
+# ---- C. Kuadrat Mom14
+print('\n== C. Spesifikasi dengan Mom14^2 (logit, date FE) ==')
+q=p.copy(); q['Mom14_2']=q.Mom14**2; cols=base+['Mom14_2']
+m=sm.Logit(q.Up5,design(q,cols,True)).fit(disp=0,maxiter=100,cov_type='cluster',cov_kwds={'groups':g})
+print(pd.DataFrame({'coef':m.params,'se':m.bse,'p':m.pvalues}).loc[cols].round(5).to_string())
+b1,b2=m.params['Mom14'],m.params['Mom14_2']; print('Titik balik Mom14 = %.1f %% (peluang naik maksimum di sekitar momentum ini)'%(-b1/(2*b2)))
+m0=sm.Logit(q.Up5,design(q,base,True)).fit(disp=0,maxiter=100); lr=2*(m.llf-m0.llf)
+print('LR kuadrat vs linear: chi2=%.2f p=%.4g'%(lr,stats.chi2.sf(lr,1)))
+print('Wald gabungan Mom14 & Mom14^2: p=%.4g'%float(m.wald_test(np.eye(len(m.params))[[list(m.params.index).index('Mom14'),list(m.params.index).index('Mom14_2')]],scalar=True).pvalue))
+
+
+print("\n" + "="*20 + " [6] m6.py " + "="*20)
+import statsmodels.api as sm
+from sklearn.metrics import roc_auc_score, log_loss
+p=pd.read_pickle('sample.pkl').sort_values(['Date','Ticker']).reset_index(drop=True); p['Mom14_2']=p.Mom14**2
+base=["Mom14","Vol_Surge","Range_Pos","Trigger","ln_Price"]; quad=base+["Mom14_2"]
+dates=sorted(p.Date.unique()); nd=len(dates)
+print('== Walk-forward: linear vs kuadrat Mom14 ==')
+for k,(a,b) in enumerate([(100,135),(135,170),(170,nd)],1):
+    tr=p[p.Date.isin(dates[:a-5])]; te=p[p.Date.isin(dates[a:b])]; br=tr.Up5.mean()
+    row={'baseline_ll':round(log_loss(te.Up5,np.full(len(te),br)),5)}
+    for nm,cols in {'linear':base,'kuadrat':quad}.items():
+        m=sm.Logit(tr.Up5,design(tr,cols,False)).fit(disp=0,maxiter=100); pr=m.predict(design(te,cols,False))
+        w=pd.DataFrame({'d':te.Date.values,'y':te.Up5.values,'s':pr.values}).groupby('d').apply(lambda g: roc_auc_score(g.y,g.s) if g.y.nunique()>1 else np.nan).mean()
+        row[nm]=f"AUC={roc_auc_score(te.Up5,pr):.4f} AUCdalam-hari={w:.4f} LL={log_loss(te.Up5,pr):.5f}"
+    print('fold',k,row)
 

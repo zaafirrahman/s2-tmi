@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapal ngebut, lalu nunggu: cerita project JIT arrival</title>
+<style>
+:root{--bg:#eaf0f3;--ink:#14263a;--mute:#4d6275;--line:#9db4c2;--sea:#1f7a8c;--buoy:#e8b931;--bad:#c2452d;--card:#f8fbfc}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1c27;--ink:#e3edf3;--mute:#9db2c2;--line:#2f4a5c;--sea:#4fb3c6;--buoy:#e8b931;--bad:#ea7d68;--card:#162a38}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+main{max-width:700px;margin:0 auto;padding:48px 20px 80px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,6vw,3rem);margin-bottom:16px}
+.lead{font-size:1.15rem;color:var(--mute);margin:0 0 8px}
+.route{position:relative;margin-top:40px;padding-left:34px}
+.route::before{content:"";position:absolute;left:8px;top:6px;bottom:0;border-left:2px dashed var(--line)}
+section{position:relative;margin-bottom:40px}
+section::before{content:"";position:absolute;left:-34px;top:8px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--sea)}
+section.key::before{background:var(--buoy);border-color:var(--buoy)}
+.when{font-size:.85rem;color:var(--mute);margin:0 0 2px}
+h2{font-size:1.5rem;margin-bottom:8px}
+p{margin:0 0 12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:14px 0}
+.box b{color:var(--sea)}
+.bars{margin:14px 0}
+.row{display:grid;grid-template-columns:92px 1fr 64px;gap:10px;align-items:center;font-size:.9rem;margin:5px 0}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.track{position:relative;height:16px;background:var(--card);border:1px solid var(--line)}
+.fill{position:absolute;top:0;bottom:0;background:var(--sea)}
+.fill.neg{background:var(--bad)}
+.zero{position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:12px 0}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:.9rem;color:var(--mute)}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Kapal ngebut, lalu nunggu di luar pelabuhan</h1>
+<p class="lead">Cerita project Tugas Besar TI5003 (Hard System Methodology): dari ide awal, jalan yang sempat berbelok, sampai angka-angka hasilnya.</p>
+<p class="lead">Pertanyaan utamanya sederhana: kalau kapal tahu persis kapan bisa sandar, seberapa banyak biaya yang bisa dihemat? Dan informasi jadwal yang ada sekarang cukup akurat untuk itu?</p>
+
+<div class="route">
+
+<section>
+<p class="when">Awal</p>
+<h2>Masalahnya: ngebut dulu, nunggu belakangan</h2>
+<p>Kapal kontainer sering melaju kencang menuju pelabuhan untuk jaga-jaga. Akibatnya banyak yang tiba lebih awal dari jadwal sandar dan harus menunggu di laut. Bahan bakar habis untuk ngebut, lalu masih ditambah waktu menganggur.</p>
+<p>Idenya disebut <i>Just-In-Time arrival</i> (JIT): kapal berlayar lebih pelan supaya tiba pas ketika pelabuhan siap. Hemat bahan bakar, emisi turun, jadwal tetap aman.</p>
+</section>
+
+<section>
+<p class="when">Pendekatan</p>
+<h2>Fokus ke Hong Kong, dengan model yang sederhana</h2>
+<p>Kajian memakai Pelabuhan Hong Kong dengan model deterministik. Alasannya: semua data datang dari satu sumber terbuka yang konsisten (Marine Department Hong Kong lewat DATA.GOV.HK), dan setiap kunjungan punya ETA yang dilaporkan serta waktu sandar yang benar-benar terjadi, jadi meleset-tidaknya bisa diukur langsung. Datanya berisi snapshot ETA, waktu kapal tiba di berth, dan waktu berangkat.</p>
+</section>
+
+<section>
+<p class="when">Cek data</p>
+<h2>Satu ide tidak jalan, dan itu justru berguna</h2>
+<p>Pasangan kedatangan dan keberangkatan kapal berhasil dicocokkan pada 98% kasus. Tapi ide "berth tersedia = kapal sebelumnya sudah berangkat" ternyata tidak jalan: pada 33% kasus kapal baru sudah tiba padahal penghuni sebelumnya belum berangkat. Di 16 dari 18 berth pernah ada dua kapal kontainer atau lebih sekaligus.</p>
+<p>Jadi targetnya diganti: <b>target waktu = waktu sandar yang benar-benar terjadi</b>. Titik keputusan diambil sekitar 24 jam sebelum kapal sandar.</p>
+</section>
+
+<section>
+<p class="when">Membangun model</p>
+<h2>Biaya dihitung dari empat hal</h2>
+<p>Untuk tiap kapal, dicari kecepatan 12–18 knot yang membuat total biaya paling kecil. Biayanya terdiri dari bahan bakar, menunggu, terlambat, dan disrupsi (biaya tetap kalau terlambat lebih dari 2 jam).</p>
+<div class="box"><b>Temuan teknis:</b> kalau hanya bahan bakar dan waktu tunggu yang dihitung, jawabannya selalu 12 knot, alias pelan terus. Jadi penalti keterlambatan wajib ada di model.</div>
+<p>Kecepatan dicari dengan mencoba semua kemungkinan (langkah 0,05 knot). Untuk memastikan kodenya benar, hasilnya dibandingkan dengan rumus tertutup di 2.000 kasus acak. Selisih terbesar hanya 0,047 knot.</p>
+</section>
+
+<section>
+<p class="when">Hasil 1</p>
+<h2>ETA kapal hampir selalu meleset</h2>
+<p>Ada 407 kasus dari 324 kapal di 18 berth, periode 1 November sampai 2 Desember 2026. Di sekitar 90% kasus, ETA lebih awal dari waktu sandar sebenarnya. Selisih tengahnya +2,2 jam, dan makin jauh dari waktu sandar, makin besar melesetnya.</p>
+<div class="bars" id="eta"></div>
+<p class="small">Simpangan baku galat ETA (jam), menurut berapa jam sebelum sandar.</p>
+</section>
+
+<section class="key">
+<p class="when">Hasil 2</p>
+<h2>Tancap gas rugi, JIT hemat (kalau jadwalnya pasti)</h2>
+<table>
+<tr><th>Strategi</th><th class="n">Biaya rata-rata</th><th class="n">Vs ikuti ETA</th></tr>
+<tr><td>Ikuti ETA (acuan)</td><td class="n">$13.029</td><td class="n">-</td></tr>
+<tr><td>Tancap gas 18 knot, lalu tunggu</td><td class="n">$19.652</td><td class="n">51% lebih mahal</td></tr>
+<tr><td>ETA + koreksi bias</td><td class="n">$13.024</td><td class="n">sama saja (0,0%)</td></tr>
+<tr><td>JIT, jadwal sandar pasti</td><td class="n">$11.366</td><td class="n">hemat 12,8%</td></tr>
+</table>
+<p>Selang kepercayaan 95% untuk penghematan JIT sempurna: 11,1% sampai 14,4%. Kejadian terlambat lebih dari 2 jam turun dari 10,1% jadi 1,0%.</p>
+</section>
+
+<section class="key">
+<p class="when">Hasil 3</p>
+<h2>Seberapa akurat jadwalnya harus?</h2>
+<p>JIT di atas menganggap waktu sandar diketahui pasti. Kenyataannya hanya ada perkiraan. Jadi diuji: kalau perkiraannya meleset acak sebesar σ jam, penghematannya tinggal berapa?</p>
+<div class="bars" id="sigma"></div>
+<p class="small">Penghematan terhadap ikuti ETA (%). Merah berarti lebih mahal.</p>
+<div class="box">Penghematan habis di sekitar <b>σ = 2,0 jam</b>. Padahal galat ETA kapal pada horizon 24 jam sekitar <b>6,0 jam</b>. Dengan kualitas informasi seperti sekarang, JIT berbasis ETA tidak akan menghemat.</div>
+<p class="small">Catatan: galat ETA asli miring ke satu arah, sedangkan derau di uji ini simetris, jadi perbandingan ini sebatas indikasi. Bukti langsungnya: koreksi bias ETA tidak beda dari ikuti ETA.</p>
+</section>
+
+<section>
+<p class="when">Hasil 4</p>
+<h2>Salah jadwal: lebih baik terlalu awal daripada terlalu lambat</h2>
+<p>Kalau target digeser dari waktu sandar sebenarnya, biaya JIT sempurna naik seperti ini:</p>
+<table>
+<tr><th>Target meleset</th><th class="n">Biaya naik</th></tr>
+<tr><td>1 jam lebih awal</td><td class="n">1,8%</td></tr>
+<tr><td>2 jam lebih awal</td><td class="n">4,1%</td></tr>
+<tr><td>1 jam lebih lambat</td><td class="n">10,2%</td></tr>
+<tr><td>2 jam lebih lambat</td><td class="n">46,6%</td></tr>
+</table>
+<p>Menunggu itu murah, terlambat itu mahal. Karena itu target yang sedikit lebih awal lebih aman.</p>
+</section>
+
+<section>
+<p class="when">Uji ketahanan</p>
+<h2>Kalau asumsi biayanya diganti-ganti?</h2>
+<p>Parameter biaya di model adalah asumsi, jadi tiap parameter diubah satu per satu. JIT dengan jadwal pasti tetap hemat di semua skenario, antara 6,3% dan 22,2%.</p>
+<p>Tapi ada catatan: sekitar 55% dari penghematan itu datang dari menghindari biaya disrupsi. Kalau biaya disrupsi dianggap nol, penghematannya turun ke sekitar 6%.</p>
+</section>
+
+<section>
+<p class="when">Catatan jujur</p>
+<h2>Yang belum bisa diklaim</h2>
+<ul>
+<li>Semua parameter biaya dan jarak adalah asumsi. Data tidak memuat kecepatan, jarak, konsumsi bahan bakar, atau waktu tunggu yang sebenarnya.</li>
+<li>Belum pasti apakah "ETA" di data berarti tiba di perairan Hong Kong atau tiba di berth. Sebagian dari selisih +2,2 jam mungkin hanya beda definisi.</li>
+<li>Datanya satu pelabuhan dan sekitar satu bulan, jadi pola musiman tidak terlihat.</li>
+</ul>
+</section>
+
+<section class="key">
+<p class="when">Kesimpulan</p>
+<h2>Nilai JIT ada di informasi, bukan cuma di kecepatan</h2>
+<p>Mengatur kecepatan baru berguna kalau informasi waktu sandarnya akurat. Dengan jadwal pasti, JIT hemat sekitar 13%. Dengan ETA yang ada sekarang, manfaat itu hilang.</p>
+<ul>
+<li>Jangan pakai strategi ngebut lalu nunggu.</li>
+<li>Perbaiki dulu akurasi informasi jadwal layanan pelabuhan, terutama pada horizon pendek.</li>
+<li>Selama informasi belum akurat, pakai target yang sedikit lebih awal.</li>
+</ul>
+</section>
+
+</div>
+</main>
+<script>
+function bars(id,rows,max,neg){
+  var el=document.getElementById(id),h="";
+  rows.forEach(function(r){
+    var w=Math.abs(r[1])/max*(neg?50:100),isn=r[1]<0;
+    var style=neg?(isn?"right:50%;width:"+w+"%":"left:50%;width:"+w+"%"):"left:0;width:"+w+"%";
+    h+='<div class="row"><span>'+r[0]+'</span><div class="track">'+(neg?'<i class="zero"></i>':'')+'<div class="fill'+(isn?' neg':'')+'" style="'+style+'"></div></div><span>'+r[2]+'</span></div>';
+  });
+  el.innerHTML=h;
+}
+bars("eta",[["12 jam",2.8,"2,8"],["24 jam",6.0,"6,0"],["48 jam",14.0,"14,0"]],14,false);
+bars("sigma",[["σ = 0",12.8,"+12,8"],["σ = 0,5",8.4,"+8,4"],["σ = 1",6.8,"+6,8"],["σ = 2",0.3,"+0,3"],["σ = 3",-5.2,"−5,2"],["σ = 4",-9.3,"−9,3"],["σ = 6",-13.2,"−13,2"],["σ = 8",-15.0,"−15,0"]],15,true);
+</script>
+</body>
+</html>
