@@ -24,4 +24,5 @@ lock_tesis.py
 Thumbs.db
 
 cache/
-dataset_out/
+
+panel_raw.csv
