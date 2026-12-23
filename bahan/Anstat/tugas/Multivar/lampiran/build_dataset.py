@@ -1,16 +1,3 @@
-"""
-build_dataset.py
-Bangun dataset panel (Date, Ticker) untuk tugas besar TI5002:
-  master.csv (tracker radar)  +  komponen SCORE & return ke depan dari yfinance.
-
-Jalankan dari root repo (agar `us_market.engine.screen_score` bisa di-import):
-    python build_dataset.py
-
-Keluaran (folder OUT_DIR):
-    panel_raw.csv        -> master + komponen + Up5/Ret5 (BELUM disaring)
-    failed_tickers.csv   -> ticker gagal / data kurang, beserta alasannya
-    validation.txt       -> cek kesesuaian hasil hitung ulang vs master
-"""
 import time
 from pathlib import Path
 
@@ -19,7 +6,7 @@ import pandas as pd
 
 try:
     from us_market.engine.screen_score import calculate_score
-except ImportError:  # salinan identik dari screen_score.py (cadangan)
+except ImportError:  # salinan identik dari screen_score.py di repo (cadangan)
     def calculate_score(df):
         df = df.copy()
         df["SMA_V20"] = df["Volume"].rolling(20).mean()

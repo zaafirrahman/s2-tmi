@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-US">
+  <info>
+    <title>Tesis ITB (penulis-tahun)</title>
+    <id>http://example.org/itb-tmi</id>
+    <updated>2026-12-23T00:00:00+00:00</updated>
+  </info>
+  <locale>
+    <terms>
+      <term name="and">dan</term>
+      <term name="et-al">dkk.</term>
+    </terms>
+  </locale>
+  <macro name="penulis-sitasi">
+    <names variable="author">
+      <name form="short" and="text" delimiter=", " delimiter-precedes-et-al="always"/>
+    </names>
+  </macro>
+  <macro name="tahun">
+    <date variable="issued"><date-part name="year"/></date>
+  </macro>
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <text macro="penulis-sitasi"/>
+        <text macro="tahun"/>
+      </group>
+    </layout>
+  </citation>
+  <bibliography hanging-indent="true">
+    <sort>
+      <key variable="author" names-min="20" names-use-first="20"/>
+      <key macro="tahun"/>
+      <key variable="title"/>
+    </sort>
+    <layout suffix=".">
+      <group delimiter=": ">
+        <group delimiter=" ">
+          <names variable="author">
+            <name and="text" delimiter=", " name-as-sort-order="all" sort-separator=", " initialize-with=". "/>
+          </names>
+          <group prefix="(" suffix=")">
+            <text macro="tahun"/>
+            <text variable="year-suffix"/>
+          </group>
+        </group>
+        <group delimiter=", ">
+          <text variable="title"/>
+          <choose>
+            <if type="article-journal">
+              <text variable="container-title" font-style="italic"/>
+              <text variable="DOI" prefix="DOI: "/>
+            </if>
+          </choose>
+        </group>
+      </group>
+    </layout>
+  </bibliography>
+</style>

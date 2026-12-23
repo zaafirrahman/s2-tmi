@@ -1,21 +1,19 @@
 """
-analisis_logit.py  --  Analisis Tugas Besar TI5002
+Analisis Tubes Anstat TI5002
 Daya prediksi sinyal radar (Mom14, Vol_Surge, Range_Pos, Trigger) terhadap arah return 5 hari.
 
-Masukan : dataset_out/panel_raw.csv (hasil build_dataset.py) atau panel_raw.csv di folder yang sama
-Keluaran: sample.pkl, decile_*.csv, oos_results.csv, gambar1..3 (png); tabel dicetak ke layar
-Jalankan: python analisis_logit.py        (butuh pandas, numpy, scipy, statsmodels, scikit-learn, matplotlib)
-
-Urutan: [0] siapkan sampel -> [1] logit utama & diagnostik -> [2] model tambahan (jendela, pasar,
-        DV alternatif, kelompok harga) -> [3] two-way cluster, FE dua arah, desil, walk-forward -> [4] gambar
-        -> [5] asumsi OLS, sensitivitas penyaringan, Mom14^2 -> [6] walk-forward linear vs kuadrat
-Catatan: versi bernarasi dan lengkap dengan gambar ada di analisis_tugas_besar.ipynb
+input : panel_raw.csv
+output : sample.pkl, decile_*.csv, oos_results.csv, gambar1..3 (png)
+run : python analisis_logit.py (butuh pandas, numpy, scipy, statsmodels, scikit-learn, matplotlib)
+step : siapkan sampel > logit utama & diagnostik > model tambahan (jendela, pasar,
+        DV alternatif, kelompok harga) > two-way cluster, FE dua arah, desil, walk-forward > gambar
+        > asumsi OLS, sensitivitas penyaringan, Mom14^2 >  walk-forward linear vs kuadrat
 """
 import pandas as pd, numpy as np, warnings
 warnings.filterwarnings("ignore")
 ETF = """ACP BLOK ARKK XLY XLP SOXS SOXL TSLL DIA XLE XLF SKYY CIBR TEM QYLD BOTZ CONL NVDL XLV DBA UUP QQQM PDBC PGX SPHD SPLV SGOV SHY TLT IEF IBIT FXI AOR HDV ICLN HYG LQD IGOV EMB MBB ACWI EWZ MCHI EIDO EWY IWM SOXX SLV JPIN JEPQ KWEB XLB FNGU QQQ BITO TQQQ SQQQ SPY SCHD GLD XBI XLK MSTU USO XLU GDX SMH VIG VWO VNQI VYM VGT VCIT VNQ VCSH VTIP VEA BND BNDX VXUS VTI VTV""".split()
 EXCL = ETF + ["TEF.MC"]
-WARMUP = 20      # hari bursa awal yang dibuang
+WARMUP = 20      # buang hari bursa awal
 MINPRICE = 5.0
 CONT = ["Mom14", "Vol_Surge", "Range_Pos", "ln_Price"]
 
@@ -27,7 +25,7 @@ def load(warmup=WARMUP, minprice=MINPRICE, excl=True, winsor=True):
     p = p[p.Hari_Bursa == 1].sort_values(["Ticker", "Date"]).copy()
     cal = sorted(p.Date.unique()); ci = {d: i for i, d in enumerate(cal)}
     p["ci"] = p.Date.map(ci)
-    # umur sinyal dihitung SEBELUM penyaringan (butuh riwayat penuh)
+    
     p["trig"] = (p["Distance_%"] > 0)
     lt = p.ci.where(p.trig); p["umur"] = p.ci - lt.groupby(p.Ticker).ffill()
     log = {"baris_master": n0, "hari_bursa": len(p)}
@@ -42,7 +40,7 @@ def load(warmup=WARMUP, minprice=MINPRICE, excl=True, winsor=True):
     if winsor:
         for c in ["Mom5", "Mom10", "Mom14", "Mom21", "Ret5"]:
             lo, hi = p[c].quantile([.01, .99]); p[c] = p[c].clip(lo, hi)
-    p["Up5"] = (p.Ret5_raw > 0).astype(int)          # return nol -> 0 (tidak naik)
+    p["Up5"] = (p.Ret5_raw > 0).astype(int)   # return 0 artinya tidak naik
     p["Trigger"] = p.Trigger.astype(int)
     p["lnUmur"] = np.log1p(p.umur.fillna(p.umur.max()))
     return p.reset_index(drop=True), log
@@ -156,19 +154,19 @@ import statsmodels.api as sm
 from sklearn.metrics import roc_auc_score, log_loss
 p=pd.read_pickle('sample.pkl').sort_values(['Date','Ticker']).reset_index(drop=True)
 base=["Mom14","Vol_Surge","Range_Pos","Trigger","ln_Price"]; mk=["SPY_Ret1","VIX","WTI_Ret1","TNX","dTNX"]
-# ---- 1. spesifikasi tanpa date FE dengan SE two-way cluster (ticker x tanggal)
+# spesifikasi tanpa date FE dengan SE two-way cluster (ticker x tanggal)
 gt=pd.factorize(p.Ticker)[0]; gd=pd.factorize(p.Date)[0]
 X=design(p,base+mk,False); m=sm.Logit(p.Up5,X).fit(disp=0,maxiter=100,cov_type='cluster',cov_kwds={'groups':np.column_stack([gt,gd])})
 print('== Logit kontrol pasar, SE two-way cluster (ticker, tanggal) ==')
 print(pd.DataFrame({'coef':m.params,'se':m.bse,'p':m.pvalues,'OR':np.exp(m.params)}).round(4).to_string())
-# ---- 2. LPM dengan ticker FE + date FE (demeaning bergantian), SE cluster ticker
+# LPM dengan ticker FE + date FE (demeaning bergantian), SE cluster ticker
 Z=p[['Up5']+base].astype(float).copy()
 for _ in range(15):
     Z=Z-Z.groupby(p.Ticker).transform('mean'); Z=Z-Z.groupby(p.Date).transform('mean')
 mf=sm.OLS(Z['Up5'],Z[base]).fit(cov_type='cluster',cov_kwds={'groups':gt})
 print('\n== LPM two-way FE (ticker + tanggal), SE cluster ticker ==')
 print(pd.DataFrame({'coef':mf.params,'se':mf.bse,'p':mf.pvalues}).round(5).to_string())
-# ---- 3. desil Mom14 (cross-sectional per tanggal) -> selisih peluang naik vs rata-rata hari itu
+# desil Mom14 (cross-sectional per tanggal) -> selisih peluang naik vs rata-rata hari itu
 q=p.copy(); q['up_ex']=q.Up5-q.groupby('Date').Up5.transform('mean'); q['ret_ex']=q.Ret5-q.groupby('Date').Ret5.transform('mean')
 for v in ['Mom14','Vol_Surge','Range_Pos']:
     q['dec']=q.groupby('Date')[v].transform(lambda s: pd.qcut(s.rank(method='first'),10,labels=False))
@@ -176,7 +174,7 @@ for v in ['Mom14','Vol_Surge','Range_Pos']:
     print(f'\n== Desil {v} (per tanggal): selisih peluang naik & return 5h vs rata-rata hari itu ==')
     print((t[['up_ex','ret_ex']]*[100,1]).round(3).T.to_string())
     t.to_csv(f'decile_{v}.csv')
-# ---- 4. out-of-sample walk-forward (dengan embargo 5 hari)
+# out-of-sample walk-forward (dengan embargo 5 hari)
 dates=sorted(p.Date.unique()); nd=len(dates)
 folds=[(100,135),(135,170),(170,nd)]
 res=[]
@@ -240,7 +238,7 @@ from scipy import stats
 base=["Mom14","Vol_Surge","Range_Pos","Trigger","ln_Price"]
 p=pd.read_pickle('sample.pkl').sort_values(['Ticker','Date']).reset_index(drop=True)
 g=pd.factorize(p.Ticker)[0]
-# ---- A. Asumsi OLS (Ret5, efek tetap tanggal)
+# Asumsi OLS (Ret5, efek tetap tanggal)
 X=design(p,base,True); o=sm.OLS(p.Ret5,X).fit(); oc=sm.OLS(p.Ret5,X).fit(cov_type='cluster',cov_kwds={'groups':g})
 r=o.resid
 print('== A. Pemeriksaan asumsi OLS (Ret5, date FE) ==')
@@ -252,7 +250,7 @@ for L in [1,2,5,6,10]:
     print(f'  autokorelasi residual lag {L:2d} (dalam ticker, hari beruntun): {d.r[okk].corr(sh[okk]):+.3f}  (n={okk.sum()})')
 print('Rasio SE cluster / SE biasa:',{c:round(oc.bse[c]/o.bse[c],2) for c in base})
 print('Heteroskedastisitas per kelompok harga (SD residual):',p.assign(r=r).groupby(pd.cut(p.Price,[0,20,100,1e5]),observed=True).r.std().round(3).to_dict())
-# ---- B. Sensitivitas penyaringan
+# Sensitivitas penyaringan
 print('\n== B. Sensitivitas penyaringan (logit, date FE, cluster ticker) ==')
 def fitm(q):
     gg=pd.factorize(q.Ticker)[0]; XX=design(q,base,True)
@@ -260,7 +258,7 @@ def fitm(q):
 for lab,kw in {'Utama (warm-up 20, harga>=$5)':{}, 'Warm-up 60 hari':{'warmup':60}, 'Harga >= $1':{'minprice':1.0}, 'Harga >= $10':{'minprice':10.0}}.items():
     q,_=load(**kw); m=fitm(q)
     print(f"{lab:32s} n={len(q):6d} |",' '.join(f"{c}:{m.params[c]:+.4f}(p={m.pvalues[c]:.2f})" for c in base))
-# ---- C. Kuadrat Mom14
+# Kuadrat Mom14
 print('\n== C. Spesifikasi dengan Mom14^2 (logit, date FE) ==')
 q=p.copy(); q['Mom14_2']=q.Mom14**2; cols=base+['Mom14_2']
 m=sm.Logit(q.Up5,design(q,cols,True)).fit(disp=0,maxiter=100,cov_type='cluster',cov_kwds={'groups':g})
