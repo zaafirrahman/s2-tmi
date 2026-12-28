@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Materi 14 | Optim Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8FAFF;--ink:#111;--mut:#4B4B4B;--acc:#2448D8;--p:#2F5BFF;--s:#FF8A1F;--ptint:#DCE5FF;--red:#FF4B3E;--teal:#12A594;--yel:#FFE14D;--oktint:#CDEFE9;--badtint:#FFDAD6;--okink:#0B6F62;--badink:#B3261B;--line:#D4DAEC;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--hw:800}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);padding:32px clamp(16px,5vw,64px) 56px;overflow-x:hidden;background-image:linear-gradient(rgba(47,91,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,255,.13) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:900px;margin:0 auto}
+.hidden{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--hw);margin:0}
+
+/* top */
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.back{font-family:var(--disp);font-weight:var(--hw);font-size:20px;line-height:1.2;color:var(--acc);text-decoration:none;border-bottom:2px solid transparent}
+.back:hover{border-bottom-color:var(--acc)}
+.tag{font-family:var(--disp);font-weight:var(--hw);font-size:20px}
+
+/* header start */
+header.hd{position:relative;margin-bottom:34px}
+header.hd h1{font-size:clamp(44px,8.5vw,92px);line-height:.95;letter-spacing:-.01em}
+header.hd .sub{margin:12px 0 0;font-size:18px;color:var(--mut)}
+/* tombol cheat sheet */
+header.hd{padding-right:104px}
+.cs{position:absolute;top:2px;right:0;display:block;width:92px;text-decoration:none;transform:rotate(6deg);transition:transform .15s,filter .15s;filter:drop-shadow(4px 4px 0 var(--p))}
+.cs:hover{transform:rotate(2deg) translate(-2px,-2px) scale(1.06);filter:drop-shadow(6px 6px 0 var(--s))}
+.cs svg{display:block;width:100%;height:auto}
+.cs:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+@media(max-width:640px){.cs{width:58px;top:0;filter:drop-shadow(3px 3px 0 var(--p))}header.hd{padding-right:66px}}
+@media(prefers-reduced-motion:reduce){.cs{transition:none}}
+
+/* surfaces */
+.card{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.flat{box-shadow:6px 6px 0 var(--ink)}
+.sec{font-family:var(--disp);font-weight:var(--hw);font-size:24px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec:first-child{margin-top:0}
+.sec small{font:500 14px var(--body);color:var(--mut)}
+
+/* score rule tiles */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:520px){.rules{grid-template-columns:1fr}}
+.rule{border:3px solid var(--ink);padding:10px 14px;display:flex;align-items:baseline;gap:12px;background:#fff}
+.rule b{font-family:var(--disp);font-weight:var(--hw);font-size:34px;line-height:1}
+.rule span{font-size:15px;color:var(--ink)}
+.rule.p{background:var(--oktint)} .rule.m{background:var(--badtint)} .rule.z{background:#E9EDF8}
+.rulenote{margin:10px 0 0;font-size:14px;color:var(--mut)}
+
+/* chapters */
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.chap{display:flex;gap:12px;align-items:flex-start;text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 14px;transition:transform .12s,box-shadow .12s}
+.chap:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--s)}
+.chap[aria-pressed="true"]{background:var(--ptint)}
+.chap .box{width:22px;height:22px;border:3px solid var(--ink);background:#fff;flex:none;margin-top:1px;display:grid;place-items:center}
+.chap[aria-pressed="true"] .box{background:var(--ink)}
+.chap[aria-pressed="true"] .box::after{content:"";width:10px;height:5px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.chap b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.chap span span{font-size:13px;color:var(--mut)}
+
+/* toggles */
+.opts-row{display:flex;flex-wrap:wrap;gap:12px}
+.toggle{display:flex;align-items:center;gap:12px;border:3px solid var(--ink);background:#fff;padding:8px 14px 8px 10px;font-size:15px}
+.toggle .sw{width:42px;height:24px;border:3px solid var(--ink);background:#fff;position:relative;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:1px;left:1px;width:14px;height:14px;background:var(--ink);transition:transform .12s}
+.toggle[aria-pressed="true"]{background:var(--ptint)}
+.toggle[aria-pressed="true"] .sw{background:var(--p)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(18px)}
+
+.startbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:3px dashed var(--ink)}
+.summary{font-size:16px;max-width:46ch}
+
+/* buttons */
+.btn{display:inline-block;border:3px solid var(--ink);background:var(--p);color:#fff;font-family:var(--disp);font-weight:var(--hw);font-size:19px;line-height:1.1;padding:12px 22px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn:disabled{background:#E6E6DE;color:#77776F;box-shadow:none;cursor:not-allowed;border-color:#77776F}
+
+/* hud */
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.stat{display:flex;flex-direction:column;line-height:1.2}
+.stat small{color:var(--mut);font-size:13px}
+.stat .v{font-weight:700;font-size:22px}
+.stat.right{text-align:right;align-items:flex-end}
+.timer{font-size:30px;font-weight:700;border:3px solid var(--ink);background:#fff;padding:6px 16px;min-width:140px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.timer.warn{background:var(--yel)}
+.timer.crit{background:var(--red);animation:pulse 1s steps(2,end) infinite}
+@keyframes pulse{50%{opacity:.65}}
+.strip{display:flex;gap:2px;height:20px;align-items:flex-end;margin:6px 0 18px}
+.strip i{flex:1;min-width:2px;height:35%;background:var(--line)}
+.strip i.ok{background:var(--teal);height:100%}
+.strip i.bad{background:var(--red);height:70%}
+.strip i.cur{background:var(--ink);height:100%}
+
+/* question */
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-size:13px;font-weight:600;border:2px solid var(--ink);padding:2px 10px;background:var(--ptint)}
+.chip.t{background:var(--yel)}
+.qtext{font-family:var(--disp);font-weight:var(--hw);font-size:clamp(21px,3.6vw,28px);line-height:1.2;margin:0 0 20px}
+.options{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;border:3px solid var(--ink);background:#fff;padding:12px 14px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.opt .k{flex:none;width:32px;height:32px;border:3px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:15px;background:#fff}
+.opt .t{padding-top:3px;flex:1}
+.opt .mk{font-size:13px;font-weight:600;padding-top:5px;white-space:nowrap}
+.options:not(.locked) .opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.opt.ok{background:var(--oktint)} .opt.ok .k{background:var(--teal)} .opt.ok .mk{color:var(--okink)}
+.opt.bad{background:var(--badtint)} .opt.bad .k{background:var(--red)} .opt.bad .mk{color:var(--badink)}
+.options.locked .opt{cursor:default;box-shadow:none}
+.options.locked .opt:not(.ok):not(.bad){opacity:.5}
+.feedback{margin-top:18px;border:3px solid var(--ink);padding:14px 16px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--oktint)} .feedback.bad{background:var(--badtint)}
+.feedback h3{font-size:22px;margin-bottom:4px}
+.feedback p{margin:4px 0 0;font-size:15px}
+.feedback .ans{font-weight:600}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--mut)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(17,17,17,.6);display:grid;place-items:center;padding:20px;z-index:20}
+.modal .box{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--p);padding:22px;max-width:420px;width:100%}
+.modal h3{font-size:26px;margin-bottom:8px}
+.modal p{margin:0 0 18px;color:var(--mut)}
+.modal .row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+
+/* result */
+.res-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media(max-width:620px){.res-head{grid-template-columns:1fr;justify-items:start}}
+.scorebox{border:3px solid var(--ink);background:var(--yel);box-shadow:6px 6px 0 var(--ink);padding:14px 26px 12px;text-align:center;min-width:190px}
+.scorebox .big{font-family:var(--disp);font-weight:var(--hw);font-size:92px;line-height:1;display:block}
+.scorebox small{font-size:14px;font-weight:600}
+.res-head h2{font-size:clamp(30px,5.5vw,46px);line-height:1}
+.res-head p{margin:10px 0 0;color:var(--mut)}
+.stack{display:flex;height:22px;border:3px solid var(--ink);margin-top:22px;background:#fff}
+.stack i{display:block;height:100%}
+.stack .g{background:var(--teal)} .stack .r{background:var(--red)} .stack .b{background:var(--line)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px;background:var(--c)}
+.formula{margin:18px 0 0;border:3px dashed var(--ink);padding:10px 14px;font-size:14.5px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px}
+.kpi{border:3px solid var(--ink);padding:10px 12px;background:#fff}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi b{font-size:22px}
+.kpi.ok{background:var(--oktint)} .kpi.bad{background:var(--badtint)}
+.recap{display:grid;gap:14px}
+.rrow{display:grid;grid-template-columns:minmax(120px,230px) 1fr 64px;gap:14px;align-items:center}
+@media(max-width:560px){.rrow{grid-template-columns:1fr 60px}.rrow .bar{grid-column:1/-1;order:3}}
+.rrow .nm b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.rrow .nm small{color:var(--mut);font-size:13px}
+.bar{height:18px;display:flex;border:3px solid var(--ink);background:#fff}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--teal)} .bar .r{background:var(--red)}
+.rrow .sc{text-align:right;font-weight:700;font-size:15px}
+.insight{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.insight{grid-template-columns:1fr}}
+.ins{border:3px solid var(--ink);padding:12px 14px;font-size:15px}
+.ins b{display:block;margin-bottom:2px}
+.ins.good{background:var(--oktint)} .ins.weak{background:var(--badtint)}
+.review{display:grid;gap:12px;margin-top:14px}
+.rv{border:3px solid var(--ink);border-left-width:10px;border-left-color:var(--red);padding:11px 14px;background:#fff;font-size:15px}
+.rv .q{font-weight:600;margin-bottom:6px}
+.rv .y{color:var(--badink)} .rv .c{color:var(--okink);font-weight:600}
+.rv .e{color:var(--mut);margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+details summary{cursor:pointer;font-family:var(--disp);font-weight:var(--hw);font-size:22px;padding:2px 0}
+.mt{margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mx{display:inline-grid;gap:1px 14px;padding:1px 9px;margin:2px 4px;vertical-align:middle;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px;font-family:var(--mono);font-size:.88em;font-weight:500;line-height:1.4}
+.mx.dt{border-radius:0}.mx i{font-style:normal;text-align:center;white-space:nowrap}
+.opt .t sup,.qtext sup{font-size:.7em}
+.qtext{overflow-wrap:anywhere}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;position:relative;z-index:2;margin-bottom:26px;font:800 18px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}.crumbs span[aria-hidden]{color:#111}
+/* ===== tambahan Materi 14 ===== */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:640px){.modes{grid-template-columns:1fr}}
+.mode{text-align:left;border:3px solid var(--ink);background:#fff;padding:18px 18px 16px;box-shadow:6px 6px 0 var(--ink);transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;gap:8px}
+.mode:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--s)}
+.mode.mc{background:var(--ptint)} .mode.is{background:#FFF1DC}
+.mode .big{font-family:var(--disp);font-weight:800;font-size:60px;line-height:.9}
+.mode h3{font-size:28px;line-height:1.05}
+.mode p{margin:0;font-size:15px}
+.mode .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.linkback{background:none;border:0;padding:0;font:800 17px var(--disp);color:var(--acc);text-decoration:underline;text-underline-offset:4px;margin-bottom:16px}
+.mut{color:var(--mut);font-size:.92em}
+.rules.two{grid-template-columns:repeat(3,1fr)}
+/* isian */
+.story{border:3px solid var(--ink);background:var(--yel);padding:12px 14px;margin:0 0 14px;font-size:15.5px}
+.model{border:3px dashed var(--ink);background:#fff;padding:10px 14px;font:500 14.5px/1.75 var(--mono);margin:10px 0;overflow-x:auto}
+.pcard p{margin:6px 0}
+.step{border:3px solid var(--ink);background:#fff;margin-top:18px}
+.step>.sh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:7px 14px;background:var(--ptint);border-bottom:3px solid var(--ink);font:800 19px/1.2 var(--disp)}
+.step>.sh small{font:600 13px var(--body);color:var(--mut)}
+.step>.sb{padding:6px 14px 14px;font-size:16px}
+.inp{font:500 15px var(--mono);border:3px solid var(--ink);background:#fff;padding:3px 6px;width:84px;text-align:center;border-radius:0;color:var(--ink);margin:2px 2px}
+.inp.v{width:64px}
+select.inp{width:auto;max-width:100%;text-align:left;font-family:var(--body);padding:4px 4px}
+.inp:focus{outline:3px solid var(--acc);outline-offset:2px;background:#FFFBE0}
+.inp.ok{background:var(--oktint);border-color:var(--okink)} .inp.bad{background:var(--badtint);border-color:var(--badink)} .inp.empty{background:#fff;border-color:var(--badink);border-style:dashed}
+.inp:disabled{opacity:1;color:var(--ink)}
+.key{display:inline-block;font:600 12.5px var(--body);color:var(--okink);background:var(--oktint);border:2px solid var(--okink);padding:0 6px;margin-left:2px;white-space:nowrap}
+.tw{overflow-x:auto;margin:8px 0;max-width:100%}
+table.gr{border-collapse:collapse;font-size:14px}
+.gr th,.gr td{border:2px solid var(--ink);padding:4px 6px;text-align:center}
+.gr th{background:var(--ptint);font-weight:600;white-space:nowrap}
+.gr td.lb{text-align:left;background:#F3F5FC;font-weight:600;white-space:nowrap}
+table.tbx{border-collapse:collapse;font:500 13.5px var(--mono)}
+.tbx caption{caption-side:top;text-align:left;font:600 13px var(--body);color:var(--mut);padding-bottom:3px}
+.tbx th,.tbx td{border:2px solid var(--ink);padding:3px 8px;text-align:center;white-space:nowrap}
+.tbx th{background:var(--ptint)} .tbx th.en{background:var(--yel)} .tbx td.lb{background:#F3F5FC;font-weight:600}
+.tbx td.pv{background:var(--s);font-weight:700} .tbx tr.cj td{background:#FFF7CC}
+.fold{margin-top:14px;border:3px solid var(--ink);background:#F3F5FC}
+.fold .fb{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:9px 14px;background:transparent;border:0;text-align:left;font:600 15px var(--body)}
+.fold.next .fb{background:var(--yel)} .fold.next .fb:hover{background:#FFD21F}
+.fold.locked .fb{color:#77776F;cursor:not-allowed}
+.fold.open{background:#fff} .fold.free .fb{background:var(--ptint)}
+.fold .fs{font-size:13px;font-weight:600;white-space:nowrap}
+.fold .fbody{display:none;padding:4px 16px 14px;border-top:3px solid var(--ink);background:#fff;font-size:15px}
+.fold.open .fbody{display:block}
+.fold .fbody p{margin:7px 0} .fold .fbody ul{margin:6px 0;padding-left:20px}
+.mx{display:inline-grid;grid-template-columns:repeat(3,auto);gap:0 10px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);padding:0 6px;vertical-align:middle;font:500 14px/1.4 var(--mono);text-align:center}
+.mx i{font-style:normal}
+.ptsbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:3px solid var(--ink);background:#fff;padding:8px 12px;margin-bottom:14px}
+.ptsbar b{font-size:20px}
+.pseg{display:flex;gap:3px;flex:1;min-width:120px}
+.pseg i{flex:1;height:14px;border:2px solid var(--ink);background:var(--teal)}
+.pseg i.used{background:var(--red);opacity:.55}
+.banner{border:3px solid var(--ink);padding:12px 16px;margin-top:18px}
+.banner h3{font-size:24px;margin-bottom:2px}
+.banner p{margin:4px 0 0;font-size:15px}
+.banner.good{background:var(--oktint)} .banner.mid{background:var(--yel)} .banner.low{background:var(--badtint)}
+.strip.nav{height:auto;align-items:stretch;gap:6px}
+.strip.nav button{flex:1;min-width:30px;height:34px;border:3px solid var(--ink);background:var(--line);font:700 14px var(--mono);padding:0}
+.strip.nav button.ok{background:var(--teal)} .strip.nav button.mid{background:var(--yel)} .strip.nav button.bad{background:var(--red)}
+.strip.nav button.cur{outline:4px solid var(--acc);outline-offset:2px}
+.bar .y{background:var(--yel)}
+.hide{display:none!important}
+@media(max-width:560px){.step>.sb{padding:4px 10px 12px}.inp{width:72px}}
+
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="start">
+    <nav class="crumbs" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="optim.html">Optim</a><span aria-hidden="true">/</span><span aria-current="page">Materi 14</span></nav>
+    <header class="hd">
+      <h1>Materi 14</h1>
+      <p class="sub">TI5001 / Optimisasi &amp; Intelejensia Komputasional · Metode Metaheuristik</p>
+      <a class="cs" href="cheatsheet14.html" aria-label="Buka cheat sheet Materi 14" title="Cheat sheet Materi 14"><svg viewBox="0 0 90 112" aria-hidden="true"><path d="M5 4H66L85 23V108H5Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M66 4V23H85" fill="#FFE14D" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M16 36H52M16 46H72" stroke="#111" stroke-width="3" stroke-linecap="round" opacity=".35"/><rect x="11" y="56" width="68" height="36" fill="#FF8A1F" stroke="#111" stroke-width="3" transform="rotate(-4 45 74)"/><text x="45" y="71" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">cheat</text><text x="45" y="87" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">sheet</text></svg></a>
+    </header>
+
+    <!-- pilih jenis -->
+    <div class="card" id="modeCard">
+      <div class="sec">Pilih jenis latihan</div>
+      <div class="modes">
+        <button class="mode mc" id="pickMC">
+          <span class="big num">20</span>
+          <h3>Pilihan ganda</h3>
+          <p>Konsep dan teori saja: konsep metaheuristik, Simulated Annealing, dan Genetic Algorithm.</p>
+          <span class="tags"><span class="chip">maks 20 soal</span><span class="chip">+3 / −1 / 0</span><span class="chip">tanpa hitungan</span></span>
+        </button>
+        <button class="mode is" id="pickIS">
+          <span class="big num">5</span>
+          <h3>Isian bertahap</h3>
+          <p>Isi peluang, dekoding, anak hasil operator, dan keputusan. Pembahasan terlipat dan dibuka bertahap; makin banyak dibuka, makin kecil poinnya. Ada soal cerita.</p>
+          <span class="tags"><span class="chip">maks 5 soal</span><span class="chip">20 poin per soal</span><span class="chip">pembahasan berlipat</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- setup PG -->
+    <div class="card hide" id="setupMC">
+      <button class="linkback" data-back>← Ganti jenis latihan</button>
+      <div class="sec">Pilihan ganda · aturan skor</div>
+      <div class="rules">
+        <div class="rule p"><b>+3</b><span>jawaban benar</span></div>
+        <div class="rule m"><b>−1</b><span>jawaban salah</span></div>
+        <div class="rule z"><b>0</b><span>tidak dijawab</span></div>
+      </div>
+      <p class="rulenote">Tanpa batas waktu. Poin dinormalkan ke skala 0 sampai 100. Skor 25 setara tidak menjawab sama sekali atau menebak acak.</p>
+      <div class="sec" style="margin-top:30px">Pilih bagian <small id="selCount"></small></div>
+      <div class="chapters" id="chapters"></div>
+      <div class="sec" style="margin-top:30px">Pengaturan</div>
+      <div class="opts-row">
+        <button class="toggle" id="tgQ" aria-pressed="true"><span class="sw"></span>Acak urutan soal</button>
+        <button class="toggle" id="tgO" aria-pressed="true"><span class="sw"></span>Acak urutan pilihan</button>
+      </div>
+      <div class="startbar">
+        <div class="summary" id="summary"></div>
+        <button class="btn" id="startBtn">Mulai kuis</button>
+      </div>
+    </div>
+
+    <!-- setup isian -->
+    <div class="card hide" id="setupIS">
+      <button class="linkback" data-back>← Ganti jenis latihan</button>
+      <div class="sec">Isian bertahap · aturan poin</div>
+      <div class="rules">
+        <div class="rule p"><b>20</b><span>poin penuh per soal</span></div>
+        <div class="rule m"><b>−1/N</b><span>tiap langkah pembahasan dibuka</span></div>
+        <div class="rule z"><b>0</b><span>bila semua dibuka</span></div>
+      </div>
+      <p class="rulenote">Poin soal = 20 × (isian benar ÷ semua isian) × (langkah belum dibuka ÷ N langkah). Pembahasan terlipat di bawah tiap langkah dan hanya bisa dibuka berurutan; kamu boleh mengisi sambil membuka. Setelah soal diperiksa, semua pembahasan bebas dibuka tanpa mengurangi poin.</p>
+      <p class="rulenote">Format jawaban: bilangan boleh desimal (0,6), pecahan (3/5), atau negatif. Tulis ∞ untuk tak hingga. Urutan rute ditulis seperti 0-1-2-0.</p>
+      <div class="sec" style="margin-top:30px">Pilih soal <small id="selCountIS"></small></div>
+      <div class="chapters" id="probs"></div>
+      <div class="sec" style="margin-top:30px">Pengaturan</div>
+      <div class="opts-row">
+        <button class="toggle" id="tgQI" aria-pressed="false"><span class="sw"></span>Acak urutan soal</button>
+      </div>
+      <div class="startbar">
+        <div class="summary" id="summaryIS"></div>
+        <button class="btn" id="startIS">Mulai isian</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ PG -->
+  <section id="quiz" class="hidden">
+    <div class="topbar"><span class="tag">Latihan Optim · Materi 14 · Pilihan ganda</span></div>
+    <div class="hud">
+      <div class="stat"><small>Soal</small><span class="v num" id="hudQ">1/1</span></div>
+      <div class="stat right"><small>Poin (<span id="hudOk">0</span> benar, <span id="hudBad">0</span> salah)</small><span class="v num" id="hudPts">0</span></div>
+    </div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="card flat">
+      <div class="qmeta"><span class="chip" id="qBab"></span><span class="chip t" id="qType"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="finishBtn">Selesaikan sekarang</button>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span class="hint" id="hint">Tekan W, A, S, D untuk menjawab, atau Enter untuk melewati</span>
+          <button class="btn ghost" id="nextBtn">Lewati</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRILL ISIAN -->
+  <section id="drill" class="hidden">
+    <div class="topbar"><span class="tag">Latihan Optim · Materi 14 · Isian bertahap</span></div>
+    <div class="hud">
+      <div class="stat"><small>Soal</small><span class="v num" id="dHudQ">1/1</span></div>
+      <div class="stat right"><small>Poin terkumpul (soal yang diperiksa)</small><span class="v num" id="dHudPts">0</span></div>
+    </div>
+    <div class="strip nav" id="dStrip"></div>
+    <div class="card flat pcard">
+      <div class="qmeta"><span class="chip" id="dTitle"></span><span class="chip t" id="dKind"></span></div>
+      <div id="dIntro"></div>
+      <div class="ptsbar" id="dPts"></div>
+      <div id="dSteps"></div>
+      <div class="banner hide" id="dBanner"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="dFinish">Selesaikan sekarang</button>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <button class="btn" id="dCheck">Periksa jawaban</button>
+          <button class="btn ghost" id="dNext">Soal berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT PG -->
+  <section id="result" class="hidden">
+    <div class="topbar"><span class="tag">Hasil Materi 14 · Pilihan ganda</span></div>
+    <div class="card">
+      <div class="res-head">
+        <div class="scorebox"><span class="big num" id="scoreBig">0</span><small>skor dari 100</small></div>
+        <div><h2 id="grade"></h2><p id="gradeSub"></p></div>
+      </div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="legend"><span style="--c:var(--teal)">Benar</span><span style="--c:var(--red)">Salah</span><span style="--c:var(--line)">Tidak dijawab</span></div>
+      <p class="formula" id="formula"></p>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="card mt" id="recapBabCard">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per bagian</h2>
+      <div class="recap" id="recap"></div>
+      <div class="insight" id="insight"></div>
+    </div>
+    <div class="card mt">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per jenis soal</h2>
+      <div class="recap" id="recapType"></div>
+    </div>
+    <div class="card mt">
+      <details id="revBox"><summary id="revSum">Tinjau soal yang salah</summary><div class="review" id="review"></div></details>
+    </div>
+    <div class="actions">
+      <button class="btn" id="againWrong">Ulangi soal yang salah</button>
+      <button class="btn ghost" id="againAll">Ulangi dengan pengaturan sama</button>
+      <button class="btn ghost" id="toMenu">Ubah pengaturan</button>
+      <button class="btn ghost" data-mode>Ganti jenis latihan</button>
+      <a class="btn ghost" href="cheatsheet14.html">Buka cheat sheet</a>
+      <a class="btn ghost" href="optim.html">Daftar materi</a>
+    </div>
+  </section>
+
+  <!-- RESULT ISIAN -->
+  <section id="resultIS" class="hidden">
+    <div class="topbar"><span class="tag">Hasil Materi 14 · Isian bertahap</span></div>
+    <div class="card">
+      <div class="res-head">
+        <div class="scorebox"><span class="big num" id="iScore">0</span><small>skor dari 100</small></div>
+        <div><h2 id="iGrade"></h2><p id="iSub"></p></div>
+      </div>
+      <p class="formula" id="iFormula"></p>
+      <div class="kpis" id="iKpis"></div>
+    </div>
+    <div class="card mt">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per soal</h2>
+      <div class="recap" id="iRecap"></div>
+      <div class="legend"><span style="--c:var(--teal)">Poin didapat</span><span style="--c:var(--yel)">Hilang karena pembahasan dibuka</span><span style="--c:var(--red)">Hilang karena isian salah/kosong</span></div>
+      <div class="insight" id="iInsight"></div>
+    </div>
+    <div class="card mt">
+      <details id="iRevBox"><summary id="iRevSum">Tinjau isian yang salah</summary><div class="review" id="iReview"></div></details>
+    </div>
+    <div class="actions">
+      <button class="btn" id="iAgain">Ulangi dengan pengaturan sama</button>
+      <button class="btn ghost" id="iMenu">Ubah pengaturan</button>
+      <button class="btn ghost" data-mode>Ganti jenis latihan</button>
+      <a class="btn ghost" href="cheatsheet14.html">Buka cheat sheet</a>
+      <a class="btn ghost" href="optim.html">Daftar materi</a>
+    </div>
+  </section>
+</div>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h3 id="mTitle">Selesaikan sekarang?</h3>
+    <p id="mText"></p>
+    <div class="row"><button class="btn ghost" id="mNo">Lanjut mengerjakan</button><button class="btn" id="mYes">Selesaikan</button></div>
+  </div>
+</div>
+
+<script>
+const BAB = [{"id": 1, "short": "Bagian 1", "name": "Konsep Metaheuristik"}, {"id": 2, "short": "Bagian 2", "name": "Simulated Annealing"}, {"id": 3, "short": "Bagian 3", "name": "GA: Representasi dan Seleksi"}, {"id": 4, "short": "Bagian 4", "name": "GA: Persilangan dan Mutasi"}];
+const ITEMS = [{"id": "latihan14meta-01", "bab": 1, "type": "Konsep", "q": "Alasan utama metaheuristik dikembangkan dari local search ialah…", "o": ["local search tak pernah memberi solusi layak", "local search hanya untuk masalah kontinu", "local search mudah terjebak optimum lokal", "local search selalu butuh waktu eksponensial"], "a": 2, "e": "Mekanisme eksplorasi global ditambahkan."}, {"id": "latihan14meta-02", "bab": 1, "type": "Konsep", "q": "Pernyataan yang benar tentang jaminan hasil metaheuristik adalah…", "o": ["optimal global asalkan dijalankan sekali saja", "bermutu tinggi, tanpa jaminan optimal global", "optimal lokal saja yang mustahil dilampaui", "layak dan optimal untuk semua jenis masalah"], "a": 1, "e": "Waktu komputasinya wajar, bukan jaminan."}, {"id": "latihan14meta-03", "bab": 1, "type": "Konsep", "q": "Contoh metaheuristik berbasis solusi majemuk adalah…", "o": ["Genetic Algorithm", "Simulated Annealing", "Tabu Search", "Guided Local Search"], "a": 0, "e": "GA memakai populasi; tiga lainnya solusi tunggal."}, {"id": "latihan14meta-04", "bab": 1, "type": "Konsep", "q": "Contoh metaheuristik berbasis kawanan adalah…", "o": ["Ant Colony Optimization", "Evolutionary Strategy", "Differential Evolution", "Iterated Local Search"], "a": 0, "e": "ACO termasuk swarm-based."}, {"id": "latihan14meta-05", "bab": 1, "type": "Konsep", "q": "Metode yang menurut taksonomi slide bersifat deterministik ialah…", "o": ["Simulated Annealing", "Tabu Search", "Genetic Algorithm", "GRASP"], "a": 1, "e": "VND, TS, dan GLS deterministik."}, {"id": "latihan14meta-06", "bab": 2, "type": "Konsep", "q": "Analogi yang mendasari Simulated Annealing adalah…", "o": ["seleksi alam pada sekumpulan makhluk hidup", "jejak feromon yang ditinggalkan koloni semut", "pemanasan lalu pendinginan lambat pada logam", "gerak kawanan burung saat mencari makanan"], "a": 2, "e": "Berasal dari ilmu material."}, {"id": "latihan14meta-07", "bab": 2, "type": "Konsep", "q": "Pada SA minimisasi, solusi yang lebih buruk diterima jika…", "o": ["r ≥ e^(−Δ/T)", "Δ ≤ r × T", "r ≤ e^(Δ/T)", "r ≤ e^(−Δ/T)"], "a": 3, "e": "r bilangan acak 0–1."}, {"id": "latihan14meta-08", "bab": 2, "type": "Konsep", "q": "Bila suhu sangat tinggi, perilaku SA cenderung…", "o": ["mengeksploitasi karena hanya perbaikan diterima", "berhenti karena kriteria suhu akhir tercapai", "diam karena semua tetangga pasti ditolak keras", "menjelajah karena solusi buruk sering diterima"], "a": 3, "e": "Peluang terima mendekati 1."}, {"id": "latihan14meta-09", "bab": 2, "type": "Konsep", "q": "Kriteria henti SA pada contoh slide ditentukan oleh…", "o": ["suhu turun di bawah suhu akhir", "iterasi pertama tanpa perbaikan", "solusi optimal global ditemukan", "populasi menjadi seragam semua"], "a": 0, "e": "T &lt; Tf."}, {"id": "latihan14meta-10", "bab": 3, "type": "Konsep", "q": "Dalam GA, satu individu berpadanan dengan…", "o": ["satu variabel saja", "satu kandidat solusi", "satu generasi penuh", "satu operator acak"], "a": 1, "e": "Elemennya disebut gen."}, {"id": "latihan14meta-11", "bab": 3, "type": "Konsep", "q": "Representasi yang paling wajar untuk masalah penjual keliling adalah…", "o": ["string biner", "bilangan riil", "permutasi", "matriks acak"], "a": 2, "e": "Tiap simpul muncul tepat sekali."}, {"id": "latihan14meta-12", "bab": 3, "type": "Konsep", "q": "Dekoding dalam GA berarti…", "o": ["mengubah nilai tujuan menjadi probabilitas", "memilih induk untuk generasi yang berikut", "mengacak gen agar keragaman tetap terjaga", "menerjemahkan individu menjadi solusi asli"], "a": 3, "e": "Dilakukan sebelum evaluasi tujuan."}, {"id": "latihan14meta-13", "bab": 3, "type": "Konsep", "q": "Untuk minimisasi jarak TSP, slide menghitung fitness sebagai…", "o": ["jarak total + 1000", "jarak total saja", "1000 × jarak total", "1 / jarak total"], "a": 3, "e": "Jarak pendek berfitness besar."}, {"id": "latihan14meta-14", "bab": 3, "type": "Konsep", "q": "Keunggulan seleksi turnamen dibanding roda rolet adalah…", "o": ["selalu memilih individu terbaik populasi", "peluang pilih sebanding luas porsinya", "tidak perlu normalisasi nilai fitness", "tidak melibatkan unsur acak sama sekali"], "a": 2, "e": "Cukup membandingkan peserta turnamen."}, {"id": "latihan14meta-15", "bab": 4, "type": "Konsep", "q": "Fungsi tingkat persilangan adalah menentukan…", "o": ["jumlah titik potong pada tiap individu", "peluang dua induk benar-benar disilangkan", "banyaknya generasi sebelum algoritma usai", "besar perubahan nilai gen saat bermutasi"], "a": 1, "e": "Bila tidak terjadi, induk disalin."}, {"id": "latihan14meta-16", "bab": 4, "type": "Konsep", "q": "Persilangan seragam menentukan asal tiap gen anak melalui…", "o": ["masker biner acak", "satu titik potong", "dua titik potong", "tabel pemetaan"], "a": 0, "e": "Masker 1 dan 0 menunjuk induk."}, {"id": "latihan14meta-17", "bab": 4, "type": "Konsep", "q": "Mengapa persilangan satu titik biasa tidak cocok untuk permutasi?", "o": ["panjang individu anak menjadi berubah-ubah", "nilai gen menjadi pecahan yang tidak bulat", "fitness anak tak dapat dihitung sama sekali", "gen bisa terduplikasi dan ada yang hilang"], "a": 3, "e": "Karena itu dipakai PBX atau PMX."}, {"id": "latihan14meta-18", "bab": 4, "type": "Konsep", "q": "Peran utama mutasi dalam GA adalah…", "o": ["menyalin individu terbaik", "menghitung nilai fitness", "menyeragamkan populasi", "menjaga keragaman populasi"], "a": 3, "e": "Mencegah konvergensi prematur."}, {"id": "latihan14meta-19", "bab": 4, "type": "Konsep", "q": "Pada mutasi Gaussian, simpangan baku kecil menghasilkan…", "o": ["perubahan luas yang bersifat eksplorasi", "nilai baru acak di seluruh rentang gen", "perubahan halus yang bersifat eksploitasi", "pembalikan urutan segmen pada individu"], "a": 2, "e": "σ mengatur besar gangguan."}, {"id": "latihan14meta-20", "bab": 4, "type": "Konsep", "q": "Pada mutasi polinomial, nilai indeks distribusi ηm yang besar membuat…", "o": ["perubahan gen cenderung besar", "perubahan gen cenderung kecil", "peluang mutasi menjadi satu", "gen selalu pindah ke batas"], "a": 1, "e": "Slide hlm. 126 salah tulis pada kalimat keduanya."}];
+const PROBS = [{"id": "isian14-1", "title": "Cerita: kurir dengan Simulated Annealing", "kind": "SA", "intro": "<p>Rute kurir dioptimasi (minimisasi jarak), suhu <b>T = 10<\/b>. Calon solusi saat ini x′ = 54 km, solusi terbaik x* = 54 km.<\/p>", "steps": [{"title": "Tetangga pertama = 59 km", "body": "<p>Δ = f(x″) − f(x′): [[p1f1]]<\/p><p>Peluang diterima e^(−Δ/T), 4 desimal: [[p1f2]]<\/p><p>Bilangan acak r = 0,22: [[p1f3]]<\/p>", "fields": {"p1f1": {"t": "num", "lb": "Δ = f(x″) − f(x′)", "a": 5, "k": "5"}, "p1f2": {"t": "num", "lb": "Peluang diterima e^(−Δ/T), 4 desimal", "a": 0.6065, "k": "0.6065"}, "p1f3": {"t": "sel", "lb": "Bilangan acak r = 0,22", "o": ["diterima", "ditolak"], "a": 0, "k": "diterima"}}, "why": "<p>Δ = 5, e^(−0,5) = 0,6065. r ≤ peluang, jadi diterima.<\/p>"}, {"title": "Keadaan setelahnya", "body": "<p>Nilai x′ sekarang: [[p1f4]]<\/p><p>Nilai x* sekarang: [[p1f5]]<\/p>", "fields": {"p1f4": {"t": "num", "lb": "Nilai x′ sekarang", "a": 59, "k": "59"}, "p1f5": {"t": "num", "lb": "Nilai x* sekarang", "a": 54, "k": "54"}}, "why": "<p>x′ pindah ke 59, x* tetap 54.<\/p>"}, {"title": "Tetangga kedua = 74 km", "body": "<p>Δ terhadap x′: [[p1f6]]<\/p><p>Peluang diterima, 4 desimal: [[p1f7]]<\/p><p>Bilangan acak r = 0,73: [[p1f8]]<\/p>", "fields": {"p1f6": {"t": "num", "lb": "Δ terhadap x′", "a": 15, "k": "15"}, "p1f7": {"t": "num", "lb": "Peluang diterima, 4 desimal", "a": 0.2231, "k": "0.2231"}, "p1f8": {"t": "sel", "lb": "Bilangan acak r = 0,73", "o": ["diterima", "ditolak"], "a": 1, "k": "ditolak"}}, "why": "<p>e^(−1,5) = 0,2231 &lt; 0,73, ditolak.<\/p>"}, {"title": "Tetangga ketiga = 51 km", "body": "<p>Perlu bilangan acak?: [[p1f9]]<\/p><p>Nilai x′: [[p1f10]]<\/p><p>Nilai x*: [[p1f11]]<\/p>", "fields": {"p1f9": {"t": "sel", "lb": "Perlu bilangan acak?", "o": ["ya", "tidak"], "a": 1, "k": "tidak"}, "p1f10": {"t": "num", "lb": "Nilai x′", "a": 51, "k": "51"}, "p1f11": {"t": "num", "lb": "Nilai x*", "a": 51, "k": "51"}}, "why": "<p>Δ = −8 &lt; 0 langsung diterima; lebih baik dari x*, sehingga x* = 51.<\/p>"}]}, {"id": "isian14-2", "title": "Jadwal pendinginan", "kind": "SA", "intro": "<p>T0 = 10, Tf = 1, α = 0,9, iterasimax = 10. Suhu diproses selama T ≥ Tf.<\/p>", "steps": [{"title": "Pembaruan suhu", "body": "<p>Suhu level ke-2: [[p2f1]]<\/p><p>Suhu level ke-3: [[p2f2]]<\/p>", "fields": {"p2f1": {"t": "num", "lb": "Suhu level ke-2", "a": 9, "k": "9"}, "p2f2": {"t": "num", "lb": "Suhu level ke-3", "a": 8.1, "k": "8.1"}}, "why": "<p>T = αT.<\/p>"}, {"title": "Kriteria henti", "body": "<p>Banyak level suhu yang diproses: [[p2f3]]<\/p><p>Total iterasi: [[p2f4]]<\/p>", "fields": {"p2f3": {"t": "num", "lb": "Banyak level suhu yang diproses", "a": 22, "k": "22"}, "p2f4": {"t": "num", "lb": "Total iterasi", "a": 220, "k": "220"}}, "why": "<p>10 × 0,9^21 = 1,0942 ≥ 1; 10 × 0,9^22 = 0,985 &lt; 1. Jadi 22 level × 10.<\/p>"}, {"title": "Efek suhu (Δ = 5)", "body": "<p>Peluang terima saat T = 10, 4 desimal: [[p2f5]]<\/p><p>Peluang terima saat T = 2, 4 desimal: [[p2f6]]<\/p><p>Saat suhu rendah pencarian condong ke: [[p2f7]]<\/p>", "fields": {"p2f5": {"t": "num", "lb": "Peluang terima saat T = 10, 4 desimal", "a": 0.6065, "k": "0.6065"}, "p2f6": {"t": "num", "lb": "Peluang terima saat T = 2, 4 desimal", "a": 0.0821, "k": "0.0821"}, "p2f7": {"t": "sel", "lb": "Saat suhu rendah pencarian condong ke", "o": ["eksplorasi", "eksploitasi"], "a": 1, "k": "eksploitasi"}}, "why": "<p>Peluang turun dari 0,6065 ke 0,0821.<\/p>"}]}, {"id": "isian14-3", "title": "Dekoding dan roda rolet", "kind": "GA", "intro": "<p>Maksimumkan f(x) = x, x bulat 5 bit. Fitness = x. Individu 1–4: <b>01100, 11001, 00111, 10010<\/b>.<\/p>", "steps": [{"title": "Dekoding", "body": "<p>x individu 1: [[p3f1]]<\/p><p>x individu 2: [[p3f2]]<\/p><p>x individu 3: [[p3f3]]<\/p><p>x individu 4: [[p3f4]]<\/p>", "fields": {"p3f1": {"t": "num", "lb": "x individu 1", "a": 12, "k": "12"}, "p3f2": {"t": "num", "lb": "x individu 2", "a": 25, "k": "25"}, "p3f3": {"t": "num", "lb": "x individu 3", "a": 7, "k": "7"}, "p3f4": {"t": "num", "lb": "x individu 4", "a": 18, "k": "18"}}, "why": "<p>Bobot bit 16, 8, 4, 2, 1.<\/p>"}, {"title": "Probabilitas", "body": "<p>Total fitness: [[p3f5]]<\/p><p>Probabilitas individu 2, 4 desimal: [[p3f6]]<\/p>", "fields": {"p3f5": {"t": "num", "lb": "Total fitness", "a": 62, "k": "62"}, "p3f6": {"t": "num", "lb": "Probabilitas individu 2, 4 desimal", "a": 0.4032, "k": "0.4032"}}, "why": "<p>25/62.<\/p>"}, {"title": "Kumulatif", "body": "<p>Kumulatif sampai individu 1: [[p3f7]]<\/p><p>Kumulatif sampai individu 2: [[p3f8]]<\/p><p>Kumulatif sampai individu 3: [[p3f9]]<\/p>", "fields": {"p3f7": {"t": "num", "lb": "Kumulatif sampai individu 1", "a": 0.1935, "k": "0.1935"}, "p3f8": {"t": "num", "lb": "Kumulatif sampai individu 2", "a": 0.5968, "k": "0.5968"}, "p3f9": {"t": "num", "lb": "Kumulatif sampai individu 3", "a": 0.7097, "k": "0.7097"}}, "why": "<p>Jumlahkan berurutan.<\/p>"}, {"title": "Seleksi", "body": "<p>r = 0,15 memilih: [[p3f10]]<\/p><p>r = 0,80 memilih: [[p3f11]]<\/p><p>Turnamen berisi individu 1, 3, 4 dimenangkan: [[p3f12]]<\/p>", "fields": {"p3f10": {"t": "sel", "lb": "r = 0,15 memilih", "o": ["Individu 1", "Individu 2", "Individu 3", "Individu 4"], "a": 0, "k": "Individu 1"}, "p3f11": {"t": "sel", "lb": "r = 0,80 memilih", "o": ["Individu 1", "Individu 2", "Individu 3", "Individu 4"], "a": 3, "k": "Individu 4"}, "p3f12": {"t": "sel", "lb": "Turnamen berisi individu 1, 3, 4 dimenangkan", "o": ["Individu 1", "Individu 2", "Individu 3", "Individu 4"], "a": 3, "k": "Individu 4"}}, "why": "<p>Pilih individu pertama dengan kumulatif ≥ r. Turnamen: fitness terbesar.<\/p>"}]}, {"id": "isian14-4", "title": "Cerita: urutan pengerjaan 7 pesanan", "kind": "GA permutasi", "intro": "<p>Sebuah percetakan mengurutkan 7 pesanan. Induk 1 = <b>3-5-1-7-2-6-4<\/b>, induk 2 = <b>6-2-7-4-5-1-3<\/b>. Indeks mulai 0. Tulis anak seperti 1-2-3-4-5-6-7.<\/p>", "steps": [{"title": "Persilangan berbasis posisi", "body": "<p>Anak 1, posisi {0, 3, 5} dari induk 1: [[p4f1]]<\/p>", "fields": {"p4f1": {"t": "var", "lb": "Anak 1, posisi {0, 3, 5} dari induk 1", "a": ["3-2-4-7-5-6-1", "3,2,4,7,5,6,1", "3247561"], "k": "3-2-4-7-5-6-1"}}, "why": "<p>Sisanya diisi urutan induk 2 tanpa gen yang sudah ada: 3-2-4-7-5-6-1.<\/p>"}, {"title": "PMX", "body": "<p>Anak 1, segmen indeks 2 sampai 4 dari induk 1: [[p4f2]]<\/p>", "fields": {"p4f2": {"t": "var", "lb": "Anak 1, segmen indeks 2 sampai 4 dari induk 1", "a": ["6-5-1-7-2-4-3", "6,5,1,7,2,4,3", "6517243"], "k": "6-5-1-7-2-4-3"}}, "why": "<p>Pemetaan segmen: 1↔7, 7↔4, 2↔5. Gen luar segmen yang bentrok diganti lewat pemetaan: 6-5-1-7-2-4-3.<\/p>"}, {"title": "Mutasi pada induk 1", "body": "<p>Pertukaran indeks 1 dan 5: [[p4f3]]<\/p><p>Penyisipan: gen indeks 5 ke indeks 1: [[p4f4]]<\/p>", "fields": {"p4f3": {"t": "var", "lb": "Pertukaran indeks 1 dan 5", "a": ["3-6-1-7-2-5-4", "3,6,1,7,2,5,4", "3617254"], "k": "3-6-1-7-2-5-4"}, "p4f4": {"t": "var", "lb": "Penyisipan: gen indeks 5 ke indeks 1", "a": ["3-6-5-1-7-2-4", "3,6,5,1,7,2,4", "3651724"], "k": "3-6-5-1-7-2-4"}}, "why": "<p>Swap menukar; penyisipan menghapus lalu menyisipkan.<\/p>"}, {"title": "Mutasi pembalikan", "body": "<p>Balik induk 1 pada indeks 2 sampai 5: [[p4f5]]<\/p>", "fields": {"p4f5": {"t": "var", "lb": "Balik induk 1 pada indeks 2 sampai 5", "a": ["3-5-6-2-7-1-4", "3,5,6,2,7,1,4", "3562714"], "k": "3-5-6-2-7-1-4"}}, "why": "<p>Segmen 1-7-2-6 menjadi 6-2-7-1.<\/p>"}]}, {"id": "isian14-5", "title": "Operator bilangan riil", "kind": "GA riil", "intro": "<p>Induk P1 = 40, P2 = 60.<\/p>", "steps": [{"title": "Aritmatik, α = 0,3", "body": "<p>Anak 1: [[p5f1]]<\/p><p>Anak 2: [[p5f2]]<\/p>", "fields": {"p5f1": {"t": "num", "lb": "Anak 1", "a": 54, "k": "54"}, "p5f2": {"t": "num", "lb": "Anak 2", "a": 46, "k": "46"}}, "why": "<p>C1 = αP1 + (1−α)P2; C2 = (1−α)P1 + αP2.<\/p>"}, {"title": "Campuran, α = 0,3", "body": "<p>Anak 1: [[p5f3]]<\/p><p>Anak 2: [[p5f4]]<\/p>", "fields": {"p5f3": {"t": "num", "lb": "Anak 1", "a": 34, "k": "34"}, "p5f4": {"t": "num", "lb": "Anak 2", "a": 66, "k": "66"}}, "why": "<p>Rentang 20; 40 − 6 dan 60 + 6.<\/p>"}, {"title": "Biner tersimulasi, β = 1,2", "body": "<p>Anak 1: [[p5f5]]<\/p><p>Anak 2: [[p5f6]]<\/p>", "fields": {"p5f5": {"t": "num", "lb": "Anak 1", "a": 38, "k": "38"}, "p5f6": {"t": "num", "lb": "Anak 2", "a": 62, "k": "62"}}, "why": "<p>C1 = 0,5[(1+β)P1 + (1−β)P2]; C2 = 0,5[(1−β)P1 + (1+β)P2].<\/p>"}, {"title": "Mutasi Gaussian dan polinomial", "body": "<p>Gaussian: x = 40, variat −1,5: [[p5f7]]<\/p><p>Polinomial: x = 40, δ = 0,05, batas 0–200: [[p5f8]]<\/p>", "fields": {"p5f7": {"t": "num", "lb": "Gaussian: x = 40, variat −1,5", "a": 38.5, "k": "38.5"}, "p5f8": {"t": "num", "lb": "Polinomial: x = 40, δ = 0,05, batas 0–200", "a": 50, "k": "50"}}, "why": "<p>x + variat; x + δ(xmaks − xmin).<\/p>"}]}];
+
+/* ===== util ===== */
+const $ = s => document.querySelector(s);
+const PTS_OK = 3, PTS_BAD = -1, MAXP = 20;
+const LETTERS = ["W","A","S","D"];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const fmt = v => (v>0?"+":v<0?"−":"")+Math.abs(v);
+const nf1 = v => (Math.round(v*10)/10).toLocaleString("id-ID",{maximumFractionDigits:1});
+const babOf = id => BAB.find(b=>b.id===id);
+const SECTIONS=["start","quiz","drill","result","resultIS"];
+function show(id){ SECTIONS.forEach(s=>$("#"+s).classList.toggle("hidden",s!==id)); window.scrollTo(0,0); }
+const cfg = { mode:null, babs:new Set(BAB.map(b=>b.id)), shufQ:true, shufO:true, probs:new Set(PROBS.map(p=>p.id)), shufI:false };
+let S=null, D=null, modalYes=null;
+
+/* ===== layar awal ===== */
+function showSetup(){
+  $("#modeCard").classList.toggle("hide",cfg.mode!==null);
+  $("#setupMC").classList.toggle("hide",cfg.mode!=="mc");
+  $("#setupIS").classList.toggle("hide",cfg.mode!=="is");
+}
+$("#pickMC").onclick=()=>{cfg.mode="mc";showSetup();window.scrollTo(0,0);};
+$("#pickIS").onclick=()=>{cfg.mode="is";showSetup();window.scrollTo(0,0);};
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{cfg.mode=null;showSetup();});
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{cfg.mode=null;S=null;D=null;showSetup();show("start");});
+
+function renderChapters(){
+  const box=$("#chapters"); box.innerHTML="";
+  BAB.forEach(b=>{
+    const n=ITEMS.filter(x=>x.bab===b.id).length;
+    const el=document.createElement("button");
+    el.className="chap"; el.setAttribute("aria-pressed",cfg.babs.has(b.id));
+    el.innerHTML=`<span class="box"></span><span><b>${b.short}: ${b.name}</b><span>${n} soal</span></span>`;
+    el.onclick=()=>{ cfg.babs.has(b.id)?cfg.babs.delete(b.id):cfg.babs.add(b.id); renderChapters(); updateSummary(); };
+    box.appendChild(el);
+  });
+}
+function updateSummary(){
+  const n=ITEMS.filter(x=>cfg.babs.has(x.bab)).length;
+  $("#selCount").textContent=`${cfg.babs.size} dari ${BAB.length} bagian dipilih`;
+  $("#summary").innerHTML = n ? `<b>${n} soal</b>, tanpa batas waktu. Poin maksimum <b>+${n*PTS_OK}</b>.` : "Pilih minimal satu bagian.";
+  $("#startBtn").disabled = !n;
+}
+$("#tgQ").onclick=e=>{cfg.shufQ=!cfg.shufQ;e.currentTarget.setAttribute("aria-pressed",cfg.shufQ);};
+$("#tgO").onclick=e=>{cfg.shufO=!cfg.shufO;e.currentTarget.setAttribute("aria-pressed",cfg.shufO);};
+
+function totalFields(p){ return p.steps.reduce((a,s)=>a+Object.keys(s.fields).length,0); }
+function renderProbs(){
+  const box=$("#probs"); box.innerHTML="";
+  PROBS.forEach((p,i)=>{
+    const el=document.createElement("button");
+    el.className="chap"; el.setAttribute("aria-pressed",cfg.probs.has(p.id));
+    el.innerHTML=`<span class="box"></span><span><b>Soal ${i+1}: ${p.title}</b><span>${totalFields(p)} isian · ${p.steps.length} langkah pembahasan</span></span>`;
+    el.onclick=()=>{ cfg.probs.has(p.id)?cfg.probs.delete(p.id):cfg.probs.add(p.id); renderProbs(); updateSummaryIS(); };
+    box.appendChild(el);
+  });
+}
+function updateSummaryIS(){
+  const n=PROBS.filter(p=>cfg.probs.has(p.id)).length;
+  $("#selCountIS").textContent=`${n} dari ${PROBS.length} soal dipilih`;
+  $("#summaryIS").innerHTML = n ? `<b>${n} soal</b>, tanpa batas waktu. Poin maksimum <b>${n*MAXP}</b>.` : "Pilih minimal satu soal.";
+  $("#startIS").disabled = !n;
+}
+$("#tgQI").onclick=e=>{cfg.shufI=!cfg.shufI;e.currentTarget.setAttribute("aria-pressed",cfg.shufI);};
+
+/* ============================ PILIHAN GANDA ============================ */
+function buildItems(){
+  let items=ITEMS.filter(x=>cfg.babs.has(x.bab)).map(x=>({...x,o:x.o.slice()}));
+  return cfg.shufQ?shuffle(items):items;
+}
+function permuteOptions(items){
+  return items.map(it=>{ const idx=shuffle([0,1,2,3]); return {...it,o:idx.map(i=>it.o[i]),a:idx.indexOf(it.a)}; });
+}
+function startSession(items){
+  if(cfg.shufO) items=permuteOptions(items);
+  S={items,ans:items.map(()=>null),i:0,done:false};
+  $("#strip").innerHTML=items.map(()=>"<i></i>").join("");
+  show("quiz"); renderQ();
+}
+function counts(){
+  let ok=0,bad=0;
+  S.items.forEach((it,i)=>{ if(S.ans[i]!==null){ S.ans[i]===it.a?ok++:bad++; } });
+  return {ok,bad,pts:ok*PTS_OK+bad*PTS_BAD};
+}
+function paintStrip(){
+  const els=$("#strip").children;
+  S.items.forEach((it,i)=>{
+    const a=S.ans[i]; let c="";
+    if(a!==null) c = a===it.a ? "ok":"bad"; else if(i===S.i) c="cur";
+    els[i].className=c;
+  });
+}
+function renderQ(){
+  const it=S.items[S.i], a=S.ans[S.i], b=babOf(it.bab);
+  $("#hudQ").textContent=`${S.i+1}/${S.items.length}`;
+  $("#qBab").textContent=`${b.short}: ${b.name}`;
+  $("#qType").textContent=it.type;
+  $("#qText").innerHTML=it.q;
+  const box=$("#options"); box.innerHTML=""; box.classList.toggle("locked",a!==null);
+  it.o.forEach((t,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    let mk="";
+    if(a!==null){ if(i===it.a){ el.classList.add("ok"); mk=`<span class="mk">${a===it.a?"Jawabanmu, benar":"Jawaban benar"}</span>`; } else if(i===a){ el.classList.add("bad"); mk=`<span class="mk">Jawabanmu, salah</span>`; } el.disabled=true; }
+    el.innerHTML=`<span class="k">${LETTERS[i]}</span><span class="t">${t}</span>${mk}`;
+    el.onclick=()=>answer(i);
+    box.appendChild(el);
+  });
+  const fb=$("#feedback"); fb.className="feedback";
+  if(a!==null) showFeedback();
+  const last=S.i===S.items.length-1;
+  $("#nextBtn").textContent= a===null ? (last?"Lewati dan lihat hasil":"Lewati") : (last?"Lihat hasil":"Berikutnya");
+  $("#nextBtn").classList.toggle("ghost",a===null);
+  $("#hint").textContent = a===null ? "Tekan W, A, S, D untuk menjawab, atau Enter untuk melewati" : "Tekan Enter untuk lanjut";
+  const c=counts(); $("#hudOk").textContent=c.ok; $("#hudBad").textContent=c.bad; $("#hudPts").textContent=fmt(c.pts);
+  paintStrip();
+}
+function showFeedback(){
+  const it=S.items[S.i], a=S.ans[S.i], fb=$("#feedback"), good=a===it.a;
+  fb.className="feedback show "+(good?"ok":"bad");
+  fb.innerHTML = good
+    ? `<h3>Benar, +3 poin</h3><p>${it.e}</p>`
+    : `<h3>Salah, −1 poin</h3><p class="ans">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</p><p>${it.e}</p>`;
+}
+function answer(i){ if(!S||S.done||S.ans[S.i]!==null) return; S.ans[S.i]=i; renderQ(); }
+function next(){ if(S.i===S.items.length-1) finish(); else { S.i++; renderQ(); window.scrollTo({top:0}); } }
+$("#nextBtn").onclick=next;
+document.addEventListener("keydown",e=>{
+  if(!$("#modal").classList.contains("hidden")){ if(e.key==="Escape") $("#modal").classList.add("hidden"); return; }
+  if(!S||S.done||$("#quiz").classList.contains("hidden")) return;
+  const k=e.key.toLowerCase(), m={w:0,a:1,s:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if(k in m) answer(m[k]); else if((k==="enter"||k==="arrowright")){ e.preventDefault(); next(); }
+});
+
+/* modal bersama */
+function openModal(title,text,yes,yesLabel){
+  $("#mTitle").textContent=title; $("#mText").textContent=text; $("#mYes").textContent=yesLabel||"Selesaikan";
+  modalYes=yes; $("#modal").classList.remove("hidden"); $("#mYes").focus();
+}
+$("#mNo").onclick=()=>$("#modal").classList.add("hidden");
+$("#mYes").onclick=()=>{ $("#modal").classList.add("hidden"); if(modalYes) modalYes(); };
+$("#finishBtn").onclick=()=>{
+  const un=S.ans.filter(a=>a===null).length;
+  openModal("Selesaikan sekarang?", un? `Masih ada ${un} soal belum dijawab. Soal kosong bernilai 0 poin.` : "Semua soal sudah dijawab.", finish);
+};
+
+function recapRows(keyOf, labelOf, subOf){
+  const keys=[...new Set(S.items.map(keyOf))];
+  return keys.map(k=>{
+    const idx=S.items.map((it,i)=>keyOf(it)===k?i:-1).filter(i=>i>=0);
+    const o=idx.filter(i=>S.ans[i]!==null&&S.ans[i]===S.items[i].a).length;
+    const w=idx.filter(i=>S.ans[i]!==null&&S.ans[i]!==S.items[i].a).length;
+    return {k,label:labelOf(k),sub:subOf(k),t:idx.length,o,w,e:idx.length-o-w,p:Math.round(o/idx.length*100)};
+  });
+}
+const rowHtml = r => `
+  <div class="rrow">
+    <div class="nm"><b>${r.label}</b><small>${r.sub}benar ${r.o}, salah ${r.w}${r.e?`, kosong ${r.e}`:""}</small></div>
+    <div class="bar" title="${r.o} benar, ${r.w} salah, ${r.e} kosong"><i class="g" style="width:${r.o/r.t*100}%"></i><i class="r" style="width:${r.w/r.t*100}%"></i></div>
+    <div class="sc num">${r.o}/${r.t}</div>
+  </div>`;
+
+function finish(){
+  if(S.done) return; S.done=true;
+  const n=S.items.length, {ok,bad,pts}=counts(), blank=n-ok-bad;
+  const min=n*PTS_BAD, max=n*PTS_OK;
+  const score=Math.round((pts-min)/(max-min)*100);
+  const grade = score>=85?"Sangat baik": score>=70?"Baik": score>=55?"Cukup":"Perlu latihan lagi";
+  $("#scoreBig").textContent=score; $("#grade").textContent=grade;
+  $("#gradeSub").textContent=`Kamu menjawab benar ${ok} dari ${n} soal.`;
+  $("#stack").innerHTML=`<i class="g" style="width:${ok/n*100}%"></i><i class="r" style="width:${bad/n*100}%"></i><i class="b" style="width:${blank/n*100}%"></i>`;
+  $("#formula").innerHTML=`Poin mentah: ${ok} × 3 + ${bad} × (−1) + ${blank} × 0 = <b class="num">${fmt(pts)}</b>, dari rentang ${fmt(min)} sampai ${fmt(max)}. Skor = (${fmt(pts)} − (${fmt(min)})) ÷ ${max-min} × 100 = <b class="num">${score}</b>.`;
+  const answered=ok+bad, acc=answered?Math.round(ok/answered*100):0;
+  $("#kpis").innerHTML=`
+    <div class="kpi ok"><small>Benar</small><b class="num">${ok}</b></div>
+    <div class="kpi bad"><small>Salah</small><b class="num">${bad}</b></div>
+    <div class="kpi"><small>Tidak dijawab</small><b class="num">${blank}</b></div>
+    <div class="kpi"><small>Poin mentah</small><b class="num">${fmt(pts)}</b></div>
+    <div class="kpi"><small>Akurasi (yang dijawab)</small><b class="num">${acc}%</b></div>`;
+  $("#recapBabCard").classList.toggle("hidden",BAB.length<2);
+  const rows=recapRows(it=>it.bab, k=>babOf(k).name, k=>babOf(k).short+": ").sort((a,b)=>a.k-b.k);
+  $("#recap").innerHTML=rows.map(rowHtml).join("");
+  const ins=$("#insight");
+  if(rows.length>1){
+    const best=rows.reduce((a,b)=>b.p>a.p?b:a), worst=rows.reduce((a,b)=>b.p<a.p?b:a);
+    ins.innerHTML=`<div class="ins good"><b>Paling kuat</b>${babOf(best.k).short}: ${best.label} (${best.p}% benar)</div>
+                   <div class="ins weak"><b>Perlu diulang</b>${babOf(worst.k).short}: ${worst.label} (${worst.p}% benar)</div>`;
+  } else ins.innerHTML="";
+  $("#recapType").innerHTML=recapRows(it=>it.type, k=>k, k=>"").sort((a,b)=>b.t-a.t).map(rowHtml).join("");
+  const wrong=S.items.map((it,i)=>({it,i})).filter(x=>S.ans[x.i]!==null&&S.ans[x.i]!==x.it.a);
+  $("#revSum").textContent=`Tinjau soal yang salah (${wrong.length})`;
+  $("#review").innerHTML = wrong.length ? wrong.map(({it,i})=>`
+    <div class="rv"><div class="q">${babOf(it.bab).short}: ${it.q}</div>
+    <div class="y">Jawabanmu: ${LETTERS[S.ans[i]]}. ${it.o[S.ans[i]]}</div>
+    <div class="c">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</div>
+    <div class="e">${it.e}</div></div>`).join("") : `<p style="margin:0;color:var(--mut)">Tidak ada jawaban salah.</p>`;
+  $("#revBox").open = false;
+  const redo = S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).length;
+  $("#againWrong").disabled = redo===0;
+  $("#againWrong").textContent = `Ulangi soal yang salah dan kosong (${redo})`;
+  show("result");
+}
+$("#againWrong").onclick=()=>{
+  const ids=S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).map(it=>it.id);
+  const items=ids.map(id=>{ const x=ITEMS.find(z=>z.id===id); return {...x,o:x.o.slice()}; });
+  startSession(cfg.shufQ?shuffle(items):items);
+};
+$("#againAll").onclick=()=>startSession(buildItems());
+$("#toMenu").onclick=()=>{ S=null; cfg.mode="mc"; showSetup(); show("start"); };
+$("#startBtn").onclick=()=>startSession(buildItems());
+
+/* ============================ ISIAN BERTAHAP ============================ */
+const SUBD={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9"};
+function parseNum(s){
+  s=String(s||"").trim().toLowerCase().replace(/[−–—]/g,"-").replace(/\s+/g,"");
+  if(!s) return null;
+  if(/^[+]?(inf|infinity|∞|takhingga|takterhingga|tak-hingga)$/.test(s)) return Infinity;
+  s=s.replace(/,/g,".");
+  const m=s.match(/^([+-]?\d+(?:\.\d+)?|[+-]?\.\d+)(?:\/([+-]?\d+(?:\.\d+)?))?$/);
+  if(!m) return NaN;
+  const a=parseFloat(m[1]); if(m[2]===undefined) return a;
+  const b=parseFloat(m[2]); return b===0?NaN:a/b;
+}
+function normVar(s){
+  return String(s||"").toLowerCase().replace(/[₀-₉]/g,c=>SUBD[c]).replace(/[\s_{}()'"‘’]/g,"");
+}
+function judge(spec,raw){
+  raw=(raw===undefined||raw===null)?"":String(raw);
+  if(spec.t==="sel"){ if(raw==="") return "empty"; return Number(raw)===spec.a?"ok":"bad"; }
+  if(raw.trim()==="") return "empty";
+  if(spec.t==="var"){ return spec.a.map(normVar).includes(normVar(raw))?"ok":"bad"; }
+  const v=parseNum(raw);
+  if(v===null||Number.isNaN(v)) return "bad";
+  if(spec.inf) return v===Infinity?"ok":"bad";
+  if(!Number.isFinite(v)) return "bad";
+  return Math.abs(v-spec.a)<=Math.max(0.006,Math.abs(spec.a)*0.0005)?"ok":"bad";
+}
+function allFields(p){ const o=[]; p.steps.forEach((st,si)=>Object.entries(st.fields).forEach(([k,sp])=>o.push({k,sp,si}))); return o; }
+
+function startDrill(){
+  let ps=PROBS.filter(p=>cfg.probs.has(p.id));
+  if(cfg.shufI) ps=shuffle(ps);
+  D={items:ps.map(p=>({p,vals:{},open:0,checked:false,res:{},earned:0,share:0,u:0,view:new Set()})),i:0,done:false};
+  show("drill"); renderProb();
+}
+function dTotals(){ let e=0; D.items.forEach(it=>{ if(it.checked) e+=it.earned; }); return e; }
+function paintDStrip(){
+  const box=$("#dStrip"); box.innerHTML="";
+  D.items.forEach((it,i)=>{
+    const b=document.createElement("button");
+    let c=""; if(it.checked){ const r=it.earned/MAXP; c=r>=.7?"ok":r>=.3?"mid":"bad"; }
+    if(i===D.i) c+=" cur";
+    b.className=c; b.textContent=i+1; b.title=it.p.title;
+    b.onclick=()=>{ D.i=i; renderProb(); window.scrollTo(0,0); };
+    box.appendChild(b);
+  });
+}
+function fieldHtml(name,sp){
+  if(sp.t==="sel"){
+    return `<select class="inp" data-f="${name}" aria-label="${sp.lb}"><option value="">pilih…</option>`+sp.o.map((t,i)=>`<option value="${i}">${t}</option>`).join("")+`</select>`;
+  }
+  return `<input class="inp ${sp.t==="var"?"v":""}" type="text" inputmode="${sp.t==="var"?"text":"text"}" autocomplete="off" autocapitalize="off" spellcheck="false" data-f="${name}" aria-label="${sp.lb}">`;
+}
+function renderProb(){
+  const it=D.items[D.i], p=it.p, N=p.steps.length;
+  $("#dHudQ").textContent=`${D.i+1}/${D.items.length}`;
+  $("#dTitle").textContent=`Soal ${PROBS.indexOf(p)+1}: ${p.title}`;
+  $("#dKind").textContent=p.kind;
+  $("#dIntro").innerHTML=p.intro;
+  const wrap=$("#dSteps"); wrap.innerHTML="";
+  p.steps.forEach((st,si)=>{
+    const body=st.body.replace(/\[\[(\w+)\]\]/g,(_,k)=>fieldHtml(k,st.fields[k]));
+    const d=document.createElement("div"); d.className="step";
+    d.innerHTML=`<div class="sh"><span>Langkah ${si+1}</span><span>${st.title}</span><small>${Object.keys(st.fields).length} isian</small></div>
+      <div class="sb">${body}
+        <div class="fold" data-s="${si}"><button class="fb"><span class="ft">Pembahasan langkah ${si+1}</span><span class="fs"></span></button><div class="fbody">${st.why}</div></div>
+      </div>`;
+    wrap.appendChild(d);
+  });
+  wrap.querySelectorAll("[data-f]").forEach(el=>{
+    const k=el.dataset.f; if(it.vals[k]!==undefined) el.value=it.vals[k];
+    el.addEventListener("input",()=>{ it.vals[k]=el.value; });
+    el.addEventListener("change",()=>{ it.vals[k]=el.value; });
+    if(it.checked) el.disabled=true;
+  });
+  wrap.querySelectorAll(".fold").forEach(f=>{
+    const si=+f.dataset.s;
+    f.querySelector(".fb").onclick=()=>foldClick(si);
+  });
+  if(it.checked) paintResult(); 
+  paintFolds(); paintDStrip();
+  $("#dHudPts").textContent=nf1(dTotals());
+  $("#dCheck").disabled=it.checked;
+  $("#dNext").textContent = D.i===D.items.length-1 ? "Lihat hasil" : "Soal berikutnya";
+  $("#dBanner").classList.toggle("hide",!it.checked);
+  if(it.checked) paintBanner();
+}
+function paintFolds(){
+  const it=D.items[D.i], N=it.p.steps.length, pen=(1/N*MAXP);
+  document.querySelectorAll("#dSteps .fold").forEach(f=>{
+    const si=+f.dataset.s, fs=f.querySelector(".fs");
+    f.classList.remove("locked","next","open","free");
+    if(it.checked){
+      f.classList.add("free"); const open=it.view.has(si)||si<it.u;
+      if(open) f.classList.add("open");
+      fs.textContent = open?"terbuka (klik untuk menutup)":"lihat pembahasan (tanpa penalti)";
+      f.querySelector(".fb").disabled=false;
+    } else if(si<it.open){
+      f.classList.add("open"); fs.textContent="terbuka"; f.querySelector(".fb").disabled=true;
+    } else if(si===it.open){
+      f.classList.add("next"); fs.textContent=`buka · poin maksimum turun ${nf1(pen)}`; f.querySelector(".fb").disabled=false;
+    } else {
+      f.classList.add("locked"); fs.textContent="terkunci · buka langkah sebelumnya dulu"; f.querySelector(".fb").disabled=true;
+    }
+  });
+  paintPts();
+}
+function paintPts(){
+  const it=D.items[D.i], N=it.p.steps.length, u=it.checked?it.u:it.open;
+  const cur=MAXP*(N-u)/N;
+  $("#dPts").innerHTML=`<span>Poin maksimum soal ini</span><b class="num">${nf1(cur)} / ${MAXP}</b>
+    <span class="pseg" aria-hidden="true">${it.p.steps.map((_,i)=>`<i class="${i<u?"used":""}"></i>`).join("")}</span>
+    <span class="mut">${u} dari ${N} langkah pembahasan dibuka</span>`;
+}
+function foldClick(si){
+  const it=D.items[D.i];
+  if(it.checked){ it.view.has(si)?it.view.delete(si):it.view.add(si); if(si<it.u&&!it.view.has(si)){} paintFolds(); return; }
+  if(si!==it.open) return;
+  it.open++; paintFolds();
+}
+function gradeItem(it){
+  const fs=allFields(it.p); let tot=0, ok=0; const res={};
+  fs.forEach(({k,sp})=>{ const w=sp.w||1; tot+=w; const g=judge(sp,it.vals[k]); res[k]=g; if(g==="ok") ok+=w; });
+  const N=it.p.steps.length;
+  it.res=res; it.share=ok/tot; it.u=it.open; it.mult=(N-it.u)/N; it.earned=MAXP*it.share*it.mult; it.checked=true;
+  it.okN=fs.filter(f=>res[f.k]==="ok").length; it.totN=fs.length;
+}
+function paintResult(){
+  const it=D.items[D.i];
+  document.querySelectorAll("#dSteps [data-f]").forEach(el=>{
+    const k=el.dataset.f, g=it.res[k]; el.classList.remove("ok","bad","empty");
+    el.classList.add(g==="ok"?"ok":g==="empty"?"empty":"bad");
+    const old=el.parentNode.querySelector(`.key[data-for="${k}"]`); if(old) old.remove();
+    if(g!=="ok"){
+      const sp=allFields(it.p).find(f=>f.k===k).sp;
+      const s=document.createElement("span"); s.className="key"; s.dataset.for=k; s.textContent="kunci: "+sp.k;
+      el.insertAdjacentElement("afterend",s);
+    }
+  });
+}
+function paintBanner(){
+  const it=D.items[D.i], N=it.p.steps.length, r=it.earned/MAXP;
+  const b=$("#dBanner"); b.className="banner "+(r>=.7?"good":r>=.3?"mid":"low");
+  b.innerHTML=`<h3>Skor soal ini: ${nf1(it.earned)} / ${MAXP}</h3>
+   <p>Isian benar <b>${it.okN} dari ${it.totN}</b> (${Math.round(it.share*100)}%), pembahasan dibuka <b>${it.u} dari ${N}</b> langkah, sehingga pengali poin ${Math.round(it.mult*100)}%.</p>
+   <p>Poin = ${MAXP} × ${Math.round(it.share*100)}% × ${Math.round(it.mult*100)}% = <b class="num">${nf1(it.earned)}</b>. Kunci jawaban yang salah ditampilkan di samping isian; semua pembahasan sekarang bebas dibuka.</p>`;
+}
+$("#dCheck").onclick=()=>{
+  const it=D.items[D.i]; if(it.checked) return;
+  const fs=allFields(it.p), filled=fs.filter(f=>judge(f.sp,it.vals[f.k])!=="empty").length;
+  const doIt=()=>{
+    gradeItem(it);
+    document.querySelectorAll("#dSteps [data-f]").forEach(el=>el.disabled=true);
+    paintResult(); paintFolds(); paintDStrip(); paintBanner(); $("#dBanner").classList.remove("hide");
+    $("#dHudPts").textContent=nf1(dTotals()); $("#dCheck").disabled=true;
+    $("#dBanner").scrollIntoView({behavior:"smooth",block:"center"});
+  };
+  if(filled<fs.length) openModal("Periksa sekarang?", `Masih ada ${fs.length-filled} isian kosong. Isian kosong dihitung salah dan jawaban tidak bisa diubah setelah diperiksa.`, doIt, "Periksa");
+  else doIt();
+};
+$("#dNext").onclick=()=>{ if(D.i===D.items.length-1) finishDrill(); else { D.i++; renderProb(); window.scrollTo(0,0); } };
+$("#dFinish").onclick=()=>{
+  const un=D.items.filter(it=>!it.checked).length;
+  openModal("Selesaikan sekarang?", un? `Ada ${un} soal belum diperiksa. Soal yang sudah kamu isi akan dinilai otomatis, soal yang masih kosong bernilai 0.` : "Semua soal sudah diperiksa.", finishDrill);
+};
+function finishDrill(){
+  if(D.done) return; D.done=true;
+  D.items.forEach(it=>{
+    if(!it.checked){
+      const any=allFields(it.p).some(f=>judge(f.sp,it.vals[f.k])!=="empty");
+      if(any) gradeItem(it); else { it.checked=true; it.skipped=true; it.res={}; it.earned=0; it.share=0; it.u=it.open; it.mult=(it.p.steps.length-it.u)/it.p.steps.length; it.okN=0; it.totN=allFields(it.p).length; }
+    }
+  });
+  const n=D.items.length, tot=D.items.reduce((a,it)=>a+it.earned,0), max=n*MAXP, score=Math.round(tot/max*100);
+  const okN=D.items.reduce((a,it)=>a+it.okN,0), totN=D.items.reduce((a,it)=>a+it.totN,0);
+  const opened=D.items.reduce((a,it)=>a+it.u,0), steps=D.items.reduce((a,it)=>a+it.p.steps.length,0);
+  $("#iScore").textContent=score;
+  $("#iGrade").textContent= score>=85?"Sangat baik": score>=70?"Baik": score>=55?"Cukup":"Perlu latihan lagi";
+  $("#iSub").textContent=`Isian benar ${okN} dari ${totN}; pembahasan dibuka ${opened} dari ${steps} langkah.`;
+  $("#iFormula").innerHTML=`Poin mentah: ${D.items.map(it=>nf1(it.earned)).join(" + ")} = <b class="num">${nf1(tot)}</b> dari maksimum ${max}. Skor = ${nf1(tot)} ÷ ${max} × 100 = <b class="num">${score}</b>.`;
+  const acc=totN?Math.round(okN/totN*100):0;
+  $("#iKpis").innerHTML=`
+    <div class="kpi ok"><small>Isian benar</small><b class="num">${okN}</b></div>
+    <div class="kpi bad"><small>Isian salah/kosong</small><b class="num">${totN-okN}</b></div>
+    <div class="kpi"><small>Akurasi isian</small><b class="num">${acc}%</b></div>
+    <div class="kpi"><small>Langkah dibuka</small><b class="num">${opened}/${steps}</b></div>
+    <div class="kpi"><small>Poin mentah</small><b class="num">${nf1(tot)}</b></div>`;
+  $("#iRecap").innerHTML=D.items.map(it=>{
+    const base=MAXP*it.share, lostHint=base-it.earned, lostWrong=MAXP-base;
+    return `<div class="rrow">
+      <div class="nm"><b>Soal ${PROBS.indexOf(it.p)+1}: ${it.p.title}</b><small>${it.skipped?"tidak diisi":`isian ${it.okN}/${it.totN}, pembahasan ${it.u}/${it.p.steps.length}`}</small></div>
+      <div class="bar" title="${nf1(it.earned)} dari ${MAXP}"><i class="g" style="width:${it.earned/MAXP*100}%"></i><i class="y" style="width:${lostHint/MAXP*100}%"></i><i class="r" style="width:${lostWrong/MAXP*100}%"></i></div>
+      <div class="sc num">${nf1(it.earned)}</div></div>`;
+  }).join("");
+  const ins=$("#iInsight");
+  if(D.items.length>1){
+    const best=D.items.reduce((a,b)=>b.earned>a.earned?b:a), worst=D.items.reduce((a,b)=>b.earned<a.earned?b:a);
+    ins.innerHTML=`<div class="ins good"><b>Paling kuat</b>Soal ${PROBS.indexOf(best.p)+1}: ${best.p.title} (${nf1(best.earned)}/${MAXP})</div>
+                   <div class="ins weak"><b>Perlu diulang</b>Soal ${PROBS.indexOf(worst.p)+1}: ${worst.p.title} (${nf1(worst.earned)}/${MAXP})</div>`;
+  } else ins.innerHTML="";
+  const rev=[];
+  D.items.forEach(it=>{
+    if(it.skipped) return;
+    const bad=allFields(it.p).filter(f=>it.res[f.k]!=="ok");
+    if(!bad.length) return;
+    rev.push(`<div class="rv"><div class="q">Soal ${PROBS.indexOf(it.p)+1}: ${it.p.title}</div>`+bad.map(f=>{
+      const raw=it.vals[f.k]; let yours="(kosong)";
+      if(raw!==undefined&&String(raw)!==""){ yours = f.sp.t==="sel"? f.sp.o[Number(raw)] : String(raw); }
+      return `<div class="e">Langkah ${f.si+1} · ${f.sp.lb}: <span class="y">${yours}</span> → <span class="c">${f.sp.k}</span></div>`;
+    }).join("")+`</div>`);
+  });
+  const nb=D.items.reduce((a,it)=>a+(it.skipped?0:allFields(it.p).filter(f=>it.res[f.k]!=="ok").length),0);
+  $("#iRevSum").textContent=`Tinjau isian yang salah atau kosong (${nb})`;
+  $("#iReview").innerHTML=rev.length?rev.join(""):`<p style="margin:0;color:var(--mut)">Semua isian benar.</p>`;
+  $("#iRevBox").open=false;
+  show("resultIS");
+}
+$("#startIS").onclick=startDrill;
+$("#iAgain").onclick=startDrill;
+$("#iMenu").onclick=()=>{ D=null; cfg.mode="is"; showSetup(); show("start"); };
+
+renderChapters(); updateSummary(); renderProbs(); updateSummaryIS(); showSetup();
+</script>
+</body>
+</html>

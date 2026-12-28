@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Sheet Materi 11 | Optim Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8FAFF;--ink:#111;--mut:#4B4B4B;--acc:#2448D8;--p:#2F5BFF;--s:#FF8A1F;--y:#FFE14D;--tint:#DCE5FF;--stint:#FFE6CC;--disp:'Bricolage Grotesque','Arial Black',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--body);padding:34px clamp(16px,4vw,48px) 48px;background-image:linear-gradient(rgba(47,91,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,255,.13) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1240px;margin:0 auto}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:18px;font:800 17px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:16px;color:var(--mut);max-width:70ch}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--p);font:800 15px/1.1 var(--disp);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.tb:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.tb.pri{background:var(--s)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sheet{column-width:292px;column-gap:22px;margin-bottom:26px}
+.box{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--p);margin:0 5px 24px 0}
+.box>h2{margin:0;padding:6px 12px;font:800 18px/1.15 var(--disp);border-bottom:3px solid var(--ink);background:var(--g);color:var(--gi)}
+.box.g1{--g:var(--p);--gi:#fff}.box.g2{--g:var(--s);--gi:var(--ink)}.box.g3{--g:var(--y);--gi:var(--ink)}.box.g4{--g:var(--acc);--gi:#fff}
+.in{padding:8px 12px 10px;font-size:13.2px;line-height:1.42}
+.in{overflow-wrap:anywhere}
+.in p{margin:4px 0}
+.in ul,.in ol{margin:4px 0;padding-left:18px}.in li{margin:2px 0}
+.in b{font-weight:600}
+.hl{background:var(--y);padding:0 3px}
+.f{font:500 12.8px/1.4 var(--mono);background:var(--y);border:2px solid var(--ink);padding:4px 8px;margin:6px 0}
+.f small{font:400 11.5px var(--body);display:block;margin-top:2px}
+.sm{font-size:12px;color:var(--mut)}
+table.t{border-collapse:collapse;width:100%;table-layout:auto;font-size:12px;margin:5px 0}
+.t th,.t td{border:1.5px solid var(--ink);padding:3px 5px;vertical-align:top;text-align:left}
+.t th{background:var(--tint);font-weight:600;overflow-wrap:normal}
+.t td.c,.t th.c{text-align:center}
+.t td.y{background:var(--y)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.chip{border:2px solid var(--ink);padding:1px 7px;font-size:12px;background:var(--tint)}
+.chip.p{background:var(--stint)}.chip.y{background:var(--y)}
+.fig{width:100%;height:auto;display:block;margin:6px 0}
+.fig text{font-family:var(--body);fill:#111}
+.note{border-left:5px solid var(--s);padding:2px 8px;margin:6px 0;font-size:12.6px;background:var(--stint)}
+.mx{display:inline-grid;grid-template-columns:repeat(var(--c,2),auto);gap:0 7px;border-left:1.6px solid #111;border-right:1.6px solid #111;padding:0 4px;vertical-align:middle;text-align:center;font:500 .9em/1.3 var(--mono)}
+.mx i{font-style:normal}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.95em}
+.fr i{font-style:normal;padding:0 2px}.fr i:first-child{border-bottom:1.2px solid #111}
+.foot{margin-top:6px;font-size:12px;color:var(--mut);text-align:right}
+/* cetak / PDF */
+@page{size:A4;margin:7mm}
+@media print{
+ body{background:#fff;padding:0;font-size:8pt}
+ .noprint{display:none!important}
+ .head{margin-bottom:6px;align-items:flex-end}
+ h1{font-size:19pt}.sub{font-size:8pt;margin:2px 0 0;max-width:none}
+ .sheet{column-count:3;column-width:auto;column-gap:7px;zoom:var(--z,1);margin:0;break-after:page;column-fill:balance}
+ .sheet:last-of-type{break-after:auto}
+ .box{box-shadow:none;border-width:1.3px;margin:0 0 7px 0}
+ .box>h2{font-size:9.5pt;padding:2px 6px;border-bottom-width:1.3px}
+ .in{font-size:7.4pt;line-height:1.28;padding:3px 6px 4px}
+ .in ul,.in ol{padding-left:12px;margin:2px 0}.in li{margin:1px 0}
+ .f{font-size:7pt;border-width:1px;padding:2px 4px;margin:3px 0}.f small{font-size:6.5pt}
+ table.t{font-size:6.8pt;margin:3px 0}.t th,.t td{padding:1px 3px;border-width:1px}
+ .chip{font-size:6.8pt;border-width:1px;padding:0 4px}
+ .note{font-size:7pt;padding:1px 5px;margin:3px 0;border-left-width:3px}
+ .sm{font-size:6.8pt}.foot{font-size:6.5pt;margin-top:3px}
+ .fig{margin:3px 0}
+ .mx{border-left-width:1px;border-right-width:1px}
+ .fr i:first-child{border-bottom-width:.8px}
+}
+@media (prefers-reduced-motion:reduce){.tb{transition:none}}
+
+.t td.n,.t th.n{text-align:center}
+.pgl{font:800 15px var(--disp);margin:0 0 8px;color:var(--acc)}
+.mx{--c:3}
+.t.s td,.t.s th{padding:2px 2px;font-size:10.5px;text-align:center;white-space:nowrap}.t.s{table-layout:auto;width:100%}
+@media print{.t.s{font-size:6pt}.t.s td,.t.s th{padding:1px 1px;font-size:6pt}.pgl{display:none}}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<svg class='defs' aria-hidden='true'><defs><marker id='ah' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#111'/></marker></defs></svg>
+<div class="wrap">
+<nav class="crumbs noprint" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="optim.html">Optim</a><span aria-hidden="true">/</span><span aria-current="page">Cheat sheet Materi 11</span></nav>
+<header class="head">
+  <div><h1>Cheat Sheet Materi 11</h1><p class="sub">TI5001 / Optimisasi &amp; Intelejensia Komputasional &middot; Masalah Penugasan</p></div>
+  <div class="tools noprint">
+    <a class="tb" href="latihan11.html">Latihan soal</a>
+    <a class="tb pri" href="cheatsheet11.pdf" download>Unduh PDF</a>
+    <button class="tb" onclick="window.print()" type="button">Cetak</button>
+  </div>
+</header>
+<h3 class='pgl noprint'>Halaman 1 · rumusan, transportasi, B&amp;B</h3><main class='sheet' style='--z:1.1'>
+<section class='box g1'><h2>1 · Rumusan</h2><div class='in'><ul><li>n mesin, n job; <b>satu mesin satu job</b>.</li><li>c<sub>ij</sub> = biaya job j di mesin i; tak boleh → c<sub>ij</sub> = <b>M</b> (sangat besar).</li></ul><div class='f'>Min Z = ΣΣ c<sub>ij</sub>x<sub>ij</sub><br>Σ<sub>j</sub> x<sub>ij</sub> = 1 ; Σ<sub>i</sub> x<sub>ij</sub> = 1<br>x<sub>ij</sub> ∈ {0,1}<small>n² variabel, 2n pembatas</small></div></div></section>
+<section class='box g2'><h2>2 · Tak seimbang</h2><div class='in'><table class='t'><tr><td>mesin &gt; job</td><td>tambah job fiktif, biaya 0</td></tr><tr><td>mesin &lt; job</td><td>tambah mesin fiktif, biaya 0</td></tr></table><p>Banyak dummy = selisihnya. Pasangan dengan dummy = menganggur / tidak dikerjakan.</p></div></section>
+<section class='box g3'><h2>3 · Pilihan teknik</h2><div class='in'><table class='t'><tr><td>Transportasi</td><td>kendala: degenerasi</td></tr><tr><td>Branch-and-bound</td><td>cabang + batas</td></tr><tr><td>Program dinamis</td><td>dibahas di PO II</td></tr><tr><td>Hungarian</td><td>reduksi matriks</td></tr></table></div></section>
+<section class='box g4'><h2>4 · Transportasi (u–v)</h2><div class='in'><ul><li>Kasus khusus: semua pasokan dan permintaan = 1.</li><li>Basis 2n−1 sel: n bernilai 1, <b>n−1 bernilai 0</b>.</li><li>Awal: mis. pojok barat laut.</li></ul><div class='f'>Basis: u<sub>i</sub> + v<sub>j</sub> = c<sub>ij</sub> (u<sub>1</sub>=0)<br>Bukan basis: d = c<sub>ij</sub> − u<sub>i</sub> − v<sub>j</sub></div><ul><li>Optimal bila semua d ≥ 0.</li><li>Masuk: d paling negatif; buat loop +θ/−θ; θ = min sel bertanda −.</li><li>θ = 0: basis berubah, Z tetap.</li><li>d = 0 saat optimal: ada alternatif.</li></ul></div></section>
+<section class='box g1'><h2>5 · Contoh transportasi (slide)</h2><div class='in'><table class='t'><tr><th></th><th>J1</th><th>J2</th><th>J3</th><th>J4</th></tr><tr><td><b>M1</b></td><td>10</td><td>9</td><td>7</td><td>8</td></tr><tr><td><b>M2</b></td><td>5</td><td>8</td><td>7</td><td>7</td></tr><tr><td><b>M3</b></td><td>5</td><td>4</td><td>6</td><td>5</td></tr><tr><td><b>M4</b></td><td>2</td><td>3</td><td>4</td><td>5</td></tr></table><p>Awal diagonal Z = 29 → 21 → (degenerat) → <b>20</b>.</p><table class='t'><tr><th>Solusi optimal</th><th>Z</th></tr><tr><td>M1-J3, M2-J1, M3-J4, M4-J2</td><td>20</td></tr><tr><td>M1-J3, M2-J4, M3-J2, M4-J1</td><td>20</td></tr></table></div></section>
+<section class='box g2'><h2>6 · Branch-and-bound</h2><div class='in'><ul><li>Akar: tiap job ambil biaya minimum kolom (boleh mesin sama).</li><li>Cabang: tetapkan job 1 ke tiap mesin, lalu job 2, dst.</li><li>LB = biaya tetap + minimum tiap job tersisa (mesin terpakai dicoret).</li><li>Layak = tiap mesin satu job → perbarui batas atas.</li><li>Pangkas bila LB &gt; batas atas (= boleh dipangkas jika tak cari alternatif).</li><li>Lanjutkan simpul dengan LB terkecil.</li><li>Selesai: batas bawah = batas atas.</li></ul></div></section>
+<section class='box g3'><h2>7 · Contoh B&amp;B (slide)</h2><div class='in'><table class='t'><tr><th>Simpul</th><th>Biaya / LB</th></tr><tr><td>akar</td><td>14</td></tr><tr><td>J1 → M1, M2, M3, M4</td><td>22, 17, 17, 17</td></tr><tr><td>M4-J1; J2 → M1, M2, M3</td><td>22, 21, <b>20 layak</b></td></tr><tr><td>M3-J1; J2 → M1, M2, M4</td><td>23, 22, 22</td></tr><tr><td>M2-J1; J2 → M1, M3, M4</td><td>23, 18, 19</td></tr><tr><td>dari 18</td><td>21, 21</td></tr><tr><td>dari 19</td><td><b>20 layak</b>, 22</td></tr></table></div></section>
+</main>
+<h3 class='pgl noprint'>Halaman 2 · Hungarian dan maksimisasi</h3><main class='sheet' style='--z:1.1'>
+<section class='box g4'><h2>8 · Prinsip Hungarian</h2><div class='in'><p>Asumsi c<sub>ij</sub> ≥ 0. Menambah atau mengurangi konstanta pada satu baris/kolom <b>tidak mengubah solusi optimal</b>.</p><div class='f'>Σ(c<sub>ij</sub> − p<sub>i</sub> − q<sub>j</sub>)x<sub>ij</sub> = Z − Σp<sub>i</sub> − Σq<sub>j</sub></div></div></section>
+<section class='box g1'><h2>9 · Langkah Hungarian</h2><div class='in'><ol><li>Seimbangkan; isi M dan dummy.</li><li>Reduksi baris (kurangi minimum baris).</li><li>Reduksi kolom.</li><li>Cari <b>n nol independen</b>. Ada → optimal.</li><li>Jika belum: tutup semua nol dengan garis <b>minimum</b>.</li><li>δ = elemen terkecil tak tertutup.</li><li>Tak tertutup −δ; satu garis tetap; perpotongan +δ. Ulangi langkah 4.</li></ol><p>Z dihitung dari <b>matriks asli</b>.</p></div></section>
+<section class='box g2'><h2>10 · Memilih nol & garis</h2><div class='in'><ul><li>Mulai dari baris/kolom yang nolnya tinggal satu; lingkari, coret nol lain sebaris/sekolom.</li><li>Banyak garis minimum = banyak nol independen maksimum.</li><li>Lebih dari satu pilihan lengkap → optimal alternatif.</li></ul></div></section>
+<section class='box g3'><h2>11 · Contoh 1: reduksi baris cukup</h2><div class='in'><table class='t'><tr><th></th><th>J1</th><th>J2</th><th>J3</th><th>J4</th></tr><tr><td><b>M1</b></td><td>10</td><td>9</td><td>8</td><td>7</td></tr><tr><td><b>M2</b></td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td><b>M3</b></td><td>2</td><td>1</td><td>1</td><td>2</td></tr><tr><td><b>M4</b></td><td>4</td><td>3</td><td>3</td><td>6</td></tr></table><p>Minimum baris 7, 3, 1, 3 → M1-J4, M2-J1, M3-J3, M4-J2; <b>Z = 14</b>.</p></div></section>
+<section class='box g4'><h2>12 · Contoh 2: perlu modifikasi</h2><div class='in'><p>Asli:</p><table class='t'><tr><th></th><th>J1</th><th>J2</th><th>J3</th><th>J4</th></tr><tr><td><b>M1</b></td><td>10</td><td>9</td><td>7</td><td>8</td></tr><tr><td><b>M2</b></td><td>5</td><td>8</td><td>7</td><td>7</td></tr><tr><td><b>M3</b></td><td>5</td><td>4</td><td>6</td><td>5</td></tr><tr><td><b>M4</b></td><td>2</td><td>3</td><td>4</td><td>5</td></tr></table><p>Setelah reduksi baris dan kolom:</p><table class='t'><tr><th></th><th>J1</th><th>J2</th><th>J3</th><th>J4</th></tr><tr><td><b>M1</b></td><td>3</td><td>2</td><td>0</td><td>0</td></tr><tr><td><b>M2</b></td><td>0</td><td>3</td><td>2</td><td>1</td></tr><tr><td><b>M3</b></td><td>1</td><td>0</td><td>2</td><td>0</td></tr><tr><td><b>M4</b></td><td>0</td><td>1</td><td>2</td><td>2</td></tr></table><p>Garis: M1, M3, J1 (3 &lt; 4); δ = 1:</p><table class='t'><tr><th></th><th>J1</th><th>J2</th><th>J3</th><th>J4</th></tr><tr><td><b>M1</b></td><td>4</td><td>2</td><td>0</td><td>0</td></tr><tr><td><b>M2</b></td><td>0</td><td>2</td><td>1</td><td>0</td></tr><tr><td><b>M3</b></td><td>2</td><td>0</td><td>2</td><td>0</td></tr><tr><td><b>M4</b></td><td>0</td><td>0</td><td>1</td><td>1</td></tr></table><p><b>Z = 20</b> (dua solusi optimal).</p></div></section>
+<section class='box g1'><h2>13 · Maksimisasi</h2><div class='in'><ol><li>Kalikan semua c<sub>ij</sub> dengan −1.</li><li>Tambah konstanta besar agar tak negatif.</li><li>Jalankan Hungarian.</li></ol><div class='f'>praktis: c′<sub>ij</sub> = c<sub>maks</sub> − c<sub>ij</sub></div><p>Total laba dibaca dari matriks asli.</p></div></section>
+<section class='box g2'><h2>14 · Ralat slide (cek lagi)</h2><div class='in'><ul><li>Hlm. 4: indeks i/j tertukar pada kalimat job terlarang.</li><li>Hlm. 6: baris M2 seharusnya c<sub>21</sub>, c<sub>22</sub>, c<sub>2n</sub>.</li><li>Hlm. 71: baris M1 seharusnya 10, 9, 7, 8.</li><li>Hlm. 75–76: sel M3-J1 seharusnya <b>2</b>, bukan 1.</li><li>Hlm. 77: daftar penugasan seharusnya M2-J4, M3-J2, M4-J1.</li></ul></div></section>
+<section class='box g3'><h2>15 · Jebakan umum</h2><div class='in'><ul><li>Nol banyak belum tentu ada n nol independen.</li><li>Dummy/M dibuat sebelum reduksi.</li><li>Maksimisasi: konversi dulu.</li><li>Perpotongan garis <b>ditambah</b> δ.</li></ul></div></section>
+</main>
+<p class="foot">Dirangkum dari slide TI2001 Kuliah 14 (Masalah Penugasan).</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Materi 11 | Optim Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8FAFF;--ink:#111;--mut:#4B4B4B;--acc:#2448D8;--p:#2F5BFF;--s:#FF8A1F;--ptint:#DCE5FF;--red:#FF4B3E;--teal:#12A594;--yel:#FFE14D;--oktint:#CDEFE9;--badtint:#FFDAD6;--okink:#0B6F62;--badink:#B3261B;--line:#D4DAEC;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--hw:800}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);padding:32px clamp(16px,5vw,64px) 56px;overflow-x:hidden;background-image:linear-gradient(rgba(47,91,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,255,.13) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:900px;margin:0 auto}
+.hidden{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--hw);margin:0}
+
+/* top */
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.back{font-family:var(--disp);font-weight:var(--hw);font-size:20px;line-height:1.2;color:var(--acc);text-decoration:none;border-bottom:2px solid transparent}
+.back:hover{border-bottom-color:var(--acc)}
+.tag{font-family:var(--disp);font-weight:var(--hw);font-size:20px}
+
+/* header start */
+header.hd{position:relative;margin-bottom:34px}
+header.hd h1{font-size:clamp(44px,8.5vw,92px);line-height:.95;letter-spacing:-.01em}
+header.hd .sub{margin:12px 0 0;font-size:18px;color:var(--mut)}
+/* tombol cheat sheet */
+header.hd{padding-right:104px}
+.cs{position:absolute;top:2px;right:0;display:block;width:92px;text-decoration:none;transform:rotate(6deg);transition:transform .15s,filter .15s;filter:drop-shadow(4px 4px 0 var(--p))}
+.cs:hover{transform:rotate(2deg) translate(-2px,-2px) scale(1.06);filter:drop-shadow(6px 6px 0 var(--s))}
+.cs svg{display:block;width:100%;height:auto}
+.cs:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+@media(max-width:640px){.cs{width:58px;top:0;filter:drop-shadow(3px 3px 0 var(--p))}header.hd{padding-right:66px}}
+@media(prefers-reduced-motion:reduce){.cs{transition:none}}
+
+/* surfaces */
+.card{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.flat{box-shadow:6px 6px 0 var(--ink)}
+.sec{font-family:var(--disp);font-weight:var(--hw);font-size:24px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec:first-child{margin-top:0}
+.sec small{font:500 14px var(--body);color:var(--mut)}
+
+/* score rule tiles */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:520px){.rules{grid-template-columns:1fr}}
+.rule{border:3px solid var(--ink);padding:10px 14px;display:flex;align-items:baseline;gap:12px;background:#fff}
+.rule b{font-family:var(--disp);font-weight:var(--hw);font-size:34px;line-height:1}
+.rule span{font-size:15px;color:var(--ink)}
+.rule.p{background:var(--oktint)} .rule.m{background:var(--badtint)} .rule.z{background:#E9EDF8}
+.rulenote{margin:10px 0 0;font-size:14px;color:var(--mut)}
+
+/* chapters */
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.chap{display:flex;gap:12px;align-items:flex-start;text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 14px;transition:transform .12s,box-shadow .12s}
+.chap:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--s)}
+.chap[aria-pressed="true"]{background:var(--ptint)}
+.chap .box{width:22px;height:22px;border:3px solid var(--ink);background:#fff;flex:none;margin-top:1px;display:grid;place-items:center}
+.chap[aria-pressed="true"] .box{background:var(--ink)}
+.chap[aria-pressed="true"] .box::after{content:"";width:10px;height:5px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.chap b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.chap span span{font-size:13px;color:var(--mut)}
+
+/* toggles */
+.opts-row{display:flex;flex-wrap:wrap;gap:12px}
+.toggle{display:flex;align-items:center;gap:12px;border:3px solid var(--ink);background:#fff;padding:8px 14px 8px 10px;font-size:15px}
+.toggle .sw{width:42px;height:24px;border:3px solid var(--ink);background:#fff;position:relative;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:1px;left:1px;width:14px;height:14px;background:var(--ink);transition:transform .12s}
+.toggle[aria-pressed="true"]{background:var(--ptint)}
+.toggle[aria-pressed="true"] .sw{background:var(--p)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(18px)}
+
+.startbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:3px dashed var(--ink)}
+.summary{font-size:16px;max-width:46ch}
+
+/* buttons */
+.btn{display:inline-block;border:3px solid var(--ink);background:var(--p);color:#fff;font-family:var(--disp);font-weight:var(--hw);font-size:19px;line-height:1.1;padding:12px 22px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn:disabled{background:#E6E6DE;color:#77776F;box-shadow:none;cursor:not-allowed;border-color:#77776F}
+
+/* hud */
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.stat{display:flex;flex-direction:column;line-height:1.2}
+.stat small{color:var(--mut);font-size:13px}
+.stat .v{font-weight:700;font-size:22px}
+.stat.right{text-align:right;align-items:flex-end}
+.timer{font-size:30px;font-weight:700;border:3px solid var(--ink);background:#fff;padding:6px 16px;min-width:140px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.timer.warn{background:var(--yel)}
+.timer.crit{background:var(--red);animation:pulse 1s steps(2,end) infinite}
+@keyframes pulse{50%{opacity:.65}}
+.strip{display:flex;gap:2px;height:20px;align-items:flex-end;margin:6px 0 18px}
+.strip i{flex:1;min-width:2px;height:35%;background:var(--line)}
+.strip i.ok{background:var(--teal);height:100%}
+.strip i.bad{background:var(--red);height:70%}
+.strip i.cur{background:var(--ink);height:100%}
+
+/* question */
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-size:13px;font-weight:600;border:2px solid var(--ink);padding:2px 10px;background:var(--ptint)}
+.chip.t{background:var(--yel)}
+.qtext{font-family:var(--disp);font-weight:var(--hw);font-size:clamp(21px,3.6vw,28px);line-height:1.2;margin:0 0 20px}
+.options{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;border:3px solid var(--ink);background:#fff;padding:12px 14px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.opt .k{flex:none;width:32px;height:32px;border:3px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:15px;background:#fff}
+.opt .t{padding-top:3px;flex:1}
+.opt .mk{font-size:13px;font-weight:600;padding-top:5px;white-space:nowrap}
+.options:not(.locked) .opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.opt.ok{background:var(--oktint)} .opt.ok .k{background:var(--teal)} .opt.ok .mk{color:var(--okink)}
+.opt.bad{background:var(--badtint)} .opt.bad .k{background:var(--red)} .opt.bad .mk{color:var(--badink)}
+.options.locked .opt{cursor:default;box-shadow:none}
+.options.locked .opt:not(.ok):not(.bad){opacity:.5}
+.feedback{margin-top:18px;border:3px solid var(--ink);padding:14px 16px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--oktint)} .feedback.bad{background:var(--badtint)}
+.feedback h3{font-size:22px;margin-bottom:4px}
+.feedback p{margin:4px 0 0;font-size:15px}
+.feedback .ans{font-weight:600}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--mut)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(17,17,17,.6);display:grid;place-items:center;padding:20px;z-index:20}
+.modal .box{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--p);padding:22px;max-width:420px;width:100%}
+.modal h3{font-size:26px;margin-bottom:8px}
+.modal p{margin:0 0 18px;color:var(--mut)}
+.modal .row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+
+/* result */
+.res-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media(max-width:620px){.res-head{grid-template-columns:1fr;justify-items:start}}
+.scorebox{border:3px solid var(--ink);background:var(--yel);box-shadow:6px 6px 0 var(--ink);padding:14px 26px 12px;text-align:center;min-width:190px}
+.scorebox .big{font-family:var(--disp);font-weight:var(--hw);font-size:92px;line-height:1;display:block}
+.scorebox small{font-size:14px;font-weight:600}
+.res-head h2{font-size:clamp(30px,5.5vw,46px);line-height:1}
+.res-head p{margin:10px 0 0;color:var(--mut)}
+.stack{display:flex;height:22px;border:3px solid var(--ink);margin-top:22px;background:#fff}
+.stack i{display:block;height:100%}
+.stack .g{background:var(--teal)} .stack .r{background:var(--red)} .stack .b{background:var(--line)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px;background:var(--c)}
+.formula{margin:18px 0 0;border:3px dashed var(--ink);padding:10px 14px;font-size:14.5px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px}
+.kpi{border:3px solid var(--ink);padding:10px 12px;background:#fff}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi b{font-size:22px}
+.kpi.ok{background:var(--oktint)} .kpi.bad{background:var(--badtint)}
+.recap{display:grid;gap:14px}
+.rrow{display:grid;grid-template-columns:minmax(120px,230px) 1fr 64px;gap:14px;align-items:center}
+@media(max-width:560px){.rrow{grid-template-columns:1fr 60px}.rrow .bar{grid-column:1/-1;order:3}}
+.rrow .nm b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.rrow .nm small{color:var(--mut);font-size:13px}
+.bar{height:18px;display:flex;border:3px solid var(--ink);background:#fff}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--teal)} .bar .r{background:var(--red)}
+.rrow .sc{text-align:right;font-weight:700;font-size:15px}
+.insight{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.insight{grid-template-columns:1fr}}
+.ins{border:3px solid var(--ink);padding:12px 14px;font-size:15px}
+.ins b{display:block;margin-bottom:2px}
+.ins.good{background:var(--oktint)} .ins.weak{background:var(--badtint)}
+.review{display:grid;gap:12px;margin-top:14px}
+.rv{border:3px solid var(--ink);border-left-width:10px;border-left-color:var(--red);padding:11px 14px;background:#fff;font-size:15px}
+.rv .q{font-weight:600;margin-bottom:6px}
+.rv .y{color:var(--badink)} .rv .c{color:var(--okink);font-weight:600}
+.rv .e{color:var(--mut);margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+details summary{cursor:pointer;font-family:var(--disp);font-weight:var(--hw);font-size:22px;padding:2px 0}
+.mt{margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mx{display:inline-grid;gap:1px 14px;padding:1px 9px;margin:2px 4px;vertical-align:middle;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px;font-family:var(--mono);font-size:.88em;font-weight:500;line-height:1.4}
+.mx.dt{border-radius:0}.mx i{font-style:normal;text-align:center;white-space:nowrap}
+.opt .t sup,.qtext sup{font-size:.7em}
+.qtext{overflow-wrap:anywhere}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;position:relative;z-index:2;margin-bottom:26px;font:800 18px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}.crumbs span[aria-hidden]{color:#111}
+/* ===== tambahan Materi 11 ===== */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:640px){.modes{grid-template-columns:1fr}}
+.mode{text-align:left;border:3px solid var(--ink);background:#fff;padding:18px 18px 16px;box-shadow:6px 6px 0 var(--ink);transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;gap:8px}
+.mode:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--s)}
+.mode.mc{background:var(--ptint)} .mode.is{background:#FFF1DC}
+.mode .big{font-family:var(--disp);font-weight:800;font-size:60px;line-height:.9}
+.mode h3{font-size:28px;line-height:1.05}
+.mode p{margin:0;font-size:15px}
+.mode .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.linkback{background:none;border:0;padding:0;font:800 17px var(--disp);color:var(--acc);text-decoration:underline;text-underline-offset:4px;margin-bottom:16px}
+.mut{color:var(--mut);font-size:.92em}
+.rules.two{grid-template-columns:repeat(3,1fr)}
+/* isian */
+.story{border:3px solid var(--ink);background:var(--yel);padding:12px 14px;margin:0 0 14px;font-size:15.5px}
+.model{border:3px dashed var(--ink);background:#fff;padding:10px 14px;font:500 14.5px/1.75 var(--mono);margin:10px 0;overflow-x:auto}
+.pcard p{margin:6px 0}
+.step{border:3px solid var(--ink);background:#fff;margin-top:18px}
+.step>.sh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:7px 14px;background:var(--ptint);border-bottom:3px solid var(--ink);font:800 19px/1.2 var(--disp)}
+.step>.sh small{font:600 13px var(--body);color:var(--mut)}
+.step>.sb{padding:6px 14px 14px;font-size:16px}
+.inp{font:500 15px var(--mono);border:3px solid var(--ink);background:#fff;padding:3px 6px;width:84px;text-align:center;border-radius:0;color:var(--ink);margin:2px 2px}
+.inp.v{width:64px}
+select.inp{width:auto;max-width:100%;text-align:left;font-family:var(--body);padding:4px 4px}
+.inp:focus{outline:3px solid var(--acc);outline-offset:2px;background:#FFFBE0}
+.inp.ok{background:var(--oktint);border-color:var(--okink)} .inp.bad{background:var(--badtint);border-color:var(--badink)} .inp.empty{background:#fff;border-color:var(--badink);border-style:dashed}
+.inp:disabled{opacity:1;color:var(--ink)}
+.key{display:inline-block;font:600 12.5px var(--body);color:var(--okink);background:var(--oktint);border:2px solid var(--okink);padding:0 6px;margin-left:2px;white-space:nowrap}
+.tw{overflow-x:auto;margin:8px 0;max-width:100%}
+table.gr{border-collapse:collapse;font-size:14px}
+.gr th,.gr td{border:2px solid var(--ink);padding:4px 6px;text-align:center}
+.gr th{background:var(--ptint);font-weight:600;white-space:nowrap}
+.gr td.lb{text-align:left;background:#F3F5FC;font-weight:600;white-space:nowrap}
+table.tbx{border-collapse:collapse;font:500 13.5px var(--mono)}
+.tbx caption{caption-side:top;text-align:left;font:600 13px var(--body);color:var(--mut);padding-bottom:3px}
+.tbx th,.tbx td{border:2px solid var(--ink);padding:3px 8px;text-align:center;white-space:nowrap}
+.tbx th{background:var(--ptint)} .tbx th.en{background:var(--yel)} .tbx td.lb{background:#F3F5FC;font-weight:600}
+.tbx td.pv{background:var(--s);font-weight:700} .tbx tr.cj td{background:#FFF7CC}
+.fold{margin-top:14px;border:3px solid var(--ink);background:#F3F5FC}
+.fold .fb{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:9px 14px;background:transparent;border:0;text-align:left;font:600 15px var(--body)}
+.fold.next .fb{background:var(--yel)} .fold.next .fb:hover{background:#FFD21F}
+.fold.locked .fb{color:#77776F;cursor:not-allowed}
+.fold.open{background:#fff} .fold.free .fb{background:var(--ptint)}
+.fold .fs{font-size:13px;font-weight:600;white-space:nowrap}
+.fold .fbody{display:none;padding:4px 16px 14px;border-top:3px solid var(--ink);background:#fff;font-size:15px}
+.fold.open .fbody{display:block}
+.fold .fbody p{margin:7px 0} .fold .fbody ul{margin:6px 0;padding-left:20px}
+.mx{display:inline-grid;grid-template-columns:repeat(3,auto);gap:0 10px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);padding:0 6px;vertical-align:middle;font:500 14px/1.4 var(--mono);text-align:center}
+.mx i{font-style:normal}
+.ptsbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:3px solid var(--ink);background:#fff;padding:8px 12px;margin-bottom:14px}
+.ptsbar b{font-size:20px}
+.pseg{display:flex;gap:3px;flex:1;min-width:120px}
+.pseg i{flex:1;height:14px;border:2px solid var(--ink);background:var(--teal)}
+.pseg i.used{background:var(--red);opacity:.55}
+.banner{border:3px solid var(--ink);padding:12px 16px;margin-top:18px}
+.banner h3{font-size:24px;margin-bottom:2px}
+.banner p{margin:4px 0 0;font-size:15px}
+.banner.good{background:var(--oktint)} .banner.mid{background:var(--yel)} .banner.low{background:var(--badtint)}
+.strip.nav{height:auto;align-items:stretch;gap:6px}
+.strip.nav button{flex:1;min-width:30px;height:34px;border:3px solid var(--ink);background:var(--line);font:700 14px var(--mono);padding:0}
+.strip.nav button.ok{background:var(--teal)} .strip.nav button.mid{background:var(--yel)} .strip.nav button.bad{background:var(--red)}
+.strip.nav button.cur{outline:4px solid var(--acc);outline-offset:2px}
+.bar .y{background:var(--yel)}
+.hide{display:none!important}
+@media(max-width:560px){.step>.sb{padding:4px 10px 12px}.inp{width:72px}}
+
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="start">
+    <nav class="crumbs" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="optim.html">Optim</a><span aria-hidden="true">/</span><span aria-current="page">Materi 11</span></nav>
+    <header class="hd">
+      <h1>Materi 11</h1>
+      <p class="sub">TI5001 / Optimisasi &amp; Intelejensia Komputasional · Masalah Penugasan</p>
+      <a class="cs" href="cheatsheet11.html" aria-label="Buka cheat sheet Materi 11" title="Cheat sheet Materi 11"><svg viewBox="0 0 90 112" aria-hidden="true"><path d="M5 4H66L85 23V108H5Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M66 4V23H85" fill="#FFE14D" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M16 36H52M16 46H72" stroke="#111" stroke-width="3" stroke-linecap="round" opacity=".35"/><rect x="11" y="56" width="68" height="36" fill="#FF8A1F" stroke="#111" stroke-width="3" transform="rotate(-4 45 74)"/><text x="45" y="71" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">cheat</text><text x="45" y="87" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">sheet</text></svg></a>
+    </header>
+
+    <!-- pilih jenis -->
+    <div class="card" id="modeCard">
+      <div class="sec">Pilih jenis latihan</div>
+      <div class="modes">
+        <button class="mode mc" id="pickMC">
+          <span class="big num">20</span>
+          <h3>Pilihan ganda</h3>
+          <p>Konsep dan teori saja: rumusan masalah penugasan, teknik transportasi, branch-and-bound, metode Hungarian, dan maksimisasi.</p>
+          <span class="tags"><span class="chip">maks 20 soal</span><span class="chip">+3 / −1 / 0</span><span class="chip">tanpa hitungan</span></span>
+        </button>
+        <button class="mode is" id="pickIS">
+          <span class="big num">5</span>
+          <h3>Isian bertahap</h3>
+          <p>Isi variabel keputusan, batas, reduksi, dan penugasan langsung. Pembahasan terlipat dan dibuka bertahap; makin banyak dibuka, makin kecil poinnya. Ada soal cerita.</p>
+          <span class="tags"><span class="chip">maks 5 soal</span><span class="chip">20 poin per soal</span><span class="chip">pembahasan berlipat</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- setup PG -->
+    <div class="card hide" id="setupMC">
+      <button class="linkback" data-back>← Ganti jenis latihan</button>
+      <div class="sec">Pilihan ganda · aturan skor</div>
+      <div class="rules">
+        <div class="rule p"><b>+3</b><span>jawaban benar</span></div>
+        <div class="rule m"><b>−1</b><span>jawaban salah</span></div>
+        <div class="rule z"><b>0</b><span>tidak dijawab</span></div>
+      </div>
+      <p class="rulenote">Tanpa batas waktu. Poin dinormalkan ke skala 0 sampai 100. Skor 25 setara tidak menjawab sama sekali atau menebak acak.</p>
+      <div class="sec" style="margin-top:30px">Pilih bagian <small id="selCount"></small></div>
+      <div class="chapters" id="chapters"></div>
+      <div class="sec" style="margin-top:30px">Pengaturan</div>
+      <div class="opts-row">
+        <button class="toggle" id="tgQ" aria-pressed="true"><span class="sw"></span>Acak urutan soal</button>
+        <button class="toggle" id="tgO" aria-pressed="true"><span class="sw"></span>Acak urutan pilihan</button>
+      </div>
+      <div class="startbar">
+        <div class="summary" id="summary"></div>
+        <button class="btn" id="startBtn">Mulai kuis</button>
+      </div>
+    </div>
+
+    <!-- setup isian -->
+    <div class="card hide" id="setupIS">
+      <button class="linkback" data-back>← Ganti jenis latihan</button>
+      <div class="sec">Isian bertahap · aturan poin</div>
+      <div class="rules">
+        <div class="rule p"><b>20</b><span>poin penuh per soal</span></div>
+        <div class="rule m"><b>−1/N</b><span>tiap langkah pembahasan dibuka</span></div>
+        <div class="rule z"><b>0</b><span>bila semua dibuka</span></div>
+      </div>
+      <p class="rulenote">Poin soal = 20 × (isian benar ÷ semua isian) × (langkah belum dibuka ÷ N langkah). Pembahasan terlipat di bawah tiap langkah dan hanya bisa dibuka berurutan; kamu boleh mengisi sambil membuka. Setelah soal diperiksa, semua pembahasan bebas dibuka tanpa mengurangi poin.</p>
+      <p class="rulenote">Format jawaban: bilangan boleh desimal (0,6), pecahan (3/5), atau negatif. Tulis ∞ untuk tak hingga. Untuk penugasan, cukup tulis nomor mesin atau job.</p>
+      <div class="sec" style="margin-top:30px">Pilih soal <small id="selCountIS"></small></div>
+      <div class="chapters" id="probs"></div>
+      <div class="sec" style="margin-top:30px">Pengaturan</div>
+      <div class="opts-row">
+        <button class="toggle" id="tgQI" aria-pressed="false"><span class="sw"></span>Acak urutan soal</button>
+      </div>
+      <div class="startbar">
+        <div class="summary" id="summaryIS"></div>
+        <button class="btn" id="startIS">Mulai isian</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ PG -->
+  <section id="quiz" class="hidden">
+    <div class="topbar"><span class="tag">Latihan Optim · Materi 11 · Pilihan ganda</span></div>
+    <div class="hud">
+      <div class="stat"><small>Soal</small><span class="v num" id="hudQ">1/1</span></div>
+      <div class="stat right"><small>Poin (<span id="hudOk">0</span> benar, <span id="hudBad">0</span> salah)</small><span class="v num" id="hudPts">0</span></div>
+    </div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="card flat">
+      <div class="qmeta"><span class="chip" id="qBab"></span><span class="chip t" id="qType"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="finishBtn">Selesaikan sekarang</button>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span class="hint" id="hint">Tekan W, A, S, D untuk menjawab, atau Enter untuk melewati</span>
+          <button class="btn ghost" id="nextBtn">Lewati</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRILL ISIAN -->
+  <section id="drill" class="hidden">
+    <div class="topbar"><span class="tag">Latihan Optim · Materi 11 · Isian bertahap</span></div>
+    <div class="hud">
+      <div class="stat"><small>Soal</small><span class="v num" id="dHudQ">1/1</span></div>
+      <div class="stat right"><small>Poin terkumpul (soal yang diperiksa)</small><span class="v num" id="dHudPts">0</span></div>
+    </div>
+    <div class="strip nav" id="dStrip"></div>
+    <div class="card flat pcard">
+      <div class="qmeta"><span class="chip" id="dTitle"></span><span class="chip t" id="dKind"></span></div>
+      <div id="dIntro"></div>
+      <div class="ptsbar" id="dPts"></div>
+      <div id="dSteps"></div>
+      <div class="banner hide" id="dBanner"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="dFinish">Selesaikan sekarang</button>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <button class="btn" id="dCheck">Periksa jawaban</button>
+          <button class="btn ghost" id="dNext">Soal berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT PG -->
+  <section id="result" class="hidden">
+    <div class="topbar"><span class="tag">Hasil Materi 11 · Pilihan ganda</span></div>
+    <div class="card">
+      <div class="res-head">
+        <div class="scorebox"><span class="big num" id="scoreBig">0</span><small>skor dari 100</small></div>
+        <div><h2 id="grade"></h2><p id="gradeSub"></p></div>
+      </div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="legend"><span style="--c:var(--teal)">Benar</span><span style="--c:var(--red)">Salah</span><span style="--c:var(--line)">Tidak dijawab</span></div>
+      <p class="formula" id="formula"></p>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="card mt" id="recapBabCard">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per bagian</h2>
+      <div class="recap" id="recap"></div>
+      <div class="insight" id="insight"></div>
+    </div>
+    <div class="card mt">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per jenis soal</h2>
+      <div class="recap" id="recapType"></div>
+    </div>
+    <div class="card mt">
+      <details id="revBox"><summary id="revSum">Tinjau soal yang salah</summary><div class="review" id="review"></div></details>
+    </div>
+    <div class="actions">
+      <button class="btn" id="againWrong">Ulangi soal yang salah</button>
+      <button class="btn ghost" id="againAll">Ulangi dengan pengaturan sama</button>
+      <button class="btn ghost" id="toMenu">Ubah pengaturan</button>
+      <button class="btn ghost" data-mode>Ganti jenis latihan</button>
+      <a class="btn ghost" href="cheatsheet11.html">Buka cheat sheet</a>
+      <a class="btn ghost" href="optim.html">Daftar materi</a>
+    </div>
+  </section>
+
+  <!-- RESULT ISIAN -->
+  <section id="resultIS" class="hidden">
+    <div class="topbar"><span class="tag">Hasil Materi 11 · Isian bertahap</span></div>
+    <div class="card">
+      <div class="res-head">
+        <div class="scorebox"><span class="big num" id="iScore">0</span><small>skor dari 100</small></div>
+        <div><h2 id="iGrade"></h2><p id="iSub"></p></div>
+      </div>
+      <p class="formula" id="iFormula"></p>
+      <div class="kpis" id="iKpis"></div>
+    </div>
+    <div class="card mt">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per soal</h2>
+      <div class="recap" id="iRecap"></div>
+      <div class="legend"><span style="--c:var(--teal)">Poin didapat</span><span style="--c:var(--yel)">Hilang karena pembahasan dibuka</span><span style="--c:var(--red)">Hilang karena isian salah/kosong</span></div>
+      <div class="insight" id="iInsight"></div>
+    </div>
+    <div class="card mt">
+      <details id="iRevBox"><summary id="iRevSum">Tinjau isian yang salah</summary><div class="review" id="iReview"></div></details>
+    </div>
+    <div class="actions">
+      <button class="btn" id="iAgain">Ulangi dengan pengaturan sama</button>
+      <button class="btn ghost" id="iMenu">Ubah pengaturan</button>
+      <button class="btn ghost" data-mode>Ganti jenis latihan</button>
+      <a class="btn ghost" href="cheatsheet11.html">Buka cheat sheet</a>
+      <a class="btn ghost" href="optim.html">Daftar materi</a>
+    </div>
+  </section>
+</div>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h3 id="mTitle">Selesaikan sekarang?</h3>
+    <p id="mText"></p>
+    <div class="row"><button class="btn ghost" id="mNo">Lanjut mengerjakan</button><button class="btn" id="mYes">Selesaikan</button></div>
+  </div>
+</div>
+
+<script>
+const BAB = [{"id": 1, "short": "Bagian 1", "name": "Rumusan Masalah Penugasan"}, {"id": 2, "short": "Bagian 2", "name": "Teknik Transportasi"}, {"id": 3, "short": "Bagian 3", "name": "Branch-and-Bound"}, {"id": 4, "short": "Bagian 4", "name": "Hungarian dan Maksimisasi"}];
+const ITEMS = [{"id": "latihan11-01", "bab": 1, "type": "Definisi", "q": "Ciri dasar masalah penugasan klasik dengan n mesin dan n job adalah…", "o": ["tiap mesin boleh mendapat banyak job, tiap job satu mesin", "tiap mesin mendapat tepat satu job, job boleh dipecah dua", "tiap mesin mendapat tepat satu job, tiap job satu mesin", "tiap mesin boleh menganggur walau jumlah job sama banyak"], "a": 2, "e": "Penugasan bersifat satu-satu; total biayanya diminimumkan."}, {"id": "latihan11-02", "bab": 1, "type": "Model", "q": "Arti variabel keputusan x<sub>ij<\/sub> = 1 pada rumusan biner ialah…", "o": ["biaya job j di mesin i satu satuan", "job j dikerjakan pada mesin i", "job j mendapat urutan kerja i", "mesin i mampu mengerjakan job j"], "a": 1, "e": "x<sub>ij<\/sub> bernilai 1 bila ditugaskan dan 0 bila tidak; biaya dinyatakan c<sub>ij<\/sub>."}, {"id": "latihan11-03", "bab": 1, "type": "Model", "q": "Penugasan yang tidak mungkin dilakukan dimodelkan dengan cara…", "o": ["memberi biaya M yang sangat besar", "memberi biaya nol pada sel tersebut", "menambah satu job fiktif tanpa biaya", "memberi biaya negatif yang besar"], "a": 0, "e": "Biaya M membuat sel itu tidak terpilih pada solusi minimum."}, {"id": "latihan11-04", "bab": 1, "type": "Konsep", "q": "Bila mesin lebih banyak daripada job, penyeimbangannya adalah…", "o": ["menambah job fiktif berbiaya nol", "menambah mesin fiktif berbiaya nol", "menambah job fiktif berbiaya M", "menghapus mesin yang termahal"], "a": 0, "e": "Sisi yang kurang ditambah dummy. Mesin yang mendapat job fiktif berarti menganggur."}, {"id": "latihan11-05", "bab": 1, "type": "Konsep", "q": "Kedudukan masalah penugasan terhadap masalah transportasi ialah…", "o": ["kasus umum dengan pasokan dan permintaan sembarang", "kasus khusus dengan biaya angkut yang semuanya sama", "bentuk dual dengan pasokan dan permintaan yang nol", "kasus khusus dengan semua pasokan dan permintaan satu"], "a": 3, "e": "Mesin berperan sebagai sumber dan job sebagai tujuan, masing-masing berkapasitas 1."}, {"id": "latihan11-06", "bab": 2, "type": "Konsep", "q": "Kendala utama teknik transportasi pada masalah penugasan adalah…", "o": ["solusi basisnya selalu tak layak", "biaya reduksinya selalu positif", "solusi basisnya selalu degenerasi", "nilai tujuannya selalu tak batas"], "a": 2, "e": "Basis berisi 2n−1 variabel, padahal hanya n yang bernilai 1."}, {"id": "latihan11-07", "bab": 2, "type": "Konsep", "q": "Variabel basis bernilai nol dalam tabel penugasan diperlukan untuk…", "o": ["menambah biaya agar solusi menjadi optimal", "melengkapi basis agar u dan v dapat dihitung", "menandai penugasan yang dilarang dipilih", "mewakili job fiktif pada kasus seimbang"], "a": 1, "e": "Tanpa 2n−1 sel basis, sistem u<sub>i<\/sub> + v<sub>j<\/sub> = c<sub>ij<\/sub> tidak lengkap."}, {"id": "latihan11-08", "bab": 2, "type": "Prosedur", "q": "Dengan d = c<sub>ij<\/sub> − u<sub>i<\/sub> − v<sub>j<\/sub> (minimisasi), solusi optimal bila…", "o": ["semua sel bukan basis d ≥ 0", "semua sel bukan basis d ≤ 0", "semua sel basis bernilai d > 0", "semua nilai u dan v positif"], "a": 0, "e": "d negatif berarti Z masih bisa turun dengan memasukkan sel itu."}, {"id": "latihan11-09", "bab": 2, "type": "Kasus", "q": "Saat optimal ada sel bukan basis dengan d = 0. Artinya…", "o": ["solusi saat ini belum optimal", "masalahnya tidak punya solusi", "basisnya kekurangan satu sel", "terdapat solusi optimal alternatif"], "a": 3, "e": "Memasukkan sel itu lewat loop tidak mengubah Z."}, {"id": "latihan11-10", "bab": 3, "type": "Konsep", "q": "Batas bawah simpul B&B pada slide diperoleh dengan cara…", "o": ["biaya tetap ditambah maksimum tiap job tersisa", "biaya tetap ditambah rata-rata sisa matriks", "biaya tetap saja tanpa memperhitungkan sisanya", "biaya tetap ditambah minimum tiap job tersisa"], "a": 3, "e": "Pembatas satu mesin satu job dilonggarkan untuk job yang belum ditetapkan."}, {"id": "latihan11-11", "bab": 3, "type": "Konsep", "q": "Simpul relaksasi disebut tidak layak pada kasus ini bila…", "o": ["batas bawahnya melebihi simpul induknya", "satu job masih belum ditetapkan cabangnya", "satu mesin terpilih untuk lebih dari satu job", "biaya minimumnya muncul di dua mesin"], "a": 2, "e": "Itu melanggar pembatas tiap mesin satu job."}, {"id": "latihan11-12", "bab": 3, "type": "Prosedur", "q": "Batas atas pada B&B minimisasi diperbarui ketika…", "o": ["ditemukan simpul tak layak paling murah", "ditemukan solusi layak yang lebih murah", "ditemukan simpul akar dengan biaya rendah", "ditemukan cabang baru yang belum diperiksa"], "a": 1, "e": "Batas atas adalah biaya solusi layak terbaik sejauh ini."}, {"id": "latihan11-13", "bab": 3, "type": "Prosedur", "q": "Simpul B&B minimisasi dapat dipangkas bila batas bawahnya…", "o": ["kurang dari batas atas berlaku", "sama dengan batas simpul akar", "melebihi batas atas yang berlaku", "lebih besar dari biaya induknya"], "a": 2, "e": "Turunannya tidak mungkin lebih baik daripada solusi yang sudah ada."}, {"id": "latihan11-14", "bab": 3, "type": "Konsep", "q": "Pencarian B&B selesai dan solusi dinyatakan optimal saat…", "o": ["solusi layak pertama berhasil ditemukan", "semua permutasi penugasan sudah dihitung", "cabang paling kiri sudah mencapai ujungnya", "tak ada simpul terbuka yang bisa lebih baik"], "a": 3, "e": "Pada slide, batas bawah akhirnya bertemu batas atas (20 = 20)."}, {"id": "latihan11-15", "bab": 4, "type": "Teori", "q": "Prinsip yang mendasari metode Hungarian adalah…", "o": ["perkalian satu sel saja tak mengubah solusi optimal", "pertukaran dua sel biaya tak mengubah nilai tujuan", "penghapusan baris termahal tak mengubah solusi", "konstanta per baris atau kolom tak mengubah solusi"], "a": 3, "e": "Z hanya bergeser sebesar konstanta, sehingga penugasan optimalnya tetap."}, {"id": "latihan11-16", "bab": 4, "type": "Teori", "q": "Penugasan pada matriks tereduksi pasti optimal bila…", "o": ["tiap baris memiliki satu nol", "jumlah nol paling sedikit n", "n nol independen dapat dipilih", "tiap kolom memiliki satu nol"], "a": 2, "e": "Nol independen: tidak ada dua yang sebaris atau sekolom. Sekadar ada nol belum cukup."}, {"id": "latihan11-17", "bab": 4, "type": "Prosedur", "q": "Jika garis penutup nol minimum kurang dari n, maka…", "o": ["penugasan sudah pasti optimal", "matriks perlu dimodifikasi lagi", "masalah perlu diberi job fiktif", "reduksi baris diulang dari awal"], "a": 1, "e": "Gunakan elemen terkecil yang tidak tertutup garis."}, {"id": "latihan11-18", "bab": 4, "type": "Prosedur", "q": "Pada modifikasi matriks, sel di perpotongan dua garis…", "o": ["dikurangi nilai minimum tak tertutup", "dibiarkan tetap tanpa perubahan", "ditambah nilai minimum tak tertutup", "diubah nilainya menjadi nol"], "a": 2, "e": "Tak tertutup dikurangi δ, tertutup satu garis tetap, perpotongan ditambah δ."}, {"id": "latihan11-19", "bab": 4, "type": "Konsep", "q": "Asumsi elemen biaya pada metode Hungarian di slide ialah…", "o": ["semua biaya bernilai bulat ganjil", "semua biaya dalam satu baris beda", "semua biaya lebih besar dari n", "semua biaya bernilai tak negatif"], "a": 3, "e": "Karena itu matriks hasil konversi maksimisasi harus dibuat tak negatif."}, {"id": "latihan11-20", "bab": 4, "type": "Prosedur", "q": "Masalah maksimisasi diubah menjadi minimisasi dengan…", "o": ["membalik tiap elemen menjadi satu per nilainya", "menukar susunan baris matriks dengan kolomnya", "menambah konstanta besar tanpa mengubah tanda", "mengalikan −1 lalu menggeser agar tak negatif"], "a": 3, "e": "Praktisnya c′ = nilai maksimum − c. Keuntungan total tetap dihitung dari matriks asli."}];
+const PROBS = [{"id": "isian11-1", "title": "Cerita: rumusan model teknisi", "kind": "Soal cerita", "intro": "<p>Sebuah bengkel memiliki <b>5 teknisi<\/b> dan <b>4 pekerjaan<\/b>. Tiap teknisi maksimal satu pekerjaan, tiap pekerjaan dikerjakan satu teknisi. Teknisi 3 tidak bersertifikat untuk pekerjaan 2. Biaya c<sub>ij<\/sub> diketahui; total biaya ingin sekecil mungkin.<\/p>", "steps": [{"title": "Variabel keputusan", "body": "<p>x<sub>ij<\/sub> = 1 bila: [[p1f1]]<\/p><p>Jenis tujuan: [[p1f2]]<\/p>", "fields": {"p1f1": {"t": "sel", "lb": "x<sub>ij<\/sub> = 1 bila", "o": ["teknisi i mengerjakan pekerjaan j", "pekerjaan i selesai pada hari j", "teknisi i mampu mengerjakan pekerjaan j"], "a": 0, "k": "teknisi i mengerjakan pekerjaan j"}, "p1f2": {"t": "sel", "lb": "Jenis tujuan", "o": ["minimisasi", "maksimisasi"], "a": 0, "k": "minimisasi"}}, "why": "<p>x<sub>ij<\/sub> biner: 1 jika teknisi i ditugaskan ke pekerjaan j, 0 jika tidak. Min Z = ΣΣ c<sub>ij<\/sub>x<sub>ij<\/sub>.<\/p>"}, {"title": "Penyeimbangan", "body": "<p>Yang ditambahkan: [[p1f3]]<\/p><p>Banyaknya dummy: [[p1f4]]<\/p><p>Biaya tiap sel dummy: [[p1f5]]<\/p>", "fields": {"p1f3": {"t": "sel", "lb": "Yang ditambahkan", "o": ["teknisi fiktif", "pekerjaan fiktif"], "a": 1, "k": "pekerjaan fiktif"}, "p1f4": {"t": "num", "lb": "Banyaknya dummy", "a": 1, "k": "1"}, "p1f5": {"t": "num", "lb": "Biaya tiap sel dummy", "a": 0, "k": "0"}}, "why": "<p>Teknisi 5 &gt; pekerjaan 4, jadi ditambah 1 pekerjaan fiktif berbiaya 0.<\/p>"}, {"title": "Ukuran model", "body": "<p>Jumlah variabel x<sub>ij<\/sub>: [[p1f6]]<\/p><p>Jumlah pembatas persamaan: [[p1f7]]<\/p><p>Ruas kanan tiap pembatas: [[p1f8]]<\/p>", "fields": {"p1f6": {"t": "num", "lb": "Jumlah variabel x<sub>ij<\/sub>", "a": 25, "k": "25"}, "p1f7": {"t": "num", "lb": "Jumlah pembatas persamaan", "a": 10, "k": "10"}, "p1f8": {"t": "num", "lb": "Ruas kanan tiap pembatas", "a": 1, "k": "1"}}, "why": "<p>Matriks 5×5: 25 variabel, 5 pembatas baris + 5 pembatas kolom, semuanya = 1.<\/p>"}, {"title": "Sel terlarang dan basis", "body": "<p>c<sub>32<\/sub> diisi: [[p1f9]]<\/p><p>Banyak variabel basis (teknik transportasi): [[p1f10]]<\/p><p>Di antaranya yang bernilai nol: [[p1f11]]<\/p>", "fields": {"p1f9": {"t": "sel", "lb": "c<sub>32<\/sub> diisi", "o": ["0", "M (sangat besar)", "−M"], "a": 1, "k": "M (sangat besar)"}, "p1f10": {"t": "num", "lb": "Banyak variabel basis (teknik transportasi)", "a": 9, "k": "9"}, "p1f11": {"t": "num", "lb": "Di antaranya yang bernilai nol", "a": 4, "k": "4"}}, "why": "<p>c<sub>32<\/sub> = M. Basis = 2n−1 = 9, hanya n = 5 yang bernilai 1, sehingga 4 bernilai nol (degenerasi).<\/p>"}]}, {"id": "isian11-2", "title": "Cerita: operator dan mesin", "kind": "Hungarian", "intro": "<p>Empat operator (A–D) akan dipasangkan dengan empat mesin (1–4). Tabel berisi waktu setup (menit); total waktu diminimumkan.<\/p><div class='tw'><table class='tbx'><tr><th><\/th><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><\/tr><tr><th>A<\/th><td>5<\/td><td>8<\/td><td>8<\/td><td>10<\/td><\/tr><tr><th>B<\/th><td>4<\/td><td>6<\/td><td>4<\/td><td>11<\/td><\/tr><tr><th>C<\/th><td>12<\/td><td>8<\/td><td>7<\/td><td>15<\/td><\/tr><tr><th>D<\/th><td>12<\/td><td>9<\/td><td>9<\/td><td>10<\/td><\/tr><\/table><\/div>", "steps": [{"title": "Reduksi baris", "body": "<p>Minimum baris A: [[p2f1]]<\/p><p>Minimum baris B: [[p2f2]]<\/p><p>Minimum baris C: [[p2f3]]<\/p><p>Minimum baris D: [[p2f4]]<\/p>", "fields": {"p2f1": {"t": "num", "lb": "Minimum baris A", "a": 5, "k": "5"}, "p2f2": {"t": "num", "lb": "Minimum baris B", "a": 4, "k": "4"}, "p2f3": {"t": "num", "lb": "Minimum baris C", "a": 7, "k": "7"}, "p2f4": {"t": "num", "lb": "Minimum baris D", "a": 9, "k": "9"}}, "why": "<p>Kurangi tiap baris dengan minimumnya.<\/p><div class='tw'><table class='tbx'><tr><th><\/th><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><\/tr><tr><th>A<\/th><td>0<\/td><td>3<\/td><td>3<\/td><td>5<\/td><\/tr><tr><th>B<\/th><td>0<\/td><td>2<\/td><td>0<\/td><td>7<\/td><\/tr><tr><th>C<\/th><td>5<\/td><td>1<\/td><td>0<\/td><td>8<\/td><\/tr><tr><th>D<\/th><td>3<\/td><td>0<\/td><td>0<\/td><td>1<\/td><\/tr><\/table><\/div>"}, {"title": "Reduksi kolom dan garis", "body": "<p>Pengurang kolom 4: [[p2f5]]<\/p><p>Garis minimum penutup nol: [[p2f6]]<\/p>", "fields": {"p2f5": {"t": "num", "lb": "Pengurang kolom 4", "a": 1, "k": "1"}, "p2f6": {"t": "num", "lb": "Garis minimum penutup nol", "a": 3, "k": "3"}}, "why": "<div class='tw'><table class='tbx'><tr><th><\/th><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><\/tr><tr><th>A<\/th><td>0<\/td><td>3<\/td><td>3<\/td><td>4<\/td><\/tr><tr><th>B<\/th><td>0<\/td><td>2<\/td><td>0<\/td><td>6<\/td><\/tr><tr><th>C<\/th><td>5<\/td><td>1<\/td><td>0<\/td><td>7<\/td><\/tr><tr><th>D<\/th><td>3<\/td><td>0<\/td><td>0<\/td><td>0<\/td><\/tr><\/table><\/div><p>Garis: baris D, kolom 1, kolom 3. Karena 3 &lt; 4, belum optimal.<\/p>"}, {"title": "Modifikasi matriks", "body": "<p>Elemen terkecil tak tertutup δ: [[p2f7]]<\/p><p>Nilai baru sel D-1: [[p2f8]]<\/p><p>Nilai baru sel A-2: [[p2f9]]<\/p>", "fields": {"p2f7": {"t": "num", "lb": "Elemen terkecil tak tertutup δ", "a": 1, "k": "1"}, "p2f8": {"t": "num", "lb": "Nilai baru sel D-1", "a": 4, "k": "4"}, "p2f9": {"t": "num", "lb": "Nilai baru sel A-2", "a": 2, "k": "2"}}, "why": "<div class='tw'><table class='tbx'><tr><th><\/th><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><\/tr><tr><th>A<\/th><td>0<\/td><td>2<\/td><td>3<\/td><td>3<\/td><\/tr><tr><th>B<\/th><td>0<\/td><td>1<\/td><td>0<\/td><td>5<\/td><\/tr><tr><th>C<\/th><td>5<\/td><td>0<\/td><td>0<\/td><td>6<\/td><\/tr><tr><th>D<\/th><td>4<\/td><td>0<\/td><td>1<\/td><td>0<\/td><\/tr><\/table><\/div>"}, {"title": "Penugasan optimal", "body": "<p>Operator/orang A → nomor: [[p2f10]]<\/p><p>Operator/orang B → nomor: [[p2f11]]<\/p><p>Operator/orang C → nomor: [[p2f12]]<\/p><p>Operator/orang D → nomor: [[p2f13]]<\/p><p>Total waktu minimum: [[p2f14]]<\/p>", "fields": {"p2f10": {"t": "num", "lb": "Operator/orang A → nomor", "a": 1, "k": "1"}, "p2f11": {"t": "num", "lb": "Operator/orang B → nomor", "a": 3, "k": "3"}, "p2f12": {"t": "num", "lb": "Operator/orang C → nomor", "a": 2, "k": "2"}, "p2f13": {"t": "num", "lb": "Operator/orang D → nomor", "a": 4, "k": "4"}, "p2f14": {"t": "num", "lb": "Total waktu minimum", "a": 27, "k": "27"}}, "why": "<p>A-1, B-3, C-2, D-4: 5 + 4 + 8 + 10 = <b>27<\/b>.<\/p>"}]}, {"id": "isian11-3", "title": "Cerita: sales dan wilayah", "kind": "Maksimisasi", "intro": "<p>Empat sales (A–D) ditempatkan di empat wilayah (1–4). Tabel berisi perkiraan laba (juta rupiah); total laba dimaksimumkan.<\/p><div class='tw'><table class='tbx'><tr><th><\/th><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><\/tr><tr><th>A<\/th><td>9<\/td><td>4<\/td><td>14<\/td><td>14<\/td><\/tr><tr><th>B<\/th><td>6<\/td><td>13<\/td><td>5<\/td><td>12<\/td><\/tr><tr><th>C<\/th><td>11<\/td><td>4<\/td><td>12<\/td><td>4<\/td><\/tr><tr><th>D<\/th><td>4<\/td><td>15<\/td><td>5<\/td><td>9<\/td><\/tr><\/table><\/div>", "steps": [{"title": "Konversi", "body": "<p>Konstanta K pada c′ = K − c: [[p3f1]]<\/p><p>c′ sel A-1: [[p3f2]]<\/p><p>c′ sel D-2: [[p3f3]]<\/p>", "fields": {"p3f1": {"t": "num", "lb": "Konstanta K pada c′ = K − c", "a": 15, "k": "15"}, "p3f2": {"t": "num", "lb": "c′ sel A-1", "a": 6, "k": "6"}, "p3f3": {"t": "num", "lb": "c′ sel D-2", "a": 0, "k": "0"}}, "why": "<div class='tw'><table class='tbx'><tr><th><\/th><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><\/tr><tr><th>A<\/th><td>6<\/td><td>11<\/td><td>1<\/td><td>1<\/td><\/tr><tr><th>B<\/th><td>9<\/td><td>2<\/td><td>10<\/td><td>3<\/td><\/tr><tr><th>C<\/th><td>4<\/td><td>11<\/td><td>3<\/td><td>11<\/td><\/tr><tr><th>D<\/th><td>11<\/td><td>0<\/td><td>10<\/td><td>6<\/td><\/tr><\/table><\/div>"}, {"title": "Reduksi baris dan kolom", "body": "<p>Minimum baris c′ A: [[p3f4]]<\/p><p>Minimum baris c′ B: [[p3f5]]<\/p><p>Minimum baris c′ C: [[p3f6]]<\/p><p>Minimum baris c′ D: [[p3f7]]<\/p><p>Pengurang kolom 1: [[p3f8]]<\/p>", "fields": {"p3f4": {"t": "num", "lb": "Minimum baris c′ A", "a": 1, "k": "1"}, "p3f5": {"t": "num", "lb": "Minimum baris c′ B", "a": 2, "k": "2"}, "p3f6": {"t": "num", "lb": "Minimum baris c′ C", "a": 3, "k": "3"}, "p3f7": {"t": "num", "lb": "Minimum baris c′ D", "a": 0, "k": "0"}, "p3f8": {"t": "num", "lb": "Pengurang kolom 1", "a": 1, "k": "1"}}, "why": "<div class='tw'><table class='tbx'><tr><th><\/th><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><\/tr><tr><th>A<\/th><td>4<\/td><td>10<\/td><td>0<\/td><td>0<\/td><\/tr><tr><th>B<\/th><td>6<\/td><td>0<\/td><td>8<\/td><td>1<\/td><\/tr><tr><th>C<\/th><td>0<\/td><td>8<\/td><td>0<\/td><td>8<\/td><\/tr><tr><th>D<\/th><td>10<\/td><td>0<\/td><td>10<\/td><td>6<\/td><\/tr><\/table><\/div>"}, {"title": "Garis dan modifikasi", "body": "<p>Garis minimum: [[p3f9]]<\/p><p>δ: [[p3f10]]<\/p>", "fields": {"p3f9": {"t": "num", "lb": "Garis minimum", "a": 3, "k": "3"}, "p3f10": {"t": "num", "lb": "δ", "a": 1, "k": "1"}}, "why": "<p>Garis: baris A, baris C, kolom 2.<\/p><div class='tw'><table class='tbx'><tr><th><\/th><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><\/tr><tr><th>A<\/th><td>4<\/td><td>11<\/td><td>0<\/td><td>0<\/td><\/tr><tr><th>B<\/th><td>5<\/td><td>0<\/td><td>7<\/td><td>0<\/td><\/tr><tr><th>C<\/th><td>0<\/td><td>9<\/td><td>0<\/td><td>8<\/td><\/tr><tr><th>D<\/th><td>9<\/td><td>0<\/td><td>9<\/td><td>5<\/td><\/tr><\/table><\/div>"}, {"title": "Penugasan optimal", "body": "<p>Operator/orang A → nomor: [[p3f11]]<\/p><p>Operator/orang B → nomor: [[p3f12]]<\/p><p>Operator/orang C → nomor: [[p3f13]]<\/p><p>Operator/orang D → nomor: [[p3f14]]<\/p><p>Total laba maksimum: [[p3f15]]<\/p>", "fields": {"p3f11": {"t": "num", "lb": "Operator/orang A → nomor", "a": 3, "k": "3"}, "p3f12": {"t": "num", "lb": "Operator/orang B → nomor", "a": 4, "k": "4"}, "p3f13": {"t": "num", "lb": "Operator/orang C → nomor", "a": 1, "k": "1"}, "p3f14": {"t": "num", "lb": "Operator/orang D → nomor", "a": 2, "k": "2"}, "p3f15": {"t": "num", "lb": "Total laba maksimum", "a": 52, "k": "52"}}, "why": "<p>A-3, B-4, C-1, D-2: 14 + 12 + 11 + 15 = <b>52<\/b> (dari tabel laba asli).<\/p>"}]}, {"id": "isian11-4", "title": "Branch-and-bound", "kind": "B&amp;B", "intro": "<p>Minimumkan biaya. Cabangkan job 1 lebih dulu, lalu job 2. Batas bawah = biaya yang sudah tetap + minimum tiap job tersisa pada mesin yang belum dipakai.<\/p><div class='tw'><table class='tbx'><tr><th><\/th><th>J1<\/th><th>J2<\/th><th>J3<\/th><th>J4<\/th><\/tr><tr><th>M1<\/th><td>9<\/td><td>5<\/td><td>8<\/td><td>7<\/td><\/tr><tr><th>M2<\/th><td>6<\/td><td>4<\/td><td>7<\/td><td>9<\/td><\/tr><tr><th>M3<\/th><td>7<\/td><td>6<\/td><td>9<\/td><td>8<\/td><\/tr><tr><th>M4<\/th><td>8<\/td><td>7<\/td><td>6<\/td><td>5<\/td><\/tr><\/table><\/div>", "steps": [{"title": "Simpul akar", "body": "<p>Batas bawah akar: [[p4f1]]<\/p><p>Status: [[p4f2]]<\/p>", "fields": {"p4f1": {"t": "num", "lb": "Batas bawah akar", "a": 21, "k": "21"}, "p4f2": {"t": "sel", "lb": "Status", "o": ["layak", "tidak layak"], "a": 1, "k": "tidak layak"}}, "why": "<p>Minimum kolom 6 + 4 + 6 + 5 = 21. M2 dan M4 terpakai dua kali.<\/p>"}, {"title": "Cabang job 1", "body": "<p>LB M1→J1: [[p4f3]]<\/p><p>LB M2→J1: [[p4f4]]<\/p><p>LB M3→J1: [[p4f5]]<\/p><p>LB M4→J1: [[p4f6]]<\/p>", "fields": {"p4f3": {"t": "num", "lb": "LB M1→J1", "a": 24, "k": "24"}, "p4f4": {"t": "num", "lb": "LB M2→J1", "a": 22, "k": "22"}, "p4f5": {"t": "num", "lb": "LB M3→J1", "a": 22, "k": "22"}, "p4f6": {"t": "num", "lb": "LB M4→J1", "a": 26, "k": "26"}}, "why": "<p>M1: 9+4+6+5 = 24; M2: 6+5+6+5 = 22; M3: 7+4+6+5 = 22; M4: 8+4+7+7 = 26.<\/p>"}, {"title": "Cabang dari M2→J1", "body": "<p>LB M1→J2: [[p4f7]]<\/p><p>LB M3→J2: [[p4f8]]<\/p><p>LB M4→J2: [[p4f9]]<\/p>", "fields": {"p4f7": {"t": "num", "lb": "LB M1→J2", "a": 22, "k": "22"}, "p4f8": {"t": "num", "lb": "LB M3→J2", "a": 23, "k": "23"}, "p4f9": {"t": "num", "lb": "LB M4→J2", "a": 28, "k": "28"}}, "why": "<p>6+5+6+5 = 22 (M4 ganda, tak layak); 6+6+6+5 = 23; 6+7+8+7 = 28.<\/p>"}, {"title": "Cabang dari M3→J1 dan hasil", "body": "<p>LB M2→J2 (setelah M3→J1): [[p4f10]]<\/p><p>Biaya optimal Z: [[p4f11]]<\/p>", "fields": {"p4f10": {"t": "num", "lb": "LB M2→J2 (setelah M3→J1)", "a": 22, "k": "22"}, "p4f11": {"t": "num", "lb": "Biaya optimal Z", "a": 24, "k": "24"}}, "why": "<p>7+4+6+5 = 22, tetapi M4 ganda. Turunannya: (J3=M1, J4=M4) = 24 dan (J3=M4, J4=M1) = 24, keduanya layak. Cabang M3→J1, M1→J2 juga memberi 24 pada (J3=M2, J4=M4). Semua solusi turunan M2→J1 bernilai 25 ke atas, dan LB M4→J1 = 26 dipangkas. Jadi Z* = <b>24<\/b> (ada optimal alternatif), misalnya M3-J1, M2-J2, M1-J3, M4-J4.<\/p>"}]}, {"id": "isian11-5", "title": "Uji optimalitas u–v", "kind": "Transportasi", "intro": "<p>Solusi awal: x<sub>11<\/sub> = x<sub>22<\/sub> = x<sub>33<\/sub> = 1, basis nol di x<sub>21<\/sub> dan x<sub>32<\/sub>. Ambil u<sub>1<\/sub> = 0.<\/p><div class='tw'><table class='tbx'><tr><th><\/th><th>J1<\/th><th>J2<\/th><th>J3<\/th><\/tr><tr><th>M1<\/th><td>4<\/td><td>7<\/td><td>2<\/td><\/tr><tr><th>M2<\/th><td>5<\/td><td>3<\/td><td>8<\/td><\/tr><tr><th>M3<\/th><td>9<\/td><td>6<\/td><td>8<\/td><\/tr><\/table><\/div>", "steps": [{"title": "Pengali u dan v", "body": "<p>v1: [[p5f1]]<\/p><p>u2: [[p5f2]]<\/p><p>v2: [[p5f3]]<\/p><p>u3: [[p5f4]]<\/p><p>v3: [[p5f5]]<\/p>", "fields": {"p5f1": {"t": "num", "lb": "v1", "a": 4, "k": "4"}, "p5f2": {"t": "num", "lb": "u2", "a": 1, "k": "1"}, "p5f3": {"t": "num", "lb": "v2", "a": 2, "k": "2"}, "p5f4": {"t": "num", "lb": "u3", "a": 4, "k": "4"}, "p5f5": {"t": "num", "lb": "v3", "a": 4, "k": "4"}}, "why": "<p>Dari sel basis u<sub>i<\/sub> + v<sub>j<\/sub> = c<sub>ij<\/sub>.<\/p>"}, {"title": "Biaya reduksi", "body": "<p>d13: [[p5f6]]<\/p><p>d31: [[p5f7]]<\/p><p>Sel masuk: [[p5f8]]<\/p>", "fields": {"p5f6": {"t": "num", "lb": "d13", "a": -2, "k": "-2"}, "p5f7": {"t": "num", "lb": "d31", "a": 1, "k": "1"}, "p5f8": {"t": "sel", "lb": "Sel masuk", "o": ["M1–J2", "M1–J3", "M3–J1"], "a": 1, "k": "M1–J3"}}, "why": "<p>d = c − u − v. Hanya d<sub>13<\/sub> = −2 yang negatif.<\/p>"}, {"title": "Loop", "body": "<p>θ: [[p5f9]]<\/p><p>Loop dari (1,3): [[p5f10]]<\/p>", "fields": {"p5f9": {"t": "num", "lb": "θ", "a": 1, "k": "1"}, "p5f10": {"t": "sel", "lb": "Loop dari (1,3)", "o": ["(1,3)+ (3,3)− (3,2)+ (2,2)− (2,1)+ (1,1)−", "(1,3)+ (1,1)− (3,1)+ (3,3)−"], "a": 0, "k": "(1,3)+ (3,3)− (3,2)+ (2,2)− (2,1)+ (1,1)−"}}, "why": "<p>Sel bertanda − semuanya bernilai 1, jadi θ = 1.<\/p>"}, {"title": "Solusi baru", "body": "<p>Z awal: [[p5f11]]<\/p><p>Z baru: [[p5f12]]<\/p>", "fields": {"p5f11": {"t": "num", "lb": "Z awal", "a": 15, "k": "15"}, "p5f12": {"t": "num", "lb": "Z baru", "a": 13, "k": "13"}}, "why": "<p>M1-J3, M2-J1, M3-J2: 2 + 5 + 6 = <b>13<\/b> = 15 + (−2)(1).<\/p>"}]}];
+
+/* ===== util ===== */
+const $ = s => document.querySelector(s);
+const PTS_OK = 3, PTS_BAD = -1, MAXP = 20;
+const LETTERS = ["W","A","S","D"];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const fmt = v => (v>0?"+":v<0?"−":"")+Math.abs(v);
+const nf1 = v => (Math.round(v*10)/10).toLocaleString("id-ID",{maximumFractionDigits:1});
+const babOf = id => BAB.find(b=>b.id===id);
+const SECTIONS=["start","quiz","drill","result","resultIS"];
+function show(id){ SECTIONS.forEach(s=>$("#"+s).classList.toggle("hidden",s!==id)); window.scrollTo(0,0); }
+const cfg = { mode:null, babs:new Set(BAB.map(b=>b.id)), shufQ:true, shufO:true, probs:new Set(PROBS.map(p=>p.id)), shufI:false };
+let S=null, D=null, modalYes=null;
+
+/* ===== layar awal ===== */
+function showSetup(){
+  $("#modeCard").classList.toggle("hide",cfg.mode!==null);
+  $("#setupMC").classList.toggle("hide",cfg.mode!=="mc");
+  $("#setupIS").classList.toggle("hide",cfg.mode!=="is");
+}
+$("#pickMC").onclick=()=>{cfg.mode="mc";showSetup();window.scrollTo(0,0);};
+$("#pickIS").onclick=()=>{cfg.mode="is";showSetup();window.scrollTo(0,0);};
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{cfg.mode=null;showSetup();});
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{cfg.mode=null;S=null;D=null;showSetup();show("start");});
+
+function renderChapters(){
+  const box=$("#chapters"); box.innerHTML="";
+  BAB.forEach(b=>{
+    const n=ITEMS.filter(x=>x.bab===b.id).length;
+    const el=document.createElement("button");
+    el.className="chap"; el.setAttribute("aria-pressed",cfg.babs.has(b.id));
+    el.innerHTML=`<span class="box"></span><span><b>${b.short}: ${b.name}</b><span>${n} soal</span></span>`;
+    el.onclick=()=>{ cfg.babs.has(b.id)?cfg.babs.delete(b.id):cfg.babs.add(b.id); renderChapters(); updateSummary(); };
+    box.appendChild(el);
+  });
+}
+function updateSummary(){
+  const n=ITEMS.filter(x=>cfg.babs.has(x.bab)).length;
+  $("#selCount").textContent=`${cfg.babs.size} dari ${BAB.length} bagian dipilih`;
+  $("#summary").innerHTML = n ? `<b>${n} soal</b>, tanpa batas waktu. Poin maksimum <b>+${n*PTS_OK}</b>.` : "Pilih minimal satu bagian.";
+  $("#startBtn").disabled = !n;
+}
+$("#tgQ").onclick=e=>{cfg.shufQ=!cfg.shufQ;e.currentTarget.setAttribute("aria-pressed",cfg.shufQ);};
+$("#tgO").onclick=e=>{cfg.shufO=!cfg.shufO;e.currentTarget.setAttribute("aria-pressed",cfg.shufO);};
+
+function totalFields(p){ return p.steps.reduce((a,s)=>a+Object.keys(s.fields).length,0); }
+function renderProbs(){
+  const box=$("#probs"); box.innerHTML="";
+  PROBS.forEach((p,i)=>{
+    const el=document.createElement("button");
+    el.className="chap"; el.setAttribute("aria-pressed",cfg.probs.has(p.id));
+    el.innerHTML=`<span class="box"></span><span><b>Soal ${i+1}: ${p.title}</b><span>${totalFields(p)} isian · ${p.steps.length} langkah pembahasan</span></span>`;
+    el.onclick=()=>{ cfg.probs.has(p.id)?cfg.probs.delete(p.id):cfg.probs.add(p.id); renderProbs(); updateSummaryIS(); };
+    box.appendChild(el);
+  });
+}
+function updateSummaryIS(){
+  const n=PROBS.filter(p=>cfg.probs.has(p.id)).length;
+  $("#selCountIS").textContent=`${n} dari ${PROBS.length} soal dipilih`;
+  $("#summaryIS").innerHTML = n ? `<b>${n} soal</b>, tanpa batas waktu. Poin maksimum <b>${n*MAXP}</b>.` : "Pilih minimal satu soal.";
+  $("#startIS").disabled = !n;
+}
+$("#tgQI").onclick=e=>{cfg.shufI=!cfg.shufI;e.currentTarget.setAttribute("aria-pressed",cfg.shufI);};
+
+/* ============================ PILIHAN GANDA ============================ */
+function buildItems(){
+  let items=ITEMS.filter(x=>cfg.babs.has(x.bab)).map(x=>({...x,o:x.o.slice()}));
+  return cfg.shufQ?shuffle(items):items;
+}
+function permuteOptions(items){
+  return items.map(it=>{ const idx=shuffle([0,1,2,3]); return {...it,o:idx.map(i=>it.o[i]),a:idx.indexOf(it.a)}; });
+}
+function startSession(items){
+  if(cfg.shufO) items=permuteOptions(items);
+  S={items,ans:items.map(()=>null),i:0,done:false};
+  $("#strip").innerHTML=items.map(()=>"<i></i>").join("");
+  show("quiz"); renderQ();
+}
+function counts(){
+  let ok=0,bad=0;
+  S.items.forEach((it,i)=>{ if(S.ans[i]!==null){ S.ans[i]===it.a?ok++:bad++; } });
+  return {ok,bad,pts:ok*PTS_OK+bad*PTS_BAD};
+}
+function paintStrip(){
+  const els=$("#strip").children;
+  S.items.forEach((it,i)=>{
+    const a=S.ans[i]; let c="";
+    if(a!==null) c = a===it.a ? "ok":"bad"; else if(i===S.i) c="cur";
+    els[i].className=c;
+  });
+}
+function renderQ(){
+  const it=S.items[S.i], a=S.ans[S.i], b=babOf(it.bab);
+  $("#hudQ").textContent=`${S.i+1}/${S.items.length}`;
+  $("#qBab").textContent=`${b.short}: ${b.name}`;
+  $("#qType").textContent=it.type;
+  $("#qText").innerHTML=it.q;
+  const box=$("#options"); box.innerHTML=""; box.classList.toggle("locked",a!==null);
+  it.o.forEach((t,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    let mk="";
+    if(a!==null){ if(i===it.a){ el.classList.add("ok"); mk=`<span class="mk">${a===it.a?"Jawabanmu, benar":"Jawaban benar"}</span>`; } else if(i===a){ el.classList.add("bad"); mk=`<span class="mk">Jawabanmu, salah</span>`; } el.disabled=true; }
+    el.innerHTML=`<span class="k">${LETTERS[i]}</span><span class="t">${t}</span>${mk}`;
+    el.onclick=()=>answer(i);
+    box.appendChild(el);
+  });
+  const fb=$("#feedback"); fb.className="feedback";
+  if(a!==null) showFeedback();
+  const last=S.i===S.items.length-1;
+  $("#nextBtn").textContent= a===null ? (last?"Lewati dan lihat hasil":"Lewati") : (last?"Lihat hasil":"Berikutnya");
+  $("#nextBtn").classList.toggle("ghost",a===null);
+  $("#hint").textContent = a===null ? "Tekan W, A, S, D untuk menjawab, atau Enter untuk melewati" : "Tekan Enter untuk lanjut";
+  const c=counts(); $("#hudOk").textContent=c.ok; $("#hudBad").textContent=c.bad; $("#hudPts").textContent=fmt(c.pts);
+  paintStrip();
+}
+function showFeedback(){
+  const it=S.items[S.i], a=S.ans[S.i], fb=$("#feedback"), good=a===it.a;
+  fb.className="feedback show "+(good?"ok":"bad");
+  fb.innerHTML = good
+    ? `<h3>Benar, +3 poin</h3><p>${it.e}</p>`
+    : `<h3>Salah, −1 poin</h3><p class="ans">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</p><p>${it.e}</p>`;
+}
+function answer(i){ if(!S||S.done||S.ans[S.i]!==null) return; S.ans[S.i]=i; renderQ(); }
+function next(){ if(S.i===S.items.length-1) finish(); else { S.i++; renderQ(); window.scrollTo({top:0}); } }
+$("#nextBtn").onclick=next;
+document.addEventListener("keydown",e=>{
+  if(!$("#modal").classList.contains("hidden")){ if(e.key==="Escape") $("#modal").classList.add("hidden"); return; }
+  if(!S||S.done||$("#quiz").classList.contains("hidden")) return;
+  const k=e.key.toLowerCase(), m={w:0,a:1,s:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if(k in m) answer(m[k]); else if((k==="enter"||k==="arrowright")){ e.preventDefault(); next(); }
+});
+
+/* modal bersama */
+function openModal(title,text,yes,yesLabel){
+  $("#mTitle").textContent=title; $("#mText").textContent=text; $("#mYes").textContent=yesLabel||"Selesaikan";
+  modalYes=yes; $("#modal").classList.remove("hidden"); $("#mYes").focus();
+}
+$("#mNo").onclick=()=>$("#modal").classList.add("hidden");
+$("#mYes").onclick=()=>{ $("#modal").classList.add("hidden"); if(modalYes) modalYes(); };
+$("#finishBtn").onclick=()=>{
+  const un=S.ans.filter(a=>a===null).length;
+  openModal("Selesaikan sekarang?", un? `Masih ada ${un} soal belum dijawab. Soal kosong bernilai 0 poin.` : "Semua soal sudah dijawab.", finish);
+};
+
+function recapRows(keyOf, labelOf, subOf){
+  const keys=[...new Set(S.items.map(keyOf))];
+  return keys.map(k=>{
+    const idx=S.items.map((it,i)=>keyOf(it)===k?i:-1).filter(i=>i>=0);
+    const o=idx.filter(i=>S.ans[i]!==null&&S.ans[i]===S.items[i].a).length;
+    const w=idx.filter(i=>S.ans[i]!==null&&S.ans[i]!==S.items[i].a).length;
+    return {k,label:labelOf(k),sub:subOf(k),t:idx.length,o,w,e:idx.length-o-w,p:Math.round(o/idx.length*100)};
+  });
+}
+const rowHtml = r => `
+  <div class="rrow">
+    <div class="nm"><b>${r.label}</b><small>${r.sub}benar ${r.o}, salah ${r.w}${r.e?`, kosong ${r.e}`:""}</small></div>
+    <div class="bar" title="${r.o} benar, ${r.w} salah, ${r.e} kosong"><i class="g" style="width:${r.o/r.t*100}%"></i><i class="r" style="width:${r.w/r.t*100}%"></i></div>
+    <div class="sc num">${r.o}/${r.t}</div>
+  </div>`;
+
+function finish(){
+  if(S.done) return; S.done=true;
+  const n=S.items.length, {ok,bad,pts}=counts(), blank=n-ok-bad;
+  const min=n*PTS_BAD, max=n*PTS_OK;
+  const score=Math.round((pts-min)/(max-min)*100);
+  const grade = score>=85?"Sangat baik": score>=70?"Baik": score>=55?"Cukup":"Perlu latihan lagi";
+  $("#scoreBig").textContent=score; $("#grade").textContent=grade;
+  $("#gradeSub").textContent=`Kamu menjawab benar ${ok} dari ${n} soal.`;
+  $("#stack").innerHTML=`<i class="g" style="width:${ok/n*100}%"></i><i class="r" style="width:${bad/n*100}%"></i><i class="b" style="width:${blank/n*100}%"></i>`;
+  $("#formula").innerHTML=`Poin mentah: ${ok} × 3 + ${bad} × (−1) + ${blank} × 0 = <b class="num">${fmt(pts)}</b>, dari rentang ${fmt(min)} sampai ${fmt(max)}. Skor = (${fmt(pts)} − (${fmt(min)})) ÷ ${max-min} × 100 = <b class="num">${score}</b>.`;
+  const answered=ok+bad, acc=answered?Math.round(ok/answered*100):0;
+  $("#kpis").innerHTML=`
+    <div class="kpi ok"><small>Benar</small><b class="num">${ok}</b></div>
+    <div class="kpi bad"><small>Salah</small><b class="num">${bad}</b></div>
+    <div class="kpi"><small>Tidak dijawab</small><b class="num">${blank}</b></div>
+    <div class="kpi"><small>Poin mentah</small><b class="num">${fmt(pts)}</b></div>
+    <div class="kpi"><small>Akurasi (yang dijawab)</small><b class="num">${acc}%</b></div>`;
+  $("#recapBabCard").classList.toggle("hidden",BAB.length<2);
+  const rows=recapRows(it=>it.bab, k=>babOf(k).name, k=>babOf(k).short+": ").sort((a,b)=>a.k-b.k);
+  $("#recap").innerHTML=rows.map(rowHtml).join("");
+  const ins=$("#insight");
+  if(rows.length>1){
+    const best=rows.reduce((a,b)=>b.p>a.p?b:a), worst=rows.reduce((a,b)=>b.p<a.p?b:a);
+    ins.innerHTML=`<div class="ins good"><b>Paling kuat</b>${babOf(best.k).short}: ${best.label} (${best.p}% benar)</div>
+                   <div class="ins weak"><b>Perlu diulang</b>${babOf(worst.k).short}: ${worst.label} (${worst.p}% benar)</div>`;
+  } else ins.innerHTML="";
+  $("#recapType").innerHTML=recapRows(it=>it.type, k=>k, k=>"").sort((a,b)=>b.t-a.t).map(rowHtml).join("");
+  const wrong=S.items.map((it,i)=>({it,i})).filter(x=>S.ans[x.i]!==null&&S.ans[x.i]!==x.it.a);
+  $("#revSum").textContent=`Tinjau soal yang salah (${wrong.length})`;
+  $("#review").innerHTML = wrong.length ? wrong.map(({it,i})=>`
+    <div class="rv"><div class="q">${babOf(it.bab).short}: ${it.q}</div>
+    <div class="y">Jawabanmu: ${LETTERS[S.ans[i]]}. ${it.o[S.ans[i]]}</div>
+    <div class="c">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</div>
+    <div class="e">${it.e}</div></div>`).join("") : `<p style="margin:0;color:var(--mut)">Tidak ada jawaban salah.</p>`;
+  $("#revBox").open = false;
+  const redo = S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).length;
+  $("#againWrong").disabled = redo===0;
+  $("#againWrong").textContent = `Ulangi soal yang salah dan kosong (${redo})`;
+  show("result");
+}
+$("#againWrong").onclick=()=>{
+  const ids=S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).map(it=>it.id);
+  const items=ids.map(id=>{ const x=ITEMS.find(z=>z.id===id); return {...x,o:x.o.slice()}; });
+  startSession(cfg.shufQ?shuffle(items):items);
+};
+$("#againAll").onclick=()=>startSession(buildItems());
+$("#toMenu").onclick=()=>{ S=null; cfg.mode="mc"; showSetup(); show("start"); };
+$("#startBtn").onclick=()=>startSession(buildItems());
+
+/* ============================ ISIAN BERTAHAP ============================ */
+const SUBD={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9"};
+function parseNum(s){
+  s=String(s||"").trim().toLowerCase().replace(/[−–—]/g,"-").replace(/\s+/g,"");
+  if(!s) return null;
+  if(/^[+]?(inf|infinity|∞|takhingga|takterhingga|tak-hingga)$/.test(s)) return Infinity;
+  s=s.replace(/,/g,".");
+  const m=s.match(/^([+-]?\d+(?:\.\d+)?|[+-]?\.\d+)(?:\/([+-]?\d+(?:\.\d+)?))?$/);
+  if(!m) return NaN;
+  const a=parseFloat(m[1]); if(m[2]===undefined) return a;
+  const b=parseFloat(m[2]); return b===0?NaN:a/b;
+}
+function normVar(s){
+  return String(s||"").toLowerCase().replace(/[₀-₉]/g,c=>SUBD[c]).replace(/[\s_{}()'"‘’]/g,"");
+}
+function judge(spec,raw){
+  raw=(raw===undefined||raw===null)?"":String(raw);
+  if(spec.t==="sel"){ if(raw==="") return "empty"; return Number(raw)===spec.a?"ok":"bad"; }
+  if(raw.trim()==="") return "empty";
+  if(spec.t==="var"){ return spec.a.map(normVar).includes(normVar(raw))?"ok":"bad"; }
+  const v=parseNum(raw);
+  if(v===null||Number.isNaN(v)) return "bad";
+  if(spec.inf) return v===Infinity?"ok":"bad";
+  if(!Number.isFinite(v)) return "bad";
+  return Math.abs(v-spec.a)<=Math.max(0.006,Math.abs(spec.a)*0.0005)?"ok":"bad";
+}
+function allFields(p){ const o=[]; p.steps.forEach((st,si)=>Object.entries(st.fields).forEach(([k,sp])=>o.push({k,sp,si}))); return o; }
+
+function startDrill(){
+  let ps=PROBS.filter(p=>cfg.probs.has(p.id));
+  if(cfg.shufI) ps=shuffle(ps);
+  D={items:ps.map(p=>({p,vals:{},open:0,checked:false,res:{},earned:0,share:0,u:0,view:new Set()})),i:0,done:false};
+  show("drill"); renderProb();
+}
+function dTotals(){ let e=0; D.items.forEach(it=>{ if(it.checked) e+=it.earned; }); return e; }
+function paintDStrip(){
+  const box=$("#dStrip"); box.innerHTML="";
+  D.items.forEach((it,i)=>{
+    const b=document.createElement("button");
+    let c=""; if(it.checked){ const r=it.earned/MAXP; c=r>=.7?"ok":r>=.3?"mid":"bad"; }
+    if(i===D.i) c+=" cur";
+    b.className=c; b.textContent=i+1; b.title=it.p.title;
+    b.onclick=()=>{ D.i=i; renderProb(); window.scrollTo(0,0); };
+    box.appendChild(b);
+  });
+}
+function fieldHtml(name,sp){
+  if(sp.t==="sel"){
+    return `<select class="inp" data-f="${name}" aria-label="${sp.lb}"><option value="">pilih…</option>`+sp.o.map((t,i)=>`<option value="${i}">${t}</option>`).join("")+`</select>`;
+  }
+  return `<input class="inp ${sp.t==="var"?"v":""}" type="text" inputmode="${sp.t==="var"?"text":"text"}" autocomplete="off" autocapitalize="off" spellcheck="false" data-f="${name}" aria-label="${sp.lb}">`;
+}
+function renderProb(){
+  const it=D.items[D.i], p=it.p, N=p.steps.length;
+  $("#dHudQ").textContent=`${D.i+1}/${D.items.length}`;
+  $("#dTitle").textContent=`Soal ${PROBS.indexOf(p)+1}: ${p.title}`;
+  $("#dKind").textContent=p.kind;
+  $("#dIntro").innerHTML=p.intro;
+  const wrap=$("#dSteps"); wrap.innerHTML="";
+  p.steps.forEach((st,si)=>{
+    const body=st.body.replace(/\[\[(\w+)\]\]/g,(_,k)=>fieldHtml(k,st.fields[k]));
+    const d=document.createElement("div"); d.className="step";
+    d.innerHTML=`<div class="sh"><span>Langkah ${si+1}</span><span>${st.title}</span><small>${Object.keys(st.fields).length} isian</small></div>
+      <div class="sb">${body}
+        <div class="fold" data-s="${si}"><button class="fb"><span class="ft">Pembahasan langkah ${si+1}</span><span class="fs"></span></button><div class="fbody">${st.why}</div></div>
+      </div>`;
+    wrap.appendChild(d);
+  });
+  wrap.querySelectorAll("[data-f]").forEach(el=>{
+    const k=el.dataset.f; if(it.vals[k]!==undefined) el.value=it.vals[k];
+    el.addEventListener("input",()=>{ it.vals[k]=el.value; });
+    el.addEventListener("change",()=>{ it.vals[k]=el.value; });
+    if(it.checked) el.disabled=true;
+  });
+  wrap.querySelectorAll(".fold").forEach(f=>{
+    const si=+f.dataset.s;
+    f.querySelector(".fb").onclick=()=>foldClick(si);
+  });
+  if(it.checked) paintResult(); 
+  paintFolds(); paintDStrip();
+  $("#dHudPts").textContent=nf1(dTotals());
+  $("#dCheck").disabled=it.checked;
+  $("#dNext").textContent = D.i===D.items.length-1 ? "Lihat hasil" : "Soal berikutnya";
+  $("#dBanner").classList.toggle("hide",!it.checked);
+  if(it.checked) paintBanner();
+}
+function paintFolds(){
+  const it=D.items[D.i], N=it.p.steps.length, pen=(1/N*MAXP);
+  document.querySelectorAll("#dSteps .fold").forEach(f=>{
+    const si=+f.dataset.s, fs=f.querySelector(".fs");
+    f.classList.remove("locked","next","open","free");
+    if(it.checked){
+      f.classList.add("free"); const open=it.view.has(si)||si<it.u;
+      if(open) f.classList.add("open");
+      fs.textContent = open?"terbuka (klik untuk menutup)":"lihat pembahasan (tanpa penalti)";
+      f.querySelector(".fb").disabled=false;
+    } else if(si<it.open){
+      f.classList.add("open"); fs.textContent="terbuka"; f.querySelector(".fb").disabled=true;
+    } else if(si===it.open){
+      f.classList.add("next"); fs.textContent=`buka · poin maksimum turun ${nf1(pen)}`; f.querySelector(".fb").disabled=false;
+    } else {
+      f.classList.add("locked"); fs.textContent="terkunci · buka langkah sebelumnya dulu"; f.querySelector(".fb").disabled=true;
+    }
+  });
+  paintPts();
+}
+function paintPts(){
+  const it=D.items[D.i], N=it.p.steps.length, u=it.checked?it.u:it.open;
+  const cur=MAXP*(N-u)/N;
+  $("#dPts").innerHTML=`<span>Poin maksimum soal ini</span><b class="num">${nf1(cur)} / ${MAXP}</b>
+    <span class="pseg" aria-hidden="true">${it.p.steps.map((_,i)=>`<i class="${i<u?"used":""}"></i>`).join("")}</span>
+    <span class="mut">${u} dari ${N} langkah pembahasan dibuka</span>`;
+}
+function foldClick(si){
+  const it=D.items[D.i];
+  if(it.checked){ it.view.has(si)?it.view.delete(si):it.view.add(si); if(si<it.u&&!it.view.has(si)){} paintFolds(); return; }
+  if(si!==it.open) return;
+  it.open++; paintFolds();
+}
+function gradeItem(it){
+  const fs=allFields(it.p); let tot=0, ok=0; const res={};
+  fs.forEach(({k,sp})=>{ const w=sp.w||1; tot+=w; const g=judge(sp,it.vals[k]); res[k]=g; if(g==="ok") ok+=w; });
+  const N=it.p.steps.length;
+  it.res=res; it.share=ok/tot; it.u=it.open; it.mult=(N-it.u)/N; it.earned=MAXP*it.share*it.mult; it.checked=true;
+  it.okN=fs.filter(f=>res[f.k]==="ok").length; it.totN=fs.length;
+}
+function paintResult(){
+  const it=D.items[D.i];
+  document.querySelectorAll("#dSteps [data-f]").forEach(el=>{
+    const k=el.dataset.f, g=it.res[k]; el.classList.remove("ok","bad","empty");
+    el.classList.add(g==="ok"?"ok":g==="empty"?"empty":"bad");
+    const old=el.parentNode.querySelector(`.key[data-for="${k}"]`); if(old) old.remove();
+    if(g!=="ok"){
+      const sp=allFields(it.p).find(f=>f.k===k).sp;
+      const s=document.createElement("span"); s.className="key"; s.dataset.for=k; s.textContent="kunci: "+sp.k;
+      el.insertAdjacentElement("afterend",s);
+    }
+  });
+}
+function paintBanner(){
+  const it=D.items[D.i], N=it.p.steps.length, r=it.earned/MAXP;
+  const b=$("#dBanner"); b.className="banner "+(r>=.7?"good":r>=.3?"mid":"low");
+  b.innerHTML=`<h3>Skor soal ini: ${nf1(it.earned)} / ${MAXP}</h3>
+   <p>Isian benar <b>${it.okN} dari ${it.totN}</b> (${Math.round(it.share*100)}%), pembahasan dibuka <b>${it.u} dari ${N}</b> langkah, sehingga pengali poin ${Math.round(it.mult*100)}%.</p>
+   <p>Poin = ${MAXP} × ${Math.round(it.share*100)}% × ${Math.round(it.mult*100)}% = <b class="num">${nf1(it.earned)}</b>. Kunci jawaban yang salah ditampilkan di samping isian; semua pembahasan sekarang bebas dibuka.</p>`;
+}
+$("#dCheck").onclick=()=>{
+  const it=D.items[D.i]; if(it.checked) return;
+  const fs=allFields(it.p), filled=fs.filter(f=>judge(f.sp,it.vals[f.k])!=="empty").length;
+  const doIt=()=>{
+    gradeItem(it);
+    document.querySelectorAll("#dSteps [data-f]").forEach(el=>el.disabled=true);
+    paintResult(); paintFolds(); paintDStrip(); paintBanner(); $("#dBanner").classList.remove("hide");
+    $("#dHudPts").textContent=nf1(dTotals()); $("#dCheck").disabled=true;
+    $("#dBanner").scrollIntoView({behavior:"smooth",block:"center"});
+  };
+  if(filled<fs.length) openModal("Periksa sekarang?", `Masih ada ${fs.length-filled} isian kosong. Isian kosong dihitung salah dan jawaban tidak bisa diubah setelah diperiksa.`, doIt, "Periksa");
+  else doIt();
+};
+$("#dNext").onclick=()=>{ if(D.i===D.items.length-1) finishDrill(); else { D.i++; renderProb(); window.scrollTo(0,0); } };
+$("#dFinish").onclick=()=>{
+  const un=D.items.filter(it=>!it.checked).length;
+  openModal("Selesaikan sekarang?", un? `Ada ${un} soal belum diperiksa. Soal yang sudah kamu isi akan dinilai otomatis, soal yang masih kosong bernilai 0.` : "Semua soal sudah diperiksa.", finishDrill);
+};
+function finishDrill(){
+  if(D.done) return; D.done=true;
+  D.items.forEach(it=>{
+    if(!it.checked){
+      const any=allFields(it.p).some(f=>judge(f.sp,it.vals[f.k])!=="empty");
+      if(any) gradeItem(it); else { it.checked=true; it.skipped=true; it.res={}; it.earned=0; it.share=0; it.u=it.open; it.mult=(it.p.steps.length-it.u)/it.p.steps.length; it.okN=0; it.totN=allFields(it.p).length; }
+    }
+  });
+  const n=D.items.length, tot=D.items.reduce((a,it)=>a+it.earned,0), max=n*MAXP, score=Math.round(tot/max*100);
+  const okN=D.items.reduce((a,it)=>a+it.okN,0), totN=D.items.reduce((a,it)=>a+it.totN,0);
+  const opened=D.items.reduce((a,it)=>a+it.u,0), steps=D.items.reduce((a,it)=>a+it.p.steps.length,0);
+  $("#iScore").textContent=score;
+  $("#iGrade").textContent= score>=85?"Sangat baik": score>=70?"Baik": score>=55?"Cukup":"Perlu latihan lagi";
+  $("#iSub").textContent=`Isian benar ${okN} dari ${totN}; pembahasan dibuka ${opened} dari ${steps} langkah.`;
+  $("#iFormula").innerHTML=`Poin mentah: ${D.items.map(it=>nf1(it.earned)).join(" + ")} = <b class="num">${nf1(tot)}</b> dari maksimum ${max}. Skor = ${nf1(tot)} ÷ ${max} × 100 = <b class="num">${score}</b>.`;
+  const acc=totN?Math.round(okN/totN*100):0;
+  $("#iKpis").innerHTML=`
+    <div class="kpi ok"><small>Isian benar</small><b class="num">${okN}</b></div>
+    <div class="kpi bad"><small>Isian salah/kosong</small><b class="num">${totN-okN}</b></div>
+    <div class="kpi"><small>Akurasi isian</small><b class="num">${acc}%</b></div>
+    <div class="kpi"><small>Langkah dibuka</small><b class="num">${opened}/${steps}</b></div>
+    <div class="kpi"><small>Poin mentah</small><b class="num">${nf1(tot)}</b></div>`;
+  $("#iRecap").innerHTML=D.items.map(it=>{
+    const base=MAXP*it.share, lostHint=base-it.earned, lostWrong=MAXP-base;
+    return `<div class="rrow">
+      <div class="nm"><b>Soal ${PROBS.indexOf(it.p)+1}: ${it.p.title}</b><small>${it.skipped?"tidak diisi":`isian ${it.okN}/${it.totN}, pembahasan ${it.u}/${it.p.steps.length}`}</small></div>
+      <div class="bar" title="${nf1(it.earned)} dari ${MAXP}"><i class="g" style="width:${it.earned/MAXP*100}%"></i><i class="y" style="width:${lostHint/MAXP*100}%"></i><i class="r" style="width:${lostWrong/MAXP*100}%"></i></div>
+      <div class="sc num">${nf1(it.earned)}</div></div>`;
+  }).join("");
+  const ins=$("#iInsight");
+  if(D.items.length>1){
+    const best=D.items.reduce((a,b)=>b.earned>a.earned?b:a), worst=D.items.reduce((a,b)=>b.earned<a.earned?b:a);
+    ins.innerHTML=`<div class="ins good"><b>Paling kuat</b>Soal ${PROBS.indexOf(best.p)+1}: ${best.p.title} (${nf1(best.earned)}/${MAXP})</div>
+                   <div class="ins weak"><b>Perlu diulang</b>Soal ${PROBS.indexOf(worst.p)+1}: ${worst.p.title} (${nf1(worst.earned)}/${MAXP})</div>`;
+  } else ins.innerHTML="";
+  const rev=[];
+  D.items.forEach(it=>{
+    if(it.skipped) return;
+    const bad=allFields(it.p).filter(f=>it.res[f.k]!=="ok");
+    if(!bad.length) return;
+    rev.push(`<div class="rv"><div class="q">Soal ${PROBS.indexOf(it.p)+1}: ${it.p.title}</div>`+bad.map(f=>{
+      const raw=it.vals[f.k]; let yours="(kosong)";
+      if(raw!==undefined&&String(raw)!==""){ yours = f.sp.t==="sel"? f.sp.o[Number(raw)] : String(raw); }
+      return `<div class="e">Langkah ${f.si+1} · ${f.sp.lb}: <span class="y">${yours}</span> → <span class="c">${f.sp.k}</span></div>`;
+    }).join("")+`</div>`);
+  });
+  const nb=D.items.reduce((a,it)=>a+(it.skipped?0:allFields(it.p).filter(f=>it.res[f.k]!=="ok").length),0);
+  $("#iRevSum").textContent=`Tinjau isian yang salah atau kosong (${nb})`;
+  $("#iReview").innerHTML=rev.length?rev.join(""):`<p style="margin:0;color:var(--mut)">Semua isian benar.</p>`;
+  $("#iRevBox").open=false;
+  show("resultIS");
+}
+$("#startIS").onclick=startDrill;
+$("#iAgain").onclick=startDrill;
+$("#iMenu").onclick=()=>{ D=null; cfg.mode="is"; showSetup(); show("start"); };
+
+renderChapters(); updateSummary(); renderProbs(); updateSummaryIS(); showSetup();
+</script>
+</body>
+</html>
