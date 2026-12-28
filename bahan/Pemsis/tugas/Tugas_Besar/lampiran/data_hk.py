@@ -1,11 +1,3 @@
-"""
-Galat jadwal kapal nyata dari Marine Department Hong Kong via arsip DATA.GOV.HK.
-  python tarik_data_hongkong.py discover   -> cari URL resource (terutama ETD kapal non-konvensi)
-  python tarik_data_hongkong.py run        -> unduh snapshot, pasangkan, hitung galat
-Hasil: hk_eta_ata_pairs.csv (kapal samudra), hk_etd_atd_pairs.csv (kapal non-konvensi), ringkasan di layar.
-CATATAN: nama tag XML belum saya lihat langsung; skrip mencetak kolom & mencarinya berdasar kata kunci.
-Sumber data: Marine Department HK via DATA.GOV.HK (data dari nakhoda/operator, tanpa jaminan akurasi dari MD).
-"""
 import sys, json, time, requests, pandas as pd, xml.etree.ElementTree as ET
 
 API = "https://app.data.gov.hk/v1/historical-archive"

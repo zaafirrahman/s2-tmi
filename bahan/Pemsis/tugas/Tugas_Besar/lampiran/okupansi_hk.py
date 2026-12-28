@@ -1,17 +1,10 @@
-"""
-Cek kelayakan topik: apakah data Marine Department HK cukup untuk merekonstruksi ketersediaan berth?
-  python cek_okupansi_berth_hk.py          -> unduh (bila belum ada), pasangkan kedatangan-keberangkatan, bangun okupansi per berth
-Hasil: hk_calls_matched.csv, hk_berth_availability.csv + ringkasan kelayakan di layar.
-Opsional: hk_og_eta_snapshots.csv (dari tarik_data_hongkong.py) di folder yang sama -> cek ketersediaan ETA & last_port.
-Sumber: Marine Department HKSAR via DATA.GOV.HK (data dari nakhoda/operator; tanpa jaminan akurasi dari MD).
-"""
 import os, time, requests, pandas as pd, xml.etree.ElementTree as ET
 
 API = "https://app.data.gov.hk/v1/historical-archive"
 BASE = "https://www.mardep.gov.hk/e_files/en/opendata/"
-ARR_CODE, DEP_CODES = "RP05005i", ["RP05505i"]     # arrived / departed in last 36 hours (kode DEP: cek hasil di layar)
-DAYS = 30                                           # naikkan ke 60-90 bila arsip tersedia
-STEP = 36                                           # 36 x 20 menit = ~12 jam; jendela daftar 36 jam -> tidak ada yang terlewat
+ARR_CODE, DEP_CODES = "RP05005i", ["RP05505i"]     
+DAYS = 30                                          
+STEP = 36                                          
 END = pd.Timestamp.today().normalize() - pd.Timedelta(days=1)
 START = END - pd.Timedelta(days=DAYS - 1)
 f8 = lambda t: t.strftime("%Y%m%d")
@@ -21,7 +14,7 @@ def jget(path, **p):
 
 def stamps(url):
     ts, s = [], START
-    while s <= END:                                   # potong per 14 hari agar aman
+    while s <= END:                                   # potong per 14 hari
         e = min(s + pd.Timedelta(days=13), END)
         js = jget("list-file-versions", url=url, start=f8(s), end=f8(e))
         ts += js.get("timestamps") or next((v for v in js.values() if isinstance(v, list)), [])
@@ -134,6 +127,6 @@ if __name__ == "__main__":
             dep = collect(c, "departures")
             if len(dep): break
         except Exception as ex: print(f"  {c} gagal: {ex}")
-    if dep is None or dep.empty: raise SystemExit("Daftar keberangkatan tidak terunduh. Kirim output ini ke asisten.")
+    if dep is None or dep.empty: raise SystemExit("Daftar keberangkatan tidak terunduh.")
     eta = pd.read_csv("hk_og_eta_snapshots.csv") if os.path.exists("hk_og_eta_snapshots.csv") else None
     analyze(arr, dep, eta)

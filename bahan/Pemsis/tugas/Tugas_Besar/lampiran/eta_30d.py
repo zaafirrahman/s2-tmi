@@ -1,10 +1,3 @@
-"""
-Unduh snapshot ETA kapal samudra (Marine Department HK) untuk ~33 hari, supaya model deterministik punya lebih banyak kasus.
-Jalankan:  python tarik_eta_30hari.py
-Hasil: hk_og_eta_snapshots.csv  (file lama, jika ada, otomatis diganti nama menjadi hk_og_eta_snapshots_14d_lama.csv)
-Taruh di folder yang sama dengan hk_calls_matched.csv, lalu kirim hk_og_eta_snapshots.csv yang baru ke asisten.
-Butuh: pip install requests pandas
-"""
 import os, time, requests, pandas as pd, xml.etree.ElementTree as ET
 
 API = "https://app.data.gov.hk/v1/historical-archive"
@@ -19,7 +12,7 @@ def jget(path, **p):
 
 def stamps():
     ts, s = [], START
-    while s <= END:                                   # potong per 14 hari agar aman
+    while s <= END:                                   # potong per 14 hari
         e = min(s + pd.Timedelta(days=13), END)
         js = jget("list-file-versions", url=URL, start=f8(s), end=f8(e))
         ts += js.get("timestamps") or next((v for v in js.values() if isinstance(v, list)), [])

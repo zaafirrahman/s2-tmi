@@ -1,8 +1,3 @@
-"""
-Optimasi kecepatan JIT DETERMINISTIK untuk kapal kontainer -- Pelabuhan Hong Kong (Opsi A).
-Target waktu = waktu sandar aktual di berth (dari hk_calls_matched.csv); titik keputusan = snapshot ETA (hk_og_eta_snapshots.csv).
-Keluaran: hasil_deterministik.json + fig_det_*.png.  Jalankan: python model_jit_deterministik.py
-"""
 import json, numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 150})
