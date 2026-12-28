@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typeset Thesis Formatter | Repo S2 TMI</title>
+<link rel="icon" type="image/png" href="../assets/bengkel.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #d6c7a6;
+    --paper-dark: #b9a47c;
+    --ink: #261c10;
+    --muted: #46371f;
+    --rule: #2c2012;
+    --stamp: #8a3320;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.55;
+    background:
+      radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(85,55,20,.38) 100%),
+      linear-gradient(180deg, #dccdac 0%, var(--paper) 50%, var(--paper-dark) 100%);
+    background-attachment: fixed;
+  }
+  /* serat kertas */
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: .4;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .55 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  }
+
+  /* teks koran rapat sebagai latar */
+  .bg-text {
+    position: fixed; inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    padding: 14px 18px;
+    columns: 6 190px;
+    column-gap: 18px;
+    column-rule: 1px solid rgba(38,28,16,.16);
+    column-fill: auto;
+    font-size: 11.5px;
+    line-height: 1.32;
+    text-align: justify;
+    hyphens: auto;
+    color: rgba(38,28,16,.15);
+    user-select: none;
+    pointer-events: none;
+  }
+  .bg-text p { margin: 0 0 6px; text-indent: 1.2em; }
+  .bg-text b { font-family: "Playfair Display", serif; font-weight: 900; text-indent: 0; }
+
+  .sheet {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 26px clamp(20px, 5vw, 56px) 56px;
+  }
+
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: .95rem;
+    font-style: italic;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .topline a { color: var(--stamp); font-weight: 600; font-style: normal; text-decoration: none; }
+  .topline a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .topline span { color: var(--muted); }
+
+  .masthead {
+    display: grid;
+    grid-template-columns: 150px 1fr 150px;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0 14px;
+  }
+  .ear {
+    border: 1px solid var(--rule);
+    padding: 8px 10px;
+    text-align: center;
+    font-size: .85rem;
+    line-height: 1.3;
+  }
+  .ear strong {
+    display: block;
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+  .title { container-type: inline-size; min-width: 0; }
+  h1 {
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: min(4.8rem, 11.5cqw);
+    line-height: 1.1;
+    white-space: nowrap;
+    text-align: center;
+    margin: 0;
+  }
+
+  .edition {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 7px 0;
+    font-size: .92rem;
+    border-top: 4px double var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .edition span:first-child { font-style: italic; }
+  .edition span:last-child { font-weight: 600; letter-spacing: .06em; }
+
+  .lead {
+    max-width: 62ch;
+    margin: 28px auto 0;
+    text-align: center;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px solid var(--rule);
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    padding: 0 28px;
+    border-left: 1px solid var(--rule);
+  }
+  .col:first-child { padding-left: 0; border-left: 0; }
+  .col:last-child { padding-right: 0; }
+
+  .kicker {
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--stamp);
+    padding-bottom: 4px;
+    margin-bottom: 18px;
+    border-bottom: 3px double var(--ink);
+  }
+  .col svg {
+    width: 72px; height: 72px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-bottom: 16px;
+  }
+  .col h2 {
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: 2.15rem;
+    line-height: 1.05;
+    margin: 0 0 12px;
+  }
+  .col p {
+    margin: 0 0 26px;
+    color: var(--muted);
+    text-align: justify;
+    hyphens: auto;
+  }
+  .btn {
+    margin-top: auto;
+    align-self: flex-start;
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    color: #e3d6b8;
+    background: var(--ink);
+    text-decoration: none;
+    padding: 9px 22px;
+    border: 2px solid var(--ink);
+    transition: background .15s, color .15s;
+  }
+  .btn:hover { background: transparent; color: var(--ink); }
+  .btn:focus-visible { outline: 3px solid var(--stamp); outline-offset: 3px; }
+
+  .foot {
+    margin-top: 40px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    font-size: .95rem;
+    font-style: italic;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 820px) {
+    .masthead { grid-template-columns: 1fr; }
+    .ear { display: none; }
+    .columns { grid-template-columns: 1fr; }
+    .col, .col:first-child, .col:last-child {
+      padding: 26px 0;
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .col:first-child { border-top: 0; padding-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+
+  h1 { font-size: min(4rem, 7.4cqw); }
+  .masthead { grid-template-columns: 1fr; }
+  .col h2 { font-size: 1.9rem; }
+  .col p { margin-bottom: 18px; text-align: left; }
+  .col ol { margin: 0 0 22px; padding-left: 1.2em; color: var(--muted); font-size: 1rem; }
+  .col li { margin-bottom: 8px; }
+  .col .btn { margin-top: 0; }
+  .col .alt { margin-top: 10px; font-size: .95rem; }
+  .col a.plain, .more a { color: var(--stamp); font-weight: 600; text-underline-offset: 3px; }
+  .dl { margin-top: auto; }
+  h3 { font-family: "Playfair Display", serif; font-weight: 900; font-size: 1.7rem; margin: 48px 0 14px; padding-top: 18px; border-top: 4px double var(--rule); }
+  .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .videos figure { margin: 0; }
+  .frame { aspect-ratio: 16/9; border: 1px solid var(--rule); display: grid; place-items: center; font-style: italic; color: var(--muted); }
+  .frame iframe { width: 100%; height: 100%; border: 0; }
+  .videos figcaption { padding-top: 6px; font-weight: 600; }
+  .more li { margin-bottom: 6px; }
+  @media (max-width: 820px) { .videos { grid-template-columns: 1fr; } h1 { white-space: normal; font-size: 2.6rem; } }
+</style>
+</head>
+<body>
+
+<div class="bg-text" id="bg" aria-hidden="true">
+  <p><b>BANDUNG.</b> Penyusunan tesis kerap dimulai dari pertanyaan sederhana yang tak kunjung selesai dijawab. Para mahasiswa magister mengaku waktu terbanyak habis bukan pada analisis, melainkan pada urusan teknis: memilih metode yang tepat, merapikan susunan bab, hingga memastikan margin sesuai buku panduan. Persoalan yang tampak remeh itu, menurut sejumlah dosen pembimbing, sering menunda sidang berminggu-minggu.</p>
+  <p>Seorang peneliti di kampus teknik tertua di negeri ini menyebut kerapian naskah sebagai cermin kedisiplinan berpikir. Naskah yang tersusun baik memudahkan penguji menelusuri alur argumentasi, sementara naskah yang berantakan membuat gagasan bagus pun sulit dibaca. Karena itu, katanya, perkakas yang membantu pemformatan layak mendapat tempat di meja kerja setiap penulis.</p>
+  <p><b>PUSTAKA.</b> Tinjauan literatur sistematis kini menjadi lazim di banyak program studi. Alurnya berjenjang, mulai dari merumuskan pertanyaan, menyaring ratusan artikel, hingga memetakan topik yang masih kosong. Tanpa protokol yang jelas, proses menyaring dapat berubah menjadi tumpukan berkas yang sulit ditelusuri kembali oleh penulisnya sendiri.</p>
+  <p>Pemilihan model analisis menjadi simpul lain yang kerap membingungkan. Ada metode kuantitatif yang menuntut data berukuran besar, ada pendekatan simulasi yang bergantung pada asumsi, dan ada pula metode pengambilan keputusan yang memerlukan pertimbangan ahli. Mencocokkan jenis masalah dengan keluarga metode yang sesuai disebut sebagai langkah paling menentukan sebelum pengumpulan data dimulai.</p>
+  <p><b>BERKAS.</b> Di ujung perjalanan, tantangan beralih ke soal dokumen. Naskah harus diunggah dalam format tertentu, lampiran digabung menjadi satu berkas, halaman diputar, dan ukuran berkas dikecilkan agar lolos batas sistem. Pekerjaan semacam ini menyita waktu justru ketika tenggat sudah di depan mata dan tenaga hampir habis.</p>
+  <p>Sejumlah mahasiswa mulai menyimpan perkakas bantu mereka dalam satu tempat yang mudah diakses bersama. Katalog judul terdahulu membantu mereka melihat kecenderungan topik, sedangkan protokol tinjauan pustaka menuntun langkah awal. Kumpulan itu terus bertambah seiring kebutuhan angkatan demi angkatan.</p>
+  <p>Para pembimbing berharap budaya berbagi semacam ini bertahan. Dengan begitu, pengalaman satu angkatan tidak lenyap begitu saja ketika mereka lulus, melainkan menjadi bekal bagi angkatan berikutnya yang akan menempuh jalan yang sama menuju sidang akhir.</p>
+</div>
+
+<div class="sheet">
+  <div class="topline">
+    <a href="bengkel.html">Kembali ke Bengkel Redaksi</a>
+    <span>Repo S2 TMI, Institut Teknologi Bandung</span>
+  </div>
+
+  <header class="masthead">
+    <div class="title"><h1>Typeset Thesis Formatter</h1></div>
+  </header>
+
+  <div class="edition">
+    <span>Program Magister Teknik dan Manajemen Industri</span>
+    <span>Est. MMXXVI</span>
+  </div>
+
+  <p class="lead">Unduh format tesis dalam LaTeX, Typst, atau Word. Pilih satu, unggah, lalu ganti isinya dengan tulisanmu.</p>
+
+  <main class="columns">
+    <article class="col">
+      <div class="kicker">Overleaf</div>
+      <h2>LaTeX</h2>
+      <p>Contoh tesis terisi, dari sampul sampai lampiran.</p>
+      <ol><li>Unduh ZIP, jangan diekstrak.</li><li>Di <a class="plain" href="https://www.overleaf.com" target="_blank" rel="noopener">overleaf.com</a>, pilih New Project, lalu Upload Project.</li><li>Buka Menu, set Compiler ke pdfLaTeX dan Main document ke main.tex.</li><li>Klik Recompile, lalu ganti isinya. Teks bab ada di folder bab.</li></ol>
+      <div class="dl"><a class="btn" href="template-tesis-latex.zip" download>Unduh ZIP LaTeX</a><div class="alt"><a class="plain" href="pratinjau-tesis-latex.pdf" target="_blank">Lihat pratinjau PDF</a></div></div>
+    </article>
+    <article class="col">
+      <div class="kicker">typst.app</div>
+      <h2>Typst</h2>
+      <p>Isi yang sama, dengan kompilasi yang cepat.</p>
+      <ol><li>Unduh ZIP, lalu ekstrak.</li><li>Di <a class="plain" href="https://typst.app" target="_blank" rel="noopener">typst.app</a>, buat proyek kosong.</li><li>Unggah semua isinya, dengan folder bab dan gambar tetap utuh.</li><li>Buka main.typ, lalu ganti isinya.</li></ol>
+      <div class="dl"><a class="btn" href="template-tesis-typst.zip" download>Unduh ZIP Typst</a><div class="alt"><a class="plain" href="contoh-tesis-typst.pdf" target="_blank">Lihat pratinjau PDF</a></div></div>
+    </article>
+    <article class="col">
+      <div class="kicker">Microsoft Word</div>
+      <h2>Word</h2>
+      <p>Contoh terisi yang dibangun dari template resmi.</p>
+      <ol><li>Unduh dan buka berkasnya, lalu klik Enable Editing jika diminta.</li><li>Ganti isi tanpa mengubah style (Judul Bab, Paragraf, Pustaka).</li><li>Tekan Ctrl+A lalu F9 untuk memperbarui daftar isi, gambar, dan tabel.</li><li>Isi nomor halaman di daftar singkatan secara manual.</li></ol>
+      <div class="dl"><a class="btn" href="contoh-tesis-word.docx" download>Unduh contoh Word</a><div class="alt"><a class="plain" href="template-tesis_Mei2019.docx" download>Unduh template kosong resmi</a></div></div>
+    </article>
+  </main>
+
+  <h3>Video tutorial</h3>
+  <div class="videos"><figure><div class="frame" data-video="overleaf">Video belum tersedia</div><figcaption>Memakai di Overleaf</figcaption></figure><figure><div class="frame" data-video="typst">Video belum tersedia</div><figcaption>Memakai di typst.app</figcaption></figure><figure><div class="frame" data-video="word">Video belum tersedia</div><figcaption>Memakai di Word</figcaption></figure></div>
+
+  <h3>Sebelum dikumpulkan</h3>
+  <ul class="more">
+    <li>Ganti seluruh isi contoh, termasuk nama, NIM, dan nama pembimbing. Isinya hanya acuan bentuk dan jangan disalin.</li>
+    <li>Cocokkan hasil akhir dengan <a href="juknis_tesis_Mei2019_rev.pdf" target="_blank">petunjuk teknis penulisan tesis</a> dan ketentuan terbaru dari program studi.</li>
+    <li>Periksa bahwa font yang dipakai adalah Times New Roman atau penggantinya yang disetujui.</li>
+  </ul>
+
+  <p class="foot">Ini bukan situs resmi Sekolah Pascasarjana ITB.</p>
+</div>
+
+<script>
+  // gandakan teks latar sampai memenuhi seluruh layar
+  (function () {
+    var bg = document.getElementById("bg"), base = bg.innerHTML;
+    for (var i = 0; i < 9; i++) bg.insertAdjacentHTML("beforeend", base);
+  })();
+</script>
+<script>
+  // isi dengan ID video YouTube (bagian setelah "v=")
+  var VIDEO = { overleaf: "", typst: "", word: "" };
+  document.querySelectorAll("[data-video]").forEach(function (el) {
+    var id = VIDEO[el.dataset.video];
+    if (!id) return;
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id);
+    f.title = el.nextElementSibling.textContent;
+    f.allowFullscreen = true;
+    el.textContent = "";
+    el.appendChild(f);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Sheet Materi 8 | Optim Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8FAFF;--ink:#111;--mut:#4B4B4B;--acc:#2448D8;--p:#2F5BFF;--s:#FF8A1F;--y:#FFE14D;--tint:#DCE5FF;--stint:#FFE6CC;--disp:'Bricolage Grotesque','Arial Black',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--body);padding:34px clamp(16px,4vw,48px) 48px;background-image:linear-gradient(rgba(47,91,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,255,.13) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1240px;margin:0 auto}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:18px;font:800 17px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:16px;color:var(--mut);max-width:70ch}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--p);font:800 15px/1.1 var(--disp);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.tb:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.tb.pri{background:var(--s)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sheet{column-width:292px;column-gap:22px;margin-bottom:26px}
+.box{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--p);margin:0 5px 24px 0}
+.box>h2{margin:0;padding:6px 12px;font:800 18px/1.15 var(--disp);border-bottom:3px solid var(--ink);background:var(--g);color:var(--gi)}
+.box.g1{--g:var(--p);--gi:#fff}.box.g2{--g:var(--s);--gi:var(--ink)}.box.g3{--g:var(--y);--gi:var(--ink)}.box.g4{--g:var(--acc);--gi:#fff}
+.in{padding:8px 12px 10px;font-size:13.2px;line-height:1.42}
+.in{overflow-wrap:anywhere}
+.in p{margin:4px 0}
+.in ul,.in ol{margin:4px 0;padding-left:18px}.in li{margin:2px 0}
+.in b{font-weight:600}
+.hl{background:var(--y);padding:0 3px}
+.f{font:500 12.8px/1.4 var(--mono);background:var(--y);border:2px solid var(--ink);padding:4px 8px;margin:6px 0}
+.f small{font:400 11.5px var(--body);display:block;margin-top:2px}
+.sm{font-size:12px;color:var(--mut)}
+table.t{border-collapse:collapse;width:100%;table-layout:auto;font-size:12px;margin:5px 0}
+.t th,.t td{border:1.5px solid var(--ink);padding:3px 5px;vertical-align:top;text-align:left}
+.t th{background:var(--tint);font-weight:600;overflow-wrap:normal}
+.t td.c,.t th.c{text-align:center}
+.t td.y{background:var(--y)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.chip{border:2px solid var(--ink);padding:1px 7px;font-size:12px;background:var(--tint)}
+.chip.p{background:var(--stint)}.chip.y{background:var(--y)}
+.fig{width:100%;height:auto;display:block;margin:6px 0}
+.fig text{font-family:var(--body);fill:#111}
+.note{border-left:5px solid var(--s);padding:2px 8px;margin:6px 0;font-size:12.6px;background:var(--stint)}
+.mx{display:inline-grid;grid-template-columns:repeat(var(--c,2),auto);gap:0 7px;border-left:1.6px solid #111;border-right:1.6px solid #111;padding:0 4px;vertical-align:middle;text-align:center;font:500 .9em/1.3 var(--mono)}
+.mx i{font-style:normal}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.95em}
+.fr i{font-style:normal;padding:0 2px}.fr i:first-child{border-bottom:1.2px solid #111}
+.foot{margin-top:6px;font-size:12px;color:var(--mut);text-align:right}
+/* cetak / PDF */
+@page{size:A4;margin:7mm}
+@media print{
+ body{background:#fff;padding:0;font-size:8pt}
+ .noprint{display:none!important}
+ .head{margin-bottom:6px;align-items:flex-end}
+ h1{font-size:19pt}.sub{font-size:8pt;margin:2px 0 0;max-width:none}
+ .sheet{column-count:3;column-width:auto;column-gap:7px;zoom:var(--z,1);margin:0;break-after:page;column-fill:balance}
+ .sheet:last-of-type{break-after:auto}
+ .box{box-shadow:none;border-width:1.3px;margin:0 0 7px 0}
+ .box>h2{font-size:9.5pt;padding:2px 6px;border-bottom-width:1.3px}
+ .in{font-size:7.4pt;line-height:1.28;padding:3px 6px 4px}
+ .in ul,.in ol{padding-left:12px;margin:2px 0}.in li{margin:1px 0}
+ .f{font-size:7pt;border-width:1px;padding:2px 4px;margin:3px 0}.f small{font-size:6.5pt}
+ table.t{font-size:6.8pt;margin:3px 0}.t th,.t td{padding:1px 3px;border-width:1px}
+ .chip{font-size:6.8pt;border-width:1px;padding:0 4px}
+ .note{font-size:7pt;padding:1px 5px;margin:3px 0;border-left-width:3px}
+ .sm{font-size:6.8pt}.foot{font-size:6.5pt;margin-top:3px}
+ .fig{margin:3px 0}
+ .mx{border-left-width:1px;border-right-width:1px}
+ .fr i:first-child{border-bottom-width:.8px}
+}
+@media (prefers-reduced-motion:reduce){.tb{transition:none}}
+
+.t td.n,.t th.n{text-align:center}
+.pgl{font:800 15px var(--disp);margin:0 0 8px;color:var(--acc)}
+.mx{--c:3}
+.t.s td,.t.s th{padding:2px 2px;font-size:10.5px;text-align:center;white-space:nowrap}.t.s{table-layout:auto;width:100%}
+@media print{.t.s{font-size:6pt}.t.s td,.t.s th{padding:1px 1px;font-size:6pt}.pgl{display:none}}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<svg class='defs' aria-hidden='true'><defs><marker id='ah' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#111'/></marker></defs></svg>
+<div class="wrap">
+<nav class="crumbs noprint" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="optim.html">Optim</a><span aria-hidden="true">/</span><span aria-current="page">Cheat sheet Materi 8</span></nav>
+<header class="head">
+  <div><h1>Cheat Sheet Materi 8</h1><p class="sub">TI5001 / Optimisasi &amp; Intelejensia Komputasional &middot; Metode Simpleks</p></div>
+  <div class="tools noprint">
+    <a class="tb" href="latihan8.html">Latihan soal</a>
+    <a class="tb pri" href="cheatsheet8.pdf" download>Unduh PDF</a>
+    <button class="tb" onclick="window.print()" type="button">Cetak</button>
+  </div>
+</header>
+<h3 class='pgl noprint'>Halaman 1 · bentuk baku, basis, prosedur, tabel</h3><main class='sheet' style='--z:1.16'>
+<section class='box g1'><h2>1 · Bentuk baku</h2><div class='in'><ul><li>Semua pembatas fungsional = <b>persamaan</b>; semua x<sub>j</sub> ≥ 0; ruas kanan b<sub>i</sub> ≥ 0.</li></ul>
+<div class='f'>Maks (Min) Z = Σ c<sub>j</sub>x<sub>j</sub> ; Σ a<sub>ij</sub>x<sub>j</sub> = b<sub>i</sub> (i=1..m) ; x<sub>j</sub> ≥ 0<small>Matriks: Z = <b>c x</b>, <b>A x = b</b>, <b>x ≥ 0</b></small></div>
+<p>Maks Z ≡ Min (−Z): kasus maks dapat dipecahkan sebagai min, dan sebaliknya.</p>
+<p class='sm'>n variabel keputusan, m pembatas fungsional (setelah ditambah sisipan/surplus).</p></div></section>
+<section class='box g2'><h2>2 · Konversi ke bentuk baku</h2><div class='in'><table class='t'><tr><th>Kasus</th><th>Penanganan</th></tr>
+<tr><td>a·x ≤ b</td><td class='y'>+ variabel <b>sisipan</b> x<sub>p</sub> ≥ 0 (koef. +1)</td></tr>
+<tr><td>a·x ≥ b</td><td class='y'>− variabel <b>surplus</b> x<sub>q</sub> ≥ 0 (koef. −1)</td></tr>
+<tr><td>koef. tujuan sisipan/surplus</td><td>0</td></tr>
+<tr><td>batas atas x<sub>k</sub> ≤ u<sub>k</sub></td><td>x<sub>k</sub> + x′<sub>k</sub> = u<sub>k</sub></td></tr>
+<tr><td>batas bawah x<sub>k</sub> ≥ l<sub>k</sub></td><td>x<sub>k</sub> − x″<sub>k</sub> = l<sub>k</sub> <i>atau</i> x<sub>k</sub> = l<sub>k</sub> + x″<sub>k</sub></td></tr>
+<tr><td>l ≤ x ≤ u</td><td>pecah jadi dua pertidaksamaan</td></tr>
+<tr><td>batas bawah negatif x<sub>k</sub> ≥ −l<sub>k</sub></td><td>x<sub>k</sub> = −l<sub>k</sub> + x″<sub>k</sub></td></tr>
+<tr><td>tak positif x<sub>r</sub> ≤ 0</td><td>x<sub>r</sub> = −x′<sub>r</sub></td></tr>
+<tr><td>bebas x<sub>j</sub></td><td>x<sub>j</sub> = x<sub>j</sub><sup>+</sup> − x<sub>j</sub><sup>−</sup></td></tr>
+<tr><td>b<sub>i</sub> &lt; 0</td><td>kalikan baris dengan −1</td></tr></table>
+<p class='sm'>Substitusi menambah konstanta pada Z (tidak memengaruhi letak optimum) dan menggeser ruas kanan.</p></div></section>
+<section class='box g3'><h2>3 · Contoh konversi (slide)</h2><div class='in'><p>Maks Z=3x₁+2x₂+4x₃; 5x₁+3x₂+4x₃ ≤ 15; −x₁+x₂−x₃ ≥ 1; −3 ≤ x₁ ≤ 5; x₂ ≤ 0; x₃ bebas.</p>
+<ol><li>x₁ ≤ 5 → +x′₁ ; x₁ ≥ −3. Sisipan x₄ (1), surplus x₅ (2).</li><li>x₁ = −3 + x″₁ ; x₂ = −x′₂ ; x₃ = x₃⁺ − x₃⁻.</li></ol>
+<div class='f'>Z = 3x″₁ − 2x′₂ + 4x₃⁺ − 4x₃⁻ − 9<small>5x″₁ − 3x′₂ + 4x₃⁺ − 4x₃⁻ + x₄ = 30<br>x″₁ + x′₂ + x₃⁺ − x₃⁻ + x₅ = 2 (dikali −1)<br>x″₁ + x′₁ = 8</small></div>
+<p class='sm'>Catatan slide: langkah 1 menulis “x₂ ≤ 5”, seharusnya x₁ ≤ 5; baris ketiga hasil akhir ditulis −x″₁ + x′₁ = 8, seharusnya +x″₁ (ditandai “ono sing keliru”).</p></div></section>
+<section class='box g4'><h2>4 · Basis, solusi basis, solusi layak basis</h2><div class='in'><ul><li>Operasi baris (Gauss-Jordan): kalikan baris dengan skalar; tambahkan satu baris ke baris lain. <b>Pivot</b> = koefisien yang dipakai menolkan koefisien lain di kolomnya.</li>
+<li><b>Variabel basis</b>: koefisien 1 di satu persamaan dan 0 di persamaan lain. Selain itu <b>bukan basis</b>. Tiap persamaan punya satu basis → sistem <b>kanonik</b>.</li>
+<li><b>Solusi basis</b>: variabel bukan basis = 0; basis diselesaikan. <b>Layak basis</b> bila semua basis ≥ 0.</li></ul>
+<p>n variabel, m persamaan: basis = <b>m</b>, bukan basis = <b>n − m</b>, solusi basis ≤ C(n,m) = n!/(m!(n−m)!).</p>
+<div class='f'>x₁=b̄₁,…,x<sub>m</sub>=b̄<sub>m</sub> ; Z = Σ c<sub>i</sub> b̄<sub>i</sub> (bukan basis = 0)</div>
+<p class='sm'>Contoh slide: (a),(b) → (i),(j): basis x₁,x₂ → x₁ = 1/6, x₂ = 13/6 (layak).</p></div></section>
+<section class='box g1'><h2>5 · Enumerasi basis</h2><div class='in'><p>Bila himpunan layak <b>tertutup</b>: hitung semua solusi basis, ambil solusi layak basis dengan Z terbaik. Mahal: C(n,m) kombinasi.</p>
+<p>Contoh: Maks 3x₁+2x₂; 5x₁+3x₂ ≤ 15; −x₁+x₂ ≤ 1; x₂ ≤ 3. n=5, m=3 → C(5,3)=10.</p>
+<table class='t'><tr><th>Basis layak</th><th>(x₁,x₂)</th><th>Z</th></tr>
+<tr><td>x₃,x₄,x₅</td><td class='c'>(0,0)</td><td class='c'>0</td></tr><tr><td>x₂,x₃,x₅</td><td class='c'>(0,1)</td><td class='c'>2</td></tr>
+<tr><td>x₁,x₄,x₅</td><td class='c'>(3,0)</td><td class='c'>9</td></tr><tr><td class='y'>x₁,x₂,x₅</td><td class='c y'>(3/2,5/2)</td><td class='c y'>19/2 ★</td></tr></table>
+<p class='sm'>Dari 10: 4 layak, 5 tak layak, 1 tak konsisten (x₁,x₃,x₄). Slide No. 6 menulis “x₃ = 3”, seharusnya x₁ = 3. Layak basis = titik sudut daerah layak.</p></div></section>
+<section class='box g2'><h2>6 · Prosedur simpleks (aljabar)</h2><div class='in'><ol><li><b>Langkah 0</b>: solusi layak basis awal (kanonik, b ≥ 0).</li>
+<li><b>Langkah 1</b>: uji keoptimalan: naikkan tiap bukan basis 1 satuan, lihat ΔZ. Maks: ΔZ&gt;0 → belum optimal; min: ΔZ&lt;0 → belum.</li>
+<li><b>Langkah 2</b>: masuk = ΔZ terbaik terbesar; keluar = basis pertama yang menjadi 0; bila tak ada → tak terbatas. Operasi baris; kembali ke 1.</li></ol>
+<div class='f'>x<sub>k</sub> = θ = min{ b<sub>i</sub>/a<sub>ik</sub> : a<sub>ik</sub> &gt; 0 }<small>basis lain: x<sub>i</sub> = b<sub>i</sub> − a<sub>ik</sub>θ</small></div>
+<p class='sm'>Contoh (Z=3x₁+2x₂, sama dengan di atas): Z=0; ΔZ(x₁)=3, ΔZ(x₂)=2 → x₁ masuk, θ=min{3,∞,∞}=3, x₃ keluar → Z=9; ΔZ(x₂)=1/5, ΔZ(x₃)=−3/5 → x₂ masuk, θ=min{5,5/2,3}=5/2, x₄ keluar → x=(3/2,5/2), Z=19/2; ΔZ(x₃)=−5/8, ΔZ(x₄)=−1/8 → <b>optimal</b>. Slide menulis 9/2 yang seharusnya 19/2 pada ΔZ=75/8−9/2.</p></div></section>
+<section class='box g3'><h2>7 · Tabel simpleks: aturan</h2><div class='in'><p>Kolom: Basis | x₁…x<sub>n</sub> | b. Baris terakhir <b>c̄<sub>j</sub></b> (koefisien tujuan relatif). Ciri tiap iterasi: c̄ variabel basis = 0; b ≥ 0.</p>
+<table class='t'><tr><th></th><th>Maks</th><th>Min</th></tr>
+<tr><td>optimal</td><td class='c'>semua c̄ⱼ ≤ 0</td><td class='c'>semua c̄ⱼ ≥ 0</td></tr>
+<tr><td>masuk</td><td class='c'>c̄ⱼ paling +</td><td class='c'>c̄ⱼ paling −</td></tr></table>
+<div class='f'>θ = min{ b<sub>i</sub>/a<sub>ik</sub> ; a<sub>ik</sub> &gt; 0 } ; a<sub>ik</sub> ≤ 0 → +∞<small>semua +∞ → tak terbatas, berhenti. Sama → pilih sebarang.</small></div>
+<ul><li>Baris pivot baru = baris pivot ÷ a<sub>rk</sub></li><li>Baris i lain: baru = lama − a<sub>ik</sub> × baris pivot baru</li><li>Baris c̄: baru = lama − c̄<sub>k</sub> × baris pivot baru; Z = Z + c̄<sub>k</sub>θ</li></ul></div></section>
+<section class='box g4'><h2>8 · Contoh tabel (Z=3x₁+2x₂, maks)</h2><div class='in'><table class='t s'><tr><th>It</th><th>Basis</th><th>x₁</th><th>x₂</th><th>x₃</th><th>x₄</th><th>x₅</th><th>b</th><th>θ</th></tr><tr><td>0</td><td>x₃</td><td>5</td><td>3</td><td>1</td><td>0</td><td>0</td><td>15</td><td>3</td></tr><tr><td></td><td>x₄</td><td>−1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>∞</td></tr><tr><td></td><td>x₅</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>3</td><td>∞</td></tr><tr><td></td><td class='y'>c̄ⱼ</td><td class='y'>3</td><td class='y'>2</td><td class='y'>0</td><td class='y'>0</td><td class='y'>0</td><td class='y'>Z=0</td><td></td></tr><tr><td>1</td><td>x₁</td><td>1</td><td>3/5</td><td>1/5</td><td>0</td><td>0</td><td>3</td><td>5</td></tr><tr><td></td><td>x₄</td><td>0</td><td>8/5</td><td>1/5</td><td>1</td><td>0</td><td>4</td><td>5/2</td></tr><tr><td></td><td>x₅</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>3</td><td>3</td></tr><tr><td></td><td class='y'>c̄ⱼ</td><td class='y'>0</td><td class='y'>1/5</td><td class='y'>−3/5</td><td class='y'>0</td><td class='y'>0</td><td class='y'>Z=9</td><td></td></tr><tr><td>2</td><td>x₁</td><td>1</td><td>0</td><td>1/8</td><td>−3/8</td><td>0</td><td>3/2</td><td></td></tr><tr><td></td><td>x₂</td><td>0</td><td>1</td><td>1/8</td><td>5/8</td><td>0</td><td>5/2</td><td></td></tr><tr><td></td><td>x₅</td><td>0</td><td>0</td><td>−1/8</td><td>−5/8</td><td>1</td><td>1/2</td><td></td></tr><tr><td></td><td class='y'>c̄ⱼ</td><td class='y'>0</td><td class='y'>0</td><td class='y'>−5/8</td><td class='y'>−1/8</td><td class='y'>0</td><td class='y'>Z=19/2</td><td></td></tr></table><p class='sm'>Optimal: x₁=3/2, x₂=5/2, x₅=1/2, Z=19/2 (c̄₃=−5/8, c̄₄=−1/8 &lt; 0, solusi unik).</p></div></section>
+</main>
+<h3 class='pgl noprint'>Halaman 2 · kasus khusus, variabel semu, matriks</h3><main class='sheet' style='--z:1.26'>
+<section class='box g1'><h2>9 · Kasus khusus</h2><div class='in'><table class='t'><tr><th>Kasus</th><th>Ciri</th></tr>
+<tr><td>optimal <b>unik</b></td><td>semua c̄ⱼ bukan basis tegas ≤0 (maks) / ≥0 (min)</td></tr>
+<tr><td>optimal <b>alternatif</b></td><td>optimal, ada bukan basis dengan <span class='hl'>c̄ⱼ = 0</span>; masukkan ke basis → titik optimal lain</td></tr>
+<tr><td><b>tak terbatas</b></td><td>variabel masuk tanpa a<sub>ik</sub> &gt; 0 (semua θ = ∞), tak ada variabel keluar</td></tr>
+<tr><td><b>degenerasi</b></td><td>ada variabel <b>basis = 0</b> (rasio sama/ b<sub>i</sub> = 0); θ = 0, Z tak naik</td></tr>
+<tr><td><b>tak layak</b></td><td>big-M: variabel semu di basis (&gt;0) saat optimal; dua-fase: optimum Fase I &gt; 0</td></tr>
+<tr><td><b>binding</b></td><td>sisipan/surplus = 0 (tak binding: &gt; 0)</td></tr></table>
+<p class='sm'>Contoh slide: alternatif: Z=5x₁+3x₂ (pembatas sama) → x₁=3, c̄₂=0, masuk x₂ → (3/2,5/2), Z=15 sama. Tak terbatas: Maks 3x₁+2x₂; −x₁+x₂ ≤ 1; x₂ ≤ 3 (kolom x₁ = (−1, 0)). Degenerasi: 5x₁+3x₂ ≤ 15; x₁+2x₂ ≤ 3 → θ kembar (3,3), optimal x₁=3, x₂=0 (Z=9).</p></div></section>
+<section class='box g2'><h2>10 · Variabel semu: kapan & mengapa</h2><div class='in'><ul><li>Setelah bentuk baku, pembatas “≥” (surplus −1) dan “=” <b>tidak punya variabel basis awal</b> → tak kanonik, simpleks belum jalan.</li>
+<li>Tambah <b>variabel semu</b> x<sub>a</sub> ≥ 0 koef. +1 pada baris itu. Pembatas “≤” cukup sisipan.</li>
+<li>Prinsip dua metode: paksa x<sub>a</sub> keluar dari basis.</li></ul>
+<div class='f'>“≥” : a·x − x<sub>q</sub> + x<sub>a</sub> = b<br>“=” : a·x + x<sub>a</sub> = b</div></div></section>
+<section class='box g3'><h2>11 · Metode big-M</h2><div class='in'><ol><li>Koefisien tujuan x<sub>a</sub>: <span class='hl'>−M</span> (maks), <span class='hl'>+M</span> (min), M sangat besar.</li>
+<li>Koreksi baris c̄ agar c̄ basis = 0:<div class='f'>c̄ baru = c̄ lama − c<sub>a</sub> × baris x<sub>a</sub><small>min: c̄ − M·baris; maks: c̄ + M·baris. Z awal = M·Σb (semu)</small></div></li>
+<li>Lanjut simpleks biasa. Bandingkan c̄ dengan M besar (−7M &lt; −4M).</li></ol>
+<p class='sm'>Contoh slide (min): Z=3x₁+2x₂; 5x₁+3x₂ ≥ 15; −x₁+x₂ = 1; x₂ ≤ 3 → 3 iterasi: Z=16M → 2+12M → 19/2; x₁=3/2, x₂=5/2.</p></div></section>
+<section class='box g4'><h2>12 · Metode dua-fase</h2><div class='in'><ul><li><b>Fase I</b> (selalu min): Min Σ x<sub>a</sub> (c=1 untuk semu, 0 lainnya); koreksi c̄ = c̄ − 1 × baris semu.</li>
+<li>Layak bila optimum Fase I = <b>0</b> (tak ada semu di basis). Bila &gt; 0 → <b>tak layak</b>, berhenti.</li>
+<li><b>Fase II</b>: pakai tabel akhir Fase I, buang kolom semu, ganti c dengan fungsi tujuan asli (maks tetap maks, min tetap min), koreksi c̄ basis = 0, lanjut simpleks.</li></ul>
+<p class='sm'>Tak layak (slide): Maks 3x₁+2x₂; 5x₁+3x₂ ≤ 15; −x₁+x₂ ≤ 1; x₂ ≥ 3 → x₂ ≥ 3 memaksa x₁ ≤ 6/5 dan x₁ ≥ 2: kontradiksi; semu x₆ tetap di basis.</p></div></section>
+<section class='box g1'><h2>13 · Simpleks operasi matriks: notasi</h2><div class='in'><table class='t'><tr><th>Simbol</th><th>Arti</th></tr>
+<tr><td>A, b, c</td><td>koef. pembatas (m×n), ruas kanan, koef. tujuan (1×n)</td></tr>
+<tr><td><b>B</b>, B⁻¹</td><td>matriks basis (m×m; kolom = a<sub>j</sub> variabel basis), inversnya</td></tr>
+<tr><td>x<sub>B</sub>, c<sub>B</sub></td><td>variabel basis, koef. tujuannya (1×m)</td></tr>
+<tr><td>Ā, b̄</td><td>B⁻¹A , B⁻¹b (pembatas ekivalen)</td></tr>
+<tr><td>c̄</td><td>c − c<sub>B</sub>Ā (koef. tujuan relatif)</td></tr></table>
+<div class='f'>x<sub>B</sub> = B⁻¹b = b̄ ; Z = c<sub>B</sub>b̄<small>optimal: c̄ ≤ 0 (maks) / c̄ ≥ 0 (min)</small></div></div></section>
+<section class='box g2'><h2>14 · Langkah matriks & product form</h2><div class='in'><ol><li><b>Awal</b>: B = I (sisipan) → B⁻¹ = I, x<sub>B</sub> = b, Z = c<sub>B</sub>b.</li>
+<li><b>Uji</b>: c̄ = c − c<sub>B</sub>B⁻¹A. Masuk x<sub>k</sub> (c̄ paling +/−).</li>
+<li><b>Keluar</b>: ā<sub>k</sub> = B⁻¹a<sub>k</sub>; θ = min{ b̄<sub>i</sub>/ā<sub>ik</sub> ; ā<sub>ik</sub> &gt; 0 }, baris r. Tak ada → tak terbatas.</li>
+<li><b>Baru</b>: tukar kolom r pada B, perbarui c<sub>B</sub>, x<sub>B</sub> = B⁻¹b.</li></ol>
+<div class='f'>η<sub>r</sub> = 1/ā<sub>rk</sub> ; η<sub>i</sub> = −ā<sub>ik</sub>/ā<sub>rk</sub> (i ≠ r)<small>E = I dengan kolom r diganti η ; B⁻¹<sub>baru</sub> = E · B⁻¹<sub>lama</sub></small></div>
+<p class='sm'>Invers lain: operasi baris [B | I] → [I | B⁻¹]. Contoh (Maks 4x₁+3x₂; 2x₁+x₂ ≤ 10; x₁+x₂ ≤ 8; x₁ ≤ 4): masuk x₁, ā=(2,1,1), r=3 → η=(−2,−1,1); B⁻¹ = <span class='mx'><i>1</i><i>0</i><i>−2</i><i>0</i><i>1</i><i>−1</i><i>0</i><i>0</i><i>1</i></span>, x<sub>B</sub>=(2,4,4), Z=16. Akhir: x=(2,6), Z=26.</p></div></section>
+<section class='box g3'><h2>15 · Simpleks perbaikan (revised)</h2><div class='in'><ul><li>Sama dengan langkah matriks, tetapi <b>tidak menghitung Ā penuh</b>; c̄ hanya untuk variabel bukan basis; hanya kolom ā<sub>k</sub> = B⁻¹a<sub>k</sub> yang dihitung.</li>
+<li>Lebih efisien; cocok untuk program komputer.</li>
+<li>Kasus khusus dikenali sama seperti tabel: alternatif (c̄=0), tak terbatas (tak ada keluar), tak layak (semu di basis, big-M).</li></ul></div></section>
+<section class='box g4'><h2>16 · Alur ringkas</h2><div class='in'><svg class='fig' viewBox='0 0 300 235' role='img' aria-label='Alur simpleks'>
+<g font-size='9' text-anchor='middle'>
+<rect x='60' y='4' width='180' height='22' fill='#DCE5FF' stroke='#111' stroke-width='1.5'/><text x='150' y='19'>Bentuk baku (b ≥ 0, x ≥ 0)</text>
+<path d='M150 26V38' stroke='#111' marker-end='url(#ah)'/>
+<polygon points='150,38 235,58 150,78 65,58' fill='#FFE14D' stroke='#111' stroke-width='1.5'/><text x='150' y='56'>Basis awal tiap</text><text x='150' y='67'>persamaan?</text>
+<path d='M65 58H45V80' stroke='#111' fill='none' marker-end='url(#ah)'/><text x='48' y='52'>tidak</text>
+<rect x='10' y='80' width='70' height='28' fill='#FFE6CC' stroke='#111' stroke-width='1.5'/><text x='45' y='92' font-size='8'>+ var. semu</text><text x='45' y='103' font-size='8'>big-M / 2-fase</text>
+<path d='M45 108V122' stroke='#111'/>
+<path d='M150 78V100' stroke='#111' marker-end='url(#ah)'/><text x='160' y='92'>ya</text>
+<polygon points='150,100 225,122 150,144 75,122' fill='#FFE14D' stroke='#111' stroke-width='1.5'/><text x='150' y='119' font-size='8'>Optimal?</text><text x='150' y='130' font-size='7.5'>maks c̄≤0 · min c̄≥0</text>
+<path d='M225 122H262V150' stroke='#111' fill='none' marker-end='url(#ah)'/><text x='243' y='117'>ya</text>
+<rect x='222' y='150' width='74' height='34' fill='#CDEFE9' stroke='#111' stroke-width='1.5'/><text x='259' y='164'>STOP: baca</text><text x='259' y='176'>x, Z, binding</text>
+<path d='M150 144V158' stroke='#111' marker-end='url(#ah)'/><text x='160' y='153'>tidak</text>
+<rect x='30' y='158' width='160' height='34' fill='#DCE5FF' stroke='#111' stroke-width='1.5'/><text x='110' y='172'>masuk: c̄ paling +/−</text><text x='110' y='184'>keluar: θ = min b/a (a&gt;0)</text>
+<path d='M110 192V204' stroke='#111' marker-end='url(#ah)'/>
+<rect x='30' y='204' width='160' height='20' fill='#DCE5FF' stroke='#111' stroke-width='1.5'/><text x='110' y='218'>operasi baris pivot</text>
+<path d='M30 214H6V122H75' stroke='#111' fill='none' marker-end='url(#ah)'/>
+<text x='243' y='204' fill='#B3261B' style='fill:#B3261B'>semua θ = ∞</text><text x='243' y='215' fill='#B3261B' style='fill:#B3261B'>→ tak terbatas</text>
+</g></svg></div></section>
+<section class='box g1'><h2>17 · Jebakan umum</h2><div class='in'><ul><li>Ruas kanan negatif → kalikan −1 <b>sebelum</b> menambah variabel.</li>
+<li>Rasio hanya untuk a<sub>ik</sub> &gt; 0; a<sub>ik</sub> = 0 atau &lt; 0 → ∞, bukan 0.</li>
+<li>Min: masuk = c̄ <b>paling negatif</b>, optimal bila semua c̄ ≥ 0. Jangan tertukar dengan maks.</li>
+<li>Pembatas “≥” butuh surplus <b>dan</b> semu; “=” hanya semu.</li>
+<li>Koreksi baris c̄ setelah menambah semu (c̄ basis harus 0).</li>
+<li>Semu masih di basis saat optimal → tak layak, bukan optimal.</li>
+<li>Substitusi x = l + x″ mengubah ruas kanan <i>dan</i> menambah konstanta di Z.</li>
+<li>Z di tabel: Z baru = Z lama + c̄<sub>k</sub>·θ.</li></ul></div></section>
+</main>
+<p class="foot">Dirangkum dari slide kuliah TI5001 (dasar simpleks, bentuk tabel, operasi matriks). Cocokkan lagi dengan slide untuk detail lengkap.</p>
+</div>
+</body>
+</html>
