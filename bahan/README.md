@@ -4,6 +4,16 @@ Halo, teman-teman TMI! Vault ini berisi bahan kuliah S2 Teknik dan Manajemen Ind
 
 > Pakai untuk **memahami**, bukan untuk **menyalin**.
 
+## Cakupan isi
+ 
+Vault ini **hanya berisi mata kuliah yang aku ambil sendiri**, jadi tidak mencakup semua mata kuliah TMI.
+ 
+- **Semester 1 (Optim, Anstat, Pemsis, Metlit):** bagian yang paling bisa dipakai umum.
+- **Semester 2 ke atas, MK wajib jalur:** hanya Kelompok Keahlian **Sistem Industri dan Rantai Nilai (SIRN)**.
+- **MK peminatan:** tergantung pilihan, dan bisa lintas jalur.
+ 
+MK wajib jalur dan sebagian peminatan untuk KK Manajemen Industri (MI), Sistem Informasi dan Keputusan (SIK), Sistem Manufaktur (SM), Ergonomi, Rekayasa Kerja dan K3 (ERK3), serta Manajemen Rekayasa (MR) tidak kuambil, jadi tidak tersedia kecuali ada yang menyumbang.
+
 ## Do's
 
 - Membaca materi untuk persiapan kuliah, kuis, UTS, dan UAS.
@@ -33,7 +43,16 @@ Kak **Elvira (TMI 2022)** juga membagikan materi, video kuliah, tugas, dan lainn
 
 Isinya bersumber dari teman-teman TMI angkatan 2022. Kunci jawaban yang melengkapi sebagian soal UTS dan UAS di sana dibuat oleh Mario (TMI 2021). Ketentuan pemakaian di atas berlaku juga untuk bahan tersebut.
 
------------------------------------------------------
+## Ikut melengkapi
+ 
+Jika dari teman-teman ada yang ingin:
+- Menyumbang bahan dari MK yang tidak aku ambil terutama dari jalur lain
+- Menyumbang materi kuliah yang lebih baru
+- Bertanya mengenai hal yang membingungkan di vault
+- Melaporkan kesalahan pada file di vault
+- Menyampaikan keberatan karena ada karyamu di vault ini, dsb
+
+Dapat menghubungiku melalui [kontak berikut](https://wa.me/6281584824947), supaya vault ini bisa bermanfaat untuk lebih banyak orang sebagaimana mestinya tanpa mengurangi rasa hormat kepada para pemilik karya. Bahan yang diminta pemiliknya untuk diturunkan akan aku hapus.
 
 Vault ini inisiatif pribadi dan tidak berafiliasi resmi dengan ITB.
 
