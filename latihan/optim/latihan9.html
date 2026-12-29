@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Materi 9 | Optim Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8FAFF;--ink:#111;--mut:#4B4B4B;--acc:#2448D8;--p:#2F5BFF;--s:#FF8A1F;--ptint:#DCE5FF;--red:#FF4B3E;--teal:#12A594;--yel:#FFE14D;--oktint:#CDEFE9;--badtint:#FFDAD6;--okink:#0B6F62;--badink:#B3261B;--line:#D4DAEC;--disp:'Bricolage Grotesque',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;--hw:800}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);padding:32px clamp(16px,5vw,64px) 56px;overflow-x:hidden;background-image:linear-gradient(rgba(47,91,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,255,.13) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:900px;margin:0 auto}
+.hidden{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--disp);font-weight:var(--hw);margin:0}
+
+/* top */
+.topbar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.back{font-family:var(--disp);font-weight:var(--hw);font-size:20px;line-height:1.2;color:var(--acc);text-decoration:none;border-bottom:2px solid transparent}
+.back:hover{border-bottom-color:var(--acc)}
+.tag{font-family:var(--disp);font-weight:var(--hw);font-size:20px}
+
+/* header start */
+header.hd{position:relative;margin-bottom:34px}
+header.hd h1{font-size:clamp(44px,8.5vw,92px);line-height:.95;letter-spacing:-.01em}
+header.hd .sub{margin:12px 0 0;font-size:18px;color:var(--mut)}
+/* tombol cheat sheet */
+header.hd{padding-right:104px}
+.cs{position:absolute;top:2px;right:0;display:block;width:92px;text-decoration:none;transform:rotate(6deg);transition:transform .15s,filter .15s;filter:drop-shadow(4px 4px 0 var(--p))}
+.cs:hover{transform:rotate(2deg) translate(-2px,-2px) scale(1.06);filter:drop-shadow(6px 6px 0 var(--s))}
+.cs svg{display:block;width:100%;height:auto}
+.cs:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+@media(max-width:640px){.cs{width:58px;top:0;filter:drop-shadow(3px 3px 0 var(--p))}header.hd{padding-right:66px}}
+@media(prefers-reduced-motion:reduce){.cs{transition:none}}
+
+/* surfaces */
+.card{background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--p);padding:22px}
+.card.flat{box-shadow:6px 6px 0 var(--ink)}
+.sec{font-family:var(--disp);font-weight:var(--hw);font-size:24px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sec:first-child{margin-top:0}
+.sec small{font:500 14px var(--body);color:var(--mut)}
+
+/* score rule tiles */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:520px){.rules{grid-template-columns:1fr}}
+.rule{border:3px solid var(--ink);padding:10px 14px;display:flex;align-items:baseline;gap:12px;background:#fff}
+.rule b{font-family:var(--disp);font-weight:var(--hw);font-size:34px;line-height:1}
+.rule span{font-size:15px;color:var(--ink)}
+.rule.p{background:var(--oktint)} .rule.m{background:var(--badtint)} .rule.z{background:#E9EDF8}
+.rulenote{margin:10px 0 0;font-size:14px;color:var(--mut)}
+
+/* chapters */
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.chap{display:flex;gap:12px;align-items:flex-start;text-align:left;border:3px solid var(--ink);background:#fff;padding:12px 14px;transition:transform .12s,box-shadow .12s}
+.chap:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--s)}
+.chap[aria-pressed="true"]{background:var(--ptint)}
+.chap .box{width:22px;height:22px;border:3px solid var(--ink);background:#fff;flex:none;margin-top:1px;display:grid;place-items:center}
+.chap[aria-pressed="true"] .box{background:var(--ink)}
+.chap[aria-pressed="true"] .box::after{content:"";width:10px;height:5px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.chap b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.chap span span{font-size:13px;color:var(--mut)}
+
+/* toggles */
+.opts-row{display:flex;flex-wrap:wrap;gap:12px}
+.toggle{display:flex;align-items:center;gap:12px;border:3px solid var(--ink);background:#fff;padding:8px 14px 8px 10px;font-size:15px}
+.toggle .sw{width:42px;height:24px;border:3px solid var(--ink);background:#fff;position:relative;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:1px;left:1px;width:14px;height:14px;background:var(--ink);transition:transform .12s}
+.toggle[aria-pressed="true"]{background:var(--ptint)}
+.toggle[aria-pressed="true"] .sw{background:var(--p)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(18px)}
+
+.startbar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:20px;border-top:3px dashed var(--ink)}
+.summary{font-size:16px;max-width:46ch}
+
+/* buttons */
+.btn{display:inline-block;border:3px solid var(--ink);background:var(--p);color:#fff;font-family:var(--disp);font-weight:var(--hw);font-size:19px;line-height:1.1;padding:12px 22px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn:disabled{background:#E6E6DE;color:#77776F;box-shadow:none;cursor:not-allowed;border-color:#77776F}
+
+/* hud */
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.stat{display:flex;flex-direction:column;line-height:1.2}
+.stat small{color:var(--mut);font-size:13px}
+.stat .v{font-weight:700;font-size:22px}
+.stat.right{text-align:right;align-items:flex-end}
+.timer{font-size:30px;font-weight:700;border:3px solid var(--ink);background:#fff;padding:6px 16px;min-width:140px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.timer.warn{background:var(--yel)}
+.timer.crit{background:var(--red);animation:pulse 1s steps(2,end) infinite}
+@keyframes pulse{50%{opacity:.65}}
+.strip{display:flex;gap:2px;height:20px;align-items:flex-end;margin:6px 0 18px}
+.strip i{flex:1;min-width:2px;height:35%;background:var(--line)}
+.strip i.ok{background:var(--teal);height:100%}
+.strip i.bad{background:var(--red);height:70%}
+.strip i.cur{background:var(--ink);height:100%}
+
+/* question */
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-size:13px;font-weight:600;border:2px solid var(--ink);padding:2px 10px;background:var(--ptint)}
+.chip.t{background:var(--yel)}
+.qtext{font-family:var(--disp);font-weight:var(--hw);font-size:clamp(21px,3.6vw,28px);line-height:1.2;margin:0 0 20px}
+.options{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;border:3px solid var(--ink);background:#fff;padding:12px 14px;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.opt .k{flex:none;width:32px;height:32px;border:3px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:15px;background:#fff}
+.opt .t{padding-top:3px;flex:1}
+.opt .mk{font-size:13px;font-weight:600;padding-top:5px;white-space:nowrap}
+.options:not(.locked) .opt:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.opt.ok{background:var(--oktint)} .opt.ok .k{background:var(--teal)} .opt.ok .mk{color:var(--okink)}
+.opt.bad{background:var(--badtint)} .opt.bad .k{background:var(--red)} .opt.bad .mk{color:var(--badink)}
+.options.locked .opt{cursor:default;box-shadow:none}
+.options.locked .opt:not(.ok):not(.bad){opacity:.5}
+.feedback{margin-top:18px;border:3px solid var(--ink);padding:14px 16px;display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--oktint)} .feedback.bad{background:var(--badtint)}
+.feedback h3{font-size:22px;margin-bottom:4px}
+.feedback p{margin:4px 0 0;font-size:15px}
+.feedback .ans{font-weight:600}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--mut)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(17,17,17,.6);display:grid;place-items:center;padding:20px;z-index:20}
+.modal .box{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--p);padding:22px;max-width:420px;width:100%}
+.modal h3{font-size:26px;margin-bottom:8px}
+.modal p{margin:0 0 18px;color:var(--mut)}
+.modal .row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+
+/* result */
+.res-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+@media(max-width:620px){.res-head{grid-template-columns:1fr;justify-items:start}}
+.scorebox{border:3px solid var(--ink);background:var(--yel);box-shadow:6px 6px 0 var(--ink);padding:14px 26px 12px;text-align:center;min-width:190px}
+.scorebox .big{font-family:var(--disp);font-weight:var(--hw);font-size:92px;line-height:1;display:block}
+.scorebox small{font-size:14px;font-weight:600}
+.res-head h2{font-size:clamp(30px,5.5vw,46px);line-height:1}
+.res-head p{margin:10px 0 0;color:var(--mut)}
+.stack{display:flex;height:22px;border:3px solid var(--ink);margin-top:22px;background:#fff}
+.stack i{display:block;height:100%}
+.stack .g{background:var(--teal)} .stack .r{background:var(--red)} .stack .b{background:var(--line)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px;background:var(--c)}
+.formula{margin:18px 0 0;border:3px dashed var(--ink);padding:10px 14px;font-size:14.5px;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:22px}
+.kpi{border:3px solid var(--ink);padding:10px 12px;background:#fff}
+.kpi small{display:block;color:var(--mut);font-size:13px}
+.kpi b{font-size:22px}
+.kpi.ok{background:var(--oktint)} .kpi.bad{background:var(--badtint)}
+.recap{display:grid;gap:14px}
+.rrow{display:grid;grid-template-columns:minmax(120px,230px) 1fr 64px;gap:14px;align-items:center}
+@media(max-width:560px){.rrow{grid-template-columns:1fr 60px}.rrow .bar{grid-column:1/-1;order:3}}
+.rrow .nm b{display:block;font-weight:600;font-size:15px;line-height:1.25}
+.rrow .nm small{color:var(--mut);font-size:13px}
+.bar{height:18px;display:flex;border:3px solid var(--ink);background:#fff}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--teal)} .bar .r{background:var(--red)}
+.rrow .sc{text-align:right;font-weight:700;font-size:15px}
+.insight{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.insight{grid-template-columns:1fr}}
+.ins{border:3px solid var(--ink);padding:12px 14px;font-size:15px}
+.ins b{display:block;margin-bottom:2px}
+.ins.good{background:var(--oktint)} .ins.weak{background:var(--badtint)}
+.review{display:grid;gap:12px;margin-top:14px}
+.rv{border:3px solid var(--ink);border-left-width:10px;border-left-color:var(--red);padding:11px 14px;background:#fff;font-size:15px}
+.rv .q{font-weight:600;margin-bottom:6px}
+.rv .y{color:var(--badink)} .rv .c{color:var(--okink);font-weight:600}
+.rv .e{color:var(--mut);margin-top:4px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+details summary{cursor:pointer;font-family:var(--disp);font-weight:var(--hw);font-size:22px;padding:2px 0}
+.mt{margin-top:22px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mx{display:inline-grid;gap:1px 14px;padding:1px 9px;margin:2px 4px;vertical-align:middle;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px;font-family:var(--mono);font-size:.88em;font-weight:500;line-height:1.4}
+.mx.dt{border-radius:0}.mx i{font-style:normal;text-align:center;white-space:nowrap}
+.opt .t sup,.qtext sup{font-size:.7em}
+.qtext{overflow-wrap:anywhere}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;position:relative;z-index:2;margin-bottom:26px;font:800 18px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}.crumbs span[aria-hidden]{color:#111}
+/* ===== tambahan Materi 9 ===== */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:640px){.modes{grid-template-columns:1fr}}
+.mode{text-align:left;border:3px solid var(--ink);background:#fff;padding:18px 18px 16px;box-shadow:6px 6px 0 var(--ink);transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column;gap:8px}
+.mode:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--s)}
+.mode.mc{background:var(--ptint)} .mode.is{background:#FFF1DC}
+.mode .big{font-family:var(--disp);font-weight:800;font-size:60px;line-height:.9}
+.mode h3{font-size:28px;line-height:1.05}
+.mode p{margin:0;font-size:15px}
+.mode .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.linkback{background:none;border:0;padding:0;font:800 17px var(--disp);color:var(--acc);text-decoration:underline;text-underline-offset:4px;margin-bottom:16px}
+.mut{color:var(--mut);font-size:.92em}
+.rules.two{grid-template-columns:repeat(3,1fr)}
+/* isian */
+.story{border:3px solid var(--ink);background:var(--yel);padding:12px 14px;margin:0 0 14px;font-size:15.5px}
+.model{border:3px dashed var(--ink);background:#fff;padding:10px 14px;font:500 14.5px/1.75 var(--mono);margin:10px 0;overflow-x:auto}
+.pcard p{margin:6px 0}
+.step{border:3px solid var(--ink);background:#fff;margin-top:18px}
+.step>.sh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:7px 14px;background:var(--ptint);border-bottom:3px solid var(--ink);font:800 19px/1.2 var(--disp)}
+.step>.sh small{font:600 13px var(--body);color:var(--mut)}
+.step>.sb{padding:6px 14px 14px;font-size:16px}
+.inp{font:500 15px var(--mono);border:3px solid var(--ink);background:#fff;padding:3px 6px;width:84px;text-align:center;border-radius:0;color:var(--ink);margin:2px 2px}
+.inp.v{width:64px}
+select.inp{width:auto;max-width:100%;text-align:left;font-family:var(--body);padding:4px 4px}
+.inp:focus{outline:3px solid var(--acc);outline-offset:2px;background:#FFFBE0}
+.inp.ok{background:var(--oktint);border-color:var(--okink)} .inp.bad{background:var(--badtint);border-color:var(--badink)} .inp.empty{background:#fff;border-color:var(--badink);border-style:dashed}
+.inp:disabled{opacity:1;color:var(--ink)}
+.key{display:inline-block;font:600 12.5px var(--body);color:var(--okink);background:var(--oktint);border:2px solid var(--okink);padding:0 6px;margin-left:2px;white-space:nowrap}
+.tw{overflow-x:auto;margin:8px 0;max-width:100%}
+table.gr{border-collapse:collapse;font-size:14px}
+.gr th,.gr td{border:2px solid var(--ink);padding:4px 6px;text-align:center}
+.gr th{background:var(--ptint);font-weight:600;white-space:nowrap}
+.gr td.lb{text-align:left;background:#F3F5FC;font-weight:600;white-space:nowrap}
+table.tbx{border-collapse:collapse;font:500 13.5px var(--mono)}
+.tbx caption{caption-side:top;text-align:left;font:600 13px var(--body);color:var(--mut);padding-bottom:3px}
+.tbx th,.tbx td{border:2px solid var(--ink);padding:3px 8px;text-align:center;white-space:nowrap}
+.tbx th{background:var(--ptint)} .tbx th.en{background:var(--yel)} .tbx td.lb{background:#F3F5FC;font-weight:600}
+.tbx td.pv{background:var(--s);font-weight:700} .tbx tr.cj td{background:#FFF7CC}
+.fold{margin-top:14px;border:3px solid var(--ink);background:#F3F5FC}
+.fold .fb{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:9px 14px;background:transparent;border:0;text-align:left;font:600 15px var(--body)}
+.fold.next .fb{background:var(--yel)} .fold.next .fb:hover{background:#FFD21F}
+.fold.locked .fb{color:#77776F;cursor:not-allowed}
+.fold.open{background:#fff} .fold.free .fb{background:var(--ptint)}
+.fold .fs{font-size:13px;font-weight:600;white-space:nowrap}
+.fold .fbody{display:none;padding:4px 16px 14px;border-top:3px solid var(--ink);background:#fff;font-size:15px}
+.fold.open .fbody{display:block}
+.fold .fbody p{margin:7px 0} .fold .fbody ul{margin:6px 0;padding-left:20px}
+.mx{display:inline-grid;grid-template-columns:repeat(3,auto);gap:0 10px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);padding:0 6px;vertical-align:middle;font:500 14px/1.4 var(--mono);text-align:center}
+.mx i{font-style:normal}
+.ptsbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:3px solid var(--ink);background:#fff;padding:8px 12px;margin-bottom:14px}
+.ptsbar b{font-size:20px}
+.pseg{display:flex;gap:3px;flex:1;min-width:120px}
+.pseg i{flex:1;height:14px;border:2px solid var(--ink);background:var(--teal)}
+.pseg i.used{background:var(--red);opacity:.55}
+.banner{border:3px solid var(--ink);padding:12px 16px;margin-top:18px}
+.banner h3{font-size:24px;margin-bottom:2px}
+.banner p{margin:4px 0 0;font-size:15px}
+.banner.good{background:var(--oktint)} .banner.mid{background:var(--yel)} .banner.low{background:var(--badtint)}
+.strip.nav{height:auto;align-items:stretch;gap:6px}
+.strip.nav button{flex:1;min-width:30px;height:34px;border:3px solid var(--ink);background:var(--line);font:700 14px var(--mono);padding:0}
+.strip.nav button.ok{background:var(--teal)} .strip.nav button.mid{background:var(--yel)} .strip.nav button.bad{background:var(--red)}
+.strip.nav button.cur{outline:4px solid var(--acc);outline-offset:2px}
+.bar .y{background:var(--yel)}
+.hide{display:none!important}
+@media(max-width:560px){.step>.sb{padding:4px 10px 12px}.inp{width:72px}}
+
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="start">
+    <nav class="crumbs" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="optim.html">Optim</a><span aria-hidden="true">/</span><span aria-current="page">Materi 9</span></nav>
+    <header class="hd">
+      <h1>Materi 9</h1>
+      <p class="sub">TI5001 / Optimisasi &amp; Intelejensia Komputasional · Metode Branch-and-Bound</p>
+      <a class="cs" href="cheatsheet9.html" aria-label="Buka cheat sheet Materi 9" title="Cheat sheet Materi 9"><svg viewBox="0 0 90 112" aria-hidden="true"><path d="M5 4H66L85 23V108H5Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M66 4V23H85" fill="#FFE14D" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M16 36H52M16 46H72" stroke="#111" stroke-width="3" stroke-linecap="round" opacity=".35"/><rect x="11" y="56" width="68" height="36" fill="#FF8A1F" stroke="#111" stroke-width="3" transform="rotate(-4 45 74)"/><text x="45" y="71" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">cheat</text><text x="45" y="87" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15" fill="#111" transform="rotate(-4 45 74)">sheet</text></svg></a>
+    </header>
+
+    <!-- pilih jenis -->
+    <div class="card" id="modeCard">
+      <div class="sec">Pilih jenis latihan</div>
+      <div class="modes">
+        <button class="mode mc" id="pickMC">
+          <span class="big num">20</span>
+          <h3>Pilihan ganda</h3>
+          <p>Konsep dan teori saja: relaksasi, pencabangan, batas bawah, status terpotong, kasus khusus, penugasan, penjual berkeliling, heuristik.</p>
+          <span class="tags"><span class="chip">maks 20 soal</span><span class="chip">+3 / −1 / 0</span><span class="chip">tanpa hitungan</span></span>
+        </button>
+        <button class="mode is" id="pickIS">
+          <span class="big num">5</span>
+          <h3>Isian bertahap</h3>
+          <p>Isi solusi relaksasi, batas, status model, dan hasil tiap simpul pohon. Pembahasan terlipat dan dibuka bertahap; makin banyak dibuka, makin kecil poinnya. Ada soal cerita.</p>
+          <span class="tags"><span class="chip">maks 5 soal</span><span class="chip">20 poin per soal</span><span class="chip">pembahasan berlipat</span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- setup PG -->
+    <div class="card hide" id="setupMC">
+      <button class="linkback" data-back>← Ganti jenis latihan</button>
+      <div class="sec">Pilihan ganda · aturan skor</div>
+      <div class="rules">
+        <div class="rule p"><b>+3</b><span>jawaban benar</span></div>
+        <div class="rule m"><b>−1</b><span>jawaban salah</span></div>
+        <div class="rule z"><b>0</b><span>tidak dijawab</span></div>
+      </div>
+      <p class="rulenote">Tanpa batas waktu. Poin dinormalkan ke skala 0 sampai 100. Skor 25 setara tidak menjawab sama sekali atau menebak acak.</p>
+      <div class="sec" style="margin-top:30px">Pilih bagian <small id="selCount"></small></div>
+      <div class="chapters" id="chapters"></div>
+      <div class="sec" style="margin-top:30px">Pengaturan</div>
+      <div class="opts-row">
+        <button class="toggle" id="tgQ" aria-pressed="true"><span class="sw"></span>Acak urutan soal</button>
+        <button class="toggle" id="tgO" aria-pressed="true"><span class="sw"></span>Acak urutan pilihan</button>
+      </div>
+      <div class="startbar">
+        <div class="summary" id="summary"></div>
+        <button class="btn" id="startBtn">Mulai kuis</button>
+      </div>
+    </div>
+
+    <!-- setup isian -->
+    <div class="card hide" id="setupIS">
+      <button class="linkback" data-back>← Ganti jenis latihan</button>
+      <div class="sec">Isian bertahap · aturan poin</div>
+      <div class="rules">
+        <div class="rule p"><b>20</b><span>poin penuh per soal</span></div>
+        <div class="rule m"><b>−1/N</b><span>tiap langkah pembahasan dibuka</span></div>
+        <div class="rule z"><b>0</b><span>bila semua dibuka</span></div>
+      </div>
+      <p class="rulenote">Poin soal = 20 × (isian benar ÷ semua isian) × (langkah belum dibuka ÷ N langkah). Pembahasan terlipat di bawah tiap langkah dan hanya bisa dibuka berurutan; kamu boleh mengisi sambil membuka. Setelah soal diperiksa, semua pembahasan bebas dibuka tanpa mengurangi poin.</p>
+      <p class="rulenote">Format jawaban: bilangan boleh desimal (0,6), pecahan (3/5), atau negatif. Tulis ∞ untuk tak hingga. Nama variabel cukup ditulis x1, x2; busur ditulis i,j (contoh 1,2); titik cukup ditulis angkanya.</p>
+      <div class="sec" style="margin-top:30px">Pilih soal <small id="selCountIS"></small></div>
+      <div class="chapters" id="probs"></div>
+      <div class="sec" style="margin-top:30px">Pengaturan</div>
+      <div class="opts-row">
+        <button class="toggle" id="tgQI" aria-pressed="false"><span class="sw"></span>Acak urutan soal</button>
+      </div>
+      <div class="startbar">
+        <div class="summary" id="summaryIS"></div>
+        <button class="btn" id="startIS">Mulai isian</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ PG -->
+  <section id="quiz" class="hidden">
+    <div class="topbar"><span class="tag">Latihan Optim · Materi 9 · Pilihan ganda</span></div>
+    <div class="hud">
+      <div class="stat"><small>Soal</small><span class="v num" id="hudQ">1/1</span></div>
+      <div class="stat right"><small>Poin (<span id="hudOk">0</span> benar, <span id="hudBad">0</span> salah)</small><span class="v num" id="hudPts">0</span></div>
+    </div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="card flat">
+      <div class="qmeta"><span class="chip" id="qBab"></span><span class="chip t" id="qType"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="finishBtn">Selesaikan sekarang</button>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span class="hint" id="hint">Tekan W, A, S, D untuk menjawab, atau Enter untuk melewati</span>
+          <button class="btn ghost" id="nextBtn">Lewati</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRILL ISIAN -->
+  <section id="drill" class="hidden">
+    <div class="topbar"><span class="tag">Latihan Optim · Materi 9 · Isian bertahap</span></div>
+    <div class="hud">
+      <div class="stat"><small>Soal</small><span class="v num" id="dHudQ">1/1</span></div>
+      <div class="stat right"><small>Poin terkumpul (soal yang diperiksa)</small><span class="v num" id="dHudPts">0</span></div>
+    </div>
+    <div class="strip nav" id="dStrip"></div>
+    <div class="card flat pcard">
+      <div class="qmeta"><span class="chip" id="dTitle"></span><span class="chip t" id="dKind"></span></div>
+      <div id="dIntro"></div>
+      <div class="ptsbar" id="dPts"></div>
+      <div id="dSteps"></div>
+      <div class="banner hide" id="dBanner"></div>
+      <div class="navrow">
+        <button class="btn ghost" id="dFinish">Selesaikan sekarang</button>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <button class="btn" id="dCheck">Periksa jawaban</button>
+          <button class="btn ghost" id="dNext">Soal berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT PG -->
+  <section id="result" class="hidden">
+    <div class="topbar"><span class="tag">Hasil Materi 9 · Pilihan ganda</span></div>
+    <div class="card">
+      <div class="res-head">
+        <div class="scorebox"><span class="big num" id="scoreBig">0</span><small>skor dari 100</small></div>
+        <div><h2 id="grade"></h2><p id="gradeSub"></p></div>
+      </div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="legend"><span style="--c:var(--teal)">Benar</span><span style="--c:var(--red)">Salah</span><span style="--c:var(--line)">Tidak dijawab</span></div>
+      <p class="formula" id="formula"></p>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="card mt" id="recapBabCard">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per bagian</h2>
+      <div class="recap" id="recap"></div>
+      <div class="insight" id="insight"></div>
+    </div>
+    <div class="card mt">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per jenis soal</h2>
+      <div class="recap" id="recapType"></div>
+    </div>
+    <div class="card mt">
+      <details id="revBox"><summary id="revSum">Tinjau soal yang salah</summary><div class="review" id="review"></div></details>
+    </div>
+    <div class="actions">
+      <button class="btn" id="againWrong">Ulangi soal yang salah</button>
+      <button class="btn ghost" id="againAll">Ulangi dengan pengaturan sama</button>
+      <button class="btn ghost" id="toMenu">Ubah pengaturan</button>
+      <button class="btn ghost" data-mode>Ganti jenis latihan</button>
+      <a class="btn ghost" href="cheatsheet9.html">Buka cheat sheet</a>
+      <a class="btn ghost" href="optim.html">Daftar materi</a>
+    </div>
+  </section>
+
+  <!-- RESULT ISIAN -->
+  <section id="resultIS" class="hidden">
+    <div class="topbar"><span class="tag">Hasil Materi 9 · Isian bertahap</span></div>
+    <div class="card">
+      <div class="res-head">
+        <div class="scorebox"><span class="big num" id="iScore">0</span><small>skor dari 100</small></div>
+        <div><h2 id="iGrade"></h2><p id="iSub"></p></div>
+      </div>
+      <p class="formula" id="iFormula"></p>
+      <div class="kpis" id="iKpis"></div>
+    </div>
+    <div class="card mt">
+      <h2 style="font-size:28px;margin-bottom:16px">Rekap per soal</h2>
+      <div class="recap" id="iRecap"></div>
+      <div class="legend"><span style="--c:var(--teal)">Poin didapat</span><span style="--c:var(--yel)">Hilang karena pembahasan dibuka</span><span style="--c:var(--red)">Hilang karena isian salah/kosong</span></div>
+      <div class="insight" id="iInsight"></div>
+    </div>
+    <div class="card mt">
+      <details id="iRevBox"><summary id="iRevSum">Tinjau isian yang salah</summary><div class="review" id="iReview"></div></details>
+    </div>
+    <div class="actions">
+      <button class="btn" id="iAgain">Ulangi dengan pengaturan sama</button>
+      <button class="btn ghost" id="iMenu">Ubah pengaturan</button>
+      <button class="btn ghost" data-mode>Ganti jenis latihan</button>
+      <a class="btn ghost" href="cheatsheet9.html">Buka cheat sheet</a>
+      <a class="btn ghost" href="optim.html">Daftar materi</a>
+    </div>
+  </section>
+</div>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box">
+    <h3 id="mTitle">Selesaikan sekarang?</h3>
+    <p id="mText"></p>
+    <div class="row"><button class="btn ghost" id="mNo">Lanjut mengerjakan</button><button class="btn" id="mYes">Selesaikan</button></div>
+  </div>
+</div>
+
+<script>
+const BAB = [{"id": 1, "short": "Bagian 1", "name": "Prinsip dan Model Bilangan Bulat"}, {"id": 2, "short": "Bagian 2", "name": "Prosedur Branch-and-Bound (Maksimisasi)"}, {"id": 3, "short": "Bagian 3", "name": "Kasus Khusus dan Bilangan Bulat Tercampur"}, {"id": 4, "short": "Bagian 4", "name": "Penugasan, Penjual Berkeliling, dan Heuristik"}];
+const ITEMS = [{"id": "latihan9-01", "bab": 1, "type": "Konsep", "q": "Pernyataan yang benar tentang metode <b>branch-and-bound<\/b> adalah…", "o": ["metode heuristik yang cepat tetapi tidak menjamin solusi optimal global", "metode optimal yang bergerak iteratif dan menghasilkan solusi optimal global untuk masalah optimisasi diskret", "metode yang hanya dapat dipakai untuk model pemrograman linier tanpa variabel bulat", "metode yang menyelesaikan masalah dalam satu langkah tanpa iterasi"], "a": 1, "e": "Branch-and-bound adalah metode <b>optimal<\/b>: solusi akhirnya optimal global. Prinsip dasarnya sama untuk berbagai masalah, tetapi penerapannya bergantung pada masalah yang dipecahkan (pemrograman bilangan bulat, penugasan, penjual berkeliling, dan lain-lain)."}, {"id": "latihan9-02", "bab": 1, "type": "Definisi", "q": "Pada model pemrograman linier bilangan bulat <b>tercampur<\/b> dengan variabel bulat x<sub>j<\/sub> dan variabel pecahan y<sub>k<\/sub>, pemeriksaan kebulatan dilakukan pada…", "o": ["semua variabel x<sub>j<\/sub> dan y<sub>k<\/sub>", "hanya variabel y<sub>k<\/sub>", "tidak ada variabel, karena model tercampur selalu dipecahkan sebagai pemrograman linier biasa", "hanya variabel x<sub>j<\/sub>, sedangkan y<sub>k<\/sub> boleh bernilai pecahan"], "a": 3, "e": "Pembatas bilangan bulat hanya berlaku untuk x<sub>j<\/sub>. Solusi yang x<sub>j<\/sub>-nya bulat sudah memenuhi syarat walaupun y<sub>k<\/sub> pecahan, sehingga pencabangan hanya dilakukan pada variabel x<sub>j<\/sub> yang pecahan."}, {"id": "latihan9-03", "bab": 1, "type": "Konsep", "q": "Relaksasi model pemrograman linier bilangan bulat (Langkah 1) dibentuk dengan…", "o": ["mengabaikan pembatas bilangan bulat pada tiap variabel keputusan x<sub>j<\/sub>, lalu memecahkannya sebagai model pemrograman linier", "menambahkan pembatas bilangan bulat pada variabel pecahan y<sub>k<\/sub>", "membulatkan semua koefisien fungsi tujuan ke bilangan bulat terdekat", "menghapus seluruh pembatas fungsional dan hanya mempertahankan x<sub>j<\/sub> ≥ 0"], "a": 0, "e": "Relaksasi memberi model pemrograman linier yang dapat dipecahkan dengan simpleks. Pada maksimisasi, Z relaksasi tidak lebih kecil daripada Z optimal bilangan bulat, karena daerah layaknya lebih luas."}, {"id": "latihan9-04", "bab": 1, "type": "Definisi", "q": "<b>Batas bawah<\/b> pada kasus maksimisasi adalah…", "o": ["nilai Z dari solusi relaksasi model 0, yang diinisialisasi dengan +∞", "nilai Z terkecil dari semua model yang sudah dipecahkan", "nilai Z terbaik dari solusi yang seluruh variabel bulatnya sudah bernilai bulat; diinisialisasi dengan −∞", "jumlah variabel yang masih bernilai pecahan pada model yang dipilih"], "a": 2, "e": "Batas bawah menyatakan bahwa Z optimal bilangan bulat tidak akan lebih kecil dari nilai ini. Awalnya −∞, lalu naik setiap kali ditemukan solusi bulat yang lebih baik. Fungsinya mengeliminasi model yang tidak mungkin lebih baik."}, {"id": "latihan9-05", "bab": 1, "type": "Konsep", "q": "Model berstatus <b>terpotong<\/b> (fathomed) artinya…", "o": ["model telah dicabangkan menjadi dua model baru", "model tidak perlu dicabangkan lagi karena pencabangan lanjutan tidak akan menghasilkan solusi yang lebih baik", "model memiliki solusi dengan semua variabel pecahan", "model dihapus dan tidak dihitung dalam solusi akhir, meskipun solusinya lebih baik dari batas bawah"], "a": 1, "e": "Model terpotong tidak dicabangkan lagi. Model yang sudah dicabangkan bukan berarti terpotong; ia digantikan oleh dua model anak. Pada akhirnya semua model harus terpotong agar prosedur berhenti."}, {"id": "latihan9-06", "bab": 2, "type": "Prosedur", "q": "Variabel bulat x<sub>k<\/sub> bernilai pecahan β pada solusi model pencabangan. Dua model baru dibentuk dengan menambahkan pembatas…", "o": ["x<sub>k<\/sub> ≤ ⌊β⌋ pada model pertama dan x<sub>k<\/sub> ≥ ⌊β⌋ + 1 pada model kedua", "x<sub>k<\/sub> ≤ ⌊β⌋ + 1 pada model pertama dan x<sub>k<\/sub> ≥ ⌊β⌋ pada model kedua", "x<sub>k<\/sub> = ⌊β⌋ pada model pertama dan x<sub>k<\/sub> = ⌊β⌋ + 1 pada model kedua", "x<sub>k<\/sub> ≤ β pada model pertama dan x<sub>k<\/sub> ≥ β pada model kedua"], "a": 0, "e": "Misal β = 2⅔: model pertama x<sub>k<\/sub> ≤ 2, model kedua x<sub>k<\/sub> ≥ 3. Tidak ada bilangan bulat di antara 2 dan 3, sehingga tidak ada solusi bulat yang hilang, sedangkan solusi pecahan β dikeluarkan dari kedua model."}, {"id": "latihan9-07", "bab": 2, "type": "Prosedur", "q": "Pada kasus maksimisasi, suatu model berstatus terpotong jika memenuhi <b>salah satu<\/b> kondisi berikut, <b>kecuali<\/b>…", "o": ["model berasosiasi dengan batas bawah", "solusi relaksasinya memiliki Z yang tidak lebih baik dari batas bawah (Z ≤ batas bawah)", "solusi relaksasinya masih pecahan dengan Z lebih besar dari batas bawah", "solusi relaksasinya tak layak"], "a": 2, "e": "Tiga kondisi terpotong: berasosiasi dengan batas bawah, Z ≤ batas bawah, atau tak layak. Solusi pecahan dengan Z lebih besar dari batas bawah justru <b>tak terpotong<\/b> karena mungkin masih ada solusi bulat yang lebih baik di bawah cabangnya."}, {"id": "latihan9-08", "bab": 2, "type": "Konsep", "q": "Pemilihan model yang dicabangkan dan variabel pencabangan (mis. berdasarkan Z terbesar atau urutan indeks) berpengaruh pada…", "o": ["solusi optimal akhir, sehingga harus dipilih dengan hati-hati agar solusinya benar", "status layak atau tak layaknya model awal", "nilai batas bawah awal yang diinisialisasi", "jumlah iterasi yang diperlukan, tetapi tidak pada solusi optimal akhir"], "a": 3, "e": "Pemilihan sebarang tetap menjamin solusi optimal yang sama. Kriteria umum (Z terbesar atau model terakhir; pecahan terbesar atau urutan indeks) hanya bertujuan mengurangi jumlah iterasi."}, {"id": "latihan9-09", "bab": 2, "type": "Prosedur", "q": "Pada Langkah 4 (identifikasi batas bawah), misalkan Z* adalah Z terbesar dari solusi yang variabel bulatnya bulat dan Z̲ adalah batas bawah saat ini. Tindakan yang benar adalah…", "o": ["jika Z* &gt; Z̲, abaikan Z* karena batas bawah hanya boleh diinisialisasi sekali", "jika Z* &gt; Z̲, perbarui batas bawah dan tetapkan model itu sebagai model batas bawah; jika Z* = Z̲, tetapkan sebagai model batas bawah alternatif", "jika Z* = Z̲, ganti model batas bawah dengan model baru dan hapus model lama", "jika Z* &lt; Z̲, perbarui batas bawah menjadi Z*"], "a": 1, "e": "Batas bawah hanya naik (maksimisasi). Z* sama dengan batas bawah menghasilkan solusi optimal alternatif yang dicatat sebagai batas bawah alternatif. Z* yang lebih kecil tidak mengubah batas bawah."}, {"id": "latihan9-10", "bab": 2, "type": "Prosedur", "q": "Kriteria henti branch-and-bound (kasus maksimisasi) dan kesimpulannya adalah…", "o": ["semua model terpotong: bila ada model batas bawah, solusinya optimal; bila tidak ada, model bilangan bulat tak layak", "semua model terpotong: solusi optimal selalu solusi relaksasi model 0", "berhenti begitu ditemukan solusi bulat pertama, karena solusi itu pasti optimal", "berhenti saat batas bawah mencapai +∞"], "a": 0, "e": "Prosedur berhenti hanya jika tidak ada model tak terpotong. Solusi bulat pertama belum tentu optimal; model lain mungkin masih memiliki Z lebih baik dan harus dicabangkan sampai terpotong."}, {"id": "latihan9-11", "bab": 3, "type": "Konsep", "q": "Jika relaksasi model 0 memiliki solusi dengan semua variabel x<sub>j<\/sub> sudah bernilai bulat, maka…", "o": ["model 0 tetap dicabangkan agar yakin tidak ada solusi yang lebih baik", "batas bawah tetap −∞ karena solusi relaksasi tidak boleh dipakai sebagai batas bawah", "solusi itu adalah solusi optimal model bilangan bulat, batas bawah diperbarui, model 0 terpotong, dan prosedur berhenti", "model dinyatakan tak layak"], "a": 2, "e": "Daerah layak relaksasi lebih luas dari daerah layak bilangan bulat. Bila optimum relaksasi sudah bulat, ia juga optimum untuk model bulat, jadi tidak ada yang perlu dicabangkan."}, {"id": "latihan9-12", "bab": 3, "type": "Konsep", "q": "Jika relaksasi model 0 memiliki solusi <b>tak terbatas<\/b> (Z → +∞ pada maksimisasi), maka…", "o": ["model bilangan bulat tak terbatas, model 0 terpotong, dan prosedur berhenti", "model dicabangkan pada variabel yang nilainya terbesar sampai solusi menjadi terbatas", "batas bawah diperbarui menjadi +∞ dan model dicabangkan", "model bilangan bulat dinyatakan tak layak"], "a": 0, "e": "Pada contoh slide, tanpa pembatas 5x₁ + 3x₂ ≤ 15 daerah layak terbuka ke arah x₁, sehingga relaksasi tak terbatas. Daerah layak bulat juga tak terbatas, jadi Z juga tak terbatas dan prosedur berhenti."}, {"id": "latihan9-13", "bab": 3, "type": "Konsep", "q": "Jika relaksasi model 0 <b>tak layak<\/b>, maka…", "o": ["model bilangan bulat dapat tetap layak karena pembatas bulat membuat daerah layak lebih luas", "batas bawah diperbarui menjadi 0", "model dicabangkan pada variabel mana pun dengan x ≥ 0", "model bilangan bulat tak layak, model 0 terpotong, dan prosedur berhenti"], "a": 3, "e": "Daerah layak bilangan bulat adalah bagian dari daerah layak relaksasi. Bila relaksasi tak punya titik layak, model bulat pun tidak. Model 0 terpotong dan tidak ada yang dicabangkan."}, {"id": "latihan9-14", "bab": 3, "type": "Konsep", "q": "Mengapa model dengan Z ≤ batas bawah (kasus maksimisasi) aman dipotong?", "o": ["karena model dengan Z kecil pasti memiliki solusi pecahan", "karena pencabangan hanya menambah pembatas sehingga Z anak-anaknya tidak mungkin lebih baik dari Z induknya", "karena pencabangan selalu memperbesar daerah layak sehingga Z anak-anaknya naik", "karena batas bawah adalah nilai Z maksimum yang mungkin dari model bulat"], "a": 1, "e": "Setiap cabang menambahkan pembatas pada model induk, sehingga daerah layaknya menyempit dan Z optimum cabang tidak lebih besar daripada induk (maksimisasi). Jadi bila induk sudah tidak lebih baik dari batas bawah, cabangnya pun tidak."}, {"id": "latihan9-15", "bab": 3, "type": "Konsep", "q": "Pada contoh model bilangan bulat tercampur di slide (x₁ bulat, x₂ boleh pecahan), solusi optimalnya x₁ = 2 dan x₂ = 1⅔ dengan Z = 9⅓ dihasilkan oleh model 2 karena…", "o": ["x₁ sudah bulat sehingga model 2 berasosiasi dengan batas bawah, sedangkan pecahan pada x₂ tidak mengharuskan pencabangan", "x₂ tetap harus dibulatkan, tetapi pembulatan dilakukan setelah prosedur selesai", "x₁ dan x₂ keduanya bulat pada model 2", "model 2 tak layak sehingga dipotong"], "a": 0, "e": "Hanya variabel bulat yang diperiksa. Model 2 (x₁ ≥ 2) menghasilkan x₁ = 2 (bulat) dan Z = 9⅓, lebih baik dari model 1 (Z = 7), sehingga model 2 menjadi model batas bawah dan semua model terpotong."}, {"id": "latihan9-16", "bab": 4, "type": "Prosedur", "q": "Pada branch-and-bound untuk <b>masalah penugasan<\/b> (minimisasi), masalah terelaksasi (Langkah 1) dibentuk dengan…", "o": ["mengabaikan pembatas bahwa tiap petugas mengerjakan tepat satu tugas", "mengabaikan pembatas bahwa tiap tugas dikerjakan tepat oleh satu petugas, sehingga tiap petugas cukup memilih tugas berbiaya terkecil", "menghapus semua biaya yang bernilai M", "membulatkan semua biaya penugasan ke bilangan bulat terdekat"], "a": 1, "e": "Relaksasi mempertahankan syarat tiap petugas tepat satu tugas, sehingga tiap petugas memilih biaya terkecil. Solusi layak bila tidak ada tugas yang dipilih dua petugas (sebuah permutasi). Batas atas diinisialisasi +∞ karena minimisasi."}, {"id": "latihan9-17", "bab": 4, "type": "Prosedur", "q": "Pencabangan masalah penugasan dilakukan dengan…", "o": ["membuat dua masalah: petugas p dilarang dan petugas p diwajibkan mengerjakan tugas termurah", "menghapus tugas dengan biaya terbesar lalu memecahkan ulang", "memilih satu tugas lalu menambahkan pembatas x ≤ ⌊β⌋ dan x ≥ ⌊β⌋ + 1", "memilih satu petugas p yang masih bebas lalu membuat satu masalah baru untuk tiap tugas yang masih bebas, dengan p ditugaskan pada tugas itu"], "a": 3, "e": "Bila ada m tugas yang masih bebas, terbentuk m masalah baru (tiap masalah menetapkan petugas p pada satu tugas j). Tugas j lalu tidak tersedia bagi petugas lain. Pencabangan ⌊β⌋ dan ⌊β⌋ + 1 adalah milik pemrograman bilangan bulat."}, {"id": "latihan9-18", "bab": 4, "type": "Konsep", "q": "Pada branch-and-bound untuk <b>penjual berkeliling<\/b> (TSP), masalah terelaksasi dibentuk dengan mengabaikan pembatas subtur sehingga menjadi…", "o": ["masalah penugasan, dengan jarak d<sub>ii<\/sub> = M agar kota tidak ditugaskan ke dirinya sendiri", "masalah transportasi dengan kapasitas tak hingga pada tiap kota", "masalah pemrograman linier bilangan bulat tanpa pembatas apa pun", "masalah penugasan dengan jarak d<sub>ii<\/sub> = 0 agar kota boleh dikunjungi dua kali"], "a": 0, "e": "Solusi penugasan memberi tiap kota tepat satu busur keluar dan satu busur masuk, tetapi bisa berupa beberapa <b>subtur<\/b>. Bila hasilnya satu tur utuh, solusi layak dan optimal; bila tidak, masalah dicabangkan."}, {"id": "latihan9-19", "bab": 4, "type": "Prosedur", "q": "Subtur terpilih untuk dicabangkan memiliki k busur (umumnya dipilih subtur dengan busur paling sedikit). Pencabangan TSP menghasilkan…", "o": ["dua masalah baru: satu melarang semua busur subtur dan satu mewajibkan semuanya", "k masalah baru, masing-masing melarang satu busur subtur (x<sub>ij<\/sub> = 0 atau d<sub>ij<\/sub> = M)", "k! masalah baru, satu untuk tiap urutan busur dalam subtur", "satu masalah baru yang melarang semua busur subtur sekaligus"], "a": 1, "e": "Setiap tur optimal harus memutus subtur itu setidaknya pada satu busur, jadi ada k masalah dengan satu busur dilarang. Memilih subtur dengan busur paling sedikit menghasilkan cabang paling sedikit."}, {"id": "latihan9-20", "bab": 4, "type": "Konsep", "q": "Metode <b>nearest neighbor<\/b> untuk TSP adalah…", "o": ["metode optimal yang menjamin tur terpendek dengan memeriksa semua subtur", "heuristik yang selalu memilih titik terjauh agar kota yang sulit dikunjungi lebih dulu", "heuristik konstruksi yang dari titik asal selalu memilih titik terdekat yang belum dikunjungi dan di akhir kembali ke titik asal, tanpa jaminan optimal global", "metode yang menetapkan batas atas awal +∞ lalu memperbaikinya dengan pencabangan"], "a": 2, "e": "Nearest neighbor cepat tetapi hanya menghasilkan solusi layak yang belum tentu terbaik. Pada contoh slide ia menghasilkan tur dengan Z = 22, sedangkan branch-and-bound memberi Z optimal 18."}];
+const PROBS = [{"id": "isian9-1", "title": "Soal cerita: produksi lemari (ILP)", "kind": "Bilangan bulat murni", "intro": "<div class='story'><b>Soal cerita.<\/b> Sebuah bengkel mebel membuat dua tipe lemari, <b>tipe A<\/b> dan <b>tipe B<\/b>, dalam satuan unit per minggu. Laba bersih tipe A Rp 4 juta dan tipe B Rp 3 juta per unit. Satu unit tipe A memerlukan 3 jam penghalusan dan 7 jam perakitan, sedangkan satu unit tipe B memerlukan 7 jam penghalusan dan 3 jam perakitan. Setiap minggu tersedia 22 jam penghalusan dan 28 jam perakitan. Lemari harus dibuat utuh (tidak boleh pecahan). Bengkel ingin memaksimumkan laba mingguan.<\/div><p>Selesaikan dengan <b>branch-and-bound<\/b>. Aturan: (1) pilih model tak terpotong dengan Z terbesar; (2) pilih variabel pecahan dengan indeks terkecil; (3) model baru diberi nomor berurutan, pembatas “≤” lebih dulu, lalu “≥”; (4) Z dalam juta rupiah.<\/p>", "steps": [{"title": "Perumusan model", "body": "<p>x₁ = [[a1]]<\/p><p>x₂ = [[a2]]<\/p><p>Maksimumkan Z = [[a3]] x₁ + [[a4]] x₂ <span class='mut'>(Z dalam juta rupiah)<\/span><\/p><div class=\"tw\"><table class=\"gr\"><tr><th><\/th><th>x₁<\/th><th>x₂<\/th><th>≤ b<\/th><\/tr><tr><td class=\"lb\">Penghalusan (jam)<\/td><td>[[p11]]<\/td><td>[[p12]]<\/td><td>[[p13]]<\/td><\/tr><tr><td class=\"lb\">Perakitan (jam)<\/td><td>[[p21]]<\/td><td>[[p22]]<\/td><td>[[p23]]<\/td><\/tr><\/table><\/div><p>Jenis model: [[a5]]<\/p>", "fields": {"a1": {"t": "sel", "o": ["banyak lemari tipe A yang dibuat per minggu", "banyak lemari tipe B yang dibuat per minggu", "jam penghalusan yang terpakai", "laba total per minggu"], "a": 0, "lb": "arti x₁", "k": "banyak lemari tipe A yang dibuat per minggu"}, "a2": {"t": "sel", "o": ["banyak lemari tipe A yang dibuat per minggu", "banyak lemari tipe B yang dibuat per minggu", "jam penghalusan yang terpakai", "laba total per minggu"], "a": 1, "lb": "arti x₂", "k": "banyak lemari tipe B yang dibuat per minggu"}, "a3": {"t": "num", "lb": "koef. x₁ di Z", "a": 4.0, "k": "4"}, "a4": {"t": "num", "lb": "koef. x₂ di Z", "a": 3.0, "k": "3"}, "a5": {"t": "sel", "o": ["PL biasa (variabel boleh pecahan)", "PL bilangan bulat (semua variabel bulat)", "PL bilangan bulat tercampur"], "a": 1, "lb": "jenis model", "k": "PL bilangan bulat (semua variabel bulat)"}, "p11": {"t": "num", "lb": "Penghalusan · koef. x₁", "a": 3.0, "k": "3"}, "p12": {"t": "num", "lb": "Penghalusan · koef. x₂", "a": 7.0, "k": "7"}, "p13": {"t": "num", "lb": "Penghalusan · ruas kanan", "a": 22.0, "k": "22"}, "p21": {"t": "num", "lb": "Perakitan · koef. x₁", "a": 7.0, "k": "7"}, "p22": {"t": "num", "lb": "Perakitan · koef. x₂", "a": 3.0, "k": "3"}, "p23": {"t": "num", "lb": "Perakitan · ruas kanan", "a": 28.0, "k": "28"}}, "why": "<p>Keputusannya adalah <b>jumlah lemari<\/b> tipe A (x₁) dan tipe B (x₂) per minggu. Jam kerja dan laba total bukan variabel keputusan.<\/p><div class='model'>Memaksimumkan Z = 4x₁ + 3x₂<br>3x₁ + 7x₂ ≤ 22<br>7x₁ + 3x₂ ≤ 28<br>x₁, x₂ ≥ 0 dan bilangan bulat<\/div><p>Lemari tidak boleh pecahan, sehingga <b>semua<\/b> variabel harus bulat: model pemrograman linier bilangan bulat (bukan tercampur).<\/p>"}, {"title": "Model 0 (relaksasi) dan pencabangan pertama", "body": "<p>Hapus syarat bulat dan pecahkan. Model 0: x₁ = [[b1]], x₂ = [[b2]], Z = [[b3]]<\/p><p>Status model 0: [[b4]]<\/p><p>Variabel pencabangan (urutan indeks): [[b5]]. &nbsp;Model 1: x₁ ≤ [[b6]] &nbsp;·&nbsp; Model 2: x₁ ≥ [[b7]]<\/p>", "fields": {"b1": {"t": "num", "lb": "x₁ model 0", "a": 3.25, "k": "13/4 (≈ 3,25)"}, "b2": {"t": "num", "lb": "x₂ model 0", "a": 1.75, "k": "7/4 (≈ 1,75)"}, "b3": {"t": "num", "lb": "Z model 0", "a": 18.25, "k": "73/4 (≈ 18,25)"}, "b4": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas bawah)", "Terpotong (Z tidak lebih baik dari batas bawah)", "Terpotong (tak layak)", "Tak terpotong"], "a": 3, "lb": "status model 0", "k": "Tak terpotong"}, "b5": {"t": "var", "a": ["x1"], "lb": "variabel pencabangan", "k": "x1"}, "b6": {"t": "num", "lb": "batas atas x₁ pada model 1", "a": 3.0, "k": "3"}, "b7": {"t": "num", "lb": "batas bawah x₁ pada model 2", "a": 4.0, "k": "4"}}, "why": "<p>Batas bawah awal Z̲ = −∞. Kedua pembatas aktif di titik potong 3x₁ + 7x₂ = 22 dan 7x₁ + 3x₂ = 28:<\/p><p>(1)×7 − (2)×3 → 40x₂ = 70 → <b>x₂ = 7/4<\/b>; lalu x₁ = (22 − 49/4)/3 = <b>13/4<\/b>; Z = 4·13/4 + 3·7/4 = <b>73/4 = 18,25<\/b>.<\/p><div class=\"tw\"><table class=\"tbx\"><tr><th>Titik sudut<\/th><th>(x₁, x₂)<\/th><th>Z<\/th><\/tr><tr><td class=\"lb\">O<\/td><td>(0, 0)<\/td><td>0<\/td><\/tr><tr><td class=\"lb\">pada x₂<\/td><td>(0, 22/7)<\/td><td>66/7 ≈ 9,43<\/td><\/tr><tr><td class=\"lb\">potong<\/td><td>(13/4, 7/4)<\/td><td>73/4 = 18,25<\/td><\/tr><tr><td class=\"lb\">pada x₁<\/td><td>(4, 0)<\/td><td>16<\/td><\/tr><\/table><\/div><p>x₁ dan x₂ keduanya pecahan → model 0 <b>tak terpotong<\/b>. Variabel pencabangan x₁ (indeks terkecil), β = 13/4, ⌊β⌋ = 3:<\/p><p>Model 1 = model 0 + <b>x₁ ≤ 3<\/b>; Model 2 = model 0 + <b>x₁ ≥ 4<\/b>.<\/p>"}, {"title": "Model 1 dan model 2", "body": "<p>Model 1 (x₁ ≤ 3): x₁ = 3, x₂ = [[c1]], Z = [[c2]]<\/p><p>Model 2 (x₁ ≥ 4): x₁ = 4, x₂ = [[c3]], Z = [[c4]]<\/p><p>Batas bawah baru: [[c5]]. &nbsp;Status model 1: [[c6]]. &nbsp;Status model 2: [[c7]]<\/p>", "fields": {"c1": {"t": "num", "lb": "x₂ model 1", "a": 1.8571428571428572, "k": "13/7 (≈ 1,8571)"}, "c2": {"t": "num", "lb": "Z model 1", "a": 17.571428571428573, "k": "123/7 (≈ 17,5714)"}, "c3": {"t": "num", "lb": "x₂ model 2", "a": 0.0, "k": "0"}, "c4": {"t": "num", "lb": "Z model 2", "a": 16.0, "k": "16"}, "c5": {"t": "num", "lb": "batas bawah baru", "a": 16.0, "k": "16"}, "c6": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas bawah)", "Terpotong (Z tidak lebih baik dari batas bawah)", "Terpotong (tak layak)", "Tak terpotong"], "a": 3, "lb": "status model 1", "k": "Tak terpotong"}, "c7": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas bawah)", "Terpotong (Z tidak lebih baik dari batas bawah)", "Terpotong (tak layak)", "Tak terpotong"], "a": 0, "lb": "status model 2", "k": "Terpotong (berasosiasi dengan batas bawah)"}}, "why": "<p><b>Model 1.<\/b> Dengan x₁ = 3: 9 + 7x₂ ≤ 22 → x₂ ≤ 13/7, dan 21 + 3x₂ ≤ 28 → x₂ ≤ 7/3. Maka x₂ = 13/7 dan Z = 12 + 39/7 = <b>123/7 ≈ 17,57<\/b> (x₂ pecahan).<\/p><p><b>Model 2.<\/b> Dengan x₁ = 4: 28 + 3x₂ ≤ 28 → x₂ = 0, Z = <b>16<\/b>, solusi (4, 0) <b>bulat<\/b>.<\/p><p>Z* = 16 &gt; −∞ → batas bawah menjadi <b>16<\/b>; model 2 berasosiasi dengan batas bawah → <b>terpotong<\/b>.<\/p><p>Model 1: Z = 17,57 &gt; 16 dan masih pecahan → <b>tak terpotong<\/b>, harus dicabangkan.<\/p>"}, {"title": "Cabangkan model 1 (model 3 dan 4)", "body": "<p>Model 1 satu-satunya model tak terpotong. Variabel pecahannya x₂ = 13/7. Model 3: x₂ ≤ [[d1]] &nbsp;·&nbsp; Model 4: x₂ ≥ [[d2]]<\/p><p>Model 3: x₁ = 3, x₂ = 1, Z = [[d3]]. Status: [[d4]]<\/p><p>Model 4: x₁ = [[d5]], x₂ = 2, Z = [[d6]]. Status: [[d7]]<\/p>", "fields": {"d1": {"t": "num", "lb": "batas atas x₂ pada model 3", "a": 1.0, "k": "1"}, "d2": {"t": "num", "lb": "batas bawah x₂ pada model 4", "a": 2.0, "k": "2"}, "d3": {"t": "num", "lb": "Z model 3", "a": 15.0, "k": "15"}, "d4": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas bawah)", "Terpotong (Z tidak lebih baik dari batas bawah)", "Terpotong (tak layak)", "Tak terpotong"], "a": 1, "lb": "status model 3", "k": "Terpotong (Z tidak lebih baik dari batas bawah)"}, "d5": {"t": "num", "lb": "x₁ model 4", "a": 2.6666666666666665, "k": "8/3 (≈ 2,6667)"}, "d6": {"t": "num", "lb": "Z model 4", "a": 16.666666666666668, "k": "50/3 (≈ 16,6667)"}, "d7": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas bawah)", "Terpotong (Z tidak lebih baik dari batas bawah)", "Terpotong (tak layak)", "Tak terpotong"], "a": 3, "lb": "status model 4", "k": "Tak terpotong"}}, "why": "<p>β = 13/7 = 1 6/7 → ⌊β⌋ = 1: <b>x₂ ≤ 1<\/b> (model 3) dan <b>x₂ ≥ 2<\/b> (model 4), keduanya ditambahkan pada model 1 (x₁ ≤ 3).<\/p><p><b>Model 3:<\/b> x₂ = 1, x₁ = 3 (batas x₁ ≤ 3) → Z = 12 + 3 = <b>15<\/b>, bulat. Z = 15 ≤ 16 → <b>terpotong<\/b> (tidak lebih baik dari batas bawah); batas bawah tetap 16.<\/p><p><b>Model 4:<\/b> x₂ = 2 → 3x₁ ≤ 8 → x₁ = <b>8/3<\/b>; Z = 32/3 + 6 = <b>50/3 ≈ 16,67<\/b>. Z &gt; 16 dan x₁ pecahan → <b>tak terpotong<\/b>.<\/p>"}, {"title": "Cabangkan model 4 (model 5 dan 6)", "body": "<p>Model 4 dicabangkan pada x₁ = 8/3. Model 5: x₁ ≤ [[e1]] &nbsp;·&nbsp; Model 6: x₁ ≥ [[e2]]<\/p><p>Model 5: x₁ = 2, x₂ = 16/7, Z = [[e3]]. Status: [[e4]]<\/p><p>Model 6: tidak ada titik layak. Status: [[e5]]<\/p>", "fields": {"e1": {"t": "num", "lb": "batas atas x₁ pada model 5", "a": 2.0, "k": "2"}, "e2": {"t": "num", "lb": "batas bawah x₁ pada model 6", "a": 3.0, "k": "3"}, "e3": {"t": "num", "lb": "Z model 5", "a": 14.857142857142858, "k": "104/7 (≈ 14,8571)"}, "e4": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas bawah)", "Terpotong (Z tidak lebih baik dari batas bawah)", "Terpotong (tak layak)", "Tak terpotong"], "a": 1, "lb": "status model 5", "k": "Terpotong (Z tidak lebih baik dari batas bawah)"}, "e5": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas bawah)", "Terpotong (Z tidak lebih baik dari batas bawah)", "Terpotong (tak layak)", "Tak terpotong"], "a": 2, "lb": "status model 6", "k": "Terpotong (tak layak)"}}, "why": "<p>β = 8/3 → ⌊β⌋ = 2: model 5 = model 4 + <b>x₁ ≤ 2<\/b>; model 6 = model 4 + <b>x₁ ≥ 3<\/b>.<\/p><p><b>Model 5:<\/b> x₁ = 2 → 7x₂ ≤ 16 → x₂ = 16/7; Z = 8 + 48/7 = <b>104/7 ≈ 14,86<\/b> ≤ 16 → <b>terpotong<\/b> (Z tidak lebih baik dari batas bawah).<\/p><p><b>Model 6:<\/b> x₁ ≥ 3 digabung x₁ ≤ 3 → x₁ = 3, dan x₂ ≥ 2 → 3·3 + 7·2 = 23 &gt; 22 → <b>tak layak<\/b> → terpotong.<\/p>"}, {"title": "Kriteria henti dan solusi optimal", "body": "<p>Semua model terpotong → berhenti. Solusi optimal: x₁ = [[g1]], x₂ = [[g2]], Z = [[g3]] juta rupiah.<\/p><p>Solusi berasal dari: [[g4]]. &nbsp;Banyak model yang dipecahkan (model 0 sampai terakhir): [[g5]]<\/p>", "fields": {"g1": {"t": "num", "lb": "x₁ optimal", "a": 4.0, "k": "4"}, "g2": {"t": "num", "lb": "x₂ optimal", "a": 0.0, "k": "0"}, "g3": {"t": "num", "lb": "Z optimal (juta rupiah)", "a": 16.0, "k": "16"}, "g4": {"t": "sel", "o": ["Model 1", "Model 2", "Model 3", "Model 6"], "a": 1, "lb": "model batas bawah akhir", "k": "Model 2"}, "g5": {"t": "num", "lb": "banyak model yang dipecahkan", "a": 7.0, "k": "7"}}, "why": "<div class=\"tw\"><table class=\"tbx\"><caption>Pohon branch-and-bound<\/caption><tr><th>Model<\/th><th>Pembatas tambahan<\/th><th>Solusi<\/th><th>Z<\/th><th>Status<\/th><\/tr><tr><td class=\"lb\">0<\/td><td>—<\/td><td>(13/4, 7/4)<\/td><td>73/4<\/td><td>dicabangkan<\/td><\/tr><tr><td class=\"lb\">1<\/td><td>x₁ ≤ 3<\/td><td>(3, 13/7)<\/td><td>123/7<\/td><td>dicabangkan<\/td><\/tr><tr><td class=\"lb\">2<\/td><td>x₁ ≥ 4<\/td><td>(4, 0)<\/td><td>16<\/td><td>terpotong · batas bawah<\/td><\/tr><tr><td class=\"lb\">3<\/td><td>x₁ ≤ 3, x₂ ≤ 1<\/td><td>(3, 1)<\/td><td>15<\/td><td>terpotong (Z ≤ 16)<\/td><\/tr><tr><td class=\"lb\">4<\/td><td>x₁ ≤ 3, x₂ ≥ 2<\/td><td>(8/3, 2)<\/td><td>50/3<\/td><td>dicabangkan<\/td><\/tr><tr><td class=\"lb\">5<\/td><td>x₁ ≤ 3, x₂ ≥ 2, x₁ ≤ 2<\/td><td>(2, 16/7)<\/td><td>104/7<\/td><td>terpotong (Z ≤ 16)<\/td><\/tr><tr><td class=\"lb\">6<\/td><td>x₁ ≤ 3, x₂ ≥ 2, x₁ ≥ 3<\/td><td>tak layak<\/td><td>—<\/td><td>terpotong<\/td><\/tr><\/table><\/div><p>Semua model terpotong dan ada model batas bawah (model 2) → solusi optimal = solusi model 2: <b>x₁ = 4, x₂ = 0, Z = 16<\/b>. Tujuh model dipecahkan (model 0 sampai 6). Membulatkan solusi relaksasi tidak menjamin optimal: (3, 2) melanggar pembatas penghalusan (9 + 14 = 23 &gt; 22), dan (3, 1) hanya memberi Z = 15.<\/p>"}]}, {"id": "isian9-2", "title": "Status model dan batas bawah", "kind": "Terpotong atau tidak", "intro": "<p>Pada suatu masalah <b>maksimisasi<\/b> bilangan bulat, enam model dipecahkan berurutan (A sampai F). Untuk tiap model tentukan <b>status<\/b> (terpotong atau tidak), <b>alasan<\/b>, dan nilai <b>batas bawah<\/b> sesudah model itu diperiksa. Batas bawah awal −∞. Variabel x₁ dan x₂ harus bulat.<\/p>", "steps": [{"title": "Model A", "body": "<p>Batas bawah saat ini: <b>−∞<\/b>. Hasil relaksasi model A: <b>x₁ = 2, x₂ = 3, Z = 17 (semua bulat)<\/b>.<\/p><p>Status: [[s_A]]<\/p><p>Alasan: [[r_A]]<\/p><p>Batas bawah setelah model A diperiksa: [[l_A]]<\/p>", "fields": {"s_A": {"t": "sel", "o": ["Terpotong", "Tak terpotong"], "a": 0, "lb": "status model A", "k": "Terpotong"}, "r_A": {"t": "sel", "o": ["Berasosiasi dengan batas bawah (Z lebih baik, batas bawah diperbarui)", "Berasosiasi dengan batas bawah alternatif (Z sama dengan batas bawah)", "Z lebih rendah dari batas bawah", "Solusi relaksasi tak layak", "Solusi masih pecahan dan Z lebih besar dari batas bawah"], "a": 0, "lb": "alasan model A", "k": "Berasosiasi dengan batas bawah (Z lebih baik, batas bawah diperbarui)"}, "l_A": {"t": "num", "lb": "batas bawah baru setelah model A", "a": 17.0, "k": "17"}}, "why": "<p>Semua x bulat → solusi bulat. Z* = 17 &gt; −∞ → batas bawah naik menjadi <b>17<\/b>; model A berasosiasi dengan batas bawah → <b>terpotong<\/b>.<\/p>"}, {"title": "Model B", "body": "<p>Batas bawah saat ini: <b>17<\/b>. Hasil relaksasi model B: <b>tak layak<\/b>.<\/p><p>Status: [[s_B]]<\/p><p>Alasan: [[r_B]]<\/p><p>Batas bawah setelah model B diperiksa: [[l_B]]<\/p>", "fields": {"s_B": {"t": "sel", "o": ["Terpotong", "Tak terpotong"], "a": 0, "lb": "status model B", "k": "Terpotong"}, "r_B": {"t": "sel", "o": ["Berasosiasi dengan batas bawah (Z lebih baik, batas bawah diperbarui)", "Berasosiasi dengan batas bawah alternatif (Z sama dengan batas bawah)", "Z lebih rendah dari batas bawah", "Solusi relaksasi tak layak", "Solusi masih pecahan dan Z lebih besar dari batas bawah"], "a": 3, "lb": "alasan model B", "k": "Solusi relaksasi tak layak"}, "l_B": {"t": "num", "lb": "batas bawah baru setelah model B", "a": 17.0, "k": "17"}}, "why": "<p>Relaksasi tak layak → model bulat pun tak layak → <b>terpotong<\/b>. Batas bawah tetap 17.<\/p>"}, {"title": "Model C", "body": "<p>Batas bawah saat ini: <b>17<\/b>. Hasil relaksasi model C: <b>x₁ = 3/2, x₂ = 4, Z = 16,5 (x₁ pecahan)<\/b>.<\/p><p>Status: [[s_C]]<\/p><p>Alasan: [[r_C]]<\/p><p>Batas bawah setelah model C diperiksa: [[l_C]]<\/p>", "fields": {"s_C": {"t": "sel", "o": ["Terpotong", "Tak terpotong"], "a": 0, "lb": "status model C", "k": "Terpotong"}, "r_C": {"t": "sel", "o": ["Berasosiasi dengan batas bawah (Z lebih baik, batas bawah diperbarui)", "Berasosiasi dengan batas bawah alternatif (Z sama dengan batas bawah)", "Z lebih rendah dari batas bawah", "Solusi relaksasi tak layak", "Solusi masih pecahan dan Z lebih besar dari batas bawah"], "a": 2, "lb": "alasan model C", "k": "Z lebih rendah dari batas bawah"}, "l_C": {"t": "num", "lb": "batas bawah baru setelah model C", "a": 17.0, "k": "17"}}, "why": "<p>Meski x₁ pecahan, Z = 16,5 &lt; 17. Cabang model C hanya menambah pembatas sehingga Z-nya tak akan lebih baik dari 16,5 → <b>terpotong<\/b>. Batas bawah tetap 17.<\/p>"}, {"title": "Model D", "body": "<p>Batas bawah saat ini: <b>17<\/b>. Hasil relaksasi model D: <b>x₁ = 7/2, x₂ = 2, Z = 19,25 (x₁ pecahan)<\/b>.<\/p><p>Status: [[s_D]]<\/p><p>Alasan: [[r_D]]<\/p><p>Batas bawah setelah model D diperiksa: [[l_D]]<\/p>", "fields": {"s_D": {"t": "sel", "o": ["Terpotong", "Tak terpotong"], "a": 1, "lb": "status model D", "k": "Tak terpotong"}, "r_D": {"t": "sel", "o": ["Berasosiasi dengan batas bawah (Z lebih baik, batas bawah diperbarui)", "Berasosiasi dengan batas bawah alternatif (Z sama dengan batas bawah)", "Z lebih rendah dari batas bawah", "Solusi relaksasi tak layak", "Solusi masih pecahan dan Z lebih besar dari batas bawah"], "a": 4, "lb": "alasan model D", "k": "Solusi masih pecahan dan Z lebih besar dari batas bawah"}, "l_D": {"t": "num", "lb": "batas bawah baru setelah model D", "a": 17.0, "k": "17"}}, "why": "<p>x₁ pecahan dan Z = 19,25 &gt; 17 → mungkin ada solusi bulat lebih baik di bawah cabangnya → <b>tak terpotong<\/b>, harus dicabangkan. Batas bawah tetap 17.<\/p>"}, {"title": "Model E", "body": "<p>Batas bawah saat ini: <b>17<\/b>. Hasil relaksasi model E: <b>x₁ = 3, x₂ = 4, Z = 19 (semua bulat)<\/b>.<\/p><p>Status: [[s_E]]<\/p><p>Alasan: [[r_E]]<\/p><p>Batas bawah setelah model E diperiksa: [[l_E]]<\/p>", "fields": {"s_E": {"t": "sel", "o": ["Terpotong", "Tak terpotong"], "a": 0, "lb": "status model E", "k": "Terpotong"}, "r_E": {"t": "sel", "o": ["Berasosiasi dengan batas bawah (Z lebih baik, batas bawah diperbarui)", "Berasosiasi dengan batas bawah alternatif (Z sama dengan batas bawah)", "Z lebih rendah dari batas bawah", "Solusi relaksasi tak layak", "Solusi masih pecahan dan Z lebih besar dari batas bawah"], "a": 0, "lb": "alasan model E", "k": "Berasosiasi dengan batas bawah (Z lebih baik, batas bawah diperbarui)"}, "l_E": {"t": "num", "lb": "batas bawah baru setelah model E", "a": 19.0, "k": "19"}}, "why": "<p>Solusi bulat dengan Z* = 19 &gt; 17 → batas bawah naik menjadi <b>19<\/b>; model E menggantikan model A sebagai model batas bawah → <b>terpotong<\/b>. Model A kini terpotong karena Z = 17 ≤ 19.<\/p>"}, {"title": "Model F", "body": "<p>Batas bawah saat ini: <b>19<\/b>. Hasil relaksasi model F: <b>x₁ = 4, x₂ = 2, Z = 19 (semua bulat)<\/b>.<\/p><p>Status: [[s_F]]<\/p><p>Alasan: [[r_F]]<\/p><p>Batas bawah setelah model F diperiksa: [[l_F]]<\/p><p>Setelah model F, apakah prosedur berhenti? [[h_F]]<\/p>", "fields": {"s_F": {"t": "sel", "o": ["Terpotong", "Tak terpotong"], "a": 0, "lb": "status model F", "k": "Terpotong"}, "r_F": {"t": "sel", "o": ["Berasosiasi dengan batas bawah (Z lebih baik, batas bawah diperbarui)", "Berasosiasi dengan batas bawah alternatif (Z sama dengan batas bawah)", "Z lebih rendah dari batas bawah", "Solusi relaksasi tak layak", "Solusi masih pecahan dan Z lebih besar dari batas bawah"], "a": 1, "lb": "alasan model F", "k": "Berasosiasi dengan batas bawah alternatif (Z sama dengan batas bawah)"}, "l_F": {"t": "num", "lb": "batas bawah baru setelah model F", "a": 19.0, "k": "19"}, "h_F": {"t": "sel", "o": ["Ya, semua model terpotong", "Tidak, masih ada model tak terpotong"], "a": 1, "lb": "apakah prosedur berhenti?", "k": "Tidak, masih ada model tak terpotong"}}, "why": "<p>Solusi bulat dengan Z* = 19 = batas bawah → model F berasosiasi dengan batas bawah <b>alternatif<\/b> → <b>terpotong<\/b>. Batas bawah tetap 19. Model D (Z = 19,25 &gt; 19) masih tak terpotong sehingga prosedur <b>belum berhenti<\/b>.<\/p>"}]}, {"id": "isian9-3", "title": "Bilangan bulat tercampur", "kind": "Tercampur", "intro": "<p>Pecahkan model <b>bilangan bulat tercampur<\/b> berikut dengan branch-and-bound. Hanya x₂ yang harus bulat; x₁ kontinu.<\/p><div class='model'>Memaksimumkan Z = 4x₁ + 8x₂<br>dengan pembatas:<br>&nbsp;&nbsp;x₁ + 3x₂ ≤ 16<br>&nbsp;&nbsp;3x₁ + 5x₂ ≤ 30<br>&nbsp;&nbsp;x₁ ≥ 0, &nbsp;x₂ ≥ 0 dan bilangan bulat<\/div>", "steps": [{"title": "Model 0 (relaksasi)", "body": "<p>Model 0: x₁ = [[a1]], x₂ = [[a2]], Z = [[a3]]<\/p><p>Variabel yang harus diperiksa kebulatannya: [[a4]]. &nbsp;Status model 0: [[a5]]<\/p><p>Pencabangan pada x₂: model 1 dengan x₂ ≤ [[a6]], model 2 dengan x₂ ≥ [[a7]]<\/p>", "fields": {"a1": {"t": "num", "lb": "x₁ model 0", "a": 2.5, "k": "5/2 (≈ 2,5)"}, "a2": {"t": "num", "lb": "x₂ model 0", "a": 4.5, "k": "9/2 (≈ 4,5)"}, "a3": {"t": "num", "lb": "Z model 0", "a": 46.0, "k": "46"}, "a4": {"t": "sel", "o": ["hanya x₂", "hanya x₁", "x₁ dan x₂"], "a": 0, "lb": "variabel yang diperiksa kebulatannya", "k": "hanya x₂"}, "a5": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas bawah)", "Terpotong (Z tidak lebih baik dari batas bawah)", "Terpotong (tak layak)", "Tak terpotong"], "a": 3, "lb": "status model 0", "k": "Tak terpotong"}, "a6": {"t": "num", "lb": "batas atas x₂ model 1", "a": 4.0, "k": "4"}, "a7": {"t": "num", "lb": "batas bawah x₂ model 2", "a": 5.0, "k": "5"}}, "why": "<p>Titik potong x₁ + 3x₂ = 16 dan 3x₁ + 5x₂ = 30: x₁ = 5/2, x₂ = 9/2, Z = 10 + 36 = <b>46<\/b>.<\/p><p>Hanya <b>x₂<\/b> yang diwajibkan bulat; x₁ kontinu sehingga x₁ = 5/2 tidak perlu dicabangkan. x₂ = 9/2 pecahan → model 0 <b>tak terpotong<\/b>.<\/p><p>β = 9/2 → ⌊β⌋ = 4: model 1 = model 0 + <b>x₂ ≤ 4<\/b>, model 2 = model 0 + <b>x₂ ≥ 5<\/b>.<\/p>"}, {"title": "Model 1 (x₂ ≤ 4)", "body": "<p>Model 1: x₂ = 4, x₁ = [[b1]], Z = [[b2]]<\/p><p>Apakah solusinya memenuhi syarat bulat? [[b3]]<\/p><p>Batas bawah baru: [[b4]]. &nbsp;Status model 1: [[b5]]<\/p>", "fields": {"b1": {"t": "num", "lb": "x₁ model 1", "a": 3.3333333333333335, "k": "10/3 (≈ 3,3333)"}, "b2": {"t": "num", "lb": "Z model 1", "a": 45.333333333333336, "k": "136/3 (≈ 45,3333)"}, "b3": {"t": "sel", "o": ["Ya (x₂ bulat, x₁ boleh pecahan)", "Tidak (x₁ pecahan sehingga harus dicabangkan)"], "a": 0, "lb": "apakah solusi model 1 memenuhi syarat bulat?", "k": "Ya (x₂ bulat, x₁ boleh pecahan)"}, "b4": {"t": "num", "lb": "batas bawah baru", "a": 45.333333333333336, "k": "136/3 (≈ 45,3333)"}, "b5": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas bawah)", "Terpotong (Z tidak lebih baik dari batas bawah)", "Terpotong (tak layak)", "Tak terpotong"], "a": 0, "lb": "status model 1", "k": "Terpotong (berasosiasi dengan batas bawah)"}}, "why": "<p>Dengan x₂ = 4: x₁ + 12 ≤ 16 → x₁ ≤ 4; 3x₁ + 20 ≤ 30 → x₁ ≤ 10/3. Jadi x₁ = <b>10/3<\/b>, Z = 40/3 + 32 = <b>136/3 ≈ 45,33<\/b>.<\/p><p>x₂ = 4 bulat dan x₁ memang boleh pecahan → solusi memenuhi syarat. Z* = 136/3 &gt; −∞ → batas bawah = <b>136/3<\/b>, model 1 <b>terpotong<\/b>.<\/p>"}, {"title": "Model 2 (x₂ ≥ 5)", "body": "<p>Model 2: x₁ = [[c1]], x₂ = [[c2]], Z = [[c3]]<\/p><p>Status model 2: [[c4]]<\/p>", "fields": {"c1": {"t": "num", "lb": "x₁ model 2", "a": 1.0, "k": "1"}, "c2": {"t": "num", "lb": "x₂ model 2", "a": 5.0, "k": "5"}, "c3": {"t": "num", "lb": "Z model 2", "a": 44.0, "k": "44"}, "c4": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas bawah)", "Terpotong (Z tidak lebih baik dari batas bawah)", "Terpotong (tak layak)", "Tak terpotong"], "a": 1, "lb": "status model 2", "k": "Terpotong (Z tidak lebih baik dari batas bawah)"}}, "why": "<p>Dengan x₂ ≥ 5 dan x₁ + 3x₂ ≤ 16: x₁ ≤ 16 − 15 = 1. Titik (1, 5): 3 + 25 = 28 ≤ 30 ✓, Z = 4 + 40 = <b>44<\/b>.<\/p><p>Z = 44 &lt; 136/3 ≈ 45,33 → Z tidak lebih baik dari batas bawah → <b>terpotong<\/b>.<\/p>"}, {"title": "Kesimpulan", "body": "<p>Semua model terpotong. Solusi optimal: x₁ = [[d1]], x₂ = [[d2]], Z = [[d3]]<\/p><p>Banyak model yang dipecahkan: [[d4]]. &nbsp;Selisih Z relaksasi model 0 dan Z optimal: [[d5]]<\/p>", "fields": {"d1": {"t": "num", "lb": "x₁ optimal", "a": 3.3333333333333335, "k": "10/3 (≈ 3,3333)"}, "d2": {"t": "num", "lb": "x₂ optimal", "a": 4.0, "k": "4"}, "d3": {"t": "num", "lb": "Z optimal", "a": 45.333333333333336, "k": "136/3 (≈ 45,3333)"}, "d4": {"t": "num", "lb": "banyak model", "a": 3.0, "k": "3"}, "d5": {"t": "num", "lb": "selisih Z relaksasi awal dan Z optimal", "a": 0.6666666666666666, "k": "2/3 (≈ 0,6667)"}}, "why": "<div class=\"tw\"><table class=\"tbx\"><tr><th>Model<\/th><th>Pembatas tambahan<\/th><th>Solusi<\/th><th>Z<\/th><th>Status<\/th><\/tr><tr><td class=\"lb\">0<\/td><td>—<\/td><td>(5/2, 9/2)<\/td><td>46<\/td><td>dicabangkan<\/td><\/tr><tr><td class=\"lb\">1<\/td><td>x₂ ≤ 4<\/td><td>(10/3, 4)<\/td><td>136/3<\/td><td>terpotong · batas bawah<\/td><\/tr><tr><td class=\"lb\">2<\/td><td>x₂ ≥ 5<\/td><td>(1, 5)<\/td><td>44<\/td><td>terpotong (Z ≤ batas bawah)<\/td><\/tr><\/table><\/div><p>Optimal: <b>x₁ = 10/3, x₂ = 4, Z = 136/3<\/b>. Selisih 46 − 136/3 = <b>2/3<\/b>. Tiga model dipecahkan.<\/p><p>Perhatikan hasilnya mengandung x₁ pecahan: itu sah karena x₁ memang tidak diwajibkan bulat.<\/p>"}]}, {"id": "isian9-4", "title": "Masalah penugasan (minimisasi)", "kind": "Penugasan", "intro": "<p>Empat petugas dan empat tugas. Biaya penugasan ditunjukkan pada tabel (petugas 3 tidak dapat mengerjakan tugas 4, sehingga biayanya M, bilangan sangat besar). Minimumkan total biaya dengan <b>branch-and-bound<\/b>.<\/p><div class=\"tw\"><table class=\"tbx\"><tr><th>biaya<\/th><th>Tugas 1<\/th><th>Tugas 2<\/th><th>Tugas 3<\/th><th>Tugas 4<\/th><\/tr><tr><td class=\"lb\">Petugas 1<\/td><td class=\"\">7<\/td><td class=\"\">3<\/td><td class=\"\">5<\/td><td class=\"\">9<\/td><\/tr><tr><td class=\"lb\">Petugas 2<\/td><td class=\"\">7<\/td><td class=\"\">8<\/td><td class=\"\">3<\/td><td class=\"\">9<\/td><\/tr><tr><td class=\"lb\">Petugas 3<\/td><td class=\"\">8<\/td><td class=\"\">3<\/td><td class=\"\">5<\/td><td class=\"\">M<\/td><\/tr><tr><td class=\"lb\">Petugas 4<\/td><td class=\"\">6<\/td><td class=\"\">9<\/td><td class=\"\">9<\/td><td class=\"\">3<\/td><\/tr><\/table><\/div><p class='mut'>Aturan: relaksasi mengabaikan syarat “tiap tugas satu petugas” sehingga tiap petugas memilih biaya terkecil di antara tugas yang belum ditetapkan pada petugas lain. Cabangkan masalah tak terpotong dengan Z terkecil pada petugas bebas bernomor terkecil. Batas atas awal +∞.<\/p>", "steps": [{"title": "Masalah 0 (relaksasi)", "body": "<p>Tiap petugas memilih tugas berbiaya terkecil: petugas 1 → tugas [[a1]], petugas 2 → [[a2]], petugas 3 → [[a3]], petugas 4 → [[a4]]<\/p><p>Total biaya Z = [[a5]]. &nbsp;Solusi: [[a6]]<\/p>", "fields": {"a1": {"t": "num", "lb": "tugas petugas 1 (masalah 0)", "a": 2.0, "k": "2"}, "a2": {"t": "num", "lb": "tugas petugas 2 (masalah 0)", "a": 3.0, "k": "3"}, "a3": {"t": "num", "lb": "tugas petugas 3 (masalah 0)", "a": 2.0, "k": "2"}, "a4": {"t": "num", "lb": "tugas petugas 4 (masalah 0)", "a": 4.0, "k": "4"}, "a5": {"t": "num", "lb": "Z masalah 0", "a": 12.0, "k": "12"}, "a6": {"t": "sel", "o": ["Layak (tiap tugas dikerjakan satu petugas)", "Tak layak"], "a": 1, "lb": "kelayakan masalah 0", "k": "Tak layak"}}, "why": "<div class=\"tw\"><table class=\"tbx\"><tr><th>biaya<\/th><th>Tugas 1<\/th><th>Tugas 2<\/th><th>Tugas 3<\/th><th>Tugas 4<\/th><\/tr><tr><td class=\"lb\">Petugas 1<\/td><td class=\"\">7<\/td><td class=\"\">3<\/td><td class=\"\">5<\/td><td class=\"\">9<\/td><\/tr><tr><td class=\"lb\">Petugas 2<\/td><td class=\"\">7<\/td><td class=\"\">8<\/td><td class=\"\">3<\/td><td class=\"\">9<\/td><\/tr><tr><td class=\"lb\">Petugas 3<\/td><td class=\"\">8<\/td><td class=\"\">3<\/td><td class=\"\">5<\/td><td class=\"\">M<\/td><\/tr><tr><td class=\"lb\">Petugas 4<\/td><td class=\"\">6<\/td><td class=\"\">9<\/td><td class=\"\">9<\/td><td class=\"\">3<\/td><\/tr><\/table><\/div><p>Biaya terkecil tiap baris: petugas 1 → tugas 2 (3), petugas 2 → tugas 3 (3), petugas 3 → tugas 2 (3), petugas 4 → tugas 4 (3). Z = 3 + 3 + 3 + 3 = <b>12<\/b>.<\/p><p>Tugas 2 dipilih dua petugas (1 dan 3) dan tugas 1 tak dipilih siapa pun → <b>tak layak<\/b>. Batas atas awal Z̄ = +∞ (minimisasi), model 0 tak terpotong.<\/p>"}, {"title": "Iterasi 1: cabangkan petugas 1", "body": "<p>Petugas 1 (bebas, indeks terkecil) ditetapkan pada tiap tugas bebas. Banyak masalah baru: [[b1]]<\/p><p>Z masalah 1 (1→1) = [[b2]], masalah 2 (1→2) = [[b3]], masalah 3 (1→3) = [[b4]], masalah 4 (1→4) = [[b5]]<\/p><p>Batas atas setelah iterasi 1: [[b6]]. &nbsp;Status masalah 2: [[b7]]<\/p>", "fields": {"b1": {"t": "num", "lb": "banyak masalah baru", "a": 4.0, "k": "4"}, "b2": {"t": "num", "lb": "Z masalah 1", "a": 16.0, "k": "16"}, "b3": {"t": "num", "lb": "Z masalah 2", "a": 14.0, "k": "14"}, "b4": {"t": "num", "lb": "Z masalah 3", "a": 18.0, "k": "18"}, "b5": {"t": "num", "lb": "Z masalah 4", "a": 21.0, "k": "21"}, "b6": {"t": "num", "lb": "batas atas", "a": 16.0, "k": "16"}, "b7": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas atas)", "Terpotong (berasosiasi dengan batas atas alternatif)", "Terpotong (Z tidak lebih kecil dari batas atas)", "Tak terpotong"], "a": 3, "lb": "status masalah 2", "k": "Tak terpotong"}}, "why": "<p>Tiap masalah menetapkan petugas 1 pada tugas j, dan tugas j tak tersedia bagi petugas lain.<\/p><div class=\"tw\"><table class=\"tbx\"><tr><th>Masalah<\/th><th>Penetapan<\/th><th>Solusi (petugas→tugas)<\/th><th>Z<\/th><th>Layak?<\/th><\/tr><tr><td class=\"lb\">1<\/td><td>1→1<\/td><td>1→1, 2→3, 3→2, 4→4<\/td><td>7+3+3+3 = 16<\/td><td>Layak<\/td><\/tr><tr><td class=\"lb\">2<\/td><td>1→2<\/td><td>1→2, 2→3, 3→3, 4→4<\/td><td>3+3+5+3 = 14<\/td><td>Tak layak (tugas 3 dua kali)<\/td><\/tr><tr><td class=\"lb\">3<\/td><td>1→3<\/td><td>1→3, 2→1, 3→2, 4→4<\/td><td>5+7+3+3 = 18<\/td><td>Layak<\/td><\/tr><tr><td class=\"lb\">4<\/td><td>1→4<\/td><td>1→4, 2→3, 3→2, 4→1<\/td><td>9+3+3+6 = 21<\/td><td>Layak<\/td><\/tr><\/table><\/div><p>Masalah 1 layak dengan Z = 16 &lt; +∞ → <b>batas atas = 16<\/b> (masalah 1 berasosiasi dengan batas atas). Masalah 3 (18) dan 4 (21) layak tetapi 18 ≥ 16 dan 21 ≥ 16 → terpotong.<\/p><p>Masalah 2 tak layak dengan Z = 14 &lt; 16 → <b>tak terpotong<\/b> karena pencabangannya masih mungkin memberi Z &lt; 16.<\/p>"}, {"title": "Iterasi 2: cabangkan masalah 2", "body": "<p>Masalah 2 (petugas 1 → tugas 2) dicabangkan. Petugas bebas berikutnya: petugas [[c1]]. Banyak masalah baru (tugas bebas 1, 3, 4): [[c2]]<\/p><p>Z masalah 5 (2→1) = [[c3]], masalah 6 (2→3) = [[c4]], masalah 7 (2→4) = [[c5]]<\/p><p>Banyak masalah tak terpotong yang tersisa: [[c6]]<\/p>", "fields": {"c1": {"t": "num", "lb": "petugas yang dicabangkan (iterasi 2)", "a": 2.0, "k": "2"}, "c2": {"t": "num", "lb": "banyak masalah baru", "a": 3.0, "k": "3"}, "c3": {"t": "num", "lb": "Z masalah 5", "a": 18.0, "k": "18"}, "c4": {"t": "num", "lb": "Z masalah 6", "a": 17.0, "k": "17"}, "c5": {"t": "num", "lb": "Z masalah 7", "a": 23.0, "k": "23"}, "c6": {"t": "num", "lb": "banyak masalah tak terpotong tersisa", "a": 0.0, "k": "0"}}, "why": "<div class=\"tw\"><table class=\"tbx\"><tr><th>Masalah<\/th><th>Penetapan<\/th><th>Solusi<\/th><th>Z<\/th><\/tr><tr><td class=\"lb\">5<\/td><td>1→2, 2→1<\/td><td>1→2, 2→1, 3→3, 4→4<\/td><td>3+7+5+3 = 18<\/td><\/tr><tr><td class=\"lb\">6<\/td><td>1→2, 2→3<\/td><td>1→2, 2→3, 3→1, 4→4<\/td><td>3+3+8+3 = 17<\/td><\/tr><tr><td class=\"lb\">7<\/td><td>1→2, 2→4<\/td><td>1→2, 2→4, 3→3, 4→1<\/td><td>3+9+5+6 = 23<\/td><\/tr><\/table><\/div><p>Ketiganya layak, tetapi 18, 17, dan 23 semuanya ≥ batas atas 16 → <b>terpotong<\/b>. Tidak ada lagi masalah tak terpotong, prosedur berhenti.<\/p>"}, {"title": "Solusi optimal", "body": "<p>Solusi optimal: petugas 1 → tugas [[d1]], petugas 2 → tugas [[d2]], petugas 3 → tugas [[d3]], petugas 4 → tugas [[d4]]<\/p><p>Total biaya = [[d5]]. &nbsp;Banyak masalah dipecahkan (masalah 0 sampai 7): [[d6]]. &nbsp;[[d7]]<\/p>", "fields": {"d1": {"t": "num", "lb": "tugas petugas 1", "a": 1.0, "k": "1"}, "d2": {"t": "num", "lb": "tugas petugas 2", "a": 3.0, "k": "3"}, "d3": {"t": "num", "lb": "tugas petugas 3", "a": 2.0, "k": "2"}, "d4": {"t": "num", "lb": "tugas petugas 4", "a": 4.0, "k": "4"}, "d5": {"t": "num", "lb": "total biaya optimal", "a": 16.0, "k": "16"}, "d6": {"t": "num", "lb": "banyak masalah yang dipecahkan", "a": 8.0, "k": "8"}, "d7": {"t": "sel", "o": ["Ya, ada solusi optimal alternatif", "Tidak, solusi optimal tunggal"], "a": 1, "lb": "solusi alternatif", "k": "Tidak, solusi optimal tunggal"}}, "why": "<p>Semua masalah terpotong dan masalah 1 berasosiasi dengan batas atas → solusi optimal = solusi masalah 1: <b>1→1, 2→3, 3→2, 4→4<\/b> dengan biaya 7 + 3 + 3 + 3 = <b>16<\/b>.<\/p><p>Tidak ada masalah lain yang layak dengan Z = 16, sehingga tidak ada batas atas alternatif: solusi tunggal. Delapan masalah dipecahkan (0 sampai 7). Pemeriksaan brute force atas 24 permutasi juga memberi minimum 16.<\/p>"}]}, {"id": "isian9-5", "title": "Soal cerita: rute kurir (TSP)", "kind": "Penjual berkeliling", "intro": "<div class='story'><b>Soal cerita.<\/b> Seorang kurir berangkat dari gudang (titik 0), mengunjungi empat toko (titik 1 sampai 4) tepat satu kali, lalu kembali ke gudang. Karena ada jalan satu arah, jarak (km) dari i ke j dapat berbeda dengan jarak dari j ke i (tabel). Kurir ingin rute terpendek.<\/div><div class=\"tw\"><table class=\"tbx\"><tr><th>dari \\ ke<\/th><th>0<\/th><th>1<\/th><th>2<\/th><th>3<\/th><th>4<\/th><\/tr><tr><td class=\"lb\">0 (gudang)<\/td><td class=\"\">M<\/td><td class=\"\">5<\/td><td class=\"\">4<\/td><td class=\"\">7<\/td><td class=\"\">3<\/td><\/tr><tr><td class=\"lb\">1<\/td><td class=\"\">9<\/td><td class=\"\">M<\/td><td class=\"\">2<\/td><td class=\"\">5<\/td><td class=\"\">4<\/td><\/tr><tr><td class=\"lb\">2<\/td><td class=\"\">9<\/td><td class=\"\">3<\/td><td class=\"\">M<\/td><td class=\"\">7<\/td><td class=\"\">7<\/td><\/tr><tr><td class=\"lb\">3<\/td><td class=\"\">6<\/td><td class=\"\">6<\/td><td class=\"\">4<\/td><td class=\"\">M<\/td><td class=\"\">7<\/td><\/tr><tr><td class=\"lb\">4<\/td><td class=\"\">4<\/td><td class=\"\">9<\/td><td class=\"\">4<\/td><td class=\"\">3<\/td><td class=\"\">M<\/td><\/tr><\/table><\/div><p class='mut'>Pertama dapatkan tur dengan <b>nearest neighbor<\/b>, lalu cari tur optimal dengan <b>branch-and-bound<\/b> (relaksasi penugasan dengan d<sub>ii<\/sub> = M; hasil metode Hungarian diberikan). Cabangkan masalah tak terpotong dengan Z terkecil, pada subtur dengan busur paling sedikit. Batas atas awal +∞.<\/p>", "steps": [{"title": "Heuristik nearest neighbor dari gudang", "body": "<p>Mulai di titik 0. Urutan kunjungan: 0 → [[e1]] → [[e2]] → [[e3]] → [[e4]] → 0<\/p><p>Total jarak tur nearest neighbor: [[e5]] km<\/p>", "fields": {"e1": {"t": "var", "a": ["4"], "lb": "kota ke-2 (NN)", "k": "4"}, "e2": {"t": "var", "a": ["3"], "lb": "kota ke-3 (NN)", "k": "3"}, "e3": {"t": "var", "a": ["2"], "lb": "kota ke-4 (NN)", "k": "2"}, "e4": {"t": "var", "a": ["1"], "lb": "kota ke-5 (NN)", "k": "1"}, "e5": {"t": "num", "lb": "total jarak nearest neighbor", "a": 22.0, "k": "22"}}, "why": "<p>Dari titik terakhir pilih titik <b>belum dikunjungi<\/b> yang terdekat:<\/p><ul><li>Dari 0: min{5, 4, 7, 3} = 3 → titik <b>4<\/b><\/li><li>Dari 4: min{d₄₁ = 9, d₄₂ = 4, d₄₃ = 3} = 3 → titik <b>3<\/b><\/li><li>Dari 3: min{d₃₁ = 6, d₃₂ = 4} = 4 → titik <b>2<\/b><\/li><li>Dari 2: hanya titik 1 (d₂₁ = 3) → titik <b>1<\/b><\/li><li>Kembali: d₁₀ = 9<\/li><\/ul><p>Z = 3 + 3 + 4 + 3 + 9 = <b>22<\/b> km. Ini solusi layak, tetapi nearest neighbor <b>tidak menjamin optimal<\/b>.<\/p>"}, {"title": "Masalah 0 (relaksasi penugasan)", "body": "<p>Dengan d<sub>ii<\/sub> = M, metode Hungarian memberi penugasan optimal T = {(0,4), (1,2), (2,1), (3,0), (4,3)}.<\/p><p>Total jarak Z = [[f1]]. &nbsp;Banyak subtur: [[f2]]<\/p><p>Subtur dengan busur paling sedikit: [[f3]]<\/p><p>Masalah 1 melarang busur ([[f4]]) dan masalah 2 melarang busur ([[f5]]) <span class='mut'>(tulis i,j)<\/span><\/p>", "fields": {"f1": {"t": "num", "lb": "Z masalah 0", "a": 17.0, "k": "17"}, "f2": {"t": "num", "lb": "banyak subtur masalah 0", "a": 2.0, "k": "2"}, "f3": {"t": "sel", "o": ["{(1,2), (2,1)}", "{(0,4), (4,3), (3,0)}"], "a": 0, "lb": "subtur yang dipilih", "k": "{(1,2), (2,1)}"}, "f4": {"t": "var", "a": ["1,2", "12", "x12", "d12", "1-2", "1→2", "1>2", "1,2"], "lb": "busur dilarang pada masalah 1", "k": "1,2"}, "f5": {"t": "var", "a": ["2,1", "21", "x21", "d21", "2-1", "2→1", "2>1", "2,1"], "lb": "busur dilarang pada masalah 2", "k": "2,1"}}, "why": "<p>Z = d₀₄ + d₁₂ + d₂₁ + d₃₀ + d₄₃ = 3 + 2 + 3 + 6 + 3 = <b>17<\/b>.<\/p><p>Busur menghasilkan dua subtur: <b>0→4→3→0<\/b> (3 busur) dan <b>1→2→1<\/b> (2 busur). Bukan satu tur utuh → masalah 0 tak layak sebagai TSP, <b>tak terpotong<\/b> (batas atas +∞).<\/p><p>Pilih subtur dengan busur paling sedikit: {(1,2), (2,1)}, k = 2 → dua masalah baru: <b>masalah 1<\/b> dengan x₁₂ = 0 (d₁₂ = M) dan <b>masalah 2<\/b> dengan x₂₁ = 0 (d₂₁ = M).<\/p>"}, {"title": "Masalah 1 dan 2, lalu cabangkan", "body": "<p>Hasil Hungarian: masalah 1 → T = {(0,4), (1,3), (3,2), (2,1), (4,0)}; masalah 2 → T = {(0,4), (1,2), (2,3), (3,1), (4,0)}.<\/p><p>Z masalah 1 = [[g1]]. &nbsp;Z masalah 2 = [[g2]]. &nbsp;Banyak subtur pada masalah 1: [[g3]]<\/p><p>Masalah yang dicabangkan berikutnya: [[g4]]. Subtur terpendeknya {(0,4), (4,0)}: masalah 3 melarang busur ([[g5]]) dan masalah 4 melarang busur ([[g6]])<\/p>", "fields": {"g1": {"t": "num", "lb": "Z masalah 1", "a": 19.0, "k": "19"}, "g2": {"t": "num", "lb": "Z masalah 2", "a": 22.0, "k": "22"}, "g3": {"t": "num", "lb": "banyak subtur masalah 1", "a": 2.0, "k": "2"}, "g4": {"t": "sel", "o": ["Masalah 1 (Z terkecil)", "Masalah 2"], "a": 0, "lb": "masalah yang dicabangkan", "k": "Masalah 1 (Z terkecil)"}, "g5": {"t": "var", "a": ["0,4", "04", "x04", "d04", "0-4", "0→4", "0>4", "0,4"], "lb": "busur dilarang pada masalah 3", "k": "0,4"}, "g6": {"t": "var", "a": ["4,0", "40", "x40", "d40", "4-0", "4→0", "4>0", "4,0"], "lb": "busur dilarang pada masalah 4", "k": "4,0"}}, "why": "<p><b>Masalah 1:<\/b> 3 + 5 + 4 + 3 + 4 = d₀₄ + d₁₃ + d₃₂ + d₂₁ + d₄₀ = <b>19<\/b>. Subtur: 0↔4 (2 busur) dan 1→3→2→1 (3 busur) → tak layak.<\/p><p><b>Masalah 2:<\/b> d₀₄ + d₁₂ + d₂₃ + d₃₁ + d₄₀ = 3 + 2 + 7 + 6 + 4 = <b>22<\/b>. Subtur: 0↔4 dan 1→2→3→1 → tak layak.<\/p><p>Belum ada tur layak, batas atas masih +∞, jadi kedua masalah tak terpotong. Dipilih Z terkecil: <b>masalah 1<\/b> (19 &lt; 22). Subtur terpendek: {(0,4), (4,0)} → masalah 3 (d₀₄ = M) dan masalah 4 (d₄₀ = M), keduanya turunan masalah 1.<\/p>"}, {"title": "Masalah 3 dan 4, batas atas, status", "body": "<p>Hasil Hungarian: masalah 3 → T = {(0,2), (2,1), (1,4), (4,3), (3,0)} (satu tur); masalah 4 menghasilkan tur yang sama.<\/p><p>Z masalah 3 = [[h1]]. &nbsp;Batas atas setelah iterasi ini: [[h2]]. &nbsp;Status masalah 3: [[h3]]<\/p><p>Z masalah 4 = [[h4]]. &nbsp;Status masalah 4: [[h5]]. &nbsp;Status masalah 2 (Z = 22): [[h6]]<\/p>", "fields": {"h1": {"t": "num", "lb": "Z masalah 3", "a": 20.0, "k": "20"}, "h2": {"t": "num", "lb": "batas atas", "a": 20.0, "k": "20"}, "h3": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas atas)", "Terpotong (berasosiasi dengan batas atas alternatif)", "Terpotong (Z lebih besar dari batas atas)", "Tak terpotong"], "a": 0, "lb": "status masalah 3", "k": "Terpotong (berasosiasi dengan batas atas)"}, "h4": {"t": "num", "lb": "Z masalah 4", "a": 20.0, "k": "20"}, "h5": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas atas)", "Terpotong (berasosiasi dengan batas atas alternatif)", "Terpotong (Z lebih besar dari batas atas)", "Tak terpotong"], "a": 1, "lb": "status masalah 4", "k": "Terpotong (berasosiasi dengan batas atas alternatif)"}, "h6": {"t": "sel", "o": ["Terpotong (berasosiasi dengan batas atas)", "Terpotong (berasosiasi dengan batas atas alternatif)", "Terpotong (Z lebih besar dari batas atas)", "Tak terpotong"], "a": 2, "lb": "status masalah 2", "k": "Terpotong (Z lebih besar dari batas atas)"}}, "why": "<p><b>Masalah 3:<\/b> tur 0→2→1→4→3→0 dengan Z = d₀₂ + d₂₁ + d₁₄ + d₄₃ + d₃₀ = 4 + 3 + 4 + 3 + 6 = <b>20<\/b>. Satu tur utuh → layak. Z = 20 &lt; +∞ → <b>batas atas = 20<\/b>; masalah 3 berasosiasi dengan batas atas → terpotong.<\/p><p><b>Masalah 4:<\/b> busur (4,0) dilarang tidak memengaruhi tur di atas (tur itu memakai (4,3), bukan (4,0)), sehingga tur yang sama dan Z = <b>20<\/b> = batas atas → berasosiasi dengan batas atas <b>alternatif<\/b> → terpotong.<\/p><p><b>Masalah 2:<\/b> Z = 22 &gt; 20 → terpotong karena Z lebih besar dari batas atas.<\/p>"}, {"title": "Tur optimal dan perbandingan", "body": "<p>Semua masalah terpotong. Tur optimal: 0 → [[i1]] → [[i2]] → [[i3]] → [[i4]] → 0, total jarak [[i5]] km.<\/p><p>Selisih tur nearest neighbor (22 km) terhadap optimal: [[i6]] km. &nbsp;Banyak masalah yang dipecahkan (0 sampai 4): [[i7]]<\/p>", "fields": {"i1": {"t": "var", "a": ["2"], "lb": "kota ke-2 pada tur optimal", "k": "2"}, "i2": {"t": "var", "a": ["1"], "lb": "kota ke-3", "k": "1"}, "i3": {"t": "var", "a": ["4"], "lb": "kota ke-4", "k": "4"}, "i4": {"t": "var", "a": ["3"], "lb": "kota ke-5", "k": "3"}, "i5": {"t": "num", "lb": "Z optimal", "a": 20.0, "k": "20"}, "i6": {"t": "num", "lb": "selisih nearest neighbor dan optimal", "a": 2.0, "k": "2"}, "i7": {"t": "num", "lb": "banyak masalah dipecahkan", "a": 5.0, "k": "5"}}, "why": "<div class=\"tw\"><table class=\"tbx\"><caption>Pohon branch-and-bound TSP<\/caption><tr><th>Masalah<\/th><th>Pembatas tambahan<\/th><th>Subtur / tur<\/th><th>Z<\/th><th>Status<\/th><\/tr><tr><td class=\"lb\">0<\/td><td>—<\/td><td>{0,4,3}, {1,2}<\/td><td>17<\/td><td>dicabangkan<\/td><\/tr><tr><td class=\"lb\">1<\/td><td>d₁₂ = M<\/td><td>{0,4}, {1,3,2}<\/td><td>19<\/td><td>dicabangkan<\/td><\/tr><tr><td class=\"lb\">2<\/td><td>d₂₁ = M<\/td><td>{0,4}, {1,2,3}<\/td><td>22<\/td><td>terpotong (Z &gt; 20)<\/td><\/tr><tr><td class=\"lb\">3<\/td><td>d₁₂, d₀₄ = M<\/td><td>0→2→1→4→3→0<\/td><td>20<\/td><td>batas atas<\/td><\/tr><tr><td class=\"lb\">4<\/td><td>d₁₂, d₄₀ = M<\/td><td>tur sama<\/td><td>20<\/td><td>batas atas alternatif<\/td><\/tr><\/table><\/div><p>Solusi optimal berasal dari masalah batas atas: <b>0→2→1→4→3→0, Z = 20 km<\/b> (brute force atas 24 tur juga memberi 20). Nearest neighbor 22 km → selisih 2 km (10% di atas optimal), contoh bahwa heuristik cepat tetapi tak menjamin optimal global.<\/p>"}]}];
+
+/* ===== util ===== */
+const $ = s => document.querySelector(s);
+const PTS_OK = 3, PTS_BAD = -1, MAXP = 20;
+const LETTERS = ["W","A","S","D"];
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const fmt = v => (v>0?"+":v<0?"−":"")+Math.abs(v);
+const nf1 = v => (Math.round(v*10)/10).toLocaleString("id-ID",{maximumFractionDigits:1});
+const babOf = id => BAB.find(b=>b.id===id);
+const SECTIONS=["start","quiz","drill","result","resultIS"];
+function show(id){ SECTIONS.forEach(s=>$("#"+s).classList.toggle("hidden",s!==id)); window.scrollTo(0,0); }
+const cfg = { mode:null, babs:new Set(BAB.map(b=>b.id)), shufQ:true, shufO:true, probs:new Set(PROBS.map(p=>p.id)), shufI:false };
+let S=null, D=null, modalYes=null;
+
+/* ===== layar awal ===== */
+function showSetup(){
+  $("#modeCard").classList.toggle("hide",cfg.mode!==null);
+  $("#setupMC").classList.toggle("hide",cfg.mode!=="mc");
+  $("#setupIS").classList.toggle("hide",cfg.mode!=="is");
+}
+$("#pickMC").onclick=()=>{cfg.mode="mc";showSetup();window.scrollTo(0,0);};
+$("#pickIS").onclick=()=>{cfg.mode="is";showSetup();window.scrollTo(0,0);};
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{cfg.mode=null;showSetup();});
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{cfg.mode=null;S=null;D=null;showSetup();show("start");});
+
+function renderChapters(){
+  const box=$("#chapters"); box.innerHTML="";
+  BAB.forEach(b=>{
+    const n=ITEMS.filter(x=>x.bab===b.id).length;
+    const el=document.createElement("button");
+    el.className="chap"; el.setAttribute("aria-pressed",cfg.babs.has(b.id));
+    el.innerHTML=`<span class="box"></span><span><b>${b.short}: ${b.name}</b><span>${n} soal</span></span>`;
+    el.onclick=()=>{ cfg.babs.has(b.id)?cfg.babs.delete(b.id):cfg.babs.add(b.id); renderChapters(); updateSummary(); };
+    box.appendChild(el);
+  });
+}
+function updateSummary(){
+  const n=ITEMS.filter(x=>cfg.babs.has(x.bab)).length;
+  $("#selCount").textContent=`${cfg.babs.size} dari ${BAB.length} bagian dipilih`;
+  $("#summary").innerHTML = n ? `<b>${n} soal</b>, tanpa batas waktu. Poin maksimum <b>+${n*PTS_OK}</b>.` : "Pilih minimal satu bagian.";
+  $("#startBtn").disabled = !n;
+}
+$("#tgQ").onclick=e=>{cfg.shufQ=!cfg.shufQ;e.currentTarget.setAttribute("aria-pressed",cfg.shufQ);};
+$("#tgO").onclick=e=>{cfg.shufO=!cfg.shufO;e.currentTarget.setAttribute("aria-pressed",cfg.shufO);};
+
+function totalFields(p){ return p.steps.reduce((a,s)=>a+Object.keys(s.fields).length,0); }
+function renderProbs(){
+  const box=$("#probs"); box.innerHTML="";
+  PROBS.forEach((p,i)=>{
+    const el=document.createElement("button");
+    el.className="chap"; el.setAttribute("aria-pressed",cfg.probs.has(p.id));
+    el.innerHTML=`<span class="box"></span><span><b>Soal ${i+1}: ${p.title}</b><span>${totalFields(p)} isian · ${p.steps.length} langkah pembahasan</span></span>`;
+    el.onclick=()=>{ cfg.probs.has(p.id)?cfg.probs.delete(p.id):cfg.probs.add(p.id); renderProbs(); updateSummaryIS(); };
+    box.appendChild(el);
+  });
+}
+function updateSummaryIS(){
+  const n=PROBS.filter(p=>cfg.probs.has(p.id)).length;
+  $("#selCountIS").textContent=`${n} dari ${PROBS.length} soal dipilih`;
+  $("#summaryIS").innerHTML = n ? `<b>${n} soal</b>, tanpa batas waktu. Poin maksimum <b>${n*MAXP}</b>.` : "Pilih minimal satu soal.";
+  $("#startIS").disabled = !n;
+}
+$("#tgQI").onclick=e=>{cfg.shufI=!cfg.shufI;e.currentTarget.setAttribute("aria-pressed",cfg.shufI);};
+
+/* ============================ PILIHAN GANDA ============================ */
+function buildItems(){
+  let items=ITEMS.filter(x=>cfg.babs.has(x.bab)).map(x=>({...x,o:x.o.slice()}));
+  return cfg.shufQ?shuffle(items):items;
+}
+function permuteOptions(items){
+  return items.map(it=>{ const idx=shuffle([0,1,2,3]); return {...it,o:idx.map(i=>it.o[i]),a:idx.indexOf(it.a)}; });
+}
+function startSession(items){
+  if(cfg.shufO) items=permuteOptions(items);
+  S={items,ans:items.map(()=>null),i:0,done:false};
+  $("#strip").innerHTML=items.map(()=>"<i></i>").join("");
+  show("quiz"); renderQ();
+}
+function counts(){
+  let ok=0,bad=0;
+  S.items.forEach((it,i)=>{ if(S.ans[i]!==null){ S.ans[i]===it.a?ok++:bad++; } });
+  return {ok,bad,pts:ok*PTS_OK+bad*PTS_BAD};
+}
+function paintStrip(){
+  const els=$("#strip").children;
+  S.items.forEach((it,i)=>{
+    const a=S.ans[i]; let c="";
+    if(a!==null) c = a===it.a ? "ok":"bad"; else if(i===S.i) c="cur";
+    els[i].className=c;
+  });
+}
+function renderQ(){
+  const it=S.items[S.i], a=S.ans[S.i], b=babOf(it.bab);
+  $("#hudQ").textContent=`${S.i+1}/${S.items.length}`;
+  $("#qBab").textContent=`${b.short}: ${b.name}`;
+  $("#qType").textContent=it.type;
+  $("#qText").innerHTML=it.q;
+  const box=$("#options"); box.innerHTML=""; box.classList.toggle("locked",a!==null);
+  it.o.forEach((t,i)=>{
+    const el=document.createElement("button");
+    el.className="opt";
+    let mk="";
+    if(a!==null){ if(i===it.a){ el.classList.add("ok"); mk=`<span class="mk">${a===it.a?"Jawabanmu, benar":"Jawaban benar"}</span>`; } else if(i===a){ el.classList.add("bad"); mk=`<span class="mk">Jawabanmu, salah</span>`; } el.disabled=true; }
+    el.innerHTML=`<span class="k">${LETTERS[i]}</span><span class="t">${t}</span>${mk}`;
+    el.onclick=()=>answer(i);
+    box.appendChild(el);
+  });
+  const fb=$("#feedback"); fb.className="feedback";
+  if(a!==null) showFeedback();
+  const last=S.i===S.items.length-1;
+  $("#nextBtn").textContent= a===null ? (last?"Lewati dan lihat hasil":"Lewati") : (last?"Lihat hasil":"Berikutnya");
+  $("#nextBtn").classList.toggle("ghost",a===null);
+  $("#hint").textContent = a===null ? "Tekan W, A, S, D untuk menjawab, atau Enter untuk melewati" : "Tekan Enter untuk lanjut";
+  const c=counts(); $("#hudOk").textContent=c.ok; $("#hudBad").textContent=c.bad; $("#hudPts").textContent=fmt(c.pts);
+  paintStrip();
+}
+function showFeedback(){
+  const it=S.items[S.i], a=S.ans[S.i], fb=$("#feedback"), good=a===it.a;
+  fb.className="feedback show "+(good?"ok":"bad");
+  fb.innerHTML = good
+    ? `<h3>Benar, +3 poin</h3><p>${it.e}</p>`
+    : `<h3>Salah, −1 poin</h3><p class="ans">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</p><p>${it.e}</p>`;
+}
+function answer(i){ if(!S||S.done||S.ans[S.i]!==null) return; S.ans[S.i]=i; renderQ(); }
+function next(){ if(S.i===S.items.length-1) finish(); else { S.i++; renderQ(); window.scrollTo({top:0}); } }
+$("#nextBtn").onclick=next;
+document.addEventListener("keydown",e=>{
+  if(!$("#modal").classList.contains("hidden")){ if(e.key==="Escape") $("#modal").classList.add("hidden"); return; }
+  if(!S||S.done||$("#quiz").classList.contains("hidden")) return;
+  const k=e.key.toLowerCase(), m={w:0,a:1,s:2,d:3,"1":0,"2":1,"3":2,"4":3};
+  if(k in m) answer(m[k]); else if((k==="enter"||k==="arrowright")){ e.preventDefault(); next(); }
+});
+
+/* modal bersama */
+function openModal(title,text,yes,yesLabel){
+  $("#mTitle").textContent=title; $("#mText").textContent=text; $("#mYes").textContent=yesLabel||"Selesaikan";
+  modalYes=yes; $("#modal").classList.remove("hidden"); $("#mYes").focus();
+}
+$("#mNo").onclick=()=>$("#modal").classList.add("hidden");
+$("#mYes").onclick=()=>{ $("#modal").classList.add("hidden"); if(modalYes) modalYes(); };
+$("#finishBtn").onclick=()=>{
+  const un=S.ans.filter(a=>a===null).length;
+  openModal("Selesaikan sekarang?", un? `Masih ada ${un} soal belum dijawab. Soal kosong bernilai 0 poin.` : "Semua soal sudah dijawab.", finish);
+};
+
+function recapRows(keyOf, labelOf, subOf){
+  const keys=[...new Set(S.items.map(keyOf))];
+  return keys.map(k=>{
+    const idx=S.items.map((it,i)=>keyOf(it)===k?i:-1).filter(i=>i>=0);
+    const o=idx.filter(i=>S.ans[i]!==null&&S.ans[i]===S.items[i].a).length;
+    const w=idx.filter(i=>S.ans[i]!==null&&S.ans[i]!==S.items[i].a).length;
+    return {k,label:labelOf(k),sub:subOf(k),t:idx.length,o,w,e:idx.length-o-w,p:Math.round(o/idx.length*100)};
+  });
+}
+const rowHtml = r => `
+  <div class="rrow">
+    <div class="nm"><b>${r.label}</b><small>${r.sub}benar ${r.o}, salah ${r.w}${r.e?`, kosong ${r.e}`:""}</small></div>
+    <div class="bar" title="${r.o} benar, ${r.w} salah, ${r.e} kosong"><i class="g" style="width:${r.o/r.t*100}%"></i><i class="r" style="width:${r.w/r.t*100}%"></i></div>
+    <div class="sc num">${r.o}/${r.t}</div>
+  </div>`;
+
+function finish(){
+  if(S.done) return; S.done=true;
+  const n=S.items.length, {ok,bad,pts}=counts(), blank=n-ok-bad;
+  const min=n*PTS_BAD, max=n*PTS_OK;
+  const score=Math.round((pts-min)/(max-min)*100);
+  const grade = score>=85?"Sangat baik": score>=70?"Baik": score>=55?"Cukup":"Perlu latihan lagi";
+  $("#scoreBig").textContent=score; $("#grade").textContent=grade;
+  $("#gradeSub").textContent=`Kamu menjawab benar ${ok} dari ${n} soal.`;
+  $("#stack").innerHTML=`<i class="g" style="width:${ok/n*100}%"></i><i class="r" style="width:${bad/n*100}%"></i><i class="b" style="width:${blank/n*100}%"></i>`;
+  $("#formula").innerHTML=`Poin mentah: ${ok} × 3 + ${bad} × (−1) + ${blank} × 0 = <b class="num">${fmt(pts)}</b>, dari rentang ${fmt(min)} sampai ${fmt(max)}. Skor = (${fmt(pts)} − (${fmt(min)})) ÷ ${max-min} × 100 = <b class="num">${score}</b>.`;
+  const answered=ok+bad, acc=answered?Math.round(ok/answered*100):0;
+  $("#kpis").innerHTML=`
+    <div class="kpi ok"><small>Benar</small><b class="num">${ok}</b></div>
+    <div class="kpi bad"><small>Salah</small><b class="num">${bad}</b></div>
+    <div class="kpi"><small>Tidak dijawab</small><b class="num">${blank}</b></div>
+    <div class="kpi"><small>Poin mentah</small><b class="num">${fmt(pts)}</b></div>
+    <div class="kpi"><small>Akurasi (yang dijawab)</small><b class="num">${acc}%</b></div>`;
+  $("#recapBabCard").classList.toggle("hidden",BAB.length<2);
+  const rows=recapRows(it=>it.bab, k=>babOf(k).name, k=>babOf(k).short+": ").sort((a,b)=>a.k-b.k);
+  $("#recap").innerHTML=rows.map(rowHtml).join("");
+  const ins=$("#insight");
+  if(rows.length>1){
+    const best=rows.reduce((a,b)=>b.p>a.p?b:a), worst=rows.reduce((a,b)=>b.p<a.p?b:a);
+    ins.innerHTML=`<div class="ins good"><b>Paling kuat</b>${babOf(best.k).short}: ${best.label} (${best.p}% benar)</div>
+                   <div class="ins weak"><b>Perlu diulang</b>${babOf(worst.k).short}: ${worst.label} (${worst.p}% benar)</div>`;
+  } else ins.innerHTML="";
+  $("#recapType").innerHTML=recapRows(it=>it.type, k=>k, k=>"").sort((a,b)=>b.t-a.t).map(rowHtml).join("");
+  const wrong=S.items.map((it,i)=>({it,i})).filter(x=>S.ans[x.i]!==null&&S.ans[x.i]!==x.it.a);
+  $("#revSum").textContent=`Tinjau soal yang salah (${wrong.length})`;
+  $("#review").innerHTML = wrong.length ? wrong.map(({it,i})=>`
+    <div class="rv"><div class="q">${babOf(it.bab).short}: ${it.q}</div>
+    <div class="y">Jawabanmu: ${LETTERS[S.ans[i]]}. ${it.o[S.ans[i]]}</div>
+    <div class="c">Jawaban benar: ${LETTERS[it.a]}. ${it.o[it.a]}</div>
+    <div class="e">${it.e}</div></div>`).join("") : `<p style="margin:0;color:var(--mut)">Tidak ada jawaban salah.</p>`;
+  $("#revBox").open = false;
+  const redo = S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).length;
+  $("#againWrong").disabled = redo===0;
+  $("#againWrong").textContent = `Ulangi soal yang salah dan kosong (${redo})`;
+  show("result");
+}
+$("#againWrong").onclick=()=>{
+  const ids=S.items.filter((it,i)=>S.ans[i]===null||S.ans[i]!==it.a).map(it=>it.id);
+  const items=ids.map(id=>{ const x=ITEMS.find(z=>z.id===id); return {...x,o:x.o.slice()}; });
+  startSession(cfg.shufQ?shuffle(items):items);
+};
+$("#againAll").onclick=()=>startSession(buildItems());
+$("#toMenu").onclick=()=>{ S=null; cfg.mode="mc"; showSetup(); show("start"); };
+$("#startBtn").onclick=()=>startSession(buildItems());
+
+/* ============================ ISIAN BERTAHAP ============================ */
+const SUBD={"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9"};
+function parseNum(s){
+  s=String(s||"").trim().toLowerCase().replace(/[−–—]/g,"-").replace(/\s+/g,"");
+  if(!s) return null;
+  if(/^[+]?(inf|infinity|∞|takhingga|takterhingga|tak-hingga)$/.test(s)) return Infinity;
+  s=s.replace(/,/g,".");
+  const m=s.match(/^([+-]?\d+(?:\.\d+)?|[+-]?\.\d+)(?:\/([+-]?\d+(?:\.\d+)?))?$/);
+  if(!m) return NaN;
+  const a=parseFloat(m[1]); if(m[2]===undefined) return a;
+  const b=parseFloat(m[2]); return b===0?NaN:a/b;
+}
+function normVar(s){
+  return String(s||"").toLowerCase().replace(/[₀-₉]/g,c=>SUBD[c]).replace(/[\s_{}()'"‘’]/g,"");
+}
+function judge(spec,raw){
+  raw=(raw===undefined||raw===null)?"":String(raw);
+  if(spec.t==="sel"){ if(raw==="") return "empty"; return Number(raw)===spec.a?"ok":"bad"; }
+  if(raw.trim()==="") return "empty";
+  if(spec.t==="var"){ return spec.a.map(normVar).includes(normVar(raw))?"ok":"bad"; }
+  const v=parseNum(raw);
+  if(v===null||Number.isNaN(v)) return "bad";
+  if(spec.inf) return v===Infinity?"ok":"bad";
+  if(!Number.isFinite(v)) return "bad";
+  return Math.abs(v-spec.a)<=Math.max(0.006,Math.abs(spec.a)*0.0005)?"ok":"bad";
+}
+function allFields(p){ const o=[]; p.steps.forEach((st,si)=>Object.entries(st.fields).forEach(([k,sp])=>o.push({k,sp,si}))); return o; }
+
+function startDrill(){
+  let ps=PROBS.filter(p=>cfg.probs.has(p.id));
+  if(cfg.shufI) ps=shuffle(ps);
+  D={items:ps.map(p=>({p,vals:{},open:0,checked:false,res:{},earned:0,share:0,u:0,view:new Set()})),i:0,done:false};
+  show("drill"); renderProb();
+}
+function dTotals(){ let e=0; D.items.forEach(it=>{ if(it.checked) e+=it.earned; }); return e; }
+function paintDStrip(){
+  const box=$("#dStrip"); box.innerHTML="";
+  D.items.forEach((it,i)=>{
+    const b=document.createElement("button");
+    let c=""; if(it.checked){ const r=it.earned/MAXP; c=r>=.7?"ok":r>=.3?"mid":"bad"; }
+    if(i===D.i) c+=" cur";
+    b.className=c; b.textContent=i+1; b.title=it.p.title;
+    b.onclick=()=>{ D.i=i; renderProb(); window.scrollTo(0,0); };
+    box.appendChild(b);
+  });
+}
+function fieldHtml(name,sp){
+  if(sp.t==="sel"){
+    return `<select class="inp" data-f="${name}" aria-label="${sp.lb}"><option value="">pilih…</option>`+sp.o.map((t,i)=>`<option value="${i}">${t}</option>`).join("")+`</select>`;
+  }
+  return `<input class="inp ${sp.t==="var"?"v":""}" type="text" inputmode="${sp.t==="var"?"text":"text"}" autocomplete="off" autocapitalize="off" spellcheck="false" data-f="${name}" aria-label="${sp.lb}">`;
+}
+function renderProb(){
+  const it=D.items[D.i], p=it.p, N=p.steps.length;
+  $("#dHudQ").textContent=`${D.i+1}/${D.items.length}`;
+  $("#dTitle").textContent=`Soal ${PROBS.indexOf(p)+1}: ${p.title}`;
+  $("#dKind").textContent=p.kind;
+  $("#dIntro").innerHTML=p.intro;
+  const wrap=$("#dSteps"); wrap.innerHTML="";
+  p.steps.forEach((st,si)=>{
+    const body=st.body.replace(/\[\[(\w+)\]\]/g,(_,k)=>fieldHtml(k,st.fields[k]));
+    const d=document.createElement("div"); d.className="step";
+    d.innerHTML=`<div class="sh"><span>Langkah ${si+1}</span><span>${st.title}</span><small>${Object.keys(st.fields).length} isian</small></div>
+      <div class="sb">${body}
+        <div class="fold" data-s="${si}"><button class="fb"><span class="ft">Pembahasan langkah ${si+1}</span><span class="fs"></span></button><div class="fbody">${st.why}</div></div>
+      </div>`;
+    wrap.appendChild(d);
+  });
+  wrap.querySelectorAll("[data-f]").forEach(el=>{
+    const k=el.dataset.f; if(it.vals[k]!==undefined) el.value=it.vals[k];
+    el.addEventListener("input",()=>{ it.vals[k]=el.value; });
+    el.addEventListener("change",()=>{ it.vals[k]=el.value; });
+    if(it.checked) el.disabled=true;
+  });
+  wrap.querySelectorAll(".fold").forEach(f=>{
+    const si=+f.dataset.s;
+    f.querySelector(".fb").onclick=()=>foldClick(si);
+  });
+  if(it.checked) paintResult(); 
+  paintFolds(); paintDStrip();
+  $("#dHudPts").textContent=nf1(dTotals());
+  $("#dCheck").disabled=it.checked;
+  $("#dNext").textContent = D.i===D.items.length-1 ? "Lihat hasil" : "Soal berikutnya";
+  $("#dBanner").classList.toggle("hide",!it.checked);
+  if(it.checked) paintBanner();
+}
+function paintFolds(){
+  const it=D.items[D.i], N=it.p.steps.length, pen=(1/N*MAXP);
+  document.querySelectorAll("#dSteps .fold").forEach(f=>{
+    const si=+f.dataset.s, fs=f.querySelector(".fs");
+    f.classList.remove("locked","next","open","free");
+    if(it.checked){
+      f.classList.add("free"); const open=it.view.has(si)||si<it.u;
+      if(open) f.classList.add("open");
+      fs.textContent = open?"terbuka (klik untuk menutup)":"lihat pembahasan (tanpa penalti)";
+      f.querySelector(".fb").disabled=false;
+    } else if(si<it.open){
+      f.classList.add("open"); fs.textContent="terbuka"; f.querySelector(".fb").disabled=true;
+    } else if(si===it.open){
+      f.classList.add("next"); fs.textContent=`buka · poin maksimum turun ${nf1(pen)}`; f.querySelector(".fb").disabled=false;
+    } else {
+      f.classList.add("locked"); fs.textContent="terkunci · buka langkah sebelumnya dulu"; f.querySelector(".fb").disabled=true;
+    }
+  });
+  paintPts();
+}
+function paintPts(){
+  const it=D.items[D.i], N=it.p.steps.length, u=it.checked?it.u:it.open;
+  const cur=MAXP*(N-u)/N;
+  $("#dPts").innerHTML=`<span>Poin maksimum soal ini</span><b class="num">${nf1(cur)} / ${MAXP}</b>
+    <span class="pseg" aria-hidden="true">${it.p.steps.map((_,i)=>`<i class="${i<u?"used":""}"></i>`).join("")}</span>
+    <span class="mut">${u} dari ${N} langkah pembahasan dibuka</span>`;
+}
+function foldClick(si){
+  const it=D.items[D.i];
+  if(it.checked){ it.view.has(si)?it.view.delete(si):it.view.add(si); if(si<it.u&&!it.view.has(si)){} paintFolds(); return; }
+  if(si!==it.open) return;
+  it.open++; paintFolds();
+}
+function gradeItem(it){
+  const fs=allFields(it.p); let tot=0, ok=0; const res={};
+  fs.forEach(({k,sp})=>{ const w=sp.w||1; tot+=w; const g=judge(sp,it.vals[k]); res[k]=g; if(g==="ok") ok+=w; });
+  const N=it.p.steps.length;
+  it.res=res; it.share=ok/tot; it.u=it.open; it.mult=(N-it.u)/N; it.earned=MAXP*it.share*it.mult; it.checked=true;
+  it.okN=fs.filter(f=>res[f.k]==="ok").length; it.totN=fs.length;
+}
+function paintResult(){
+  const it=D.items[D.i];
+  document.querySelectorAll("#dSteps [data-f]").forEach(el=>{
+    const k=el.dataset.f, g=it.res[k]; el.classList.remove("ok","bad","empty");
+    el.classList.add(g==="ok"?"ok":g==="empty"?"empty":"bad");
+    const old=el.parentNode.querySelector(`.key[data-for="${k}"]`); if(old) old.remove();
+    if(g!=="ok"){
+      const sp=allFields(it.p).find(f=>f.k===k).sp;
+      const s=document.createElement("span"); s.className="key"; s.dataset.for=k; s.textContent="kunci: "+sp.k;
+      el.insertAdjacentElement("afterend",s);
+    }
+  });
+}
+function paintBanner(){
+  const it=D.items[D.i], N=it.p.steps.length, r=it.earned/MAXP;
+  const b=$("#dBanner"); b.className="banner "+(r>=.7?"good":r>=.3?"mid":"low");
+  b.innerHTML=`<h3>Skor soal ini: ${nf1(it.earned)} / ${MAXP}</h3>
+   <p>Isian benar <b>${it.okN} dari ${it.totN}</b> (${Math.round(it.share*100)}%), pembahasan dibuka <b>${it.u} dari ${N}</b> langkah, sehingga pengali poin ${Math.round(it.mult*100)}%.</p>
+   <p>Poin = ${MAXP} × ${Math.round(it.share*100)}% × ${Math.round(it.mult*100)}% = <b class="num">${nf1(it.earned)}</b>. Kunci jawaban yang salah ditampilkan di samping isian; semua pembahasan sekarang bebas dibuka.</p>`;
+}
+$("#dCheck").onclick=()=>{
+  const it=D.items[D.i]; if(it.checked) return;
+  const fs=allFields(it.p), filled=fs.filter(f=>judge(f.sp,it.vals[f.k])!=="empty").length;
+  const doIt=()=>{
+    gradeItem(it);
+    document.querySelectorAll("#dSteps [data-f]").forEach(el=>el.disabled=true);
+    paintResult(); paintFolds(); paintDStrip(); paintBanner(); $("#dBanner").classList.remove("hide");
+    $("#dHudPts").textContent=nf1(dTotals()); $("#dCheck").disabled=true;
+    $("#dBanner").scrollIntoView({behavior:"smooth",block:"center"});
+  };
+  if(filled<fs.length) openModal("Periksa sekarang?", `Masih ada ${fs.length-filled} isian kosong. Isian kosong dihitung salah dan jawaban tidak bisa diubah setelah diperiksa.`, doIt, "Periksa");
+  else doIt();
+};
+$("#dNext").onclick=()=>{ if(D.i===D.items.length-1) finishDrill(); else { D.i++; renderProb(); window.scrollTo(0,0); } };
+$("#dFinish").onclick=()=>{
+  const un=D.items.filter(it=>!it.checked).length;
+  openModal("Selesaikan sekarang?", un? `Ada ${un} soal belum diperiksa. Soal yang sudah kamu isi akan dinilai otomatis, soal yang masih kosong bernilai 0.` : "Semua soal sudah diperiksa.", finishDrill);
+};
+function finishDrill(){
+  if(D.done) return; D.done=true;
+  D.items.forEach(it=>{
+    if(!it.checked){
+      const any=allFields(it.p).some(f=>judge(f.sp,it.vals[f.k])!=="empty");
+      if(any) gradeItem(it); else { it.checked=true; it.skipped=true; it.res={}; it.earned=0; it.share=0; it.u=it.open; it.mult=(it.p.steps.length-it.u)/it.p.steps.length; it.okN=0; it.totN=allFields(it.p).length; }
+    }
+  });
+  const n=D.items.length, tot=D.items.reduce((a,it)=>a+it.earned,0), max=n*MAXP, score=Math.round(tot/max*100);
+  const okN=D.items.reduce((a,it)=>a+it.okN,0), totN=D.items.reduce((a,it)=>a+it.totN,0);
+  const opened=D.items.reduce((a,it)=>a+it.u,0), steps=D.items.reduce((a,it)=>a+it.p.steps.length,0);
+  $("#iScore").textContent=score;
+  $("#iGrade").textContent= score>=85?"Sangat baik": score>=70?"Baik": score>=55?"Cukup":"Perlu latihan lagi";
+  $("#iSub").textContent=`Isian benar ${okN} dari ${totN}; pembahasan dibuka ${opened} dari ${steps} langkah.`;
+  $("#iFormula").innerHTML=`Poin mentah: ${D.items.map(it=>nf1(it.earned)).join(" + ")} = <b class="num">${nf1(tot)}</b> dari maksimum ${max}. Skor = ${nf1(tot)} ÷ ${max} × 100 = <b class="num">${score}</b>.`;
+  const acc=totN?Math.round(okN/totN*100):0;
+  $("#iKpis").innerHTML=`
+    <div class="kpi ok"><small>Isian benar</small><b class="num">${okN}</b></div>
+    <div class="kpi bad"><small>Isian salah/kosong</small><b class="num">${totN-okN}</b></div>
+    <div class="kpi"><small>Akurasi isian</small><b class="num">${acc}%</b></div>
+    <div class="kpi"><small>Langkah dibuka</small><b class="num">${opened}/${steps}</b></div>
+    <div class="kpi"><small>Poin mentah</small><b class="num">${nf1(tot)}</b></div>`;
+  $("#iRecap").innerHTML=D.items.map(it=>{
+    const base=MAXP*it.share, lostHint=base-it.earned, lostWrong=MAXP-base;
+    return `<div class="rrow">
+      <div class="nm"><b>Soal ${PROBS.indexOf(it.p)+1}: ${it.p.title}</b><small>${it.skipped?"tidak diisi":`isian ${it.okN}/${it.totN}, pembahasan ${it.u}/${it.p.steps.length}`}</small></div>
+      <div class="bar" title="${nf1(it.earned)} dari ${MAXP}"><i class="g" style="width:${it.earned/MAXP*100}%"></i><i class="y" style="width:${lostHint/MAXP*100}%"></i><i class="r" style="width:${lostWrong/MAXP*100}%"></i></div>
+      <div class="sc num">${nf1(it.earned)}</div></div>`;
+  }).join("");
+  const ins=$("#iInsight");
+  if(D.items.length>1){
+    const best=D.items.reduce((a,b)=>b.earned>a.earned?b:a), worst=D.items.reduce((a,b)=>b.earned<a.earned?b:a);
+    ins.innerHTML=`<div class="ins good"><b>Paling kuat</b>Soal ${PROBS.indexOf(best.p)+1}: ${best.p.title} (${nf1(best.earned)}/${MAXP})</div>
+                   <div class="ins weak"><b>Perlu diulang</b>Soal ${PROBS.indexOf(worst.p)+1}: ${worst.p.title} (${nf1(worst.earned)}/${MAXP})</div>`;
+  } else ins.innerHTML="";
+  const rev=[];
+  D.items.forEach(it=>{
+    if(it.skipped) return;
+    const bad=allFields(it.p).filter(f=>it.res[f.k]!=="ok");
+    if(!bad.length) return;
+    rev.push(`<div class="rv"><div class="q">Soal ${PROBS.indexOf(it.p)+1}: ${it.p.title}</div>`+bad.map(f=>{
+      const raw=it.vals[f.k]; let yours="(kosong)";
+      if(raw!==undefined&&String(raw)!==""){ yours = f.sp.t==="sel"? f.sp.o[Number(raw)] : String(raw); }
+      return `<div class="e">Langkah ${f.si+1} · ${f.sp.lb}: <span class="y">${yours}</span> → <span class="c">${f.sp.k}</span></div>`;
+    }).join("")+`</div>`);
+  });
+  const nb=D.items.reduce((a,it)=>a+(it.skipped?0:allFields(it.p).filter(f=>it.res[f.k]!=="ok").length),0);
+  $("#iRevSum").textContent=`Tinjau isian yang salah atau kosong (${nb})`;
+  $("#iReview").innerHTML=rev.length?rev.join(""):`<p style="margin:0;color:var(--mut)">Semua isian benar.</p>`;
+  $("#iRevBox").open=false;
+  show("resultIS");
+}
+$("#startIS").onclick=startDrill;
+$("#iAgain").onclick=startDrill;
+$("#iMenu").onclick=()=>{ D=null; cfg.mode="is"; showSetup(); show("start"); };
+
+renderChapters(); updateSummary(); renderProbs(); updateSummaryIS(); showSetup();
+</script>
+</body>
+</html>

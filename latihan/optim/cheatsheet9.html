@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Sheet Materi 9 | Optim Exercise</title>
+<link rel="icon" type="image/png" href="../../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8FAFF;--ink:#111;--mut:#4B4B4B;--acc:#2448D8;--p:#2F5BFF;--s:#FF8A1F;--y:#FFE14D;--tint:#DCE5FF;--stint:#FFE6CC;--disp:'Bricolage Grotesque','Arial Black',sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 var(--body);padding:34px clamp(16px,4vw,48px) 48px;background-image:linear-gradient(rgba(47,91,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(47,91,255,.13) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1240px;margin:0 auto}
+svg.defs{position:absolute;width:0;height:0}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:18px;font:800 17px/1.2 var(--disp)}
+.crumbs a{text-decoration:none;color:var(--acc)}.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{opacity:.65}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(34px,6vw,64px);line-height:.95;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:16px;color:var(--mut);max-width:70ch}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tb{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--p);font:800 15px/1.1 var(--disp);text-decoration:none;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.tb:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--s)}
+.tb.pri{background:var(--s)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.sheet{column-width:292px;column-gap:22px;margin-bottom:26px}
+.box{break-inside:avoid;-webkit-column-break-inside:avoid;display:block;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--p);margin:0 5px 24px 0}
+.box>h2{margin:0;padding:6px 12px;font:800 18px/1.15 var(--disp);border-bottom:3px solid var(--ink);background:var(--g);color:var(--gi)}
+.box.g1{--g:var(--p);--gi:#fff}.box.g2{--g:var(--s);--gi:var(--ink)}.box.g3{--g:var(--y);--gi:var(--ink)}.box.g4{--g:var(--acc);--gi:#fff}
+.in{padding:8px 12px 10px;font-size:13.2px;line-height:1.42}
+.in{overflow-wrap:anywhere}
+.in p{margin:4px 0}
+.in ul,.in ol{margin:4px 0;padding-left:18px}.in li{margin:2px 0}
+.in b{font-weight:600}
+.hl{background:var(--y);padding:0 3px}
+.f{font:500 12.8px/1.4 var(--mono);background:var(--y);border:2px solid var(--ink);padding:4px 8px;margin:6px 0}
+.f small{font:400 11.5px var(--body);display:block;margin-top:2px}
+.sm{font-size:12px;color:var(--mut)}
+table.t{border-collapse:collapse;width:100%;table-layout:auto;font-size:12px;margin:5px 0}
+.t th,.t td{border:1.5px solid var(--ink);padding:3px 5px;vertical-align:top;text-align:left}
+.t th{background:var(--tint);font-weight:600;overflow-wrap:normal}
+.t td.c,.t th.c{text-align:center}
+.t td.y{background:var(--y)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.chip{border:2px solid var(--ink);padding:1px 7px;font-size:12px;background:var(--tint)}
+.chip.p{background:var(--stint)}.chip.y{background:var(--y)}
+.fig{width:100%;height:auto;display:block;margin:6px 0}
+.fig text{font-family:var(--body);fill:#111}
+.note{border-left:5px solid var(--s);padding:2px 8px;margin:6px 0;font-size:12.6px;background:var(--stint)}
+.mx{display:inline-grid;grid-template-columns:repeat(var(--c,2),auto);gap:0 7px;border-left:1.6px solid #111;border-right:1.6px solid #111;padding:0 4px;vertical-align:middle;text-align:center;font:500 .9em/1.3 var(--mono)}
+.mx i{font-style:normal}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.95em}
+.fr i{font-style:normal;padding:0 2px}.fr i:first-child{border-bottom:1.2px solid #111}
+.foot{margin-top:6px;font-size:12px;color:var(--mut);text-align:right}
+/* cetak / PDF */
+@page{size:A4;margin:7mm}
+@media print{
+ body{background:#fff;padding:0;font-size:8pt}
+ .noprint{display:none!important}
+ .head{margin-bottom:6px;align-items:flex-end}
+ h1{font-size:19pt}.sub{font-size:8pt;margin:2px 0 0;max-width:none}
+ .sheet{column-count:3;column-width:auto;column-gap:7px;zoom:var(--z,1);margin:0;break-after:page;column-fill:balance}
+ .sheet:last-of-type{break-after:auto}
+ .box{box-shadow:none;border-width:1.3px;margin:0 0 7px 0}
+ .box>h2{font-size:9.5pt;padding:2px 6px;border-bottom-width:1.3px}
+ .in{font-size:7.4pt;line-height:1.28;padding:3px 6px 4px}
+ .in ul,.in ol{padding-left:12px;margin:2px 0}.in li{margin:1px 0}
+ .f{font-size:7pt;border-width:1px;padding:2px 4px;margin:3px 0}.f small{font-size:6.5pt}
+ table.t{font-size:6.8pt;margin:3px 0}.t th,.t td{padding:1px 3px;border-width:1px}
+ .chip{font-size:6.8pt;border-width:1px;padding:0 4px}
+ .note{font-size:7pt;padding:1px 5px;margin:3px 0;border-left-width:3px}
+ .sm{font-size:6.8pt}.foot{font-size:6.5pt;margin-top:3px}
+ .fig{margin:3px 0}
+ .mx{border-left-width:1px;border-right-width:1px}
+ .fr i:first-child{border-bottom-width:.8px}
+}
+@media (prefers-reduced-motion:reduce){.tb{transition:none}}
+
+.t td.n,.t th.n{text-align:center}
+.pgl{font:800 15px var(--disp);margin:0 0 8px;color:var(--acc)}
+.mx{--c:3}
+.t.s td,.t.s th{padding:2px 2px;font-size:10.5px;text-align:center;white-space:nowrap}.t.s{table-layout:auto;width:100%}
+@media print{.t.s{font-size:6pt}.t.s td,.t.s th{padding:1px 1px;font-size:6pt}.pgl{display:none}}
+.t td,.t th{word-break:normal;overflow-wrap:normal;hyphens:none}.k td:first-child,.z td:nth-child(3),.z td:nth-child(1){white-space:nowrap}.k td,.k th{font-size:.92em}
+</style>
+<script data-goatcounter="https://feinstehaar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<svg class='defs' aria-hidden='true'><defs><marker id='ah' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='5' markerHeight='5' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#111'/></marker></defs></svg>
+<div class="wrap">
+<nav class="crumbs noprint" aria-label="Navigasi"><a href="../../index.html">Repo S2</a><span aria-hidden="true">/</span><a href="../index.html">Exercise</a><span aria-hidden="true">/</span><a href="optim.html">Optim</a><span aria-hidden="true">/</span><span aria-current="page">Cheat sheet Materi 9</span></nav>
+<header class="head">
+  <div><h1>Cheat Sheet Materi 9</h1><p class="sub">TI5001 / Optimisasi &amp; Intelejensia Komputasional &middot; Metode Branch-and-Bound</p></div>
+  <div class="tools noprint">
+    <a class="tb" href="latihan9.html">Latihan soal</a>
+    <a class="tb pri" href="cheatsheet9.pdf" download>Unduh PDF</a>
+    <button class="tb" onclick="window.print()" type="button">Cetak</button>
+  </div>
+</header>
+<h3 class='pgl noprint'>Halaman 1 · ILP: prinsip, prosedur, contoh</h3><main class='sheet' style='--z:1.25'>
+<section class='box g1'><h2>1 · Prinsip branch-and-bound</h2><div class='in'><ul><li>Metode <b>optimal</b> (optimal global) untuk optimisasi <b>diskret</b>; bergerak iterasi demi iterasi. Prinsip sama, penerapan bergantung pada masalah.</li>
+<li><b>Branch</b>: pecah model menjadi model anak dengan pembatas tambahan. <b>Bound</b>: pakai batas bawah/atas untuk memotong model yang tak mungkin lebih baik.</li></ul>
+<div class='f'>Maks (Min) Z = Σ c<sub>j</sub>x<sub>j</sub> + Σ d<sub>k</sub>y<sub>k</sub><small>Σ a<sub>ij</sub>x<sub>j</sub> + Σ q<sub>ik</sub>y<sub>k</sub> (≤,=,≥) b<sub>i</sub> ; x<sub>j</sub> ≥ 0 <b>bulat</b> ; y<sub>k</sub> ≥ 0 pecahan</small></div>
+<p>Semua x<sub>j</sub> bulat → ILP murni; ada y<sub>k</sub> pecahan → <b>tercampur</b> (hanya x<sub>j</sub> diperiksa).</p>
+<table class='t'><tr><th></th><th>Maks</th><th>Min</th></tr><tr><td>batas</td><td class='c'>bawah Z̲ = −∞</td><td class='c'>atas Z̄ = +∞</td></tr>
+<tr><td>perbarui bila</td><td class='c'>Z* &gt; Z̲</td><td class='c'>Z* &lt; Z̄</td></tr><tr><td>terpotong bila</td><td class='c'>Z ≤ Z̲</td><td class='c'>Z ≥ Z̄</td></tr></table></div></section>
+<section class='box g2'><h2>2 · Prosedur ILP (maksimisasi)</h2><div class='in'><ol start='0'><li><b>Awal</b>: batas bawah Z̲ = −∞.</li>
+<li><b>Relaksasi</b>: abaikan syarat bulat x<sub>j</sub>, pecahkan LP-nya (simpleks). Periksa status (lihat kotak 4).</li>
+<li><b>Pencabangan</b>: pilih model tak terpotong, pilih x<sub>k</sub> = β pecahan; buat model 1 (x<sub>k</sub> ≤ ⌊β⌋) dan model 2 (x<sub>k</sub> ≥ ⌊β⌋+1).</li>
+<li><b>Pemecahan</b> kedua model anak (LP).</li>
+<li><b>Batas bawah</b>: Z* terbaik dari solusi bulat; Z* &gt; Z̲ → Z̲ = Z*; Z* = Z̲ → batas bawah alternatif.</li>
+<li><b>Status</b>: tandai terpotong / tak terpotong.</li>
+<li><b>Henti</b>: lihat kotak 5; bila belum, kembali ke langkah 2.</li></ol>
+<p class='sm'>Catatan slide teori: langkah “Identifikasi batas bawah”, “Identifikasi status”, dan “Pemeriksaan kriteria henti” ditulis bernomor 3, 3, 4; pada contoh slide nomornya 4, 5, 6 (langkah 3 = pemecahan). Dipakai penomoran contoh.</p></div></section>
+<section class='box g3'><h2>3 · Memilih model & variabel</h2><div class='in'><ul><li>Model dicabangkan: sebarang; umum: Z <b>terbesar</b> (maks) atau yang <b>dipecahkan terakhir</b>.</li>
+<li>Variabel pencabangan: sebarang; umum: komponen pecahan <b>terbesar</b> atau urutan <b>indeks</b>.</li>
+<li>Pilihan ini hanya memengaruhi <b>jumlah iterasi</b>, bukan solusi akhir.</li></ul>
+<div class='f'>x<sub>k</sub> = β = 2⅔ → ⌊β⌋ = 2<small>model 1: x<sub>k</sub> ≤ 2 ; model 2: x<sub>k</sub> ≥ 3 (tak ada bulat di antara; β terbuang)</small></div>
+<p class='sm'>Pembatas tambahan mempersempit daerah layak, jadi Z cabang tak lebih baik dari Z induk. Karena itu Z induk ≤ Z̲ aman dipotong (maks).</p></div></section>
+<section class='box g4'><h2>4 · Status terpotong (fathomed)</h2><div class='in'><p>Terpotong = tak perlu dicabangkan lagi. Kondisi relaksasi model:</p>
+<table class='t'><tr><th>Hasil LP</th><th>Tindakan</th></tr>
+<tr><td>semua x<sub>j</sub> bulat</td><td>Z̲ = Z* (bila lebih baik), <b>terpotong</b>, model batas bawah</td></tr>
+<tr><td>tak layak</td><td><b>terpotong</b> (ILP tak layak jika model 0)</td></tr>
+<tr><td>tak terbatas</td><td>ILP tak terbatas, Z = +∞, <b>terpotong</b>, berhenti</td></tr>
+<tr><td>ada x<sub>j</sub> pecahan, Z &gt; Z̲</td><td class='y'><b>tak terpotong</b> → cabangkan</td></tr>
+<tr><td>ada x<sub>j</sub> pecahan, Z ≤ Z̲</td><td><b>terpotong</b> (tak lebih baik)</td></tr></table>
+<p class='sm'>Tiga syarat terpotong di slide: (1) model batas bawah; (2) Z ≤ Z̲; (3) tak layak.</p></div></section>
+<section class='box g1'><h2>5 · Kriteria henti</h2><div class='in'><ul><li>Semua model terpotong <b>dan ada</b> model batas bawah → <b>selesai</b>: solusi optimal = solusi model batas bawah (alternatif bila ada Z sama).</li>
+<li>Semua terpotong <b>tanpa</b> model batas bawah → ILP <b>tak layak</b>.</li>
+<li>Masih ada model tak terpotong → kembali ke pencabangan.</li></ul>
+<p class='sm'>Solusi bulat pertama belum tentu optimal; teruskan sampai semua terpotong. Membulatkan solusi relaksasi tidak menjamin optimal atau bahkan layak.</p></div></section>
+<section class='box g2'><h2>6 · Contoh slide: ILP murni</h2><div class='in'><p>Maks Z=3x₁+2x₂; 5x₁+3x₂ ≤ 15; −x₁+x₂ ≤ 1; x₂ ≤ 3; x₁,x₂ ≥ 0 bulat. Urutan: 0 → (1,2) → (3,4) → (5,6); cabang pada indeks terkecil.</p><svg class='fig' viewBox='0 0 312 222' role='img' aria-label='Pohon branch-and-bound contoh slide'><g font-size='7.6' text-anchor='middle'>
+<g stroke='#111' stroke-width='1.2' fill='none'><path d='M150 34L48 66'/><path d='M150 34L206 66'/><path d='M206 96L142 126'/><path d='M206 96L266 126'/><path d='M142 156L88 184'/><path d='M142 156L198 184'/></g>
+<text x='86' y='46'>x₁ ≤ 1</text><text x='196' y='46'>x₁ ≥ 2</text><text x='158' y='106'>x₂ ≤ 1</text><text x='250' y='106'>x₂ ≥ 2</text><text x='104' y='166'>x₁ ≤ 2</text><text x='186' y='166'>x₁ ≥ 3</text>
+<rect x='108' y='4' width='84' height='30' fill='#DCE5FF' stroke='#111' stroke-width='1.5'/><text x='150' y='16'>0: (1½, 2½)</text><text x='150' y='27'>Z = 9½</text>
+<rect x='8' y='66' width='80' height='30' fill='#CDEFE9' stroke='#111' stroke-width='1.5'/><text x='48' y='78'>1: (1, 2) Z = 7</text><text x='48' y='89'>LB 7 → terpotong</text>
+<rect x='164' y='66' width='84' height='30' fill='#DCE5FF' stroke='#111' stroke-width='1.5'/><text x='206' y='78'>2: (2, 1⅔)</text><text x='206' y='89'>Z = 9⅓</text>
+<rect x='100' y='126' width='84' height='30' fill='#DCE5FF' stroke='#111' stroke-width='1.5'/><text x='142' y='138'>3: (2⅖, 1)</text><text x='142' y='149'>Z = 9⅕</text>
+<rect x='228' y='126' width='80' height='30' fill='#FFD9D4' stroke='#111' stroke-width='1.5'/><text x='268' y='138'>4: tak layak</text><text x='268' y='149'>terpotong</text>
+<rect x='44' y='184' width='88' height='30' fill='#CDEFE9' stroke='#111' stroke-width='1.5'/><text x='88' y='196'>5: (2, 1) Z = 8</text><text x='88' y='207'>8 ≤ 9 → terpotong</text>
+<rect x='154' y='184' width='96' height='30' fill='#FFE14D' stroke='#111' stroke-width='2'/><text x='202' y='196'>6: (3, 0) Z = 9</text><text x='202' y='207'>LB 9 → optimal</text>
+</g></svg><p><b>Optimal</b>: x₁ = 3, x₂ = 0, Z = 9 (model 6, 7 model dipecahkan). LB naik −∞ → 7 → 9.</p></div></section>
+<section class='box g3'><h2>7 · Tercampur, tak terbatas, tak layak</h2><div class='in'><table class='t'><tr><th>Kasus (Maks 3x₁+2x₂)</th><th>Hasil</th></tr>
+<tr><td><b>Tercampur</b>: x₁ bulat, x₂ boleh pecahan (pembatas contoh di atas)</td><td>model 0 → x₁ = 1½: cabang. Model 1 (x₁ ≤ 1): (1, 2), Z = 7; model 2 (x₁ ≥ 2): (2, 1⅔), Z = 9⅓ <b>x₁ bulat</b> → LB. Optimal: <b>x₁ = 2, x₂ = 1⅔, Z = 9⅓</b></td></tr>
+<tr><td><b>Tak terbatas</b>: −x₁+x₂ ≤ 1; x₂ ≤ 3</td><td>relaksasi tak terbatas (daerah layak terbuka ke x₁) → ILP tak terbatas; terpotong, berhenti</td></tr>
+<tr><td><b>Tak layak</b>: 5x₁+3x₂ ≤ 15; −x₁+x₂ ≤ 1; x₂ ≥ 3</td><td>relaksasi tak layak (x₂ ≥ 3 ⇒ x₁ ≤ 6/5 dan x₁ ≥ 2) → ILP tak layak</td></tr></table>
+<p class='sm'>Pemeriksaan bulat hanya pada x<sub>j</sub>; x<sub>k</sub> pecahan tidak dicabangkan.</p></div></section>
+<section class='box g4'><h2>8 · Salah ketik di slide (ILP)</h2><div class='in'><ul><li>Slide model 1 contoh tercampur menulis “x₂ = 1” untuk model 1; yang benar (1, 2) dengan Z = 7 (sesuai grafik).</li>
+<li>Slide “tak terbatas” menulis Z = 3 pada (0, 1); seharusnya Z = 2 (3·0 + 2·1).</li>
+<li>Penomoran langkah 3/3/4 pada teori vs 4/5/6 pada contoh (lihat kotak 2).</li></ul>
+<p class='sm'>Aturan pakai: Z relaksasi (maks) selalu ≥ Z optimal bulat, jadi ia menjadi batas atas bagi optimum bulat sedangkan Z̲ adalah batas bawahnya; selisihnya menyempit selama pencabangan.</p></div></section>
+</main>
+<h3 class='pgl noprint'>Halaman 2 · penugasan, TSP, heuristik</h3><main class='sheet' style='--z:1.12'>
+<section class='box g1'><h2>9 · B&B masalah penugasan (min)</h2><div class='in'><p>n petugas, n tugas, biaya c<sub>ij</sub> (tak mungkin = M). Minimumkan total biaya; tiap petugas satu tugas, tiap tugas satu petugas.</p>
+<ol start='0'><li>Batas atas Z̄ = +∞.</li>
+<li><b>Relaksasi</b>: abaikan “tiap tugas satu petugas”; tiap petugas pilih tugas berbiaya <b>terkecil</b> (tugas yang sudah ditetapkan tak tersedia). Permutasi → layak, optimal, berhenti; selain itu tak terpotong.</li>
+<li><b>Cabang</b>: pilih masalah dengan Z terkecil; pilih petugas bebas p; buat <b>m</b> masalah (m = tugas bebas), tiap masalah p → tugas j.</li>
+<li><b>Pecahkan</b> tiap masalah dengan cara yang sama.</li>
+<li><b>Batas atas</b>: Z* terkecil dari solusi layak; Z* &lt; Z̄ → perbarui; Z* = Z̄ → alternatif.</li>
+<li><b>Terpotong</b> bila: batas atas, atau Z ≥ Z̄ (layak maupun tak layak).</li>
+<li><b>Henti</b>: semua terpotong → solusi batas atas optimal.</li></ol>
+<p class='sm'>Slide langkah 5 menulis “Z lebih besar atau sama dengan <i>batas bawah</i>”; yang benar batas atas.</p></div></section>
+<section class='box g2'><h2>10 · Contoh slide: penugasan</h2><div class='in'><table class='t'><tr><th></th><th class='n'>T1</th><th class='n'>T2</th><th class='n'>T3</th><th class='n'>T4</th></tr>
+<tr><td>P1</td><td class='c'>4</td><td class='c'>6</td><td class='c'>M</td><td class='c'>8</td></tr><tr><td>P2</td><td class='c'>6</td><td class='c'>5</td><td class='c'>8</td><td class='c'>9</td></tr>
+<tr><td>P3</td><td class='c'>7</td><td class='c'>4</td><td class='c'>3</td><td class='c'>3</td></tr><tr><td>P4</td><td class='c'>2</td><td class='c'>5</td><td class='c'>7</td><td class='c'>6</td></tr></table>
+<table class='t'><tr><th>Mslh</th><th>Tetap</th><th>Z</th><th>Status</th></tr>
+<tr><td>0</td><td>—</td><td class='c'>14</td><td>tak layak (T1 dua kali)</td></tr>
+<tr><td>1 / 2</td><td>1→1 / 1→2</td><td class='c'>17 / 17</td><td>tak layak, tak terpotong</td></tr>
+<tr><td>3</td><td>1→3</td><td class='c'>10+M</td><td>layak, terpotong</td></tr>
+<tr><td class='y'>4</td><td class='y'>1→4</td><td class='c y'>18</td><td class='y'>layak, <b>Z̄ = 18</b></td></tr>
+<tr><td>5 / 6 / 7</td><td>(1→1), 2→2/3/4</td><td class='c'>18 / 20 / 21</td><td>5: Z̄ alternatif; 6, 7 terpotong</td></tr>
+<tr><td>8 / 9 / 10</td><td>(1→2), 2→1/3/4</td><td class='c'>21 / 19 / 20</td><td>terpotong (≥ 18)</td></tr></table>
+<p><b>Optimal</b> (Z = 18, dua alternatif): {1→4, 2→2, 3→3, 4→1} dan {1→1, 2→2, 3→3, 4→4}. Masalah 0: biaya terkecil per baris (4,5,3,2) = 14; tugas 1 dipilih dua kali.</p>
+<p class='sm'>Salah ketik: slide masalah 7 menulis S = {(1,1),(2,3),(3,4),(4,2)}; yang benar {(1,1),(2,4),(3,3),(4,2)}, Z = 21. Slide masalah 6 berjudul “masalah 7”.</p></div></section>
+<section class='box g3'><h2>11 · B&B penjual berkeliling (TSP)</h2><div class='in'><p>Min total jarak tur yang mengunjungi tiap titik sekali dan kembali ke asal. Jarak d<sub>ij</sub> boleh asimetris.</p>
+<ol start='0'><li>Batas atas Z̄ = +∞.</li>
+<li><b>Relaksasi</b>: abaikan pembatas <b>subtur</b> → masalah penugasan; set d<sub>ii</sub> = M; pecahkan (mis. Hungarian). Satu tur utuh → optimal, berhenti; bila ≥ 2 subtur → tak terpotong.</li>
+<li><b>Cabang</b>: pilih masalah Z terkecil; pilih <b>subtur</b> (umum: busur paling sedikit), k busur → <b>k masalah</b>, masing-masing satu busur (i,j) dilarang: x<sub>ij</sub> = 0 ≡ d<sub>ij</sub> = M.</li>
+<li><b>Pecahkan</b> tiap masalah (penugasan); bila ada solusi optimal ganda pilih salah satu.</li>
+<li><b>Batas atas</b>: tur layak dengan Z terkecil; Z* &lt; Z̄ → perbarui; = → alternatif.</li>
+<li><b>Terpotong</b>: masalah batas atas, atau Z lebih besar dari batas atas (layak/tak layak).</li>
+<li><b>Henti</b>: semua terpotong → tur batas atas optimal; selain itu cabangkan lagi.</li></ol>
+<p class='sm'>Salah ketik: slide “batas atas tetap Z = −∞” seharusnya +∞; langkah 1 poin kedua “jika membentuk tur” seharusnya “tidak membentuk tur” (subtur); slide terakhir menulis tur (1,5),(5,4),(4,3),(3,2),(2,1), penomoran titik sebenarnya (0,4),(4,3),(3,2),(2,1),(1,0); slide 139 menulis (3,5),(4,3), seharusnya (3,4),(4,3).</p></div></section>
+<section class='box g4'><h2>12 · Contoh slide: TSP 5 titik</h2><div class='in'><table class='t'><tr><th></th><th class='n'>0</th><th class='n'>1</th><th class='n'>2</th><th class='n'>3</th><th class='n'>4</th></tr>
+<tr><td>0</td><td class='c'>M</td><td class='c'>7</td><td class='c'>6</td><td class='c'>5</td><td class='c'>3</td></tr><tr><td>1</td><td class='c'>8</td><td class='c'>M</td><td class='c'>5</td><td class='c'>6</td><td class='c'>9</td></tr>
+<tr><td>2</td><td class='c'>5</td><td class='c'>4</td><td class='c'>M</td><td class='c'>9</td><td class='c'>2</td></tr><tr><td>3</td><td class='c'>8</td><td class='c'>6</td><td class='c'>2</td><td class='c'>M</td><td class='c'>1</td></tr>
+<tr><td>4</td><td class='c'>2</td><td class='c'>8</td><td class='c'>1</td><td class='c'>1</td><td class='c'>M</td></tr></table>
+<table class='t z'><tr><th>Mslh</th><th>Larang</th><th>Z</th><th>Hasil</th></tr>
+<tr><td>0</td><td>—</td><td class='c'>17</td><td>subtur {0,3,4}, {1,2}</td></tr>
+<tr><td>1</td><td>d₁₂ = M</td><td class='c'>17</td><td>subtur {0,4}, {1,3,2}</td></tr><tr><td>2</td><td>d₂₁ = M</td><td class='c'>19</td><td>subtur {0,1,2}, {3,4}</td></tr>
+<tr><td>3</td><td>(1) + d₀₄ = M</td><td class='c'>19</td><td>tur 0→1→3→2→4→0 layak</td></tr>
+<tr><td class='y'>4</td><td class='y'>(1) + d₄₀ = M</td><td class='c y'>18</td><td class='y'>tur 0→4→3→2→1→0, <b>Z̄ = 18</b></td></tr></table>
+<p>Masalah 2 (19) &gt; 18 terpotong → <b>optimal</b>: 0→4→3→2→1→0, Z = 3+1+2+4+8 = <b>18</b>. Subtur terpendek dicabangkan: {1,2} lalu {0,4}.</p></div></section>
+<section class='box g1'><h2>13 · Heuristik nearest neighbor</h2><div class='in'><ul><li>Heuristik <b>konstruksi</b>: cepat, solusi layak, <b>tak menjamin optimal global</b> (TSP sulit secara kombinatorial).</li></ul>
+<ol start='0'><li>V = ∅, V′ = N (semua titik).</li><li>Mulai di titik asal s: V = {s}, V′ = V′ \ {s}, k = s.</li>
+<li>Pilih j* ∈ V′ dengan d<sub>kj</sub> terkecil; tambah busur (k, j*) ke S; k = j*; V′ = V′ \ {j*}.</li><li>V′ ≠ ∅ → ulangi langkah 2.</li><li>V′ = ∅: tambah busur (k, s); Z = Σ jarak busur S.</li></ol>
+<p>Contoh (matriks kotak 12, s = 0): 0→4 (min{7,6,5,3} = 3) → 2 (min{8,1,1}; seri 1 dengan titik 3, dipilih 2) → 1 (min{4, 9} = 4) → 3 (6) → 0 (8). <b>Z = 3+1+4+6+8 = 22</b>, sedangkan B&B memberi 18.</p>
+<p class='sm'>Pada seri, pilih salah satu (slide memilih titik 2). Hasil dapat berbeda menurut titik asal dan aturan seri.</p></div></section>
+<section class='box g2'><h2>14 · Ringkasan: ILP vs penugasan vs TSP</h2><div class='in'><table class='t k'><tr><th></th><th>ILP (maks)</th><th>Penugasan (min)</th><th>TSP (min)</th></tr>
+<tr><td>relaksasi</td><td>buang syarat bulat (LP)</td><td>buang “tugas satu petugas”</td><td>buang subtur → penugasan (d<sub>ii</sub>=M)</td></tr>
+<tr><td>cabang</td><td>x ≤ ⌊β⌋ / x ≥ ⌊β⌋+1 (2 model)</td><td>petugas p → tiap tugas bebas (m model)</td><td>larang tiap busur subtur (k model)</td></tr>
+<tr><td>batas</td><td>bawah Z̲, awal −∞</td><td>atas Z̄, awal +∞</td><td>atas Z̄, awal +∞</td></tr>
+<tr><td>layak bila</td><td>x<sub>j</sub> bulat</td><td>permutasi</td><td>satu tur</td></tr>
+<tr><td>terpotong</td><td>Z ≤ Z̲ / tak layak / batas</td><td>Z ≥ Z̄ / batas</td><td>Z ≥ Z̄ / batas</td></tr></table></div></section>
+<section class='box g3'><h2>15 · Jebakan umum</h2><div class='in'><ul><li>Terpotong ≠ sudah dicabangkan; model yang dicabangkan digantikan dua anaknya.</li>
+<li>Cabang: x ≤ ⌊β⌋ dan x ≥ ⌊β⌋ + 1, <b>bukan</b> ≤ β / ≥ β.</li>
+<li>Tercampur: cabangkan hanya x<sub>j</sub> bulat yang pecahan.</li>
+<li>Maks: batas bawah <b>naik</b>; min: batas atas <b>turun</b>. Awal −∞ / +∞.</li>
+<li>Z sama dengan batas → solusi alternatif, masih terpotong.</li>
+<li>Berhenti hanya bila <b>semua</b> model terpotong.</li>
+<li>Relaksasi bulat di model 0 → langsung optimal.</li>
+<li>Penugasan: tugas yang telah ditetapkan tak boleh dipilih petugas lain di cabang itu.</li>
+<li>TSP: tur layak harus <b>satu</b> siklus; larang busur dengan d<sub>ij</sub> = M.</li></ul></div></section>
+</main>
+<p class="foot">Dirangkum dari slide kuliah TI5001 (Metode Branch-and-Bound). Cocokkan lagi dengan slide untuk detail lengkap.</p>
+</div>
+</body>
+</html>
