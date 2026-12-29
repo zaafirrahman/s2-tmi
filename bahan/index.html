@@ -35,7 +35,7 @@ main{overflow:auto;min-height:0;min-width:0}
 #v{margin:20px auto;max-width:980px;padding:22px;background:var(--bg);border:1.5px solid var(--bd)}
 #v.full{max-width:none;margin:0;padding:0;border:0;height:100%;background:#fff}
 iframe{width:100%;height:100%;border:0;background:#fff}
-.msg{color:var(--mut);padding:30px 0;text-align:center}.mb{display:none;font-size:15px;padding:10px 18px;margin-top:6px}.msg a{color:var(--acc)}
+.msg{color:var(--mut);padding:30px 0;text-align:center}.mb{display:none;font-size:15px;padding:10px 18px}.home-nav{text-align:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--bd)}.msg a{color:var(--acc)}
 #pf{display:flex;gap:8px;justify-content:center;margin-top:14px}#pf input{padding:8px 10px;border:1.5px solid var(--bd);border-radius:3px;background:var(--bg);color:var(--fg);font:inherit;width:min(260px,60vw)}#pf input:focus{border-color:var(--acc)}#pf input:focus-visible{outline:3px solid #fff;outline-offset:2px}.er{color:var(--k)}
 .fi{display:inline-block;width:1.25em;height:1.25em;margin-right:6px;vertical-align:-1px;text-align:center;line-height:1.25em;object-fit:contain}
 pre{margin:0;background:var(--code);border:1px solid var(--bd);border-radius:3px;padding:10px 12px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
@@ -71,7 +71,7 @@ aside{position:fixed;inset:54px 0 0 0;z-index:9;transform:translateX(-100%);tran
 <body>
 <header><button id="menu">☰</button><a class="b" href="../index.html">Hub</a><img class="lg" src="../assets/logo.png" alt="" onerror="this.remove()"><b id="ttl">Materi & Tugas</b><button id="cp" class="ib" title="Salin link" aria-label="Salin link"></button><a class="b ib" id="raw" target="_blank" rel="noopener" title="Download" aria-label="Download"></a></header>
 <aside><input id="q" placeholder="Cari file…" type="search"><div id="tree"></div></aside>
-<main><div id="v"><div class="msg"><p>Pilih file dari daftar<span class="dk"> di samping.</span>.</p><button id="ob" class="mb">☰ Buka dropdown</button></div></div></main>
+<main><div id="v"><p class="msg">Memuat…</p></div></main>
 <script>
 const $=s=>document.querySelector(s),V=$('#v'),C='https://cdnjs.cloudflare.com/ajax/libs/';
 const LIBS={md:[C+'marked/12.0.2/marked.min.js',C+'dompurify/3.1.6/purify.min.js',C+'KaTeX/0.16.9/katex.min.js'],hl:[C+'highlight.js/11.9.0/highlight.min.js'],
@@ -148,15 +148,24 @@ const R={
 };
 const MAP={ipynb:'ipynb',md:'md',csv:'csv',tsv:'csv',xlsx:'xls',xls:'xls',docx:'docx',pdf:'pdf',html:'html',htm:'html',png:'img',jpg:'img',jpeg:'img',gif:'img',webp:'img',svg:'img'};
 let cur='',PW='';
+const HOME='README.md';
+async function home(){cur=HOME;V.className='';document.body.classList.remove('open');$('#raw').href=HOME;$('main').scrollTop=0;
+ document.querySelectorAll('.f').forEach(a=>a.classList.toggle('on',a.dataset.p===HOME));
+ try{await need('md');const s=await get(HOME,1);if(cur!==HOME)return;
+  const e=document.createElement('div');e.className='md';mdInto(e,s);
+  const n=document.createElement('div');n.className='home-nav';
+  n.innerHTML='<p class="msg dk">Sudah dibaca? Pilih file dari daftar di samping.</p><button class="mb">☰ Buka daftar file</button>';
+  n.querySelector('button').onclick=()=>document.body.classList.add('open');
+  V.innerHTML='';V.append(e,n)}
+ catch(e){if(cur===HOME)V.innerHTML='<p class="msg">Gagal memuat README.md. Pilih file dari daftar.</p>'}}
 const askPw=bad=>new Promise(r=>{V.className='';V.innerHTML='<div class="msg"><p>🔒 PDF ini dikunci.'+(bad?'<br><b class="er">Password salah, coba lagi.</b>':'')+'</p><form id="pf"><input id="pw" type="password" autocomplete="off" placeholder="Password PDF" aria-label="Password PDF"><button>Buka</button></form></div>';
  const i=$('#pw');i.focus();$('#pf').onsubmit=e=>{e.preventDefault();if(!i.value)return;V.innerHTML='<p class="msg">Memuat…</p>';r(i.value)}});
-async function open(p){cur=p;V.className='';V.innerHTML='<p class="msg">Memuat…</p>';document.body.classList.remove('open');
+async function open(p){cur=p;$('main').scrollTop=0;V.className='';V.innerHTML='<p class="msg">Memuat…</p>';document.body.classList.remove('open');
  $('#raw').href=enc(p);document.querySelectorAll('.f').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
  const ext=p.split('.').pop().toLowerCase(),k=MAP[ext]||(LANG[ext]?'code':'other');
  try{await R[k](p,ext)}catch(e){if(cur===p)V.innerHTML='<p class="msg">Gagal memuat: '+esc(String(e.message||e))+'</p>'}}
-const route=()=>{const p=decodeURIComponent(location.hash.slice(2));if(p)open(p)};
+const route=()=>{const p=decodeURIComponent(location.hash.slice(2));p&&p!==HOME?open(p):home()};
 addEventListener('hashchange',route);
-$('#ob').onclick=()=>document.body.classList.add('open');
 $('#menu').onclick=()=>document.body.classList.toggle('open');
 const ICO={cp:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',dl:'<svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>'};
 $('#cp').innerHTML=ICO.cp;$('#raw').innerHTML=ICO.dl;
@@ -179,12 +188,13 @@ const FD='../assets/folder.svg';
 const fico=(pa,k)=>{const v=fg(pa.toLowerCase())||fg(k.toLowerCase())||FD;return '<img class="fi" src="'+v+'" alt="" onerror="this.remove()">'};
 function build(q){const T=$('#tree');T.innerHTML='';
  if(q){files.filter(f=>f.p.toLowerCase().includes(q)).forEach(f=>{T.appendChild(link(f,1))});return}
- const root={};files.forEach(f=>{let n=root;f.p.split('/').slice(0,-1).forEach(d=>n=n[d]??={});(n.__f??=[]).push(f)});
+ T.appendChild(link({p:HOME}));
+ const root={};files.filter(f=>f.p!==HOME).forEach(f=>{let n=root;f.p.split('/').slice(0,-1).forEach(d=>n=n[d]??={});(n.__f??=[]).push(f)});
  const draw=(n,box,top,pp)=>{Object.keys(n).filter(k=>k!=='__f').sort().forEach(k=>{const pa=pp?pp+'/'+k:k,d=document.createElement('details');d.open=top;d.innerHTML='<summary title="'+esc(k).replace(/"/g,'&quot;')+'">'+fico(pa,k)+esc(k)+'</summary>';draw(n[k],d,false,pa);box.appendChild(d)});(n.__f||[]).forEach(f=>box.appendChild(link(f)))};
  draw(root,T,false,'');const cp=decodeURIComponent(location.hash.slice(2));
  if(cp)T.querySelectorAll('.f').forEach(a=>{if(a.dataset.p===cp){a.classList.add('on');for(let e=a.parentElement;e&&e!==T;e=e.parentElement)if(e.tagName==='DETAILS')e.open=true}})}
 $('#q').oninput=e=>build(e.target.value.trim().toLowerCase());
-fetch('manifest.json',{cache:'no-cache'}).then(r=>r.json()).then(m=>{files=m.files;build('');route()}).catch(()=>{$('#tree').innerHTML='<p class="msg">manifest.json tidak ditemukan.<br>Jalankan <code>python scripts/gen_manifest.py</code> atau push dulu.</p>'});
+fetch('manifest.json',{cache:'no-cache'}).then(r=>r.json()).then(m=>{files=m.files.some(f=>f.p===HOME)?m.files:[{p:HOME},...m.files];build('');route()}).catch(()=>{route();$('#tree').innerHTML='<p class="msg">manifest.json tidak ditemukan.<br>Jalankan <code>python scripts/gen_manifest.py</code> atau push dulu.</p>'});
 </script>
 </body>
 </html>
