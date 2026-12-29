@@ -1,6 +1,6 @@
 # Baca dulu sebelum pakai
 
-Halo, teman-teman TMI! Vault ini berisi bahan kuliah S2 Teknik dan Manajemen Industri ITB: materi, tugas, serta soal UTS dan UAS yang aku kumpulkan selama kuliah (angkatan 2026). Harapannya bisa membantu teman-teman dalam proses belajar di TMI.
+Halo, teman-teman TMI! Vault ini berisi bahan kuliah S2 Teknik dan Manajemen Industri ITB: materi, tugas, serta soal UTS dan UAS yang kami kumpulkan selama kuliah (angkatan 2026). Harapannya bisa membantu teman-teman dalam proses belajar di TMI.
 
 > Pakai untuk **memahami**, bukan untuk **menyalin**.
 
