@@ -97,7 +97,7 @@ const TEX=[
 let texOn=0;
 /* KaTeX dijalankan setelah sanitasi, karena clean() membuang atribut style yang dibutuhkan KaTeX. */
 const typeset=el=>(el.querySelectorAll('.tex').forEach(x=>katex.render(x.textContent,x,{displayMode:x.classList.contains('d'),throwOnError:false,strict:'ignore'})),el);
-const mdInto=(el,src)=>{if(!texOn)marked.use({extensions:TEX}),texOn=1;el.innerHTML=clean(marked.parse(src));return typeset(el)};
+const mdInto=(el,src)=>{if(!texOn)marked.use({extensions:TEX}),texOn=1;el.innerHTML=clean(marked.parse(src));el.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});return typeset(el)};
 const enc=p=>p.split('/').map(encodeURIComponent).join('/');
 const hl=(s,l)=>{try{return hljs.highlight(s,{language:l,ignoreIllegals:true}).value}catch(e){return esc(s)}};
 const get=async(p,t)=>{const r=await fetch(enc(p));if(!r.ok)throw Error(r.status);return t?r.text():r.arrayBuffer()};
